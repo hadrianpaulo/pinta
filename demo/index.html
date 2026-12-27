@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en" data-theme="araw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pinta — Modern Filipino UI Kit &amp; Web Components</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%238C2626' transform='rotate(45 16 16)'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23FAF7F2' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+  <meta name="description" content="Zero-dependency Modern Filipino UI Kit and standards-based Web Components designed for intuitive warmth, WCAG AA/AAA accessibility, and low-connectivity speed.">
+  <link rel="stylesheet" href="../dist/pinta.css">
+  <style>
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--pt-touch-min);
+      padding: 0 var(--pt-space-3);
+      border-radius: var(--pt-radius-sm);
+      color: var(--pt-ink);
+      text-decoration: none;
+      font: 600 var(--pt-text-sm)/1 var(--pt-font-sans);
+    }
+    .nav-link:hover {
+      background: var(--pt-surface);
+    }
+    @media (max-width: 720px) {
+      .nav-link {
+        padding-inline: var(--pt-space-1);
+      }
+      .nav-actions {
+        flex-wrap: wrap !important;
+      }
+    }
+    .nav-actions {
+      flex-wrap: nowrap;
+      gap: var(--pt-space-1);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--pt-space-2);
+      text-decoration: none;
+      color: var(--pt-ink);
+      font-family: var(--pt-font-display);
+      font-size: var(--pt-text-xl);
+      font-weight: 700;
+      min-height: var(--pt-touch-min);
+    }
+    .brand-mark {
+      width: 20px;
+      height: 20px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--pt-primary);
+      border-radius: var(--pt-radius-sm);
+      transform: rotate(45deg);
+    }
+    .brand-mark::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--pt-on-primary);
+    }
+    .hero {
+      padding-block: var(--pt-space-8) var(--pt-space-6);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+      gap: var(--pt-space-8);
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      }
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: var(--pt-text-3xl);
+    }
+    .pigment-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--pt-border-subtle);
+      border: 1px solid var(--pt-border-subtle);
+      border-radius: var(--pt-radius-md);
+      overflow: hidden;
+    }
+    @media (max-width: 520px) {
+      .pigment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: var(--pt-space-3);
+      background: var(--pt-surface-raised);
+    }
+    .swatch-chip {
+      height: 44px;
+      border-radius: var(--pt-radius-sm);
+      border: 1px solid var(--pt-border-subtle);
+    }
+    .swatch-name {
+      font-weight: 700;
+      font-size: var(--pt-text-xs);
+      line-height: 1.2;
+    }
+    .swatch-note {
+      font-size: 0.7rem;
+      color: var(--pt-ink-muted);
+      line-height: 1.2;
+    }
+    .swatch-hex {
+      font-family: var(--pt-font-mono);
+      font-size: 0.68rem;
+      color: var(--pt-ink-muted);
+    }
+    .section {
+      padding-block: var(--pt-space-6);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--pt-space-2);
+      margin-bottom: var(--pt-space-4);
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: var(--pt-text-2xl);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+      gap: var(--pt-space-6);
+      align-items: start;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      gap: var(--pt-space-3);
+    }
+    .switch-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--pt-space-2);
+      padding-top: var(--pt-space-4);
+      border-top: 1px solid var(--pt-border-subtle);
+    }
+    .seg-label {
+      font-size: var(--pt-text-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pt-ink-muted);
+    }
+    .card-title {
+      margin: 0;
+      font-family: var(--pt-font-display);
+      font-size: var(--pt-text-lg);
+      line-height: 1.25;
+    }
+    .card-meta {
+      margin: 0;
+      font-size: var(--pt-text-sm);
+      color: var(--pt-ink-muted);
+    }
+    .footer-site {
+      margin-top: var(--pt-space-8);
+      padding-block: var(--pt-space-6);
+      border-top: var(--pt-border-width) solid var(--pt-border);
+      color: var(--pt-ink-muted);
+      font-size: var(--pt-text-sm);
+    }
+    .space-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--pt-space-3);
+    }
+  </style>
+</head>
+<body class="pt-app">
+  <a class="pt-skip-link" href="#main">Skip to main content</a>
+
+  <pt-navbar id="site-nav" sticky label="Primary sections" menu-label="Toggle section menu">
+    <a slot="brand" class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Pinta</span>
+    </a>
+    <a class="nav-link" href="#padala">Padala</a>
+    <a class="nav-link" href="#ledger">Ledger</a>
+    <a class="nav-link" href="#catalog">Catalog</a>
+    <a class="nav-link" href="#notes">Notes</a>
+    <div slot="actions" class="pt-cluster nav-actions" role="group" aria-label="Theme and data mode">
+      <pt-button variant="ghost" size="sm" data-set-theme="araw" pressed="true">Araw</pt-button>
+      <pt-button variant="ghost" size="sm" data-set-theme="gabi" pressed="false">Gabi</pt-button>
+      <pt-button variant="ghost" size="sm" data-set-theme="tirik" pressed="false">Tirik AAA</pt-button>
+      <pt-button variant="outline" size="sm" id="toggle-lite" pressed="false">Tipid Data</pt-button>
+    </div>
+  </pt-navbar>
+
+  <main id="main" class="pt-container pt-stack pt-stack-lg">
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="pt-stack">
+        <p class="pt-eyebrow">Modern Filipino UI Kit · @pinta/ui</p>
+        <h1 id="hero-title" class="pt-display">Warmth of natural pigment. Clarity of tropical modernism.</h1>
+        <p class="pt-lead">
+          Pinta translates Philippine architectural calm—<em>kapis</em> diffused light, <em>machuca</em> tile framing,
+          <em>bahay na bato</em> breathing room, and natural regional pigments—into zero-dependency,
+          WCAG AA/AAA Web Components crafted for everyday phones and intermittent signal.
+        </p>
+        <div class="pt-cluster">
+          <pt-button variant="primary" href="#padala">Try Padala Form</pt-button>
+          <pt-button variant="tonal" href="#catalog">Explore Habi &amp; Likha</pt-button>
+          <pt-button variant="outline" id="open-about-btn">Design Notes</pt-button>
+        </div>
+      </div>
+
+      <div class="pt-capiz-frame pt-stack" aria-label="Pinta natural Philippine pigment palette">
+        <div class="space-between">
+          <strong class="pt-eyebrow" style="color: var(--pt-ink);">Pigment Palette</strong>
+          <pt-badge tone="success" dot>WCAG AA/AAA Verified</pt-badge>
+        </div>
+        <div class="pigment-grid">
+          <div class="swatch"><span class="swatch-chip" style="background:var(--pt-pigment-apog)"></span><span class="swatch-name">Apog</span><span class="swatch-note">Limewash</span><span class="swatch-hex">#FAF7F2</span></div>
+          <div class="swatch"><span class="swatch-chip" style="background:var(--pt-pigment-capiz)"></span><span class="swatch-name">Capiz</span><span class="swatch-note">Shell pane</span><span class="swatch-hex">#F2ECE1</span></div>
+          <div class="swatch"><span class="swatch-chip" style="background:var(--pt-pigment-loko)"></span><span class="swatch-name">Loko</span><span class="swatch-note">Root-bark red</span><span class="swatch-hex">#8C2626</span></div>
+          <div class="swatch"><span class="swatch-chip" style="background:var(--pt-pigment-tayum)"></span><span class="swatch-name">Tayum</span><span class="swatch-note">Indigo dye</span><span class="swatch-hex">#1D3B60</span></div>
+          <div class="swatch"><span class="swatch-chip" style="background:var(--pt-pigment-anahaw)"></span><span class="swatch-name">Anahaw</span><span class="swatch-note">Palm leaf</span><span class="swatch-hex">#1B5E3A</span></div>
+          <div class="swatch"><span class="swatch-chip" style="background:var(--pt-pigment-dulaw)"></span><span class="swatch-name">Dulaw</span><span class="swatch-note">Turmeric</span><span class="swatch-hex">#7A4B00</span></div>
+          <div class="swatch"><span class="swatch-chip" style="background:var(--pt-pigment-narra)"></span><span class="swatch-name">Narra</span><span class="swatch-note">Aged timber</span><span class="swatch-hex">#231A14</span></div>
+          <div class="swatch"><span class="swatch-chip" style="background:var(--pt-pigment-kamagong)"></span><span class="swatch-name">Kamagong</span><span class="swatch-note">Ebony wood</span><span class="swatch-hex">#161210</span></div>
+        </div>
+      </div>
+    </section>
+
+    <pt-weave-divider pattern="calado" label="Connectivity &amp; Tipid Data Lab"></pt-weave-divider>
+
+    <section class="section" aria-labelledby="lab-title">
+      <pt-card variant="capiz" accent="tayum" padding="md">
+        <div slot="header" class="space-between">
+          <h2 id="lab-title" class="card-title">Signal &amp; Bilingual Banner Simulator</h2>
+          <pt-badge tone="info" compact>Live Demo</pt-badge>
+        </div>
+        <pt-network-banner id="net-banner" status="online" lang="en" show-online></pt-network-banner>
+        <div class="space-between">
+          <div class="pt-cluster" role="group" aria-label="Simulate signal strength">
+            <span class="seg-label">Signal</span>
+            <pt-button variant="outline" size="sm" data-set-net="online" pressed="true">Online</pt-button>
+            <pt-button variant="outline" size="sm" data-set-net="slow" pressed="false">Slow 3G</pt-button>
+            <pt-button variant="outline" size="sm" data-set-net="offline" pressed="false">Offline</pt-button>
+            <pt-button variant="outline" size="sm" data-set-net="saver" pressed="false">Saver</pt-button>
+          </div>
+          <div class="pt-cluster" role="group" aria-label="Banner language">
+            <span class="seg-label">Copy</span>
+            <pt-button variant="outline" size="sm" data-set-lang="en" pressed="true">EN</pt-button>
+            <pt-button variant="outline" size="sm" data-set-lang="fil" pressed="false">FIL</pt-button>
+          </div>
+        </div>
+      </pt-card>
+    </section>
+
+    <pt-weave-divider pattern="inabel" label="Bayanihan Padala Flow"></pt-weave-divider>
+
+    <section id="padala" class="section" aria-labelledby="padala-title">
+      <div class="section-head">
+        <p class="pt-eyebrow">Real-World Filipino UX</p>
+        <h2 id="padala-title" class="pt-display">Padala Transfer &amp; Service Request</h2>
+        <p class="pt-lead">Built on a grounded <em>bato</em> stone-base panel with integrated <code>+63</code> and <code>₱</code> end-caps, zero-shift validation errors, and 44px thumb targets.</p>
+      </div>
+
+      <div class="two-col">
+        <pt-card variant="bato" accent="loko" padding="lg">
+          <div slot="header" class="space-between">
+            <h3 class="card-title">Magpadala · Transfer</h3>
+            <pt-badge tone="info" dot>Zero-Fee Co-op</pt-badge>
+          </div>
+          <form id="padala-form" class="pt-stack" novalidate>
+            <pt-input
+              id="inp-name"
+              name="recipient"
+              label="Recipient Name"
+              placeholder="e.g., Maria Santos"
+              required
+              autocomplete="name"
+              hint="Use the full name on the claim ID."
+            ></pt-input>
+            <div class="field-row">
+              <pt-input
+                id="inp-mobile"
+                name="mobile"
+                type="tel"
+                inputmode="tel"
+                prefix="+63"
+                label="Mobile Number"
+                placeholder="917 555 0142"
+                required
+                hint="10 digits starting with 9."
+              ></pt-input>
+              <pt-input
+                id="inp-amount"
+                name="amount"
+                type="text"
+                inputmode="decimal"
+                prefix="₱"
+                suffix="PHP"
+                label="Amount"
+                placeholder="1500.00"
+                required
+                hint="Minimum ₱100."
+              ></pt-input>
+            </div>
+            <pt-select
+              id="sel-region"
+              name="region"
+              label="Destination Region"
+              placeholder="Choose a region…"
+              value="ncr"
+              required
+              hint="Determines available claim centers."
+            >
+              <option value="ncr">Metro Manila (NCR)</option>
+              <option value="region-i">Ilocos (Region I)</option>
+              <option value="region-vi">Western Visayas (Region VI)</option>
+              <option value="region-xii">SOCCSKSARGEN (Region XII)</option>
+            </pt-select>
+            <pt-radio-group id="rg-claim" name="claim" label="Claim Method" value="cash" orientation="horizontal" required>
+              <pt-radio value="cash">Cash Pick-up</pt-radio>
+              <pt-radio value="wallet">E-Wallet</pt-radio>
+              <pt-radio value="coop">Co-op Bank</pt-radio>
+            </pt-radio-group>
+            <pt-input
+              id="inp-note"
+              name="note"
+              label="Short Note (Optional)"
+              placeholder="Para sa grocery sa bahay"
+              maxlength="80"
+            ></pt-input>
+            <div class="switch-group">
+              <pt-switch
+                id="sw-sms"
+                name="sms"
+                checked
+                description="Best when signal is unstable or recipient uses basic prepaid."
+              >Send SMS claim code backup</pt-switch>
+              <pt-switch
+                id="sw-lite"
+                name="tipid"
+                description="Pause heavy images and animations while confirming."
+              >Enable Tipid Data for this session</pt-switch>
+              <pt-checkbox
+                id="cb-confirm"
+                name="confirm"
+                required
+                description="Prevents unclaimed transfers at partner outlets."
+              >I confirm recipient details match their valid ID</pt-checkbox>
+            </div>
+            <div class="pt-cluster">
+              <pt-button type="submit" variant="primary" id="submit-btn">Send Transfer</pt-button>
+              <pt-button type="reset" variant="ghost">Clear</pt-button>
+            </div>
+          </form>
+        </pt-card>
+
+        <div class="pt-stack">
+          <pt-card variant="capiz" accent="tayum">
+            <h3 slot="header" class="card-title">Button Craft &amp; Hierarchy</h3>
+            <p class="card-meta">Stamped <em>machuca</em> press depth in standard mode, flat zero-cost settle in Tipid Data Lite. <strong>Primary</strong> and <strong>Danger</strong> are visually distinct.</p>
+            <div class="pt-cluster">
+              <pt-button variant="primary">Primary</pt-button>
+              <pt-button variant="tonal">Tonal Wash</pt-button>
+              <pt-button variant="secondary">Tayum</pt-button>
+              <pt-button variant="outline">Outline</pt-button>
+              <pt-button variant="ghost">Ghost</pt-button>
+              <pt-button variant="danger">Delete</pt-button>
+              <pt-button variant="primary" loading loading-label="Saving…">Save</pt-button>
+            </div>
+          </pt-card>
+
+          <pt-card variant="machuca" accent="anahaw">
+            <h3 slot="header" class="card-title">Semantic Status &amp; Loading</h3>
+            <div class="pt-cluster">
+              <pt-badge>Neutral</pt-badge>
+              <pt-badge tone="info" dot>Syncing</pt-badge>
+              <pt-badge tone="success" dot>Verified</pt-badge>
+              <pt-badge tone="warning" dot>Weak 3G</pt-badge>
+              <pt-badge tone="danger" dot>Offline</pt-badge>
+            </div>
+            <pt-skeleton variant="text" lines="3" label="Loading recent transfers"></pt-skeleton>
+          </pt-card>
+        </div>
+      </div>
+    </section>
+
+    <pt-weave-divider pattern="calado" label="Recent Co-op Ledger"></pt-weave-divider>
+
+    <section id="ledger" class="section" aria-labelledby="ledger-title">
+      <div class="space-between" style="margin-bottom: var(--pt-space-4);">
+        <div class="section-head" style="margin-bottom: 0;">
+          <p class="pt-eyebrow">Data &amp; Navigation</p>
+          <h2 id="ledger-title" class="pt-display">Recent Co-op Ledger</h2>
+          <p class="pt-lead">Accessible native <code>&lt;table&gt;</code> semantics wrapped in a scrollable <em>capiz</em> ledger with tabular peso amounts and modular pagination.</p>
+        </div>
+        <pt-button variant="outline" id="open-drawer-btn">Filter Ledger</pt-button>
+      </div>
+
+      <div class="pt-stack">
+        <pt-table variant="capiz" striped label="Recent padala transfers">
+          <table>
+            <caption id="ledger-caption">Bayanihan Co-op · Page 1 Transfers</caption>
+            <thead>
+              <tr>
+                <th scope="col">Reference</th>
+                <th scope="col">Recipient</th>
+                <th scope="col">Region</th>
+                <th scope="col">Status</th>
+                <th scope="col" data-num>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body"></tbody>
+          </table>
+        </pt-table>
+        <pt-pagination id="ledger-pager" page="1" total="2" lang="en"></pt-pagination>
+      </div>
+    </section>
+
+    <pt-weave-divider pattern="capiz" label="Habi &amp; Likha Catalog"></pt-weave-divider>
+
+    <section id="catalog" class="section" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <p class="pt-eyebrow">Tipid Data &amp; Surface Variants</p>
+        <h2 id="catalog-title" class="pt-display">Philippine Craft Showcase</h2>
+        <p class="pt-lead">Deferred images rest inside pure-CSS <em>kapis</em> lattice panes—showing file size upfront so users decide when to spend mobile data.</p>
+      </div>
+
+      <pt-tabs variant="capiz" label="Craft catalog sections">
+        <pt-tab selected>Featured Pieces</pt-tab>
+        <pt-tab>Architectural Voices</pt-tab>
+        <pt-tab>Care &amp; Ethics</pt-tab>
+
+        <pt-tab-panel>
+          <div class="pt-capiz-grid">
+            <pt-card variant="capiz" accent="tayum" padding="md">
+              <pt-media
+                slot="media"
+                alt="Geometric Inabel cotton weave study"
+                aspect="16/10"
+                size-kb="42"
+                defer="always"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23F2ECE1'/%3E%3Cpath d='M0 50h320M0 100h320M0 150h320M80 0v200M160 0v200M240 0v200' stroke='%23C9BCAE' stroke-width='2'/%3E%3Cg fill='none' stroke='%231D3B60' stroke-width='4'%3E%3Cpolygon points='80,20 120,50 80,80 40,50'/%3E%3Cpolygon points='160,70 200,100 160,130 120,100'/%3E%3Cpolygon points='240,20 280,50 240,80 200,50'/%3E%3Cpolygon points='80,120 120,150 80,180 40,150'/%3E%3Cpolygon points='240,120 280,150 240,180 200,150'/%3E%3C/g%3E%3C/svg%3E"
+              ></pt-media>
+              <div slot="header" class="space-between">
+                <h3 class="card-title">Inabel Table Runner</h3>
+                <pt-badge tone="info" compact>Ilocos</pt-badge>
+              </div>
+              <p class="card-meta">Hand-loomed cotton study celebrating orthogonal symmetry and traditional <em>tayum</em> indigo.</p>
+              <div slot="footer" class="space-between">
+                <strong class="pt-mono">₱1,450</strong>
+                <pt-button variant="tonal" size="sm" data-open-item="Inabel Table Runner">Quick View</pt-button>
+              </div>
+            </pt-card>
+
+            <pt-card variant="machuca" accent="loko" padding="md">
+              <pt-media
+                slot="media"
+                alt="Hand-pressed Machuca geometric cement tile study"
+                aspect="16/10"
+                size-kb="38"
+                defer="always"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23FAF7F2'/%3E%3Crect x='20' y='20' width='280' height='160' fill='none' stroke='%231D3B60' stroke-width='6'/%3E%3Ccircle cx='160' cy='100' r='54' fill='none' stroke='%231D3B60' stroke-width='5'/%3E%3Cpolygon points='160,34 226,100 160,166 94,100' fill='%23E4EEF8' stroke='%231D3B60' stroke-width='4'/%3E%3Ccircle cx='160' cy='100' r='16' fill='%238C2626'/%3E%3C/svg%3E"
+              ></pt-media>
+              <div slot="header" class="space-between">
+                <h3 class="card-title">Machuca Coaster Set</h3>
+                <pt-badge tone="success" compact>Manila</pt-badge>
+              </div>
+              <p class="card-meta">Double-inset framing inspired by hand-pressed <em>baldosas mosaicos</em> pioneered in Manila (1903).</p>
+              <div slot="footer" class="space-between">
+                <strong class="pt-mono">₱890</strong>
+                <pt-button variant="tonal" size="sm" data-open-item="Machuca Coaster Set">Quick View</pt-button>
+              </div>
+            </pt-card>
+
+            <pt-card variant="bato" accent="dulaw" padding="md">
+              <pt-media
+                slot="media"
+                alt="Square kapis shell windowpane lantern study"
+                aspect="16/10"
+                size-kb="31"
+                defer="always"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23F2ECE1'/%3E%3Cg stroke='%2357493E' stroke-width='3'%3E%3Crect x='0' y='4' width='64' height='64' fill='%23FFFDF9'/%3E%3Crect x='64' y='4' width='64' height='64' fill='%23FAF7F2'/%3E%3Crect x='128' y='4' width='64' height='64' fill='%23FFFDF9'/%3E%3Crect x='192' y='4' width='64' height='64' fill='%23FAF7F2'/%3E%3Crect x='256' y='4' width='64' height='64' fill='%23FFFDF9'/%3E%3Crect x='0' y='68' width='64' height='64' fill='%23FAF7F2'/%3E%3Crect x='64' y='68' width='64' height='64' fill='%23FDF1D6'/%3E%3Crect x='128' y='68' width='64' height='64' fill='%23FCECC0'/%3E%3Crect x='192' y='68' width='64' height='64' fill='%23FDF1D6'/%3E%3Crect x='256' y='68' width='64' height='64' fill='%23FAF7F2'/%3E%3Crect x='0' y='132' width='64' height='64' fill='%23FFFDF9'/%3E%3Crect x='64' y='132' width='64' height='64' fill='%23FAF7F2'/%3E%3Crect x='128' y='132' width='64' height='64' fill='%23FFFDF9'/%3E%3Crect x='192' y='132' width='64' height='64' fill='%23FAF7F2'/%3E%3Crect x='256' y='132' width='64' height='64' fill='%23FFFDF9'/%3E%3C/g%3E%3C/svg%3E"
+              ></pt-media>
+              <div slot="header" class="space-between">
+                <h3 class="card-title">Capiz Window Lamp</h3>
+                <pt-badge tone="warning" compact>Panay &amp; Cavite</pt-badge>
+              </div>
+              <p class="card-meta">Square <em>Placuna placenta</em> shell panes framed in thin mullions—diffused glow without GPU blur.</p>
+              <div slot="footer" class="space-between">
+                <strong class="pt-mono">₱2,200</strong>
+                <pt-button variant="tonal" size="sm" data-open-item="Capiz Window Lamp">Quick View</pt-button>
+              </div>
+            </pt-card>
+          </div>
+        </pt-tab-panel>
+
+        <pt-tab-panel>
+          <pt-card variant="outlined">
+            <p style="margin:0;">
+              <strong>Bahay na Bato Vertical Elevation:</strong> Use <code>variant="bato"</code> (grounded <em>adobe</em> foundation) for critical forms,
+              <code>variant="machuca"</code> (tiled <em>zaguan</em>) for featured editorial cards, and <code>variant="capiz"</code>
+              (upper sunlit <em>sala</em>) for calm everyday reading.
+            </p>
+          </pt-card>
+        </pt-tab-panel>
+
+        <pt-tab-panel>
+          <pt-card variant="outlined">
+            <p style="margin:0;">
+              Pinta draws inspiration from botanical dyes (<em>loko</em>, <em>tayum</em>, <em>dulaw</em>), architectural geometry, and subtraction craft (<em>barong calado</em>)—never
+              appropriating sacred indigenous textiles such as T'boli <em>t'nalak</em> for generic UI chrome.
+            </p>
+          </pt-card>
+        </pt-tab-panel>
+      </pt-tabs>
+    </section>
+
+    <pt-weave-divider pattern="banig" label="Questions &amp; Guidance"></pt-weave-divider>
+
+    <section id="notes" class="section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="pt-eyebrow">Solihiya &amp; Ventanilla Disclosure</p>
+        <h2 id="faq-title" class="pt-display">Design &amp; Engineering Notes</h2>
+      </div>
+      <pt-accordion single>
+        <pt-accordion-item heading="Why zero external web fonts?" open>
+          Web fonts frequently add 80–300 KB per weight and delay readable text on prepaid 3G links.
+          Pinta pairs calibrated system editorial serifs with clean humanist sans-serifs for instant zero-byte legibility.
+        </pt-accordion-item>
+        <pt-accordion-item heading="How does Tirik AAA help outdoors?">
+          Direct midday sunlight (<em>tirik ang araw</em>) washes out delicate low-contrast gray borders. Switching to
+          <strong>Tirik</strong> raises ink contrast to 19.38:1, thickens borders to 2px, and draws bold 3px focus rings.
+        </pt-accordion-item>
+        <pt-accordion-item heading="What changes in Tipid Data Lite mode?">
+          Using cross-browser CSS custom properties (working on Chrome, Safari/iOS, and Firefox), motion drops to 0ms,
+          box-shadows and <em>kapis</em> lattice grids flatten, skeleton pulses stop, textile dividers become 1px hairlines,
+          and deferred media waits for an explicit tap showing its approximate KB cost.
+        </pt-accordion-item>
+      </pt-accordion>
+    </section>
+  </main>
+
+  <footer class="footer-site">
+    <div class="pt-container space-between">
+      <span><strong>Pinta (@pinta/ui)</strong> — Zero-dependency Modern Filipino Web Components.</span>
+      <span class="pt-mono">Offline-ready · WCAG AA/AAA · 0 external requests</span>
+    </div>
+  </footer>
+
+  <pt-drawer id="ledger-drawer" placement="end" accent="tayum" heading="Filter Ledger">
+    <div class="pt-stack">
+      <pt-select id="filter-region" label="Region Filter" value="all">
+        <option value="all">All regions</option>
+        <option value="Metro Manila (NCR)">Metro Manila (NCR)</option>
+        <option value="Ilocos (Region I)">Ilocos (Region I)</option>
+        <option value="Panay (Region VI)">Panay (Region VI)</option>
+        <option value="Lake Sebu (Region XII)">Lake Sebu (Region XII)</option>
+      </pt-select>
+      <pt-radio-group id="filter-status" label="Transfer Status" value="all">
+        <pt-radio value="all">All statuses</pt-radio>
+        <pt-radio value="Verified">Verified only</pt-radio>
+        <pt-radio value="Syncing">Syncing only</pt-radio>
+        <pt-radio value="Weak 3G">Weak 3G only</pt-radio>
+        <pt-radio value="Offline">Offline only</pt-radio>
+      </pt-radio-group>
+      <pt-checkbox id="filter-sms" checked>Include SMS claim backups</pt-checkbox>
+    </div>
+    <div slot="footer">
+      <pt-button variant="ghost" id="drawer-reset-btn">Reset</pt-button>
+      <pt-button variant="primary" id="drawer-apply-btn">Apply Filter</pt-button>
+    </div>
+  </pt-drawer>
+
+  <pt-dialog id="item-dialog" heading="Craft Quick View" accent="tayum">
+    <p id="item-dialog-body" style="margin:0;">Inspect cultural inspiration, materials, and local artisan notes.</p>
+    <div slot="footer">
+      <pt-button variant="outline" id="dialog-close-btn">Close</pt-button>
+      <pt-button variant="primary" id="dialog-save-btn">Save for Later</pt-button>
+    </div>
+  </pt-dialog>
+
+  <pt-toast id="toast" tone="success" duration="4500"></pt-toast>
+
+  <script type="module">
+    import { initPintaEnvironment, setTheme, setPowerMode } from '../dist/pinta.js';
+
+    initPintaEnvironment();
+
+    const root = document.documentElement;
+    const banner = document.getElementById('net-banner');
+    const toast = document.getElementById('toast');
+    const dialog = document.getElementById('item-dialog');
+    const dialogBody = document.getElementById('item-dialog-body');
+    const liteToggle = document.getElementById('toggle-lite');
+
+    document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setTheme(btn.getAttribute('data-set-theme'));
+        document.querySelectorAll('[data-set-theme]').forEach((b) => b.setAttribute('pressed', String(b === btn)));
+      });
+    });
+
+    const syncLiteBtn = (on) => {
+      liteToggle.setAttribute('pressed', String(on));
+      document.getElementById('sw-lite').checked = on;
+    };
+
+    liteToggle.addEventListener('click', () => {
+      const next = root.dataset.power === 'lite' ? 'standard' : 'lite';
+      setPowerMode(next);
+      syncLiteBtn(next === 'lite');
+    });
+
+    document.querySelectorAll('[data-set-net]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        banner.setAttribute('status', btn.getAttribute('data-set-net'));
+        document.querySelectorAll('[data-set-net]').forEach((b) => b.setAttribute('pressed', String(b === btn)));
+      });
+    });
+
+    document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-set-lang');
+        banner.setAttribute('lang', lang);
+        ledgerPager.setAttribute('lang', lang);
+        document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('pressed', String(b === btn)));
+      });
+    });
+
+    banner.addEventListener('pt-retry', () => {
+      toast.setAttribute('tone', 'info');
+      toast.show('Checking signal… Ready to sync.');
+    });
+
+    banner.addEventListener('pt-toggle-saver', (e) => syncLiteBtn(Boolean(e.detail?.lite)));
+    document.getElementById('sw-lite').addEventListener('pt-change', (e) => {
+      const on = Boolean(e.detail?.checked);
+      setPowerMode(on ? 'lite' : 'standard');
+      liteToggle.setAttribute('pressed', String(on));
+    });
+
+    document.getElementById('open-about-btn').addEventListener('click', () => {
+      dialog.setAttribute('heading', 'About Pinta');
+      dialog.setAttribute('accent', 'loko');
+      dialogBody.textContent = 'Pinta combines Modern Filipino architectural warmth with accessible standards-based Web Components and strict low-data budgets.';
+      dialog.show();
+    });
+
+    const ITEM_NOTES = {
+      'Inabel Table Runner': 'Ilocos abel handloom cotton study highlighting orthogonal woven symmetry and traditional tayum indigo dyeing.',
+      'Machuca Coaster Set': 'Inspired by unbaked, hand-pressed baldosas mosaicos pioneered in San Miguel, Manila by Don José “Pepe” Machuca y Romero (1903).',
+      'Capiz Window Lamp': 'Square Placuna placenta kapis shell panes historically crafted across Panay, Cavite, Negros, and Bataan to diffuse midday glare.',
+    };
+
+    document.querySelectorAll('[data-open-item]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.getAttribute('data-open-item');
+        dialog.setAttribute('heading', item);
+        dialog.setAttribute('accent', item === 'Machuca Coaster Set' ? 'loko' : item === 'Capiz Window Lamp' ? 'dulaw' : 'tayum');
+        dialogBody.textContent = ITEM_NOTES[item] ?? item;
+        dialog.show();
+      });
+    });
+
+    document.getElementById('dialog-close-btn').addEventListener('click', () => dialog.close('button'));
+    document.getElementById('dialog-save-btn').addEventListener('click', () => {
+      dialog.close('saved');
+      toast.setAttribute('tone', 'success');
+      toast.show('Saved to your offline list.');
+    });
+
+    const LEDGER_PAGES = [
+      [
+        ['BY-2026-1041', 'Maria Santos', 'Metro Manila (NCR)', 'Verified', 'success', '₱1,500.00', true],
+        ['BY-2026-1042', 'Arturo Corpuz', 'Ilocos (Region I)', 'Verified', 'success', '₱2,450.00', false],
+        ['BY-2026-1043', 'Elena Cruz', 'Panay (Region VI)', 'Syncing', 'info', '₱890.00', true],
+        ['BY-2026-1044', 'Koronadal Rice Co-op', 'Lake Sebu (Region XII)', 'Weak 3G', 'warning', '₱3,200.00', true],
+      ],
+      [
+        ['BY-2026-1037', 'Ramon Villanueva', 'Ilocos (Region I)', 'Verified', 'success', '₱1,100.00', false],
+        ['BY-2026-1038', 'Liza Bautista', 'Metro Manila (NCR)', 'Offline', 'danger', '₱650.00', true],
+        ['BY-2026-1039', 'Nora Dizon', 'Panay (Region VI)', 'Verified', 'success', '₱4,000.00', false],
+        ['BY-2026-1040', 'Danilo Magbanua', 'Lake Sebu (Region XII)', 'Verified', 'success', '₱780.00', true],
+      ],
+    ];
+    const ledgerBody = document.getElementById('ledger-body');
+    const ledgerCaption = document.getElementById('ledger-caption');
+    const ledgerPager = document.getElementById('ledger-pager');
+    const ledgerDrawer = document.getElementById('ledger-drawer');
+
+    const renderLedger = (pageIdx, regionFilter = 'all', statusFilter = 'all', includeSms = true) => {
+      const isFiltered = regionFilter !== 'all' || statusFilter !== 'all' || !includeSms;
+      const source = isFiltered ? LEDGER_PAGES.flat() : LEDGER_PAGES[pageIdx - 1];
+      const rows = source.filter(
+        (r) =>
+          (regionFilter === 'all' || r[2] === regionFilter) &&
+          (statusFilter === 'all' || r[3] === statusFilter) &&
+          (includeSms || !r[6]),
+      );
+      ledgerCaption.textContent = isFiltered
+        ? `Bayanihan Co-op · Filtered (${rows.length})`
+        : `Bayanihan Co-op · Page ${pageIdx} Transfers`;
+      ledgerBody.replaceChildren(
+        ...rows.map(([ref, name, region, status, tone, amt]) => {
+          const tr = document.createElement('tr');
+          const cRef = document.createElement('th');
+          cRef.scope = 'row';
+          cRef.className = 'pt-mono';
+          cRef.textContent = ref;
+          const cName = document.createElement('td');
+          cName.textContent = name;
+          const cReg = document.createElement('td');
+          cReg.textContent = region;
+          const cStat = document.createElement('td');
+          const badge = document.createElement('pt-badge');
+          badge.setAttribute('tone', tone);
+          badge.setAttribute('compact', '');
+          badge.setAttribute('dot', '');
+          badge.textContent = status;
+          cStat.append(badge);
+          const cAmt = document.createElement('td');
+          cAmt.setAttribute('data-num', '');
+          cAmt.textContent = amt;
+          tr.append(cRef, cName, cReg, cStat, cAmt);
+          return tr;
+        }),
+      );
+    };
+    renderLedger(1);
+
+    ledgerPager.addEventListener('pt-page-change', (e) => renderLedger(e.detail.page));
+    document.getElementById('open-drawer-btn').addEventListener('click', () => ledgerDrawer.show());
+    document.getElementById('drawer-reset-btn').addEventListener('click', () => {
+      document.getElementById('filter-region').value = 'all';
+      document.getElementById('filter-status').value = 'all';
+      document.getElementById('filter-sms').checked = true;
+      renderLedger(ledgerPager.page, 'all', 'all', true);
+      ledgerDrawer.close('reset');
+    });
+    document.getElementById('drawer-apply-btn').addEventListener('click', () => {
+      const reg = document.getElementById('filter-region').value;
+      const st = document.getElementById('filter-status').value;
+      const includeSms = document.getElementById('filter-sms').checked;
+      renderLedger(ledgerPager.page, reg, st, includeSms);
+      ledgerDrawer.close('applied');
+      toast.setAttribute('tone', 'info');
+      toast.show(`Ledger updated (${reg} · ${st}${includeSms ? '' : ' · no SMS'}).`);
+    });
+
+    ['inp-name', 'inp-mobile', 'inp-amount'].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener('pt-input', () => {
+        if (el.error) el.error = '';
+      });
+    });
+    const cbConfirm = document.getElementById('cb-confirm');
+    cbConfirm.addEventListener('pt-change', () => {
+      if (cbConfirm.checked) cbConfirm.error = '';
+    });
+
+    document.getElementById('padala-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('inp-name');
+      const mobile = document.getElementById('inp-mobile');
+      const amount = document.getElementById('inp-amount');
+      let firstInvalid = null;
+
+      if (!name.value.trim()) {
+        name.error = 'Please enter the recipient name.';
+        firstInvalid ??= name;
+      } else {
+        name.error = '';
+      }
+
+      const digits = mobile.value.replace(/\D/g, '');
+      if (digits.length !== 10 || !digits.startsWith('9')) {
+        mobile.error = 'Enter 10 digits starting with 9 (e.g. 9175550142).';
+        firstInvalid ??= mobile;
+      } else {
+        mobile.error = '';
+      }
+
+      const amt = Number.parseFloat(amount.value.replace(/,/g, ''));
+      if (!Number.isFinite(amt) || amt < 100) {
+        amount.error = 'Enter an amount of at least ₱100.';
+        firstInvalid ??= amount;
+      } else {
+        amount.error = '';
+      }
+
+      if (!cbConfirm.checked) {
+        cbConfirm.error = 'Please confirm recipient details match their ID.';
+        firstInvalid ??= cbConfirm;
+      } else {
+        cbConfirm.error = '';
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        toast.setAttribute('tone', 'danger');
+        toast.show('Please check the highlighted fields before sending.');
+        return;
+      }
+
+      const selRegion = document.getElementById('sel-region');
+      const regionLabel = selRegion.querySelector(`option[value="${selRegion.value}"]`)?.textContent ?? selRegion.value;
+      const claim = document.getElementById('rg-claim').value;
+      toast.setAttribute('tone', 'success');
+      toast.show(`Ready to send ₱${amt.toFixed(2)} to ${name.value.trim()} (${regionLabel} · ${claim}).`);
+    });
+  </script>
+</body>
+</html>

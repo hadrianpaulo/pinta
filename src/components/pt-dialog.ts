@@ -1,0 +1,244 @@
+import { PintaElement, defineComponent, nextUid } from '../core/base';
+
+const FOCUSABLE_SEL =
+  'button,a[href],input,select,textarea,pt-button,pt-input,pt-switch,[tabindex="0"]';
+
+const CSS = /*css*/ `
+:host{display:contents}
+dialog{
+  width:min(calc(100% - 2rem),32rem);max-height:85vh;padding:0;overflow:auto;
+  border-radius:var(--pt-radius-lg,12px);
+  border:var(--pt-border-width,1px) solid var(--pt-border-strong);
+  background:var(--pt-surface-raised);color:var(--pt-ink);
+  box-shadow:var(--pt-capiz-sheen,none),var(--pt-shadow-md,none);
+}
+dialog.sm{width:min(calc(100% - 2rem),24rem)}
+dialog.lg{width:min(calc(100% - 2rem),46rem)}
+dialog::backdrop{background:var(--pt-backdrop)}
+dialog:not([open]){display:none}
+.lintel{height:4px;flex-shrink:0}
+.lintel.loko{background:var(--pt-primary)}
+.lintel.tayum{background:var(--pt-secondary)}
+.lintel.anahaw{background:var(--pt-accent-anahaw)}
+.lintel.dulaw{background:var(--pt-accent-dulaw)}
+.head{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--pt-space-3,12px);
+  padding:var(--pt-space-4,16px) var(--pt-space-5,20px);
+  border-bottom:var(--pt-border-width,1px) solid var(--pt-border-subtle);
+}
+h2{margin:0;font:700 var(--pt-text-lg,1.125rem)/1.25 var(--pt-font-display)}
+.x{
+  min-width:var(--pt-touch-min,44px);min-height:var(--pt-touch-min,44px);
+  display:inline-flex;align-items:center;justify-content:center;
+  background:transparent;color:var(--pt-ink);
+  border:1px solid transparent;border-radius:var(--pt-radius-sm,4px);
+  font-size:1.25rem;cursor:pointer;
+}
+.x:hover{background:var(--pt-surface);border-color:var(--pt-border)}
+.body{padding:var(--pt-space-5,20px)}
+.foot{
+  display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--pt-space-2,8px);
+  padding:var(--pt-space-3,12px) var(--pt-space-5,20px) var(--pt-space-4,16px);
+  border-top:var(--pt-border-width,1px) solid var(--pt-border-subtle);
+}
+::slotted([slot="footer"]){display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--pt-space-2,8px);width:100%}
+@media (max-width:520px){
+  dialog,dialog.sm,dialog.lg{width:100%;max-width:100%;max-height:90vh;margin-block:auto 0;border-radius:var(--pt-radius-lg,12px) var(--pt-radius-lg,12px) 0 0;border-bottom:0}
+}
+@media (forced-colors:active){dialog{border:2px solid CanvasText}}
+`;
+
+function deepActiveElement(): HTMLElement | null {
+  let el: Element | null = document.activeElement;
+  while (el && el.shadowRoot && el.shadowRoot.activeElement) {
+    el = el.shadowRoot.activeElement;
+  }
+  return el as HTMLElement | null;
+}
+
+export class PtDialog extends PintaElement {
+  static observedAttributes = ['open', 'heading', 'dismissible', 'size', 'accent', 'close-label'];
+
+  private _dialog: HTMLDialogElement;
+  private _lintel: HTMLDivElement;
+  private _heading: HTMLHeadingElement;
+  private _closeBtn: HTMLButtonElement;
+  private _foot: HTMLDivElement;
+  private _footSlot: HTMLSlotElement;
+  private _prevFocus: HTMLElement | null = null;
+
+  constructor() {
+    super();
+    this.applyStyles('pt-dialog', CSS);
+    const seed = nextUid('pt-dlg');
+    this.initTemplate(
+      `<dialog part="dialog" aria-labelledby="${seed}">` +
+        `<div class="lintel" part="lintel" hidden></div>` +
+        `<div class="head" part="header"><h2 id="${seed}" part="title"></h2>` +
+        `<button type="button" class="x" part="close" aria-label="Close">×</button></div>` +
+        `<div class="body" part="body"><slot></slot></div>` +
+        `<div class="foot" part="footer" hidden><slot name="footer"></slot></div>` +
+        `</dialog>`,
+      'dialog',
+    );
+    this._dialog = this._shadow.querySelector('dialog')!;
+    this._lintel = this._shadow.querySelector('.lintel')!;
+    this._heading = this._shadow.querySelector('h2')!;
+    this._closeBtn = this._shadow.querySelector('.x')!;
+    this._foot = this._shadow.querySelector('.foot')!;
+    this._footSlot = this._foot.querySelector('slot')!;
+
+    this._footSlot.addEventListener('slotchange', () => this._syncFooter());
+    this._closeBtn.addEventListener('click', () => this.close('close-button'));
+    this._dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      if (this.dismissible) this.close('escape');
+    });
+    this._dialog.addEventListener('click', (e) => {
+      if (this.dismissible && e.target === this._dialog) this.close('backdrop');
+    });
+    this._dialog.addEventListener('keydown', this._onKeydown);
+  }
+
+  connectedCallback(): void {
+    this._sync();
+    this._syncFooter();
+    if (this.hasAttribute('open')) this._show();
+  }
+
+  disconnectedCallback(): void {
+    if (typeof this._dialog.close === 'function' && this._dialog.open) this._dialog.close();
+    this._prevFocus = null;
+  }
+
+  attributeChangedCallback(name: string): void {
+    this._sync();
+    if (name === 'open' && this.isConnected) {
+      if (this.hasAttribute('open')) this._show();
+      else this._hide('attribute');
+    }
+  }
+
+  get open(): boolean {
+    return this.hasAttribute('open');
+  }
+  set open(v: boolean) {
+    this.setBool('open', v);
+  }
+
+  get dismissible(): boolean {
+    return this.getAttribute('dismissible') !== 'false';
+  }
+
+  show(): void {
+    if (!this.open) this.open = true;
+    else this._show();
+  }
+
+  close(reason = 'programmatic'): void {
+    if (!this.open && !this._dialog.open) return;
+    this._hide(reason);
+    this.removeAttribute('open');
+  }
+
+  private _focusables(): HTMLElement[] {
+    const raw: HTMLElement[] = [];
+    if (!this._closeBtn.hidden) raw.push(this._closeBtn);
+    raw.push(...Array.from(this.querySelectorAll<HTMLElement>(FOCUSABLE_SEL)));
+    return raw.filter((el) => !el.hasAttribute('disabled') && !el.hidden && !el.closest('[hidden]'));
+  }
+
+  private _show(): void {
+    if (!this._dialog.open) {
+      this._prevFocus = deepActiveElement();
+      if (typeof this._dialog.showModal === 'function') {
+        try {
+          this._dialog.showModal();
+        } catch {
+          this._dialog.setAttribute('open', '');
+        }
+      } else {
+        this._dialog.setAttribute('open', '');
+      }
+      this._dialog.setAttribute('aria-modal', 'true');
+      const target = this.querySelector<HTMLElement>('[autofocus]') ?? this._focusables()[0];
+      if (target) {
+        target.focus();
+      } else {
+        this._dialog.tabIndex = -1;
+        this._dialog.focus();
+      }
+      this.emit('pt-open', {});
+    }
+  }
+
+  private _hide(reason: string): void {
+    const wasOpen = this._dialog.open || this._dialog.hasAttribute('open');
+    if (typeof this._dialog.close === 'function' && this._dialog.open) {
+      this._dialog.close();
+    } else {
+      this._dialog.removeAttribute('open');
+    }
+    this._dialog.removeAttribute('aria-modal');
+    if (wasOpen) {
+      this._prevFocus?.focus?.();
+      this._prevFocus = null;
+      this.emit('pt-close', { reason });
+    }
+  }
+
+  private _onKeydown = (e: KeyboardEvent): void => {
+    if (e.key === 'Escape' && this.dismissible) {
+      e.preventDefault();
+      this.close('escape');
+      return;
+    }
+    if (e.key === 'Tab') {
+      const list = this._focusables();
+      if (!list.length) return;
+      const first = list[0];
+      const last = list[list.length - 1];
+      const active =
+        (this._shadow.activeElement as HTMLElement | null) ??
+        ((this.getRootNode() as Document | ShadowRoot).activeElement as HTMLElement | null);
+      if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  };
+
+  private _syncFooter(): void {
+    const assigned = typeof this._footSlot.assignedNodes === 'function'
+      ? this._footSlot.assignedNodes({ flatten: true }).filter((n) => n.nodeType === 1 || (n.textContent ?? '').trim() !== '')
+      : [];
+    this._foot.hidden = assigned.length === 0;
+  }
+
+  private _sync(): void {
+    const size = this.getAttribute('size') ?? 'md';
+    this._dialog.className = size === 'md' ? '' : size;
+
+    const accent = this.getAttribute('accent') ?? 'none';
+    const validAccent = accent === 'loko' || accent === 'tayum' || accent === 'anahaw' || accent === 'dulaw';
+    this._lintel.hidden = !validAccent;
+    this._lintel.className = validAccent ? `lintel ${accent}` : 'lintel';
+
+    const heading = this.getAttribute('heading') ?? '';
+    this._heading.textContent = heading;
+    if (heading) {
+      this._dialog.setAttribute('aria-labelledby', this._heading.id);
+      this._dialog.removeAttribute('aria-label');
+    } else {
+      this._dialog.removeAttribute('aria-labelledby');
+      this._dialog.setAttribute('aria-label', this.getAttribute('aria-label') ?? 'Dialog');
+    }
+    this._closeBtn.hidden = !this.dismissible;
+    this._closeBtn.setAttribute('aria-label', this.getAttribute('close-label') ?? 'Close dialog');
+  }
+}
+
+defineComponent('pt-dialog', PtDialog);

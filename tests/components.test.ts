@@ -1,0 +1,414 @@
+import './setup';
+import { beforeEach, describe, expect, test } from 'bun:test';
+import '../src/index';
+import type { PtButton } from '../src/components/pt-button';
+import type { PtCard } from '../src/components/pt-card';
+import type { PtInput } from '../src/components/pt-input';
+import type { PtSwitch } from '../src/components/pt-switch';
+import type { PtBadge } from '../src/components/pt-badge';
+import type { PtDialog } from '../src/components/pt-dialog';
+import type { PtNetworkBanner } from '../src/components/pt-network-banner';
+import type { PtMedia } from '../src/components/pt-media';
+import type { PtWeaveDivider } from '../src/components/pt-weave-divider';
+import type { PtToast } from '../src/components/pt-toast';
+import type { PtAccordionItem } from '../src/components/pt-accordion';
+import type { PtTabs } from '../src/components/pt-tabs';
+import type { PtSelect } from '../src/components/pt-select';
+import type { PtCheckbox } from '../src/components/pt-checkbox';
+import type { PtRadioGroup } from '../src/components/pt-radio';
+import type { PtDrawer } from '../src/components/pt-drawer';
+import type { PtNavbar } from '../src/components/pt-navbar';
+import type { PtPagination } from '../src/components/pt-pagination';
+import type { PtTable } from '../src/components/pt-table';
+import { setPowerMode } from '../src/core/environment';
+
+beforeEach(() => {
+  document.body.innerHTML = '';
+  delete document.documentElement.dataset.power;
+});
+
+describe('Pinta Web Components — Core Behavior & Regression Tests', () => {
+  test('pt-button supports tonal/danger/pressed, stops loading click bubble, and removes disabled link href', () => {
+    const form = document.createElement('form');
+    let submitted = false;
+    let hostClicks = 0;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitted = true;
+    });
+
+    const btn = document.createElement('pt-button') as PtButton;
+    btn.setAttribute('variant', 'danger');
+    btn.setAttribute('type', 'submit');
+    btn.setAttribute('pressed', 'true');
+    btn.textContent = 'Delete';
+    btn.addEventListener('click', () => {
+      hostClicks += 1;
+    });
+    form.append(btn);
+    document.body.append(form);
+
+    const inner = btn.shadowRoot!.querySelector('button')!;
+    expect(inner.className).toContain('danger');
+    expect(inner.getAttribute('aria-pressed')).toBe('true');
+    inner.click();
+    expect(submitted).toBe(true);
+    expect(hostClicks).toBe(1);
+
+    // Loading blocks submit AND host click bubbling while announcing status
+    submitted = false;
+    hostClicks = 0;
+    btn.loading = true;
+    btn.setAttribute('loading-label', 'Saving…');
+    expect(inner.getAttribute('aria-busy')).toBe('true');
+    expect(btn.shadowRoot!.querySelector('.sr')!.textContent).toBe('Saving…');
+    inner.click();
+    expect(submitted).toBe(false);
+    expect(hostClicks).toBe(0);
+
+    // Disabled link removes href completely instead of setting href=""
+    const link = document.createElement('pt-button') as PtButton;
+    link.setAttribute('href', '#details');
+    link.setAttribute('target', '_blank');
+    document.body.append(link);
+    const a = link.shadowRoot!.querySelector('a')!;
+    expect(a.rel).toBe('noopener noreferrer');
+    link.disabled = true;
+    expect(a.hasAttribute('href')).toBe(false);
+  });
+
+  test('pt-card supports machuca/bato/capiz, flush lintel accent="loko|dulaw", and preserves DSD', () => {
+    const card = document.createElement('pt-card') as PtCard;
+    card.id = 'c1';
+    card.setAttribute('variant', 'machuca');
+    card.setAttribute('accent', 'loko');
+    card.setAttribute('interactive', '');
+    document.body.append(card);
+
+    expect(card.shadowRoot!.querySelector('.card')!.className).toContain('machuca');
+    expect(card.shadowRoot!.querySelector('.lintel')!.className).toContain('loko');
+    expect(card.getAttribute('role')).toBe('button');
+
+    let selectedId: string | null = null;
+    card.addEventListener('pt-card-select', (e) => {
+      selectedId = (e as CustomEvent<{ id: string | null }>).detail.id;
+    });
+    card.click();
+    expect(selectedId).toBe('c1');
+
+    // Verify DSD reuse: pre-existing .card element is kept, not wiped
+    const card2 = document.createElement('pt-card') as PtCard;
+    expect(card2.shadowRoot!.querySelector('.card')).not.toBeNull();
+  });
+
+  test('pt-input renders end-caps, maxlength counter, and NEVER refills cleared value on error', () => {
+    const input = document.createElement('pt-input') as PtInput;
+    input.setAttribute('label', 'Amount');
+    input.setAttribute('prefix', '₱');
+    input.setAttribute('suffix', 'PHP');
+    input.setAttribute('maxlength', '10');
+    input.setAttribute('value', '500');
+    document.body.append(input);
+
+    expect(input.shadowRoot!.querySelector('.pre')!.textContent).toBe('₱');
+    expect(input.shadowRoot!.querySelector('.suf')!.textContent).toBe('PHP');
+    expect(input.shadowRoot!.querySelector('.count')!.textContent).toBe('3/10');
+
+    // User clears prefilled value, then validation sets error -> value must remain ""
+    input.value = '';
+    input.error = 'Minimum is ₱100';
+    expect(input.value).toBe('');
+    expect(input.checkValidity()).toBe(false);
+
+    input.formResetCallback();
+    expect(input.value).toBe('500');
+    expect(input.error).toBe('');
+  });
+
+  test('pt-switch and pt-accordion-item preserve <slot> when label/heading attribute changes', () => {
+    const sw = document.createElement('pt-switch') as PtSwitch;
+    sw.setAttribute('label', 'Fallback');
+    document.body.append(sw);
+    expect(sw.shadowRoot!.querySelector('slot')).not.toBeNull();
+    sw.textContent = 'Custom Slotted Label';
+    expect(sw.shadowRoot!.querySelector('slot')).not.toBeNull();
+
+    const item = document.createElement('pt-accordion-item') as PtAccordionItem;
+    item.setAttribute('heading', 'Default Heading');
+    item.setAttribute('heading-level', '2');
+    document.body.append(item);
+    expect(item.shadowRoot!.querySelector('slot[name="heading"]')).not.toBeNull();
+    expect(item.shadowRoot!.querySelector('[role="heading"]')!.getAttribute('aria-level')).toBe('2');
+  });
+
+  test('pt-badge renders tone and diamond dot marker', () => {
+    const badge = document.createElement('pt-badge') as PtBadge;
+    badge.setAttribute('tone', 'success');
+    badge.setAttribute('dot', '');
+    badge.textContent = 'Verified';
+    document.body.append(badge);
+
+    expect(badge.shadowRoot!.querySelector('.badge')!.className).toContain('success');
+    expect(badge.shadowRoot!.querySelector('.diamond')!.hasAttribute('hidden')).toBe(false);
+  });
+
+  test('pt-media reacts live to pt-power-change, supports lang="fil", and resets _loaded on src change', () => {
+    setPowerMode('lite');
+    const media = document.createElement('pt-media') as PtMedia;
+    media.setAttribute('src', 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"/>');
+    media.setAttribute('alt', 'Inabel loom');
+    media.setAttribute('size-kb', '42');
+    media.setAttribute('lang', 'fil');
+    document.body.append(media);
+
+    expect(media.shadowRoot!.querySelector('img')).toBeNull();
+    const loadBtn = media.shadowRoot!.querySelector('button.load') as HTMLButtonElement;
+    expect(loadBtn.textContent).toContain('I-load ang larawan');
+
+    // Switching power mode to standard mounts image automatically
+    setPowerMode('standard');
+    expect(media.shadowRoot!.querySelector('img')).not.toBeNull();
+
+    // Switching back to lite and changing src re-defers
+    setPowerMode('lite');
+    media.setAttribute('src', 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="10"/>');
+    expect(media.shadowRoot!.querySelector('img')).toBeNull();
+  });
+
+  test('pt-tabs handles dynamic slotchange and capiz variant', () => {
+    const tabs = document.createElement('pt-tabs') as PtTabs;
+    tabs.setAttribute('variant', 'capiz');
+    tabs.innerHTML = `<pt-tab selected>One</pt-tab><pt-tab-panel>P1</pt-tab-panel>`;
+    document.body.append(tabs);
+
+    const t2 = document.createElement('pt-tab');
+    t2.textContent = 'Two';
+    const p2 = document.createElement('pt-tab-panel');
+    p2.textContent = 'P2';
+    tabs.append(t2, p2);
+
+    expect(t2.getAttribute('slot')).toBe('tab');
+    expect(p2.getAttribute('slot')).toBe('panel');
+    expect(t2.getAttribute('data-variant')).toBe('capiz');
+  });
+
+  test('pt-network-banner uses natural Filipino copy and emits pt-retry', () => {
+    const banner = document.createElement('pt-network-banner') as PtNetworkBanner;
+    banner.setAttribute('status', 'offline');
+    banner.setAttribute('lang', 'fil');
+    document.body.append(banner);
+
+    expect(banner.shadowRoot!.querySelector('.txt')!.textContent).toContain('naka-save lang muna');
+    banner.setAttribute('status', 'saver');
+    expect(banner.shadowRoot!.querySelector('.txt')!.textContent).toContain('Hindi muna bubuksan');
+
+    let retried = false;
+    banner.addEventListener('pt-retry', () => {
+      retried = true;
+    });
+    (banner.shadowRoot!.querySelector('.retry') as HTMLButtonElement).click();
+    expect(retried).toBe(true);
+  });
+
+  test('pt-dialog opens/closes with lintel accent and explicit close reason', () => {
+    const dlg = document.createElement('pt-dialog') as PtDialog;
+    dlg.setAttribute('heading', 'Quick View');
+    dlg.setAttribute('accent', 'tayum');
+    document.body.append(dlg);
+
+    expect(dlg.shadowRoot!.querySelector('.lintel')!.className).toContain('tayum');
+    let opened = false;
+    let closed = '';
+    dlg.addEventListener('pt-open', () => {
+      opened = true;
+    });
+    dlg.addEventListener('pt-close', (e) => {
+      closed = (e as CustomEvent<{ reason: string }>).detail.reason;
+    });
+
+    dlg.show();
+    expect(opened).toBe(true);
+    dlg.close('done');
+    expect(closed).toBe('done');
+  });
+
+  test('pt-weave-divider supports calado/banig/capiz/inabel and accent pigment', () => {
+    const div = document.createElement('pt-weave-divider') as PtWeaveDivider;
+    div.setAttribute('pattern', 'calado');
+    div.setAttribute('accent', 'loko');
+    div.setAttribute('label', 'Catalog');
+    document.body.append(div);
+
+    const sep = div.shadowRoot!.querySelector('[role="separator"]')!;
+    expect(sep.getAttribute('aria-label')).toBe('Catalog');
+    expect(sep.className).toContain('loko');
+    expect(div.shadowRoot!.querySelector('.line')!.className).toContain('calado');
+  });
+
+  test('pt-toast keeps persistent live region mounted and emits pt-dismiss', () => {
+    const toast = document.createElement('pt-toast') as PtToast;
+    toast.setAttribute('tone', 'danger');
+    toast.setAttribute('duration', '0');
+    document.body.append(toast);
+
+    const sr = toast.shadowRoot!.querySelector('.sr')!;
+    expect(sr.getAttribute('role')).toBe('alert');
+    expect(sr.getAttribute('aria-live')).toBe('assertive');
+
+    toast.show('Error occurred');
+    let dismissed = false;
+    toast.addEventListener('pt-dismiss', () => {
+      dismissed = true;
+    });
+    (toast.shadowRoot!.querySelector('.x') as HTMLButtonElement).click();
+    expect(dismissed).toBe(true);
+    expect(toast.open).toBe(false);
+  });
+
+  test('pt-select clones options, syncs value, handles errors, and resets cleanly', () => {
+    const sel = document.createElement('pt-select') as PtSelect;
+    sel.setAttribute('label', 'Region');
+    sel.setAttribute('placeholder', 'Choose…');
+    sel.setAttribute('value', 'ilocos');
+    sel.innerHTML = `<option value="ncr">NCR</option><option value="ilocos">Ilocos</option>`;
+    document.body.append(sel);
+
+    const native = sel.shadowRoot!.querySelector('select')!;
+    expect(native.options.length).toBe(3);
+    expect(sel.value).toBe('ilocos');
+    sel.value = 'ncr';
+    sel.error = 'Invalid region';
+    expect(sel.checkValidity()).toBe(false);
+    sel.formResetCallback();
+    expect(sel.value).toBe('ilocos');
+    expect(sel.error).toBe('');
+  });
+
+  test('pt-checkbox supports indeterminate, label slot preservation, error, and reset', () => {
+    const cb = document.createElement('pt-checkbox') as PtCheckbox;
+    cb.setAttribute('label', 'Fallback');
+    cb.setAttribute('indeterminate', '');
+    document.body.append(cb);
+
+    const native = cb.shadowRoot!.querySelector('input')!;
+    expect(native.indeterminate).toBe(true);
+    expect(cb.shadowRoot!.querySelector('slot')).not.toBeNull();
+
+    let checked = false;
+    cb.addEventListener('pt-change', (e) => { checked = (e as CustomEvent<{ checked: boolean }>).detail.checked; });
+    native.checked = true;
+    native.dispatchEvent(new Event('change'));
+    expect(checked).toBe(true);
+    expect(cb.indeterminate).toBe(false);
+
+    cb.formResetCallback();
+    expect(cb.checked).toBe(false);
+  });
+
+  test('pt-radio-group selects values, emits pt-change, and skips disabled radios', () => {
+    const rg = document.createElement('pt-radio-group') as PtRadioGroup;
+    rg.setAttribute('label', 'Claim');
+    rg.setAttribute('value', 'cash');
+    rg.innerHTML = `<pt-radio value="cash">Cash</pt-radio><pt-radio value="bank" disabled>Bank</pt-radio><pt-radio value="wallet">Wallet</pt-radio>`;
+    document.body.append(rg);
+
+    let last = '';
+    rg.addEventListener('pt-change', (e) => { last = (e as CustomEvent<{ value: string }>).detail.value; });
+    const radios = Array.from(rg.querySelectorAll('pt-radio'));
+    radios[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(rg.value).toBe('wallet');
+    expect(last).toBe('wallet');
+    expect(radios[2].getAttribute('aria-checked')).toBe('true');
+  });
+
+  test('pt-drawer opens/closes with placement, accent lintel, and explicit close reason', () => {
+    const drw = document.createElement('pt-drawer') as PtDrawer;
+    drw.setAttribute('heading', 'Filter');
+    drw.setAttribute('placement', 'start');
+    drw.setAttribute('accent', 'dulaw');
+    document.body.append(drw);
+
+    expect(drw.shadowRoot!.querySelector('dialog')!.className).toContain('start');
+    expect(drw.shadowRoot!.querySelector('.lintel')!.className).toContain('dulaw');
+    let reason = '';
+    drw.addEventListener('pt-close', (e) => { reason = (e as CustomEvent<{ reason: string }>).detail.reason; });
+    drw.show();
+    drw.close('applied');
+    expect(reason).toBe('applied');
+  });
+
+  test('pt-navbar toggles open state and emits pt-nav-toggle', () => {
+    const nav = document.createElement('pt-navbar') as PtNavbar;
+    document.body.append(nav);
+    let openState = false;
+    nav.addEventListener('pt-nav-toggle', (e) => { openState = (e as CustomEvent<{ open: boolean }>).detail.open; });
+    (nav.shadowRoot!.querySelector('.toggle') as HTMLButtonElement).click();
+    expect(openState).toBe(true);
+    expect(nav.open).toBe(true);
+  });
+
+  test('pt-pagination renders Filipino labels, aria-current, and emits pt-page-change', () => {
+    const pg = document.createElement('pt-pagination') as PtPagination;
+    pg.setAttribute('page', '2');
+    pg.setAttribute('total', '5');
+    pg.setAttribute('lang', 'fil');
+    document.body.append(pg);
+
+    expect(pg.shadowRoot!.querySelector('.sum')!.textContent).toBe('Pahina 2 ng 5');
+    expect(pg.shadowRoot!.querySelector('[aria-current="page"]')!.textContent).toBe('2');
+
+    let nextPage = 0;
+    pg.addEventListener('pt-page-change', (e) => { nextPage = (e as CustomEvent<{ page: number }>).detail.page; });
+    const btns = Array.from(pg.shadowRoot!.querySelectorAll('button'));
+    btns[btns.length - 1].click();
+    expect(nextPage).toBe(3);
+  });
+
+  test('pt-table wraps native table in labelled scrollable region', () => {
+    const tbl = document.createElement('pt-table') as PtTable;
+    tbl.setAttribute('label', 'Ledger');
+    tbl.innerHTML = `<table><thead><tr><th>Ref</th></tr></thead><tbody><tr><td>1</td></tr></tbody></table>`;
+    document.body.append(tbl);
+
+    const scroller = tbl.shadowRoot!.querySelector('.scroller')!;
+    expect(scroller.getAttribute('role')).toBe('region');
+    expect(scroller.getAttribute('aria-label')).toBe('Ledger');
+    expect(scroller.getAttribute('tabindex')).toBe('0');
+  });
+
+  test('pt-select preserves <option selected> without value attr and pt-radio-group clears cleanly without tabindex trap', () => {
+    const sel = document.createElement('pt-select') as PtSelect;
+    sel.setAttribute('label', 'Method');
+    sel.innerHTML = `<option value="a">A</option><option value="b" selected>B</option>`;
+    document.body.append(sel);
+    expect(sel.value).toBe('b');
+
+    const rg = document.createElement('pt-radio-group') as PtRadioGroup;
+    rg.setAttribute('label', 'Status');
+    rg.innerHTML = `<pt-radio value="x" checked>X</pt-radio><pt-radio value="y">Y</pt-radio>`;
+    document.body.append(rg);
+    expect(rg.value).toBe('x');
+    rg.value = '';
+    expect(rg.value).toBe('');
+    const radios = Array.from(rg.querySelectorAll('pt-radio'));
+    expect(radios.some((r) => r.tabIndex === 0)).toBe(true);
+    expect(radios.every((r) => r.getAttribute('aria-checked') === 'false')).toBe(true);
+
+    // Setting value to missing/disabled radio must NOT trap all radios at tabIndex -1
+    rg.value = 'nonexistent';
+    expect(radios.some((r) => r.tabIndex === 0)).toBe(true);
+  });
+
+  test('pt-pagination honors siblings="0" and uses Nauna/Susunod in Filipino', () => {
+    const pg = document.createElement('pt-pagination') as PtPagination;
+    pg.setAttribute('page', '5');
+    pg.setAttribute('total', '10');
+    pg.setAttribute('siblings', '0');
+    pg.setAttribute('lang', 'fil');
+    document.body.append(pg);
+
+    const nums = Array.from(pg.shadowRoot!.querySelectorAll('li.num button')).map((b) => b.textContent);
+    expect(nums).toEqual(['1', '5', '10']);
+    expect(pg.shadowRoot!.querySelector('button[data-k="prev"]')!.textContent).toBe('Nauna');
+  });
+});

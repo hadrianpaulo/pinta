@@ -1,0 +1,87 @@
+export { PintaElement, adoptStyles, defineComponent, getCachedSheet, getCachedSheetCount, nextUid } from './core/base';
+export {
+  detectLowPowerEnvironment,
+  getEnvironmentState,
+  initPintaEnvironment,
+  setPowerMode,
+  setTheme,
+  type EnvironmentState,
+  type LowPowerSnapshot,
+  type PintaPowerMode,
+  type PintaTheme,
+} from './core/environment';
+
+export { PtButton } from './components/pt-button';
+export { PtCard } from './components/pt-card';
+export { PtInput } from './components/pt-input';
+export { PtSwitch } from './components/pt-switch';
+export { PtBadge } from './components/pt-badge';
+export { PtTab, PtTabPanel, PtTabs } from './components/pt-tabs';
+export { PtDialog } from './components/pt-dialog';
+export { PtAccordion, PtAccordionItem } from './components/pt-accordion';
+export { PtNetworkBanner } from './components/pt-network-banner';
+export { PtMedia } from './components/pt-media';
+export { PtSkeleton } from './components/pt-skeleton';
+export { PtWeaveDivider } from './components/pt-weave-divider';
+export { PtToast } from './components/pt-toast';
+export { PtSelect } from './components/pt-select';
+export { PtCheckbox } from './components/pt-checkbox';
+export { PtRadio, PtRadioGroup } from './components/pt-radio';
+export { PtDrawer } from './components/pt-drawer';
+export { PtNavbar } from './components/pt-navbar';
+export { PtPagination } from './components/pt-pagination';
+export { PtTable } from './components/pt-table';
+
+import { defineComponent } from './core/base';
+import { PtButton } from './components/pt-button';
+import { PtCard } from './components/pt-card';
+import { PtInput } from './components/pt-input';
+import { PtSwitch } from './components/pt-switch';
+import { PtBadge } from './components/pt-badge';
+import { PtTab, PtTabPanel, PtTabs } from './components/pt-tabs';
+import { PtDialog } from './components/pt-dialog';
+import { PtAccordion, PtAccordionItem } from './components/pt-accordion';
+import { PtNetworkBanner } from './components/pt-network-banner';
+import { PtMedia } from './components/pt-media';
+import { PtSkeleton } from './components/pt-skeleton';
+import { PtWeaveDivider } from './components/pt-weave-divider';
+import { PtToast } from './components/pt-toast';
+import { PtSelect } from './components/pt-select';
+import { PtCheckbox } from './components/pt-checkbox';
+import { PtRadio, PtRadioGroup } from './components/pt-radio';
+import { PtDrawer } from './components/pt-drawer';
+import { PtNavbar } from './components/pt-navbar';
+import { PtPagination } from './components/pt-pagination';
+import { PtTable } from './components/pt-table';
+
+const REGISTRY: Array<[string, CustomElementConstructor]> = [
+  ['pt-button', PtButton],
+  ['pt-card', PtCard],
+  ['pt-input', PtInput],
+  ['pt-switch', PtSwitch],
+  ['pt-badge', PtBadge],
+  ['pt-tab', PtTab],
+  ['pt-tab-panel', PtTabPanel],
+  ['pt-tabs', PtTabs],
+  ['pt-dialog', PtDialog],
+  ['pt-accordion-item', PtAccordionItem],
+  ['pt-accordion', PtAccordion],
+  ['pt-network-banner', PtNetworkBanner],
+  ['pt-media', PtMedia],
+  ['pt-skeleton', PtSkeleton],
+  ['pt-weave-divider', PtWeaveDivider],
+  ['pt-toast', PtToast],
+  ['pt-select', PtSelect],
+  ['pt-checkbox', PtCheckbox],
+  ['pt-radio', PtRadio],
+  ['pt-radio-group', PtRadioGroup],
+  ['pt-drawer', PtDrawer],
+  ['pt-navbar', PtNavbar],
+  ['pt-pagination', PtPagination],
+  ['pt-table', PtTable],
+];
+
+/** Idempotently registers all Pinta custom elements. */
+export function registerAll(): void {
+  for (const [tag, ctor] of REGISTRY) defineComponent(tag, ctor);
+}
