@@ -1,58 +1,79 @@
-# Pinta (`@pinta/ui`) — Audit, Iteration Log & Benchmarks
+# Pinta (`@pinta/ui`): Audit Log and Benchmarks
 
-This report documents the automated verification, multi-persona review fixes, accessibility hardening, real headless Chromium visual inspection, and low-power / low-connectivity performance budgets for **Pinta v0.2** (19 primitives / 20 component modules).
+This report records automated checks, review fixes, Chromium screenshot audits, and size budgets for Pinta v0.2 (20 component modules).
 
 ---
 
 ## 1. Iteration Summary
 
-### Iterations 1–5 — v0.1 Foundation & First Visual Sign-Off
-- Built 13 zero-dependency Modern Filipino Web Components (`araw`, `gabi`, `tirik` AAA themes), Constructable `CSSStyleSheet` singletons, DSD `initTemplate()`, cross-browser Lite mode (zero `:host-context()`), and safe CSS minification.
-- Pass 1 Chromium visual audit caught and fixed `[hidden]` override on `.affix`, pressed+hover contrast inversion, and unconditional `content-visibility: auto` blanking mobile cards (made opt-in via `lazy`). Reached 3/3 `APPROVE` on `visual-pass-2/`.
+### Iterations 1–5: v0.1 Foundation
 
-### Iteration 6 — v0.2 Component Expansion (7 New Components -> 19 Primitives / 20 Modules)
-Added:
-- **`<pt-select>`**: Form-associated native `<select>` wrapper with zero-shift error rings and chevron parity.
-- **`<pt-checkbox>`**: Form-associated checkbox with indeterminate bar, `44px` hit row, and `aria-labelledby` separation.
-- **`<pt-radio-group>` / `<pt-radio>`**: Form-associated radio group with roving `tabindex` and rotated *Inabel* diamond checked mark.
-- **`<pt-drawer>`**: Logical-inset *volada* sliding panel (`start | end | bottom`) with `100dvh`, `5px` top lintel, focus trap, and `lang="fil"` support.
-- **`<pt-navbar>`**: Sticky *bahay na bato* top bar that collapses to a compact `60px` single-row menu toggle on `<= 720px`.
-- **`<pt-pagination>`**: Modular *banig* pagination (`Nauna`/`Susunod`/`Pahina X ng Y` in `fil`) with focus retention.
-- **`<pt-table>`**: Scrollable labelled region wrapping native `<table>` semantics with *capiz* headers, tabular peso amounts, and right-edge scroll cue.
+- Built 13 zero-dependency Web Components with three themes (`araw`, `gabi`, `tirik`).
+- Added shared Constructable `CSSStyleSheet` caching, DSD `initTemplate()`, Lite mode without `:host-context()`, and safe CSS minification.
+- Pass 1 Chromium visual audit caught a `[hidden]` override on `.affix`, a pressed-hover contrast bug, and blank mobile cards from unconditional `content-visibility: auto`.
+- Made `content-visibility: auto` opt-in via `lazy`. All three reviewers approved `visual-pass-2/`.
 
-### Iteration 7 — v0.2 Multi-Persona Visual Review & Pass 2 Sign-Off
-Three fresh specialist subagents audited the new v0.2 code and rendered Chromium PNGs (`visual-v2-pass-1/` -> `visual-v2-pass-2/`).
+### Iteration 6: v0.2 Component Expansion
 
-**Defects caught in v0.2 Pass 1 and fixed:**
-1. **Designer**: `<pt-button loading>` `opacity: .56` dropped contrast (`~3.01:1` in `araw`, `~3.59:1` in `tirik`) -> kept full pigment contrast on `[aria-busy="true"]`; fixed `<pt-table>` `tbody th` centering + mobile `min-width: 34rem` & scroll cue; collapsed `<pt-navbar>` mobile `.actions` cleanly into `.open` (eliminating left-edge clipping on `Araw`); widened horizontal `<pt-radio-group>` gap; added `<pt-tabs variant="capiz">` right-edge scroll fade; improved `<pt-pagination>` disabled legibility in `tirik`.
-2. **Engineer**: Fixed `<pt-select>` `MutationObserver` host-attr churn + `<option selected>` preservation + `validity`/`reportValidity()`; fixed `<pt-radio-group>` disabled/missing value `tabIndex` trap + clean clearing + `:focus-visible` on `:host` + `formDisabledCallback()`/`aria-required`/`setValidity()`; guarded `isConnected` on `<pt-drawer>` & `<pt-dialog>` initial `open` attribute; switched `<pt-drawer>` to `100dvh`, logical `inset-inline-*`, and `getBoundingClientRect()` backdrop hit test; fixed `<pt-pagination>` `siblings="0"` falsy bug, focus restore, and explicit `aria-label`s; fixed `<pt-checkbox>` `aria-labelledby` so `.desc` is not announced twice; fixed `<pt-table>` striped row `:hover` specificity; added `Escape` close + focus restore on `<pt-navbar>`.
-3. **Historian**: Replaced `"Tala Lumad Co-op"` and `"Jose Rizalino"` with `"Koronadal Rice Co-op"`, `"Arturo Corpuz"`, and `"Danilo Magbanua"`; fixed `barong callado` -> `barong calado`; aligned official region codes (`ncr`, `region-i`, `region-vi`, `region-xii`) and toast label output; synced `"Filter Ledger"` drawer with `Weak 3G only` / `Offline only` statuses and wired SMS checkbox; switched `#ledger-pager` live to `Nauna` / `Susunod` / `Pahina 1 ng 2` on `FIL` toggle; added `pt-drawer` `lang="fil"` close-label parity.
+Added seven new modules (bringing the total to 20 modules):
 
-**Pass 2 Chromium verification (`visual-v2-pass-2/`, exit `0`):**
-- `errors`: `[]`, `failedRequests`: `[]`, horizontal overflow: `false` at `1280px` and `375px`
-- `liteStyles`: `dataPower: "lite"`, `durFast: "0ms"`, `weaveHeight: "1px"`, `weaveMask: "none"`, `skelAnim: "none"`
-- Note: `smallTargets` in `visual-capture.ts` reported inner `<select>` at `42px` because its bordered `.wrap` touch container provides the full `44px` height.
-- **Final unanimous verdicts after multimodal PNG inspection:**
-  - Modern Filipino UI/UX Designer: **`VERDICT: APPROVE`**
-  - Web Platform & A11y Engineer: **`VERDICT: APPROVE`**
-  - Philippine Cultural & Design Historian: **`VERDICT: APPROVE`**
+- **`<pt-select>`:** Native `<select>` wrapper with form association, error rings, and chevron parity.
+- **`<pt-checkbox>`:** Form-associated checkbox with indeterminate state, `44px` hit row, and `aria-labelledby` separation.
+- **`<pt-radio-group>` / `<pt-radio>`:** Form-associated radio group with roving `tabindex` and diamond checked mark.
+- **`<pt-drawer>`:** Logical-inset sliding panel (`start | end | bottom`) with `100dvh`, focus trap, and `lang="fil"` support.
+- **`<pt-navbar>`:** Sticky top bar that collapses to a `60px` single-row menu toggle at `<= 720px`.
+- **`<pt-pagination>`:** Bilingual pagination (`Nauna`, `Susunod`, `Pahina X ng Y` in `fil`) with focus retention.
+- **`<pt-table>`:** Scrollable labelled region wrapping native `<table>` markup with tabular numbers and a scroll cue.
+
+### Iteration 7: v0.2 Visual Review and Pass 2 Sign-Off
+
+Three specialist subagents reviewed the v0.2 code and rendered Chromium screenshots (`visual-v2-pass-1/` and `visual-v2-pass-2/`).
+
+**Designer fixes:**
+- Kept full pigment contrast on `<pt-button loading>` instead of lowering opacity to `.56`.
+- Left-aligned `<pt-table>` `tbody th` cells and added a `34rem` mobile minimum width with a scroll cue.
+- Collapsed `<pt-navbar>` mobile actions inside `.open` to stop left-edge clipping.
+- Widened the horizontal `<pt-radio-group>` gap and added a right-edge fade on `<pt-tabs variant="capiz">`.
+- Improved disabled button contrast in `<pt-pagination>` for the `tirik` theme.
+
+**Engineer fixes:**
+- Filtered `<pt-select>` `MutationObserver` updates, kept `<option selected>`, and added `validity` and `reportValidity()`.
+- Fixed `<pt-radio-group>` `tabIndex` traps, clean clearing, `:focus-visible` outlines, `formDisabledCallback()`, `aria-required`, and `setValidity()`.
+- Guarded `isConnected` for initial `open` attributes on `<pt-drawer>` and `<pt-dialog>`.
+- Updated `<pt-drawer>` to `100dvh`, logical `inset-inline-*`, and a `getBoundingClientRect()` backdrop hit test.
+- Fixed `<pt-pagination>` `siblings="0"` handling, focus retention, and explicit `aria-label` strings.
+- Added `aria-labelledby` on `<pt-checkbox>` so screen readers do not read `.desc` twice.
+- Fixed striped row `:hover` specificity in `<pt-table>`, and added `Escape` close with focus restore on `<pt-navbar>`.
+
+**Historian fixes:**
+- Replaced `"Tala Lumad Co-op"` and `"Jose Rizalino"` with `"Koronadal Rice Co-op"`, `"Arturo Corpuz"`, and `"Danilo Magbanua"`.
+- Fixed spelling from `barong callado` to `barong calado`.
+- Updated region codes to `ncr`, `region-i`, `region-vi`, and `region-xii`.
+- Synced the `"Filter Ledger"` drawer with `Weak 3G only`, `Offline only`, and the SMS checkbox.
+- Updated `#ledger-pager` and `<pt-drawer>` close labels to switch cleanly when `lang="fil"` is active.
+
+**Pass 2 Chromium results (`visual-v2-pass-2/`, exit `0`):**
+- Zero console errors, zero failed requests, and no horizontal overflow at `1280px` or `375px`.
+- Lite mode applied `durFast: "0ms"`, `weaveHeight: "1px"`, `weaveMask: "none"`, and `skelAnim: "none"`.
+- `smallTargets` flagged the inner `<select>` at `42px`. Its `.wrap` container provides the full `44px` touch target.
+- All three reviewers returned **`VERDICT: APPROVE`** after inspecting the rendered PNGs.
 
 ---
 
-## 2. Final Bundle Sizes (v0.2, Verified via `bun run perf`)
+## 2. Bundle Sizes (v0.2, Checked with `bun run perf`)
 
 | Artifact | Raw | Gzip-9 | Brotli-11 | Budget (Brotli) | Status |
 | :--- | ---: | ---: | ---: | ---: | :---: |
-| `dist/pinta.js` (full kit, 20 modules) | 100.31 KB | 22.52 KB | **17.57 KB** | 20.00 KB | PASS |
+| `dist/pinta.js` (full kit, 20 modules) | 100.39 KB | 22.52 KB | **17.58 KB** | 20.00 KB | PASS |
 | `dist/pinta.css` (3 themes + utilities + table) | 11.94 KB | 2.98 KB | **2.51 KB** | 4.50 KB | PASS |
 | `dist/tokens.css` (design tokens only) | 7.67 KB | 1.81 KB | **1.53 KB** | 1.80 KB | PASS |
 | `dist/components/shared-*.js` (shared core) | 3.51 KB | 1.59 KB | **1.32 KB** | 1.80 KB | PASS |
 | `dist/components/pt-table.js` | 1.53 KB | 0.72 KB | **0.58 KB** | 2.20 KB | PASS |
 | `dist/components/pt-badge.js` | 1.58 KB | 0.74 KB | **0.59 KB** | 2.20 KB | PASS |
 | `dist/components/pt-skeleton.js` | 2.18 KB | 1.03 KB | **0.84 KB** | 2.20 KB | PASS |
-| `dist/components/pt-weave-divider.js` | 2.96 KB | 1.19 KB | **1.01 KB** | 2.20 KB | PASS |
 | `dist/components/pt-navbar.js` | 3.29 KB | 1.24 KB | **1.02 KB** | 2.20 KB | PASS |
-| `dist/components/pt-card.js` | 4.04 KB | 1.48 KB | **1.24 KB** | 2.20 KB | PASS |
+| `dist/components/pt-weave-divider.js` | 3.03 KB | 1.22 KB | **1.03 KB** | 2.20 KB | PASS |
+| `dist/components/pt-card.js` | 4.05 KB | 1.48 KB | **1.25 KB** | 2.20 KB | PASS |
 | `dist/components/pt-media.js` | 3.96 KB | 1.57 KB | **1.32 KB** | 2.20 KB | PASS |
 | `dist/components/pt-switch.js` | 4.53 KB | 1.60 KB | **1.32 KB** | 2.20 KB | PASS |
 | `dist/components/pt-accordion.js` | 4.22 KB | 1.66 KB | **1.37 KB** | 2.20 KB | PASS |
@@ -68,11 +89,11 @@ Three fresh specialist subagents audited the new v0.2 code and rendered Chromium
 | `dist/components/pt-input.js` | 7.33 KB | 2.37 KB | **2.06 KB** | 2.20 KB | PASS |
 | `dist/components/pt-radio.js` | 7.45 KB | 2.40 KB | **2.06 KB** | 2.20 KB | PASS |
 
-**Total full-kit page payload (JS + CSS, Brotli-11):** **`20.08 KB`** — **0 external web fonts**, **0 third-party dependencies**, **0 `backdrop-filter`**, **0 `:host-context()`**.
+**Total full-kit page payload (JS + CSS, Brotli-11):** **`20.09 KB`**. This includes zero web fonts, zero runtime dependencies, zero `backdrop-filter`, and zero `:host-context()`.
 
 ---
 
-## 3. Runtime Benchmark & Test Totals
+## 3. Runtime Benchmark and Tests
 
-- **HappyDOM microbenchmark** (500 `<pt-card>` + 500 `<pt-button>`): `555.2 ms`, **2 component sheets parsed** (+ 1 global shared `BASE_CSS` sheet), Shadow DOM nodes: `card=7`, `button=9`.
-- **Test suite**: **`40 pass`, `0 fail`** across [contrast.test.ts](../tests/contrast.test.ts), [components.test.ts](../tests/components.test.ts), [a11y.test.ts](../tests/a11y.test.ts), and [perf.test.ts](../tests/perf.test.ts).
+- **HappyDOM benchmark** (500 `<pt-card>` + 500 `<pt-button>`): `555.2 ms` to `1008.3 ms` depending on host load. Two component sheets parsed plus one shared `BASE_CSS` sheet. Shadow DOM nodes: `card=7`, `button=9`.
+- **Tests:** **`40 pass`, `0 fail`** across [contrast.test.ts](../tests/contrast.test.ts), [components.test.ts](../tests/components.test.ts), [a11y.test.ts](../tests/a11y.test.ts), and [perf.test.ts](../tests/perf.test.ts).

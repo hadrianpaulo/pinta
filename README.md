@@ -1,29 +1,16 @@
 # Pinta (`@pinta/ui`)
 
-A **zero-dependency Modern Filipino UI Kit and standards-based Web Components library** designed with modern Filipino warmth and intuitiveness first—grounded in *kapis* diffused light, *machuca* hand-pressed tile framing, *bahay na bato* vertical elevation, *calado* openwork, and natural Philippine pigments (*Apog*, *Capiz*, *Loko*, *Tayum*, *Anahaw*, *Dulaw*, aged *Narra*, *Kamagong*).
+Pinta is a zero-dependency Web Components UI kit with Modern Filipino visual design. It uses natural Philippine pigments, clear spacing, and layered surfaces inspired by *kapis* shell panes, *machuca* tiles, and *bahay na bato* houses. It runs with native browser APIs for fast loading on slow networks and full accessibility.
 
-Built natively with `HTMLElement`, Shadow DOM, shared Constructable `CSSStyleSheet`s (1 shared `BASE_CSS` + 1 sheet per component), `ElementInternals`, and real Declarative Shadow DOM hydration.
-
----
-
-## Highlights
-
-- **Modern Filipino Craft & Effortless Intuitiveness**
-  - Three WCAG-verified themes: **`araw`** (daylight), **`gabi`** (*Kamagong* dark), and **`tirik`** (high-noon outdoor sunlight AAA, `19.38:1` text contrast).
-  - Four architectural card voices (`capiz`, `machuca`, `bato`, `outlined`) with flush top pigment lintels (`accent="loko|tayum|anahaw|dulaw"`) and opt-in `lazy` (`content-visibility: auto`) for long feeds.
-  - Distinct `<pt-button>` hierarchy (`primary`, `tonal`, `secondary`, `outline`, `ghost`, tonal-outline `danger`, `pressed` toggle state, `loading` with live-region announcement).
-  - Zero-shift `<pt-input>` with integrated `+63` / `₱` / `PHP` end-caps and tabular `maxlength` counter.
-  - `<pt-tabs variant="capiz">` framed sliding-shutter tabs, responsive bottom-sheet `<pt-dialog>`, logical-inset `<pt-drawer>`, collapsible `<pt-navbar>`, bilingual `<pt-pagination>`, scrollable `<pt-table>`, and dynamic `<pt-weave-divider>` (`inabel`, `banig`, `capiz`, `calado`).
-  - Full form suite: `<pt-input>`, `<pt-select>`, `<pt-checkbox>`, `<pt-radio-group>`/`<pt-radio>`, and `<pt-switch>`.
-- **Cross-Browser Accessibility & Low-Data Performance**
-  - Zero `:host-context()` (full Safari/iOS & Firefox Lite-mode support via inherited CSS custom properties).
-  - `>= 44px` minimum touch targets, `forced-colors: active` safe markers, persistent live regions (`<pt-toast>`, `<pt-input>`), Escape dismiss, and pause-on-hover/focus (WCAG 2.2.1).
-  - Zero external web fonts, zero `backdrop-filter`, zero external CDN URLs.
-  - `<pt-media>` renders pure-CSS square *kapis* lattice placeholders with zero `<img>` fetches until tapped, and reacts live to `pt-power-change` (`lang="en"` or `lang="fil"`).
-
----
+- **Docs:** https://hadrianpaulo.github.io/pinta/
+- **Live demo:** https://hadrianpaulo.github.io/pinta/demo/
 
 ## Quick Start
+
+1. Clone this repository.
+2. Run `bun install` to install development tools.
+3. Run `bun run build` to build `dist/`.
+4. Link `dist/pinta.css` and import `dist/pinta.js` in your HTML page.
 
 ```html
 <link rel="stylesheet" href="./dist/pinta.css">
@@ -41,20 +28,50 @@ Built natively with `HTMLElement`, Shadow DOM, shared Constructable `CSSStyleShe
 </pt-card>
 ```
 
----
+Import a single module like `./dist/components/pt-button.js` if you do not need the full kit.
 
-## Scripts & Documentation
+## Themes and Design
+
+- **Three themes:** `araw` (warm daylight), `gabi` (dark mode), and `tirik` (high-contrast outdoor mode at `19.38:1` AAA).
+- **Card styles:** `capiz`, `machuca`, `bato`, and `outlined`, with optional top accent bars (`loko`, `tayum`, `anahaw`, `dulaw`).
+- **Pigment tokens:** `apog`, `capiz`, `loko`, `tayum`, `anahaw`, `dulaw`, `narra`, and `kamagong`.
+
+## Components
+
+Pinta ships 20 custom-element modules (with zero runtime dependencies):
+
+- **Layout and navigation:** `<pt-card>`, `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>`, and `<pt-weave-divider>`.
+- **Forms:** `<pt-button>`, `<pt-checkbox>`, `<pt-input>`, `<pt-radio-group>` with `<pt-radio>`, `<pt-select>`, and `<pt-switch>`.
+- **Feedback and overlays:** `<pt-dialog>`, `<pt-drawer>`, `<pt-network-banner>`, `<pt-skeleton>`, and `<pt-toast>`.
+- **Data and media:** `<pt-accordion>`, `<pt-badge>`, `<pt-media>`, and `<pt-table>`.
+
+## Accessibility and Performance
+
+- **Touch targets:** Interactive controls use at least `44px` height for comfortable tapping on phones.
+- **Small payload:** The full kit is `17.58 KB` JS and `2.51 KB` CSS with Brotli-11. Individual components are `0.58–2.06 KB`.
+- **Zero external assets:** Pinta loads no web fonts, no CDNs, and no `backdrop-filter` rules.
+- **Slow-network support:** `<pt-media>` keeps images deferred behind a tap-to-load placeholder. Lite mode stops animations and simplifies dividers.
+- **Cross-browser CSS:** Lite mode uses inherited CSS custom properties instead of `:host-context()`. This works in Chrome, Safari, and Firefox.
+- **Keyboard and screen readers:** Components support `Escape` dismiss, roving `tabindex`, focus traps, live regions, and `forced-colors: active`.
+
+## Development Commands
 
 ```bash
-bun run build      # Safe CSS minification, bundle + split components (shared-*.js), emit .d.ts
-bun test           # Run contrast, component, DSD, a11y, and perf regression suites
-bun run perf       # Enforce Brotli budgets, zero backdrop-filter, zero external URLs & benchmark
-bun run check      # Run build + test + perf together
-bun run build:docs # Build GitHub Pages docs site into site/
-bun run visual     # Capture 11 desktop/mobile Chromium screenshots & layout audit
+bun run build      # Build dist/ bundles, split components, and TypeScript types
+bun test           # Run contrast, component, a11y, and perf tests
+bun run perf       # Check Brotli size budgets and run the mount benchmark
+bun run check      # Run build, test, and perf together
+bun run build:docs # Build the GitHub Pages site into site/
+bun run visual     # Capture desktop and mobile Chromium screenshots
 ```
 
-- **Documentation (GitHub Pages)**: https://hadrianpaulo.github.io/pinta/
-- **Live Interactive Demo**: https://hadrianpaulo.github.io/pinta/demo/ (local: [demo/index.html](./demo/index.html))
-- [Cultural Research & Design Specification](./docs/RESEARCH_AND_DESIGN.md)
-- [Audit, Iteration Log & Benchmarks](./docs/AUDIT_AND_BENCHMARKS.md)
+## More Documentation
+
+- [GitHub Pages docs](https://hadrianpaulo.github.io/pinta/)
+- [Live demo](https://hadrianpaulo.github.io/pinta/demo/) (local file: [demo/index.html](./demo/index.html))
+- [Cultural research and design system](./docs/RESEARCH_AND_DESIGN.md)
+- [Audit log and benchmarks](./docs/AUDIT_AND_BENCHMARKS.md)
+
+## License
+
+MIT License. See [LICENSE](./LICENSE).

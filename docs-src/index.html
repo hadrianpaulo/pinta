@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Pinta (@pinta/ui) — Documentation &amp; Component Reference</title>
+  <title>Pinta (@pinta/ui): Documentation and Component Reference</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%238C2626' transform='rotate(45 16 16)'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23FAF7F2' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
   <meta name="description" content="Official documentation and interactive reference for Pinta (@pinta/ui): zero-dependency Modern Filipino UI Kit and standards-based Web Components.">
   <link rel="stylesheet" href="./assets/pinta.css">
@@ -228,9 +228,8 @@
         <p class="pt-eyebrow">Official Documentation · @pinta/ui v0.2</p>
         <h1 id="hero-title" class="pt-display">Modern Filipino UI Kit &amp; Web Components.</h1>
         <p class="pt-lead">
-          Standards-based, zero-dependency Web Components inspired by <em>kapis</em> diffused light,
-          <em>machuca</em> hand-pressed tiles, and <em>bahay na bato</em> breathing room—engineered for
-          WCAG 2.2 AA/AAA accessibility and low-connectivity speed.
+          Zero-dependency Web Components with Modern Filipino surfaces and colors.
+          Built for WCAG 2.2 AA/AAA contrast and fast loading on slow networks.
         </p>
         <div class="pt-cluster">
           <pt-badge tone="info" dot>19 Primitives · 20 Modules</pt-badge>
@@ -272,7 +271,7 @@
       <div class="section-head">
         <p class="pt-eyebrow">Color Tokens · Click Any Swatch to Copy</p>
         <h2 id="pigments-title" class="pt-display">Philippine Natural Pigments</h2>
-        <p class="pt-lead">Verified AA/AAA contrast across <code>araw</code> (warm daylight), <code>gabi</code> (<em>Kamagong</em> dark), and <code>tirik</code> (outdoor high-noon AAA).</p>
+        <p class="pt-lead">Tested AA/AAA contrast in <code>araw</code> (daylight), <code>gabi</code> (dark), and <code>tirik</code> (outdoor AAA).</p>
       </div>
 
       <div class="pt-capiz-frame">
@@ -298,7 +297,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Bahay Kubo</th><td>Elevated frame, steep pitch, breathable slatted bamboo floor</td><td>Passive whitespace, single-axis flow, flat Shadow DOM</td></tr>
+            <tr><th scope="row">Bahay Kubo</th><td>Raised stilt frame, steep roof, bamboo slat floor</td><td>Open whitespace, single-axis flow, flat Shadow DOM</td></tr>
             <tr><th scope="row">Bahay na Bato</th><td><em>Adobe</em> foundation, <em>volada</em>, <em>ventanilla</em>, pierced <em>calado</em> transoms</td><td><code>bato</code>/<code>machuca</code>/<code>capiz</code> elevation, flush lintels, <code>&lt;pt-drawer&gt;</code></td></tr>
             <tr><th scope="row">Kapis / Capiz</th><td>Square translucent <em>Placuna placenta</em> shell panes</td><td>Warm layered contrast &amp; CSS lattice on deferred <code>&lt;pt-media&gt;</code></td></tr>
             <tr><th scope="row">Solihiya</th><td>Open <em>yantok</em> rattan weave (<em>celosía</em>) preventing mildew</td><td>Breathable disclosures via <code>&lt;pt-accordion&gt;</code></td></tr>
@@ -315,7 +314,7 @@
       <div class="section-head">
         <p class="pt-eyebrow">19 Primitives · Standards-Based Web Components</p>
         <h2 id="comp-title" class="pt-display">Component Catalog</h2>
-        <p class="pt-lead">Every preview below is a live Pinta custom element. Filter by name, switch category, or copy ready-to-use markup.</p>
+        <p class="pt-lead">Each preview uses a live Pinta element. Search by name, pick a category, or copy markup.</p>
       </div>
 
       <div class="ref-toolbar">
@@ -348,7 +347,7 @@
         <!-- 2. pt-input -->
         <pt-card variant="capiz" accent="tayum" data-cat="forms" data-tags="input field text phone peso prefix suffix error">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-input&gt;</h3><pt-badge compact tone="info">2.06 KB br</pt-badge></div>
-          <p class="comp-meta">Integrated <code>prefix</code>/<code>suffix</code>, tabular <code>maxlength</code> counter, zero-shift <code>error</code> ring &amp; persistent <code>role="alert"</code>.</p>
+          <p class="comp-meta">Supports <code>prefix</code>, <code>suffix</code>, character count, and <code>error</code> text with <code>role="alert"</code>.</p>
           <div class="preview"><pt-input label="Mobile" prefix="+63" placeholder="917 555 0142" maxlength="12"></pt-input></div>
           <div class="code-box"><pre>&lt;pt-input label="Amount" prefix="₱" suffix="PHP"&gt;&lt;/pt-input&gt;</pre></div>
           <div slot="footer" class="space-between"><span class="comp-meta">Events: pt-input, pt-change</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-input label=&quot;Amount&quot; prefix=&quot;₱&quot; suffix=&quot;PHP&quot;&gt;&lt;/pt-input&gt;">Copy</pt-button></div>
@@ -357,7 +356,7 @@
         <!-- 3. pt-select -->
         <pt-card variant="capiz" accent="tayum" data-cat="forms" data-tags="select dropdown option region picker">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-select&gt;</h3><pt-badge compact tone="info">2.01 KB br</pt-badge></div>
-          <p class="comp-meta">Native <code>&lt;select&gt;</code> for budget Android pickers, synced via <code>MutationObserver</code> with <code>&lt;option selected&gt;</code> support.</p>
+          <p class="comp-meta">Wraps native <code>&lt;select&gt;</code> for phone pickers. Keeps options in sync with <code>MutationObserver</code>.</p>
           <div class="preview">
             <pt-select label="Region" value="ncr">
               <option value="ncr">Metro Manila (NCR)</option>
@@ -374,7 +373,7 @@
         <!-- 4. pt-checkbox -->
         <pt-card variant="capiz" accent="anahaw" data-cat="forms" data-tags="checkbox indeterminate confirm form">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-checkbox&gt;</h3><pt-badge compact tone="info">1.60 KB br</pt-badge></div>
-          <p class="comp-meta">Supports <code>checked</code>, <code>indeterminate</code>, <code>required</code>, <code>aria-labelledby</code> separation, and <code>error</code>.</p>
+          <p class="comp-meta">Supports <code>checked</code>, <code>indeterminate</code>, <code>required</code>, and <code>error</code>. Uses <code>aria-labelledby</code> for clean labels.</p>
           <div class="preview"><pt-checkbox checked description="Best for prepaid users.">Send SMS receipt backup</pt-checkbox></div>
           <div class="code-box"><pre>&lt;pt-checkbox required&gt;Confirm ID&lt;/pt-checkbox&gt;</pre></div>
           <div slot="footer" class="space-between"><span class="comp-meta">Form-associated · Event: pt-change</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-checkbox required&gt;Confirm ID&lt;/pt-checkbox&gt;">Copy</pt-button></div>
@@ -383,7 +382,7 @@
         <!-- 5. pt-radio-group -->
         <pt-card variant="capiz" accent="loko" data-cat="forms" data-tags="radio group choice diamond horizontal">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-radio-group&gt;</h3><pt-badge compact tone="info">2.06 KB br</pt-badge></div>
-          <p class="comp-meta">Roving <code>tabindex</code>, APG arrow keys, <em>inabel</em> diamond mark, and horizontal/vertical orientations.</p>
+          <p class="comp-meta">Uses roving <code>tabindex</code> and arrow keys. Displays a diamond mark in vertical or horizontal rows.</p>
           <div class="preview">
             <pt-radio-group label="Claim Method" value="cash" orientation="horizontal">
               <pt-radio value="cash">Cash</pt-radio>
@@ -399,7 +398,7 @@
         <!-- 6. pt-switch -->
         <pt-card variant="capiz" accent="dulaw" data-cat="forms" data-tags="switch toggle boolean setting">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-switch&gt;</h3><pt-badge compact tone="info">1.32 KB br</pt-badge></div>
-          <p class="comp-meta">Geometric diamond thumb indicator (not color-only), symmetric hover row, and form association.</p>
+          <p class="comp-meta">Uses a diamond thumb shape so state does not rely on color alone. Works with forms.</p>
           <div class="preview"><pt-switch checked description="Pause heavy media on 3G.">Tipid Data mode</pt-switch></div>
           <div class="code-box"><pre>&lt;pt-switch checked&gt;Tipid Data mode&lt;/pt-switch&gt;</pre></div>
           <div slot="footer" class="space-between"><span class="comp-meta">Form-associated · Event: pt-change</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-switch checked&gt;Tipid Data mode&lt;/pt-switch&gt;">Copy</pt-button></div>
@@ -407,8 +406,8 @@
 
         <!-- 7. pt-card -->
         <pt-card variant="machuca" accent="loko" data-cat="layout" data-tags="card surface capiz machuca bato lintel lazy">
-          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-card&gt;</h3><pt-badge compact tone="info">1.24 KB br</pt-badge></div>
-          <p class="comp-meta">Voices: <code>capiz</code>, <code>machuca</code>, <code>bato</code>, <code>outlined</code> · Flush lintel accents: <code>loko</code>, <code>tayum</code>, <code>anahaw</code>, <code>dulaw</code> · Opt-in <code>lazy</code>.</p>
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-card&gt;</h3><pt-badge compact tone="info">1.25 KB br</pt-badge></div>
+          <p class="comp-meta">Styles: <code>capiz</code>, <code>machuca</code>, <code>bato</code>, <code>outlined</code>. Accents: <code>loko</code>, <code>tayum</code>, <code>anahaw</code>, <code>dulaw</code>. Supports opt-in <code>lazy</code>.</p>
           <div class="preview"><pt-card variant="bato" accent="anahaw" padding="sm"><strong>Bato Card</strong><span class="comp-meta">Grounded stone-base ledge</span></pt-card></div>
           <div class="code-box"><pre>&lt;pt-card variant="machuca" accent="loko"&gt;...&lt;/pt-card&gt;</pre></div>
           <div slot="footer" class="space-between"><span class="comp-meta">Slots: media, header, default, footer</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-card variant=&quot;machuca&quot; accent=&quot;loko&quot;&gt;&lt;/pt-card&gt;">Copy</pt-button></div>
@@ -417,22 +416,22 @@
         <!-- 8. pt-badge -->
         <pt-card variant="capiz" accent="anahaw" data-cat="layout" data-tags="badge pill status dot label">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-badge&gt;</h3><pt-badge compact tone="info">0.59 KB br</pt-badge></div>
-          <p class="comp-meta">Tones: <code>neutral</code>, <code>info</code>, <code>success</code>, <code>warning</code>, <code>danger</code> with <code>forced-colors</code>-safe diamond <code>dot</code>.</p>
+          <p class="comp-meta">Tones: <code>neutral</code>, <code>info</code>, <code>success</code>, <code>warning</code>, <code>danger</code>. Optional diamond <code>dot</code>.</p>
           <div class="preview pt-cluster">
             <pt-badge>Neutral</pt-badge>
             <pt-badge tone="info" dot>Syncing</pt-badge>
-            <pt-badge tone="success" dot>Verified</pt-badge>
+            <pt-badge tone="success" dot>Ready</pt-badge>
             <pt-badge tone="warning" dot>Weak 3G</pt-badge>
             <pt-badge tone="danger" dot>Offline</pt-badge>
           </div>
-          <div class="code-box"><pre>&lt;pt-badge tone="success" dot&gt;Verified&lt;/pt-badge&gt;</pre></div>
-          <div slot="footer" class="space-between"><span class="comp-meta">AAA contrast in all 3 themes</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-badge tone=&quot;success&quot; dot&gt;Verified&lt;/pt-badge&gt;">Copy</pt-button></div>
+          <div class="code-box"><pre>&lt;pt-badge tone="success" dot&gt;Ready&lt;/pt-badge&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">AAA contrast in all 3 themes</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-badge tone=&quot;success&quot; dot&gt;Ready&lt;/pt-badge&gt;">Copy</pt-button></div>
         </pt-card>
 
         <!-- 9. pt-table -->
         <pt-card variant="capiz" accent="tayum" data-cat="layout" data-tags="table ledger data striped scroll numeric">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-table&gt;</h3><pt-badge compact tone="info">0.58 KB br</pt-badge></div>
-          <p class="comp-meta">Wraps native <code>&lt;table&gt;</code> in a keyboard-focusable scrollable region with tabular <code>[data-num]</code> columns.</p>
+          <p class="comp-meta">Wraps a native <code>&lt;table&gt;</code> in a scrollable region. Aligns numeric <code>[data-num]</code> columns.</p>
           <div class="preview">
             <pt-table variant="capiz" compact striped label="Mini ledger">
               <table style="min-width:0">
@@ -448,7 +447,7 @@
         <!-- 10. pt-accordion -->
         <pt-card variant="capiz" accent="dulaw" data-cat="layout" data-tags="accordion disclosure faq solihiya">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-accordion&gt;</h3><pt-badge compact tone="info">1.37 KB br</pt-badge></div>
-          <p class="comp-meta"><em>Solihiya</em> disclosure rows with <code>single</code> mode, <code>heading-level</code>, and Arrow/Home/End keyboard nav.</p>
+          <p class="comp-meta">Expandable rows with <code>single</code> mode, <code>heading-level</code>, and Arrow, Home, and End keys.</p>
           <div class="preview">
             <pt-accordion single>
               <pt-accordion-item heading="Why zero web fonts?" open>Instant text rendering on 2G/3G prepaid links.</pt-accordion-item>
@@ -463,8 +462,8 @@
 
         <!-- 11. pt-weave-divider -->
         <pt-card variant="capiz" accent="loko" data-cat="layout" data-tags="divider weave inabel banig capiz calado separator">
-          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-weave-divider&gt;</h3><pt-badge compact tone="info">1.01 KB br</pt-badge></div>
-          <p class="comp-meta">Theme-adaptive CSS-masked SVG separators: <code>inabel</code>, <code>banig</code>, <code>capiz</code>, <code>calado</code>. Collapses to <code>1px</code> in Lite mode.</p>
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-weave-divider&gt;</h3><pt-badge compact tone="info">1.03 KB br</pt-badge></div>
+          <p class="comp-meta">Patterns: <code>inabel</code>, <code>banig</code>, <code>capiz</code>, <code>calado</code>. Collapses to a <code>1px</code> line in Lite mode.</p>
           <div class="preview pt-stack" style="gap:4px">
             <pt-weave-divider pattern="calado" accent="tayum"></pt-weave-divider>
             <pt-weave-divider pattern="inabel" accent="loko"></pt-weave-divider>
@@ -477,7 +476,7 @@
         <!-- 12. pt-tabs -->
         <pt-card variant="capiz" accent="tayum" data-cat="nav" data-tags="tabs tabpanel capiz navigation apg">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-tabs&gt;</h3><pt-badge compact tone="info">1.99 KB br</pt-badge></div>
-          <p class="comp-meta">Full WAI-ARIA APG tabs with roving <code>tabindex</code>, dynamic <code>slotchange</code>, and <code>variant="capiz"</code>.</p>
+          <p class="comp-meta">WAI-ARIA tabs with roving <code>tabindex</code>, dynamic slots, and <code>variant="capiz"</code>.</p>
           <div class="preview">
             <pt-tabs variant="capiz" label="Sample tabs">
               <pt-tab selected>First</pt-tab>
@@ -493,7 +492,7 @@
         <!-- 13. pt-navbar -->
         <pt-card variant="capiz" accent="anahaw" data-cat="nav" data-tags="navbar header sticky menu mobile">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-navbar&gt;</h3><pt-badge compact tone="info">1.02 KB br</pt-badge></div>
-          <p class="comp-meta">Sticky top bar on desktop; collapses to a single <code>60px</code> row with toggle menu &amp; <code>Escape</code> close on mobile.</p>
+          <p class="comp-meta">Sticky top bar on desktop. Collapses to a <code>60px</code> menu toggle with <code>Escape</code> close on mobile.</p>
           <div class="preview"><span class="comp-meta">See the live sticky navbar at the top of this page!</span></div>
           <div class="code-box"><pre>&lt;pt-navbar sticky label="Main"&gt;
   &lt;a slot="brand"&gt;Pinta&lt;/a&gt;
@@ -505,7 +504,7 @@
         <!-- 14. pt-pagination -->
         <pt-card variant="capiz" accent="dulaw" data-cat="nav" data-tags="pagination pages pager filipino nauna susunod">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-pagination&gt;</h3><pt-badge compact tone="info">1.42 KB br</pt-badge></div>
-          <p class="comp-meta">Bilingual (<code>en</code>/<code>fil</code>), <code>siblings</code> truncation, focus retention, and <code>aria-current="page"</code>.</p>
+          <p class="comp-meta">Supports <code>en</code> and <code>fil</code> labels, <code>siblings</code> truncation, focus retention, and <code>aria-current="page"</code>.</p>
           <div class="preview"><pt-pagination page="2" total="5" siblings="0" lang="fil"></pt-pagination></div>
           <div class="code-box"><pre>&lt;pt-pagination page="1" total="5" lang="fil"&gt;&lt;/pt-pagination&gt;</pre></div>
           <div slot="footer" class="space-between"><span class="comp-meta">Event: pt-page-change</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-pagination page=&quot;1&quot; total=&quot;5&quot; lang=&quot;fil&quot;&gt;&lt;/pt-pagination&gt;">Copy</pt-button></div>
@@ -514,7 +513,7 @@
         <!-- 15. pt-dialog & pt-drawer -->
         <pt-card variant="capiz" accent="loko" data-cat="nav" data-tags="dialog modal bottom sheet drawer panel overlay">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-dialog&gt; &amp; &lt;pt-drawer&gt;</h3><pt-badge compact tone="info">1.90 / 2.05 KB</pt-badge></div>
-          <p class="comp-meta">Native <code>&lt;dialog&gt;</code> overlays with focus trap, <code>Escape</code> restore, <code>100dvh</code>, logical RTL placement, and mobile bottom sheet.</p>
+          <p class="comp-meta">Native <code>&lt;dialog&gt;</code> overlays with focus traps, <code>Escape</code> close, <code>100dvh</code> height, and mobile bottom sheets.</p>
           <div class="preview pt-cluster">
             <pt-button variant="outline" size="sm" id="doc-open-dlg">Open Dialog</pt-button>
             <pt-button variant="secondary" size="sm" id="doc-open-drw">Open Drawer</pt-button>
@@ -527,7 +526,7 @@
         <!-- 16. pt-network-banner -->
         <pt-card variant="capiz" accent="dulaw" data-cat="feedback" data-tags="network banner offline slow 3g tipid data filipino">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-network-banner&gt;</h3><pt-badge compact tone="info">1.58 KB br</pt-badge></div>
-          <p class="comp-meta">Detects <code>online</code>/<code>offline</code> and <code>navigator.connection</code> with natural <code>en</code>/<code>fil</code> copy, Retry, and Tipid Data toggle.</p>
+          <p class="comp-meta">Tracks <code>online</code>, <code>offline</code>, and connection speed. Includes <code>en</code>/<code>fil</code> text, Retry, and Tipid Data toggle.</p>
           <div class="preview"><pt-network-banner status="slow" lang="fil"></pt-network-banner></div>
           <div class="code-box"><pre>&lt;pt-network-banner status="slow" lang="fil"&gt;&lt;/pt-network-banner&gt;</pre></div>
           <div slot="footer" class="space-between"><span class="comp-meta">Events: pt-retry, pt-toggle-saver</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-network-banner status=&quot;offline&quot; lang=&quot;fil&quot;&gt;&lt;/pt-network-banner&gt;">Copy</pt-button></div>
@@ -536,7 +535,7 @@
         <!-- 17. pt-media -->
         <pt-card variant="capiz" accent="tayum" data-cat="feedback" data-tags="media image defer tipid data capiz kapis lazy">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-media&gt;</h3><pt-badge compact tone="info">1.32 KB br</pt-badge></div>
-          <p class="comp-meta">Suppresses <code>&lt;img&gt;</code> fetch when deferred, displaying a <em>kapis</em> lattice pane and KB estimate until tapped.</p>
+          <p class="comp-meta">Holds back image requests when deferred. Shows a lattice placeholder and size until tapped.</p>
           <div class="preview">
             <pt-media
               aspect="16/7"
@@ -553,7 +552,7 @@
         <!-- 18. pt-skeleton -->
         <pt-card variant="capiz" accent="anahaw" data-cat="feedback" data-tags="skeleton loading placeholder shimmer lite">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-skeleton&gt;</h3><pt-badge compact tone="info">0.84 KB br</pt-badge></div>
-          <p class="comp-meta">Warm <em>capiz</em> bone placeholder. Freezes completely in Lite mode; pass <code>label=""</code> to suppress grid spam.</p>
+          <p class="comp-meta">Warm loading placeholder. Stops animating in Lite mode. Pass <code>label=""</code> to mute screen reader repeats.</p>
           <div class="preview"><pt-skeleton variant="text" lines="3" label="Loading example"></pt-skeleton></div>
           <div class="code-box"><pre>&lt;pt-skeleton variant="text" lines="3"&gt;&lt;/pt-skeleton&gt;</pre></div>
           <div slot="footer" class="space-between"><span class="comp-meta">Variants: text, rect, circle, card</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-skeleton variant=&quot;text&quot; lines=&quot;3&quot;&gt;&lt;/pt-skeleton&gt;">Copy</pt-button></div>
@@ -562,7 +561,7 @@
         <!-- 19. pt-toast -->
         <pt-card variant="capiz" accent="loko" data-cat="feedback" data-tags="toast alert notification live region wcag">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-toast&gt;</h3><pt-badge compact tone="info">1.38 KB br</pt-badge></div>
-          <p class="comp-meta">Persistent live region, <code>Escape</code> dismiss, and split hover/focus timer pause (WCAG 2.2.1).</p>
+          <p class="comp-meta">Live-region alert with <code>Escape</code> dismiss. Timer pauses on hover or focus (WCAG 2.2.1).</p>
           <div class="preview"><pt-button variant="primary" size="sm" id="doc-show-toast">Trigger Toast</pt-button></div>
           <div class="code-box"><pre>toast.setAttribute('tone', 'success');
 toast.show('Saved to your offline list.');</pre></div>
@@ -575,9 +574,9 @@ toast.show('Saved to your offline list.');</pre></div>
 
     <section id="benchmarks" class="section pt-stack" aria-labelledby="bench-title">
       <div class="section-head">
-        <p class="pt-eyebrow">Verified in Automated Tests &amp; Headless Chromium</p>
+        <p class="pt-eyebrow">Tested in CI and Headless Chromium</p>
         <h2 id="bench-title" class="pt-display">A11y &amp; Low-Connectivity Budgets</h2>
-        <p class="pt-lead">Every PR runs 40 automated tests, WCAG contrast parsing directly from <code>tokens.css</code>, strict Brotli budgets, and zero-external-URL checks.</p>
+        <p class="pt-lead">CI runs 40 tests, contrast checks on <code>tokens.css</code>, Brotli budgets, and external-URL checks.</p>
       </div>
 
       <div class="two-col">
@@ -604,7 +603,7 @@ bun test            # 40 pass, 0 fail
 bun run perf        # Brotli budgets + bench
 bun run build:docs  # Build GitHub Pages site
 bun run visual      # Headless Chromium audit</pre></div>
-          <p class="comp-meta">Total full-kit payload (JS + CSS, Brotli-11): <strong>20.09 KB</strong> — zero external web fonts, zero <code>backdrop-filter</code>, zero <code>:host-context()</code>.</p>
+          <p class="comp-meta">Total full-kit payload (JS and CSS, Brotli-11): <strong>20.09 KB</strong>. Zero web fonts, zero <code>backdrop-filter</code>, and zero <code>:host-context()</code>.</p>
           <div slot="footer" class="space-between">
             <pt-badge tone="success" dot>40/40 Tests Passing</pt-badge>
             <pt-button variant="primary" size="sm" href="./demo/">Explore Live Demo</pt-button>
@@ -616,18 +615,18 @@ bun run visual      # Headless Chromium audit</pre></div>
 
   <footer class="footer-site">
     <div class="pt-container space-between">
-      <span><strong>Pinta (@pinta/ui)</strong> — MIT License · Modern Filipino Web Components.</span>
+      <span><strong>Pinta (@pinta/ui)</strong>: MIT License. Modern Filipino Web Components.</span>
       <span class="pt-mono">Offline-ready · WCAG 2.2 AA/AAA · 0 external requests</span>
     </div>
   </footer>
 
   <pt-dialog id="doc-dlg" heading="Pinta Dialog" accent="tayum">
-    <p style="margin:0;">Native <code>&lt;dialog&gt;</code> with focus trap, <code>Escape</code> restore, flush pigment lintel, and mobile bottom-sheet ergonomics.</p>
+    <p style="margin:0;">Native <code>&lt;dialog&gt;</code> with a focus trap, <code>Escape</code> close, and a mobile bottom-sheet layout.</p>
     <div slot="footer"><pt-button variant="primary" id="doc-dlg-close">Got it</pt-button></div>
   </pt-dialog>
 
   <pt-drawer id="doc-drw" placement="end" accent="loko" heading="Pinta Drawer">
-    <p style="margin:0;">Logical-inset sliding panel built on <code>100dvh</code> for crisp mobile toolbars and filters.</p>
+    <p style="margin:0;">Sliding panel with logical edges and <code>100dvh</code> height for mobile menus and filters.</p>
     <div slot="footer"><pt-button variant="primary" id="doc-drw-close">Close</pt-button></div>
   </pt-drawer>
 
