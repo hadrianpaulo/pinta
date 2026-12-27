@@ -16,6 +16,7 @@ const CSS = /*css*/ `
   transition-timing-function:var(--pt-ease);
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
+:host([icon-only]) .btn{min-width:var(--pt-touch-min,44px);width:var(--pt-touch-min,44px);padding:0}
 .btn.sm{font-size:var(--pt-text-sm,.875rem);padding:var(--pt-space-1,4px) var(--pt-space-3,12px)}
 .btn.lg{font-size:var(--pt-text-lg,1.125rem);padding:var(--pt-space-3,12px) var(--pt-space-6,24px);min-height:52px}
 .primary{background:var(--pt-primary);color:var(--pt-on-primary);border-color:var(--pt-primary);box-shadow:var(--pt-press-shadow,none)}
@@ -55,9 +56,10 @@ const INNER_HTML =
 
 export class PtButton extends PintaElement {
   static formAssociated = true;
-  static observedAttributes = ['variant', 'size', 'disabled', 'loading', 'loading-label', 'href', 'target', 'type', 'full-width', 'pressed'];
+  static observedAttributes = ['variant', 'size', 'disabled', 'loading', 'loading-label', 'href', 'target', 'download', 'type', 'full-width', 'pressed', 'aria-label', 'icon-only', 'lang'];
   private _el: HTMLButtonElement | HTMLAnchorElement | null = null;
   private _wasLoading = false;
+  private _onLang = () => { if (this._rendered) this._render(); };
 
   constructor() {
     super({ delegatesFocus: true });
@@ -67,7 +69,12 @@ export class PtButton extends PintaElement {
   }
 
   connectedCallback(): void {
+    document.addEventListener('pt-lang-change', this._onLang);
     this._render();
+  }
+
+  disconnectedCallback(): void {
+    document.removeEventListener('pt-lang-change', this._onLang);
   }
 
   attributeChangedCallback(): void {
@@ -122,7 +129,7 @@ export class PtButton extends PintaElement {
     const size = this.getAttribute('size') ?? 'md';
     const loading = this.loading;
     const disabled = this.disabled;
-    const loadingLabel = this.getAttribute('loading-label') ?? 'Loading…';
+    const loadingLabel = this.getAttribute('loading-label') ?? (this.isFilipino() ? 'Naglo-load…' : 'Loading…');
 
     const tag = href ? 'a' : 'button';
     if (!this._el || this._el.tagName.toLowerCase() !== tag) {
@@ -140,6 +147,10 @@ export class PtButton extends PintaElement {
     const el = this._el;
     el.className = `btn ${variant} ${size === 'md' ? '' : size}`.trim();
 
+    const ariaLabel = this.getAttribute('aria-label');
+    if (ariaLabel) el.setAttribute('aria-label', ariaLabel);
+    else el.removeAttribute('aria-label');
+
     if (href && el instanceof HTMLAnchorElement) {
       if (disabled || loading) {
         el.removeAttribute('href');
@@ -150,6 +161,9 @@ export class PtButton extends PintaElement {
         el.removeAttribute('aria-disabled');
         el.removeAttribute('tabindex');
       }
+      const dl = this.getAttribute('download');
+      if (dl !== null) el.setAttribute('download', dl);
+      else el.removeAttribute('download');
       const target = this.getAttribute('target');
       if (target) {
         el.target = target;

@@ -80,12 +80,15 @@ export interface SafeInternals {
   setValidity(flags?: ValidityStateFlags, message?: string, anchor?: HTMLElement): void;
 }
 
+const BaseHTMLElement: typeof HTMLElement =
+  typeof HTMLElement !== 'undefined' ? HTMLElement : (class {} as unknown as typeof HTMLElement);
+
 /**
  * Standards-based base element for all Pinta Web Components.
  * Supports Declarative Shadow DOM hydration, shared Constructable Stylesheets,
- * auto-detected ElementInternals, and scoped Lite/Tipid-Data checks.
+ * auto-detected ElementInternals, SSR-safe imports, and scoped Lite/lang checks.
  */
-export class PintaElement extends HTMLElement {
+export class PintaElement extends BaseHTMLElement {
   protected _shadow: ShadowRoot;
   protected _internals: SafeInternals | null = null;
   protected _rendered = false;
@@ -159,6 +162,15 @@ export class PintaElement extends HTMLElement {
     if (docPower === 'lite') return true;
     if (docPower === 'standard') return false;
     return detectLowPowerEnvironment().recommendedLite;
+  }
+
+  /** Returns true when this element inherits a Filipino (`fil` or `tl`) locale. */
+  protected isFilipino(): boolean {
+    const lang =
+      this.closest?.('[lang]')?.getAttribute('lang') ||
+      (typeof document !== 'undefined' ? document.documentElement?.lang : '') ||
+      '';
+    return /^(fil|tl)\b/i.test(lang);
   }
 
   /** Safe helper to get owning form (works with ElementInternals or light DOM ancestor). */

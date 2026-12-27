@@ -44,8 +44,17 @@ export class PtPagination extends PintaElement {
     this._sum = this._shadow.querySelector('.sum')!;
   }
 
+  private _onLang = (): void => {
+    if (this._rendered) this._render();
+  };
+
   connectedCallback(): void {
+    document.addEventListener('pt-lang-change', this._onLang);
     this._render();
+  }
+
+  disconnectedCallback(): void {
+    document.removeEventListener('pt-lang-change', this._onLang);
   }
 
   attributeChangedCallback(): void {
@@ -111,7 +120,7 @@ export class PtPagination extends PintaElement {
     const total = this.total;
     const rawSib = Number.parseInt(this.getAttribute('siblings') ?? '1', 10);
     const sib = Number.isFinite(rawSib) ? Math.max(0, rawSib) : 1;
-    const fil = this.getAttribute('lang') === 'fil';
+    const fil = this.isFilipino();
 
     this._nav.setAttribute('aria-label', fil ? 'Paglipat ng pahina' : 'Pagination');
     this._sum.textContent = fil ? `Pahina ${cur} ng ${total}` : `Page ${cur} of ${total}`;

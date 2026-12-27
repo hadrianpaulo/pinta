@@ -146,6 +146,8 @@ pt-card:not(:defined) {
   padding: var(--pt-space-4);
 }
 
+pt-alert:not(:defined),
+pt-textarea:not(:defined),
 pt-network-banner:not(:defined),
 pt-input:not(:defined),
 pt-select:not(:defined),
@@ -172,7 +174,7 @@ pt-toast:not(:defined) {
 /* Light-DOM table styling inside <pt-table> (Capiz ledger mullions) */
 pt-table table {
   width: 100%;
-  min-width: 34rem;
+  min-width: var(--pt-table-min-width, 34rem);
   border-collapse: collapse;
   font-size: var(--pt-text-sm);
   color: var(--pt-ink);

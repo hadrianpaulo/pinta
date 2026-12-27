@@ -14,6 +14,7 @@ const keys = [
   'HTMLButtonElement',
   'HTMLAnchorElement',
   'HTMLInputElement',
+  'HTMLTextAreaElement',
   'HTMLDialogElement',
   'HTMLFormElement',
   'CustomEvent',
@@ -24,6 +25,7 @@ const keys = [
   'customElements',
   'CSSStyleSheet',
   'ShadowRoot',
+  'localStorage',
 ];
 
 for (const key of keys) {

@@ -41,13 +41,19 @@ export class PtMedia extends PintaElement {
     this._frame = this._shadow.querySelector('.frame')!;
   }
 
+  private _onLang = (): void => {
+    if (this._rendered && !this._loaded) this._render();
+  };
+
   connectedCallback(): void {
     document.documentElement?.addEventListener('pt-power-change', this._onPower);
+    document.addEventListener('pt-lang-change', this._onLang);
     this._render();
   }
 
   disconnectedCallback(): void {
     document.documentElement?.removeEventListener('pt-power-change', this._onPower);
+    document.removeEventListener('pt-lang-change', this._onLang);
   }
 
   attributeChangedCallback(name: string, oldVal: string | null, newVal: string | null): void {
@@ -111,7 +117,7 @@ export class PtMedia extends PintaElement {
     this._frame.style.aspectRatio = this.getAttribute('aspect') ?? '16/9';
     const src = this.getAttribute('src') ?? '';
     const alt = this.getAttribute('alt') ?? '';
-    const fil = this.getAttribute('lang') === 'fil';
+    const fil = this.isFilipino();
     const kb = this.getAttribute('size-kb');
 
     if (!src) {

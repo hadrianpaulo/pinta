@@ -3,10 +3,12 @@ export {
   detectLowPowerEnvironment,
   getEnvironmentState,
   initPintaEnvironment,
+  setLanguage,
   setPowerMode,
   setTheme,
   type EnvironmentState,
   type LowPowerSnapshot,
+  type PintaEnvironmentOptions,
   type PintaPowerMode,
   type PintaTheme,
 } from './core/environment';
@@ -14,8 +16,10 @@ export {
 export { PtButton } from './components/pt-button';
 export { PtCard } from './components/pt-card';
 export { PtInput } from './components/pt-input';
+export { PtTextarea } from './components/pt-textarea';
 export { PtSwitch } from './components/pt-switch';
 export { PtBadge } from './components/pt-badge';
+export { PtAlert } from './components/pt-alert';
 export { PtTab, PtTabPanel, PtTabs } from './components/pt-tabs';
 export { PtDialog } from './components/pt-dialog';
 export { PtAccordion, PtAccordionItem } from './components/pt-accordion';
@@ -36,8 +40,10 @@ import { defineComponent } from './core/base';
 import { PtButton } from './components/pt-button';
 import { PtCard } from './components/pt-card';
 import { PtInput } from './components/pt-input';
+import { PtTextarea } from './components/pt-textarea';
 import { PtSwitch } from './components/pt-switch';
 import { PtBadge } from './components/pt-badge';
+import { PtAlert } from './components/pt-alert';
 import { PtTab, PtTabPanel, PtTabs } from './components/pt-tabs';
 import { PtDialog } from './components/pt-dialog';
 import { PtAccordion, PtAccordionItem } from './components/pt-accordion';
@@ -58,8 +64,10 @@ const REGISTRY: Array<[string, CustomElementConstructor]> = [
   ['pt-button', PtButton],
   ['pt-card', PtCard],
   ['pt-input', PtInput],
+  ['pt-textarea', PtTextarea],
   ['pt-switch', PtSwitch],
   ['pt-badge', PtBadge],
+  ['pt-alert', PtAlert],
   ['pt-tab', PtTab],
   ['pt-tab-panel', PtTabPanel],
   ['pt-tabs', PtTabs],
@@ -84,4 +92,35 @@ const REGISTRY: Array<[string, CustomElementConstructor]> = [
 /** Idempotently registers all Pinta custom elements. */
 export function registerAll(): void {
   for (const [tag, ctor] of REGISTRY) defineComponent(tag, ctor);
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'pt-button': PtButton;
+    'pt-card': PtCard;
+    'pt-input': PtInput;
+    'pt-textarea': PtTextarea;
+    'pt-switch': PtSwitch;
+    'pt-badge': PtBadge;
+    'pt-alert': PtAlert;
+    'pt-tab': PtTab;
+    'pt-tab-panel': PtTabPanel;
+    'pt-tabs': PtTabs;
+    'pt-dialog': PtDialog;
+    'pt-accordion-item': PtAccordionItem;
+    'pt-accordion': PtAccordion;
+    'pt-network-banner': PtNetworkBanner;
+    'pt-media': PtMedia;
+    'pt-skeleton': PtSkeleton;
+    'pt-weave-divider': PtWeaveDivider;
+    'pt-toast': PtToast;
+    'pt-select': PtSelect;
+    'pt-checkbox': PtCheckbox;
+    'pt-radio': PtRadio;
+    'pt-radio-group': PtRadioGroup;
+    'pt-drawer': PtDrawer;
+    'pt-navbar': PtNavbar;
+    'pt-pagination': PtPagination;
+    'pt-table': PtTable;
+  }
 }

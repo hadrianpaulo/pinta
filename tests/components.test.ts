@@ -20,7 +20,9 @@ import type { PtDrawer } from '../src/components/pt-drawer';
 import type { PtNavbar } from '../src/components/pt-navbar';
 import type { PtPagination } from '../src/components/pt-pagination';
 import type { PtTable } from '../src/components/pt-table';
-import { setPowerMode } from '../src/core/environment';
+import type { PtAlert } from '../src/components/pt-alert';
+import type { PtTextarea } from '../src/components/pt-textarea';
+import { getEnvironmentState, setLanguage, setPowerMode, setTheme } from '../src/core/environment';
 
 beforeEach(() => {
   document.body.innerHTML = '';
@@ -410,5 +412,136 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     const nums = Array.from(pg.shadowRoot!.querySelectorAll('li.num button')).map((b) => b.textContent);
     expect(nums).toEqual(['1', '5', '10']);
     expect(pg.shadowRoot!.querySelector('button[data-k="prev"]')!.textContent).toBe('Nauna');
+  });
+
+  test('pt-alert supports tones, danger alert role, dismissible event, and Filipino close label', () => {
+    const al = document.createElement('pt-alert') as PtAlert;
+    al.setAttribute('tone', 'danger');
+    al.setAttribute('heading', 'Transfer blocked');
+    al.setAttribute('dismissible', '');
+    al.setAttribute('lang', 'fil');
+    al.textContent = 'Check your balance.';
+    document.body.append(al);
+
+    const box = al.shadowRoot!.querySelector('.alert')!;
+    const close = al.shadowRoot!.querySelector<HTMLButtonElement>('.close')!;
+    expect(box.getAttribute('role')).toBe('alert');
+    expect(al.shadowRoot!.querySelector('.head')!.textContent).toBe('Transfer blocked');
+    expect(close.getAttribute('aria-label')).toBe('Isara ang abiso');
+
+    let dismissed = false;
+    al.addEventListener('pt-dismiss', () => { dismissed = true; });
+    close.click();
+    expect(dismissed).toBe(true);
+    expect(al.hidden).toBe(true);
+  });
+
+  test('pt-textarea supports value, maxlength counter, error alert, reset, and formDisabledCallback', () => {
+    const ta = document.createElement('pt-textarea') as PtTextarea;
+    ta.setAttribute('label', 'Landmark');
+    ta.setAttribute('name', 'notes');
+    ta.setAttribute('value', 'Gate 2');
+    ta.setAttribute('maxlength', '40');
+    document.body.append(ta);
+
+    const inner = ta.shadowRoot!.querySelector('textarea')!;
+    const count = ta.shadowRoot!.querySelector('.count')!;
+    expect(ta.value).toBe('Gate 2');
+    expect(count.textContent).toBe('6/40');
+
+    let emitted = '';
+    ta.addEventListener('pt-input', (e) => { emitted = (e as CustomEvent<{ value: string }>).detail.value; });
+    inner.value = 'Red gate';
+    inner.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(emitted).toBe('Red gate');
+    expect(count.textContent).toBe('8/40');
+
+    ta.error = 'Required field';
+    expect(ta.shadowRoot!.querySelector('.err')!.textContent).toBe('Required field');
+    expect(inner.getAttribute('aria-invalid')).toBe('true');
+
+    ta.formDisabledCallback(true);
+    expect(inner.disabled).toBe(true);
+    ta.formDisabledCallback(false);
+    expect(inner.disabled).toBe(false);
+
+    ta.formResetCallback();
+    expect(ta.value).toBe('Gate 2');
+  });
+
+  test('setTheme(auto) and setLanguage(fil) propagate across components via events', () => {
+    const themes: string[] = [];
+    const onTheme = (e: Event) => themes.push((e as CustomEvent<{ theme: string }>).detail.theme);
+    document.documentElement.addEventListener('pt-theme-change', onTheme);
+    setTheme('gabi');
+    expect(document.documentElement.dataset.theme).toBe('gabi');
+    setTheme('auto');
+    expect(document.documentElement.dataset.theme).toBeUndefined();
+    expect(themes).toEqual(['gabi', 'auto']);
+    document.documentElement.removeEventListener('pt-theme-change', onTheme);
+
+    const dlg = document.createElement('pt-dialog') as PtDialog;
+    const toast = document.createElement('pt-toast') as PtToast;
+    const nav = document.createElement('pt-navbar') as PtNavbar;
+    const tbl = document.createElement('pt-table') as PtTable;
+    const btn = document.createElement('pt-button') as PtButton;
+    btn.setAttribute('loading', '');
+    document.body.append(dlg, toast, nav, tbl, btn);
+
+    setLanguage('fil');
+    expect(getEnvironmentState().lang).toBe('fil');
+    expect(dlg.shadowRoot!.querySelector('.x')!.getAttribute('aria-label')).toBe('Isara ang dayalogo');
+    expect(toast.shadowRoot!.querySelector('.x')!.getAttribute('aria-label')).toBe('Isara ang abiso');
+    expect(nav.shadowRoot!.querySelector('.toggle')!.getAttribute('aria-label')).toBe('Buksan o isara ang menu');
+    expect(tbl.shadowRoot!.querySelector('.scroller')!.getAttribute('aria-label')).toBe('Talahanayan ng datos');
+    expect(btn.shadowRoot!.querySelector('.ltxt')!.textContent).toBe('Naglo-load…');
+    setLanguage('en');
+  });
+
+  test('pt-input numeric attrs, pt-button aria-label/download, pt-toast action slot, and pt-card interactive guard', () => {
+    const inp = document.createElement('pt-input') as PtInput;
+    inp.setAttribute('type', 'number');
+    inp.setAttribute('min', '1');
+    inp.setAttribute('max', '50000');
+    inp.setAttribute('step', '0.01');
+    inp.setAttribute('enterkeyhint', 'done');
+    document.body.append(inp);
+    const nativeIn = inp.shadowRoot!.querySelector('input')!;
+    expect(nativeIn.getAttribute('min')).toBe('1');
+    expect(nativeIn.getAttribute('max')).toBe('50000');
+    expect(nativeIn.getAttribute('step')).toBe('0.01');
+    expect(nativeIn.getAttribute('enterkeyhint')).toBe('done');
+
+    const linkBtn = document.createElement('pt-button') as PtButton;
+    linkBtn.setAttribute('href', '#receipt');
+    linkBtn.setAttribute('download', 'receipt.txt');
+    linkBtn.setAttribute('aria-label', 'Download receipt');
+    linkBtn.setAttribute('icon-only', '');
+    document.body.append(linkBtn);
+    const anchor = linkBtn.shadowRoot!.querySelector('a')!;
+    expect(anchor.getAttribute('download')).toBe('receipt.txt');
+    expect(anchor.getAttribute('aria-label')).toBe('Download receipt');
+
+    const toast = document.createElement('pt-toast') as PtToast;
+    toast.setAttribute('placement', 'top');
+    document.body.append(toast);
+    expect(toast.shadowRoot!.querySelector('slot[name="action"]')).not.toBeNull();
+
+    const card = document.createElement('pt-card') as PtCard;
+    card.setAttribute('interactive', '');
+    card.innerHTML = `<pt-select label="Region"><option value="ncr">NCR</option></pt-select>`;
+    document.body.append(card);
+    let selected = false;
+    card.addEventListener('pt-card-select', () => { selected = true; });
+    card.querySelector('pt-select')!.dispatchEvent(new Event('click', { bubbles: true }));
+    expect(selected).toBe(false);
+  });
+
+  test('initTemplate preserves pre-existing Declarative Shadow DOM root without duplicating markup', () => {
+    const card = document.createElement('pt-card') as PtCard;
+    const cards = card.shadowRoot!.querySelectorAll('.card');
+    expect(cards.length).toBe(1);
+    card.connectedCallback();
+    expect(card.shadowRoot!.querySelectorAll('.card').length).toBe(1);
   });
 });

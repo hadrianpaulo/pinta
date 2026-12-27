@@ -31,7 +31,8 @@ const CSS = /*css*/ `
 `;
 
 export class PtNavbar extends PintaElement {
-  static observedAttributes = ['label', 'menu-label', 'open'];
+  static observedAttributes = ['label', 'menu-label', 'open', 'lang'];
+  private _onLang = () => this._sync();
   private _nav: HTMLElement;
   private _actions: HTMLDivElement;
   private _toggle: HTMLButtonElement;
@@ -62,10 +63,12 @@ export class PtNavbar extends PintaElement {
   connectedCallback(): void {
     this._sync();
     this.addEventListener('keydown', this._onKeydown);
+    document.addEventListener('pt-lang-change', this._onLang);
   }
 
   disconnectedCallback(): void {
     this.removeEventListener('keydown', this._onKeydown);
+    document.removeEventListener('pt-lang-change', this._onLang);
   }
 
   private _onKeydown = (e: KeyboardEvent): void => {
@@ -89,8 +92,9 @@ export class PtNavbar extends PintaElement {
   }
 
   private _sync(): void {
-    this._nav.setAttribute('aria-label', this.getAttribute('label') ?? 'Primary');
-    this._toggle.setAttribute('aria-label', this.getAttribute('menu-label') ?? 'Toggle navigation');
+    const fil = this.isFilipino();
+    this._nav.setAttribute('aria-label', this.getAttribute('label') ?? (fil ? 'Pangunahing nabigasyon' : 'Primary'));
+    this._toggle.setAttribute('aria-label', this.getAttribute('menu-label') ?? (fil ? 'Buksan o isara ang menu' : 'Toggle navigation'));
     this._toggle.setAttribute('aria-expanded', String(this.open));
     this._nav.classList.toggle('open', this.open);
     this._actions.classList.toggle('open', this.open);

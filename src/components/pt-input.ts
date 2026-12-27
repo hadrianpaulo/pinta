@@ -1,6 +1,6 @@
 import { PintaElement, defineComponent, nextUid } from '../core/base';
 
-const INPUT_ATTRS = ['name', 'type', 'placeholder', 'inputmode', 'autocomplete', 'maxlength', 'pattern'] as const;
+const INPUT_ATTRS = ['name', 'type', 'placeholder', 'inputmode', 'autocomplete', 'maxlength', 'minlength', 'min', 'max', 'step', 'enterkeyhint', 'pattern'] as const;
 
 const CSS = /*css*/ `
 :host{display:block}

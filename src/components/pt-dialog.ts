@@ -1,7 +1,7 @@
 import { PintaElement, defineComponent, nextUid } from '../core/base';
 
 const FOCUSABLE_SEL =
-  'button,a[href],input,select,textarea,pt-button,pt-input,pt-switch,[tabindex="0"]';
+  'button,a[href],input,select,textarea,pt-button,pt-input,pt-select,pt-checkbox,pt-radio,pt-textarea,pt-switch,pt-tab,[tabindex="0"]';
 
 const CSS = /*css*/ `
 :host{display:contents}
@@ -57,7 +57,8 @@ function deepActiveElement(): HTMLElement | null {
 }
 
 export class PtDialog extends PintaElement {
-  static observedAttributes = ['open', 'heading', 'dismissible', 'size', 'accent', 'close-label'];
+  static observedAttributes = ['open', 'heading', 'dismissible', 'size', 'accent', 'close-label', 'lang'];
+  private _onLang = () => this._sync();
 
   private _dialog: HTMLDialogElement;
   private _lintel: HTMLDivElement;
@@ -103,10 +104,12 @@ export class PtDialog extends PintaElement {
   connectedCallback(): void {
     this._sync();
     this._syncFooter();
+    document.addEventListener('pt-lang-change', this._onLang);
     if (this.hasAttribute('open')) this._show();
   }
 
   disconnectedCallback(): void {
+    document.removeEventListener('pt-lang-change', this._onLang);
     if (typeof this._dialog.close === 'function' && this._dialog.open) this._dialog.close();
     this._prevFocus = null;
   }
@@ -229,15 +232,16 @@ export class PtDialog extends PintaElement {
 
     const heading = this.getAttribute('heading') ?? '';
     this._heading.textContent = heading;
+    const fil = this.isFilipino();
     if (heading) {
       this._dialog.setAttribute('aria-labelledby', this._heading.id);
       this._dialog.removeAttribute('aria-label');
     } else {
       this._dialog.removeAttribute('aria-labelledby');
-      this._dialog.setAttribute('aria-label', this.getAttribute('aria-label') ?? 'Dialog');
+      this._dialog.setAttribute('aria-label', this.getAttribute('aria-label') ?? (fil ? 'Dayalogo' : 'Dialog'));
     }
     this._closeBtn.hidden = !this.dismissible;
-    this._closeBtn.setAttribute('aria-label', this.getAttribute('close-label') ?? 'Close dialog');
+    this._closeBtn.setAttribute('aria-label', this.getAttribute('close-label') ?? (fil ? 'Isara ang dayalogo' : 'Close dialog'));
   }
 }
 

@@ -79,6 +79,20 @@ async function run(): Promise<void> {
     process.exit(1);
   }
 
+  // 2.5 SSR-safe environment entrypoint: dist/environment.js
+  const envResult = await Bun.build({
+    entrypoints: [join(SRC, 'core', 'environment.ts')],
+    outdir: DIST,
+    naming: 'environment.js',
+    target: 'browser',
+    format: 'esm',
+    minify: true,
+  });
+  if (!envResult.success) {
+    console.error('Environment bundle failed:', envResult.logs);
+    process.exit(1);
+  }
+
   // 3. Per-component entrypoints: dist/components/pt-*.js
   const compFiles = readdirSync(join(SRC, 'components'))
     .filter((f) => f.endsWith('.ts'))
@@ -111,7 +125,7 @@ async function run(): Promise<void> {
     process.exit(tsc.exitCode ?? 1);
   }
 
-  console.log(`Built Pinta dist/: pinta.js, pinta.css, tokens.css, ${compFiles.length} component modules, and dist/types.`);
+  console.log(`Built Pinta dist/: pinta.js, environment.js, pinta.css, tokens.css, ${compFiles.length} component modules, and dist/types.`);
 }
 
 run();

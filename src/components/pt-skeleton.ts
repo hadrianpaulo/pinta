@@ -18,7 +18,8 @@ const CSS = /*css*/ `
 `;
 
 export class PtSkeleton extends PintaElement {
-  static observedAttributes = ['variant', 'lines', 'width', 'height', 'label'];
+  static observedAttributes = ['variant', 'lines', 'width', 'height', 'label', 'lang'];
+  private _onLang = () => { if (this._rendered) this._render(false); };
   private _wrap: HTMLDivElement;
 
   constructor() {
@@ -29,17 +30,22 @@ export class PtSkeleton extends PintaElement {
   }
 
   connectedCallback(): void {
+    document.addEventListener('pt-lang-change', this._onLang);
     this._render(true);
   }
 
+  disconnectedCallback(): void {
+    document.removeEventListener('pt-lang-change', this._onLang);
+  }
+
   attributeChangedCallback(name: string): void {
-    if (this._rendered) this._render(name !== 'label');
+    if (this._rendered) this._render(name !== 'label' && name !== 'lang');
   }
 
   private _render(rebuild: boolean): void {
     this._rendered = true;
     const rawLabel = this.getAttribute('label');
-    const label = rawLabel === null ? 'Loading content…' : rawLabel;
+    const label = rawLabel === null ? (this.isFilipino() ? 'Naglo-load…' : 'Loading content…') : rawLabel;
     const sr = this._wrap.firstElementChild as HTMLSpanElement;
     sr.textContent = label;
     if (label) {

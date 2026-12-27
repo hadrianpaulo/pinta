@@ -20,7 +20,8 @@ const CSS = /*css*/ `
 `;
 
 export class PtTable extends PintaElement {
-  static observedAttributes = ['label', 'variant', 'striped', 'compact'];
+  static observedAttributes = ['label', 'variant', 'striped', 'compact', 'lang'];
+  private _onLang = () => this._sync();
   private _scroller: HTMLDivElement;
 
   constructor() {
@@ -32,6 +33,11 @@ export class PtTable extends PintaElement {
 
   connectedCallback(): void {
     this._sync();
+    document.addEventListener('pt-lang-change', this._onLang);
+  }
+
+  disconnectedCallback(): void {
+    document.removeEventListener('pt-lang-change', this._onLang);
   }
 
   attributeChangedCallback(): void {
@@ -39,7 +45,7 @@ export class PtTable extends PintaElement {
   }
 
   private _sync(): void {
-    this._scroller.setAttribute('aria-label', this.getAttribute('label') ?? 'Data table');
+    this._scroller.setAttribute('aria-label', this.getAttribute('label') ?? (this.isFilipino() ? 'Talahanayan ng datos' : 'Data table'));
   }
 }
 

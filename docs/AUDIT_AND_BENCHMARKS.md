@@ -1,6 +1,6 @@
 # Pinta (`@pinta/ui`): Audit Log and Benchmarks
 
-Here's the log of automated checks, review fixes, Chromium screenshot audits, and size budgets for Pinta v0.2 (20 component modules).
+Here's the log of automated checks, review fixes, Chromium screenshot audits, and size budgets for Pinta v0.3 (22 component modules).
 
 ---
 
@@ -60,36 +60,38 @@ Three specialist subagents reviewed the v0.2 code and rendered Chromium screensh
 
 ---
 
-## 2. Bundle Sizes (v0.2, Checked with `bun run perf`)
+## 2. Bundle Sizes (v0.3, Checked with `bun run perf`)
 
 | Artifact | Raw | Gzip-9 | Brotli-11 | Budget (Brotli) | Status |
 | :--- | ---: | ---: | ---: | ---: | :---: |
-| `dist/pinta.js` (full kit, 20 modules) | 100.39 KB | 22.52 KB | **17.58 KB** | 20.00 KB | PASS |
-| `dist/pinta.css` (3 themes + utilities + table) | 11.94 KB | 2.98 KB | **2.51 KB** | 4.50 KB | PASS |
-| `dist/tokens.css` (design tokens only) | 7.67 KB | 1.81 KB | **1.53 KB** | 1.80 KB | PASS |
-| `dist/components/shared-*.js` (shared core) | 3.51 KB | 1.59 KB | **1.32 KB** | 1.80 KB | PASS |
-| `dist/components/pt-table.js` | 1.53 KB | 0.72 KB | **0.58 KB** | 2.20 KB | PASS |
+| `dist/pinta.js` (full kit, 22 modules) | 113.14 KB | 25.02 KB | **19.59 KB** | 20.00 KB | PASS |
+| `dist/pinta.css` (3 themes + utilities + table) | 12.16 KB | 3.06 KB | **2.56 KB** | 4.50 KB | PASS |
+| `dist/tokens.css` (design tokens only) | 7.82 KB | 1.87 KB | **1.57 KB** | 1.80 KB | PASS |
+| `dist/components/shared-*.js` (shared core) | 3.70 KB | 1.65 KB | **1.38 KB** | 1.80 KB | PASS |
 | `dist/components/pt-badge.js` | 1.58 KB | 0.74 KB | **0.59 KB** | 2.20 KB | PASS |
-| `dist/components/pt-skeleton.js` | 2.18 KB | 1.03 KB | **0.84 KB** | 2.20 KB | PASS |
-| `dist/components/pt-navbar.js` | 3.29 KB | 1.24 KB | **1.02 KB** | 2.20 KB | PASS |
+| `dist/components/pt-table.js` | 1.74 KB | 0.81 KB | **0.66 KB** | 2.20 KB | PASS |
+| `dist/components/pt-skeleton.js` | 2.41 KB | 1.11 KB | **0.92 KB** | 2.20 KB | PASS |
+| `dist/components/pt-alert.js` | 2.89 KB | 1.23 KB | **1.00 KB** | 2.20 KB | PASS |
 | `dist/components/pt-weave-divider.js` | 3.03 KB | 1.22 KB | **1.03 KB** | 2.20 KB | PASS |
-| `dist/components/pt-card.js` | 4.05 KB | 1.48 KB | **1.25 KB** | 2.20 KB | PASS |
-| `dist/components/pt-media.js` | 3.96 KB | 1.57 KB | **1.32 KB** | 2.20 KB | PASS |
-| `dist/components/pt-switch.js` | 4.53 KB | 1.60 KB | **1.32 KB** | 2.20 KB | PASS |
+| `dist/components/pt-navbar.js` | 3.52 KB | 1.33 KB | **1.09 KB** | 2.20 KB | PASS |
+| `dist/components/pt-card.js` | 4.11 KB | 1.50 KB | **1.26 KB** | 2.20 KB | PASS |
+| `dist/components/pt-switch.js` | 4.53 KB | 1.59 KB | **1.32 KB** | 2.20 KB | PASS |
+| `dist/components/pt-media.js` | 4.12 KB | 1.60 KB | **1.35 KB** | 2.20 KB | PASS |
 | `dist/components/pt-accordion.js` | 4.22 KB | 1.66 KB | **1.37 KB** | 2.20 KB | PASS |
-| `dist/components/pt-toast.js` | 4.50 KB | 1.63 KB | **1.38 KB** | 2.20 KB | PASS |
-| `dist/components/pt-pagination.js` | 4.12 KB | 1.66 KB | **1.42 KB** | 2.20 KB | PASS |
-| `dist/components/pt-network-banner.js` | 5.43 KB | 1.86 KB | **1.58 KB** | 2.20 KB | PASS |
+| `dist/components/pt-pagination.js` | 4.29 KB | 1.70 KB | **1.45 KB** | 2.20 KB | PASS |
+| `dist/components/pt-toast.js` | 4.85 KB | 1.76 KB | **1.51 KB** | 2.20 KB | PASS |
+| `dist/components/pt-network-banner.js` | 5.54 KB | 1.87 KB | **1.59 KB** | 2.20 KB | PASS |
 | `dist/components/pt-checkbox.js` | 5.69 KB | 1.93 KB | **1.60 KB** | 2.20 KB | PASS |
-| `dist/components/pt-button.js` | 6.45 KB | 2.13 KB | **1.78 KB** | 2.20 KB | PASS |
-| `dist/components/pt-dialog.js` | 6.32 KB | 2.21 KB | **1.90 KB** | 2.20 KB | PASS |
-| `dist/components/pt-tabs.js` | 7.02 KB | 2.30 KB | **1.99 KB** | 2.20 KB | PASS |
+| `dist/components/pt-textarea.js` | 6.19 KB | 2.12 KB | **1.79 KB** | 2.20 KB | PASS |
+| `dist/components/pt-button.js` | 7.01 KB | 2.26 KB | **1.91 KB** | 2.20 KB | PASS |
+| `dist/components/pt-dialog.js` | 6.57 KB | 2.30 KB | **1.99 KB** | 2.20 KB | PASS |
+| `dist/components/pt-tabs.js` | 7.02 KB | 2.29 KB | **1.99 KB** | 2.20 KB | PASS |
 | `dist/components/pt-select.js` | 6.87 KB | 2.37 KB | **2.01 KB** | 2.20 KB | PASS |
-| `dist/components/pt-drawer.js` | 6.82 KB | 2.37 KB | **2.05 KB** | 2.20 KB | PASS |
-| `dist/components/pt-input.js` | 7.33 KB | 2.37 KB | **2.06 KB** | 2.20 KB | PASS |
 | `dist/components/pt-radio.js` | 7.45 KB | 2.40 KB | **2.06 KB** | 2.20 KB | PASS |
+| `dist/components/pt-input.js` | 7.38 KB | 2.38 KB | **2.07 KB** | 2.20 KB | PASS |
+| `dist/components/pt-drawer.js` | 6.99 KB | 2.42 KB | **2.09 KB** | 2.20 KB | PASS |
 
-**Total full-kit page payload (JS + CSS, Brotli-11):** **`20.09 KB`**. This includes zero web fonts, zero runtime dependencies, zero `backdrop-filter`, and zero `:host-context()`.
+**Total full-kit page payload (JS + CSS, Brotli-11):** **`22.15 KB`**. This includes zero web fonts, zero runtime dependencies, zero `backdrop-filter`, and zero `:host-context()`.
 
 ---
 

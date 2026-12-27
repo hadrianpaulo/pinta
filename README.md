@@ -28,7 +28,9 @@ Pinta is a zero-dependency Web Components UI kit built around Modern Filipino wa
 </pt-card>
 ```
 
-Don't need the whole kit? Import a single module like `./dist/components/pt-button.js` instead.
+Don't need the whole kit? Import a single module like `./dist/components/pt-button.js` instead. For SSR code that only needs environment helpers, import `@pinta/ui/environment`.
+
+Use `setTheme('auto')` to follow OS light, dark, and high-contrast preferences. Use `setLanguage('fil')` to switch built-in component labels to Filipino.
 
 ## Themes and Design
 
@@ -38,17 +40,17 @@ Don't need the whole kit? Import a single module like `./dist/components/pt-butt
 
 ## Components
 
-Pinta ships 20 custom-element modules (with zero runtime dependencies):
+Pinta ships 22 custom-element modules (with zero runtime dependencies):
 
 - **Layout and navigation:** `<pt-card>`, `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>`, and `<pt-weave-divider>`.
-- **Forms:** `<pt-button>`, `<pt-checkbox>`, `<pt-input>`, `<pt-radio-group>` with `<pt-radio>`, `<pt-select>`, and `<pt-switch>`.
-- **Feedback and overlays:** `<pt-dialog>`, `<pt-drawer>`, `<pt-network-banner>`, `<pt-skeleton>`, and `<pt-toast>`.
+- **Forms:** `<pt-button>`, `<pt-checkbox>`, `<pt-input>`, `<pt-radio-group>` with `<pt-radio>`, `<pt-select>`, `<pt-switch>`, and `<pt-textarea>`.
+- **Feedback and overlays:** `<pt-alert>`, `<pt-dialog>`, `<pt-drawer>`, `<pt-network-banner>`, `<pt-skeleton>`, and `<pt-toast>`.
 - **Data and media:** `<pt-accordion>`, `<pt-badge>`, `<pt-media>`, and `<pt-table>`.
 
 ## Accessibility and Performance
 
 - **Touch targets:** Interactive controls are at least `44px` tall, so they're easy to tap on phones.
-- **Small payload:** The full kit ships at `17.58 KB` JS and `2.51 KB` CSS with Brotli-11. Individual components run `0.58–2.06 KB`.
+- **Small payload:** The full kit ships at `19.59 KB` JS and `2.56 KB` CSS with Brotli-11. Individual components run `0.59–2.09 KB`.
 - **Zero external assets:** Pinta doesn't load web fonts, CDNs, or `backdrop-filter` rules.
 - **Slow-network friendly:** `<pt-media>` holds images behind a tap-to-load placeholder. Lite mode stops animations and flattens dividers.
 - **Cross-browser CSS:** Lite mode uses inherited CSS custom properties instead of `:host-context()`, so it works across Chrome, Safari, and Firefox.

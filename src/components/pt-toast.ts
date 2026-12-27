@@ -1,7 +1,8 @@
 import { PintaElement, defineComponent } from '../core/base';
 
 const CSS = /*css*/ `
-:host{display:block;position:fixed;inset-block-end:var(--pt-space-4,16px);inset-inline:var(--pt-space-4,16px);z-index:900;pointer-events:none}
+:host{display:block;position:fixed;inset-block-end:calc(var(--pt-space-4,16px) + var(--pt-safe-bottom,0px));inset-inline:var(--pt-space-4,16px);z-index:900;pointer-events:none}
+:host([placement="top"]){inset-block-start:var(--pt-space-4,16px);inset-block-end:auto}
 .wrap{display:flex;justify-content:center}
 .toast{
   pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:var(--pt-space-3,12px);
@@ -17,6 +18,7 @@ const CSS = /*css*/ `
 .toast.success{background:var(--pt-success-bg);color:var(--pt-success-fg);border-inline-start-color:var(--pt-success-border)}
 .toast.warning{background:var(--pt-warning-bg);color:var(--pt-warning-fg);border-inline-start-color:var(--pt-warning-border)}
 .toast.danger{background:var(--pt-danger-bg);color:var(--pt-danger-fg);border-inline-start-color:var(--pt-danger-border)}
+.msg{flex:1;min-width:0}
 .x{
   min-width:var(--pt-touch-min,44px);min-height:var(--pt-touch-min,44px);flex-shrink:0;
   display:inline-flex;align-items:center;justify-content:center;
@@ -28,7 +30,8 @@ const CSS = /*css*/ `
 `;
 
 export class PtToast extends PintaElement {
-  static observedAttributes = ['open', 'tone', 'duration', 'dismissible', 'close-label'];
+  static observedAttributes = ['open', 'tone', 'duration', 'dismissible', 'close-label', 'placement', 'lang'];
+  private _onLang = () => this._sync();
   private _wrap: HTMLDivElement;
   private _box: HTMLDivElement;
   private _sr: HTMLSpanElement;
@@ -45,6 +48,7 @@ export class PtToast extends PintaElement {
       `<span class="sr" role="status" aria-live="polite"></span>` +
         `<div class="wrap" hidden><div class="toast" part="toast">` +
         `<span class="msg" part="message"><slot></slot></span>` +
+        `<slot name="action"></slot>` +
         `<button type="button" class="x" part="close" aria-label="Dismiss notification">×</button>` +
         `</div></div>`,
       '.wrap',
@@ -75,10 +79,12 @@ export class PtToast extends PintaElement {
 
   connectedCallback(): void {
     this._sync();
+    document.addEventListener('pt-lang-change', this._onLang);
     if (this.open) this._activate();
   }
 
   disconnectedCallback(): void {
+    document.removeEventListener('pt-lang-change', this._onLang);
     this._clearTimer();
     this._unbindEsc();
   }
@@ -178,7 +184,7 @@ export class PtToast extends PintaElement {
     this._sr.setAttribute('aria-live', tone === 'danger' ? 'assertive' : 'polite');
     this._wrap.hidden = !this.open;
     this._x.hidden = !this.dismissible;
-    this._x.setAttribute('aria-label', this.getAttribute('close-label') ?? 'Dismiss notification');
+    this._x.setAttribute('aria-label', this.getAttribute('close-label') ?? (this.isFilipino() ? 'Isara ang abiso' : 'Dismiss notification'));
   }
 }
 

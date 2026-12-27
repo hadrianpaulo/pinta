@@ -98,6 +98,7 @@ export class PtNetworkBanner extends PintaElement {
       window.removeEventListener('online', this._onNetChange);
       window.removeEventListener('offline', this._onNetChange);
       document.documentElement?.removeEventListener('pt-power-change', this._onNetChange);
+      document.removeEventListener('pt-lang-change', this._onNetChange);
       ((navigator as Navigator & { connection?: ConnLike })?.connection)?.removeEventListener?.('change', this._onNetChange);
       this._autoBound = false;
     }
@@ -112,6 +113,7 @@ export class PtNetworkBanner extends PintaElement {
     window.addEventListener('online', this._onNetChange);
     window.addEventListener('offline', this._onNetChange);
     document.documentElement?.addEventListener('pt-power-change', this._onNetChange);
+    document.addEventListener('pt-lang-change', this._onNetChange);
     ((navigator as Navigator & { connection?: ConnLike })?.connection)?.addEventListener?.('change', this._onNetChange);
     this._autoBound = true;
   }
@@ -132,7 +134,7 @@ export class PtNetworkBanner extends PintaElement {
 
   private _sync(): void {
     const status = this._effectiveStatus();
-    const lang: 'en' | 'fil' = this.getAttribute('lang') === 'fil' ? 'fil' : 'en';
+    const lang: 'en' | 'fil' = this.isFilipino() ? 'fil' : 'en';
     const copy = COPY[lang][status];
     this.hidden = status === 'online' && !this.hasAttribute('show-online') && this.getAttribute('status') !== 'online';
 

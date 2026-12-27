@@ -39,7 +39,7 @@ const CSS = /*css*/ `
 `;
 
 const INTERACTIVE_DESCENDANTS =
-  'a,button,input,select,textarea,label,summary,details,pt-button,pt-switch,pt-input,pt-tabs,pt-tab,pt-accordion-item,[contenteditable]';
+  'a,button,input,select,textarea,label,summary,details,pt-button,pt-switch,pt-input,pt-select,pt-checkbox,pt-radio,pt-radio-group,pt-textarea,pt-tabs,pt-tab,pt-accordion-item,[contenteditable]';
 
 export class PtCard extends PintaElement {
   static observedAttributes = ['variant', 'accent', 'padding', 'interactive'];

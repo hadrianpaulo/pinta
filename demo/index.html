@@ -193,6 +193,7 @@
     <a class="nav-link" href="#ledger">Ledger</a>
     <a class="nav-link" href="#catalog">Catalog</a>
     <a class="nav-link" href="#notes">Notes</a>
+    <a class="nav-link" href="../">Docs ↗</a>
     <div slot="actions" class="pt-cluster nav-actions" role="group" aria-label="Theme and data mode">
       <pt-button variant="ghost" size="sm" data-set-theme="araw" pressed="true">Araw</pt-button>
       <pt-button variant="ghost" size="sm" data-set-theme="gabi" pressed="false">Gabi</pt-button>
@@ -218,7 +219,7 @@
         </div>
       </div>
 
-      <div class="pt-capiz-frame pt-stack" aria-label="Pinta natural Philippine pigment palette">
+      <div class="pt-capiz-frame pt-stack" role="region" aria-label="Pinta natural Philippine pigment palette">
         <div class="space-between">
           <strong class="pt-eyebrow" style="color: var(--pt-ink);">Pigment Palette</strong>
           <pt-badge tone="success" dot>WCAG AA/AAA Tested</pt-badge>
@@ -591,16 +592,22 @@
   <pt-toast id="toast" tone="success" duration="4500"></pt-toast>
 
   <script type="module">
-    import { initPintaEnvironment, setTheme, setPowerMode } from '../dist/pinta.js';
+    import { initPintaEnvironment, setLanguage, setTheme, setPowerMode } from '../dist/pinta.js';
 
     initPintaEnvironment();
 
     const root = document.documentElement;
+    const nav = document.getElementById('site-nav');
     const banner = document.getElementById('net-banner');
     const toast = document.getElementById('toast');
     const dialog = document.getElementById('item-dialog');
     const dialogBody = document.getElementById('item-dialog-body');
+    const dialogSaveBtn = document.getElementById('dialog-save-btn');
     const liteToggle = document.getElementById('toggle-lite');
+
+    document.querySelectorAll('#site-nav a.nav-link').forEach((a) => {
+      a.addEventListener('click', () => { nav.open = false; });
+    });
 
     document.querySelectorAll('[data-set-theme]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -613,6 +620,7 @@
       liteToggle.setAttribute('pressed', String(on));
       document.getElementById('sw-lite').checked = on;
     };
+    syncLiteBtn(root.dataset.power === 'lite');
 
     liteToggle.addEventListener('click', () => {
       const next = root.dataset.power === 'lite' ? 'standard' : 'lite';
@@ -630,6 +638,7 @@
     document.querySelectorAll('[data-set-lang]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const lang = btn.getAttribute('data-set-lang');
+        setLanguage(lang);
         banner.setAttribute('lang', lang);
         ledgerPager.setAttribute('lang', lang);
         document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('pressed', String(b === btn)));
@@ -651,6 +660,7 @@
     document.getElementById('open-about-btn').addEventListener('click', () => {
       dialog.setAttribute('heading', 'About Pinta');
       dialog.setAttribute('accent', 'loko');
+      dialogSaveBtn.hidden = true;
       dialogBody.textContent = 'Pinta combines Modern Filipino architectural warmth with accessible standards-based Web Components and strict low-data budgets.';
       dialog.show();
     });
@@ -666,6 +676,7 @@
         const item = btn.getAttribute('data-open-item');
         dialog.setAttribute('heading', item);
         dialog.setAttribute('accent', item === 'Machuca Coaster Set' ? 'loko' : item === 'Capiz Window Lamp' ? 'dulaw' : 'tayum');
+        dialogSaveBtn.hidden = false;
         dialogBody.textContent = ITEM_NOTES[item] ?? item;
         dialog.show();
       });
@@ -697,7 +708,11 @@
     const ledgerPager = document.getElementById('ledger-pager');
     const ledgerDrawer = document.getElementById('ledger-drawer');
 
-    const renderLedger = (pageIdx, regionFilter = 'all', statusFilter = 'all', includeSms = true) => {
+    const ledgerState = { region: 'all', status: 'all', sms: true };
+    const renderLedger = (pageIdx, regionFilter = ledgerState.region, statusFilter = ledgerState.status, includeSms = ledgerState.sms) => {
+      ledgerState.region = regionFilter;
+      ledgerState.status = statusFilter;
+      ledgerState.sms = includeSms;
       const isFiltered = regionFilter !== 'all' || statusFilter !== 'all' || !includeSms;
       const source = isFiltered ? LEDGER_PAGES.flat() : LEDGER_PAGES[pageIdx - 1];
       const rows = source.filter(
@@ -709,6 +724,15 @@
       ledgerCaption.textContent = isFiltered
         ? `Bayanihan Co-op · Filtered (${rows.length})`
         : `Bayanihan Co-op · Page ${pageIdx} Transfers`;
+      if (rows.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 5;
+        td.textContent = 'No matching transfers. Try resetting the drawer filters.';
+        tr.append(td);
+        ledgerBody.replaceChildren(tr);
+        return;
+      }
       ledgerBody.replaceChildren(
         ...rows.map(([ref, name, region, status, tone, amt]) => {
           const tr = document.createElement('tr');

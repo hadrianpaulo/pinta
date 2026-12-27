@@ -121,8 +121,10 @@
   --pt-dur-base: 200ms;
   --pt-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  /* Overlay */
+  /* Overlay & Responsive Layout */
   --pt-backdrop: rgba(35, 26, 20, 0.56);
+  --pt-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --pt-table-min-width: 34rem;
 }
 
 /* Theme: Gabi (Kamagong Dark Mode) */
@@ -287,6 +289,9 @@
     --pt-primary: #F5ABA0;
     --pt-primary-hover: #FCC5BC;
     --pt-on-primary: #0D0A09;
+    --pt-tonal-bg: #3D2220;
+    --pt-tonal-bg-hover: #4E2C29;
+    --pt-tonal-fg: #FAD4CE;
     --pt-secondary: #A6CBF5;
     --pt-secondary-hover: #C2DCFA;
     --pt-on-secondary: #0D0A09;
