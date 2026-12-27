@@ -1,6 +1,6 @@
 # Pinta: Cultural Research and Design System
 
-*Pinta* means *paint* in Filipino. This design system uses Philippine pigments, natural light, and clear spatial structure for web interfaces.
+*Pinta* means *paint* in Filipino. I built this system around Philippine pigments, warm light, and breathable layouts that don't depend on heavy frameworks.
 
 ---
 

@@ -27,7 +27,7 @@ beforeEach(() => {
   delete document.documentElement.dataset.power;
 });
 
-describe('Pinta Web Components — Core Behavior & Regression Tests', () => {
+describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
   test('pt-button supports tonal/danger/pressed, stops loading click bubble, and removes disabled link href', () => {
     const form = document.createElement('form');
     let submitted = false;

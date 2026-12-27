@@ -1,6 +1,6 @@
 # Pinta (`@pinta/ui`)
 
-Pinta is a zero-dependency Web Components UI kit with Modern Filipino visual design. It uses natural Philippine pigments, clear spacing, and layered surfaces inspired by *kapis* shell panes, *machuca* tiles, and *bahay na bato* houses. It runs with native browser APIs for fast loading on slow networks and full accessibility.
+Pinta is a zero-dependency Web Components UI kit built around Modern Filipino warmth and clarity. It pulls colors and textures from *kapis* shell panes, *machuca* tiles, and *bahay na bato* spaces. Everything runs on native browser APIs, so it stays light on low-end phones and slow connections.
 
 - **Docs:** https://hadrianpaulo.github.io/pinta/
 - **Live demo:** https://hadrianpaulo.github.io/pinta/demo/
@@ -28,7 +28,7 @@ Pinta is a zero-dependency Web Components UI kit with Modern Filipino visual des
 </pt-card>
 ```
 
-Import a single module like `./dist/components/pt-button.js` if you do not need the full kit.
+Don't need the whole kit? Import a single module like `./dist/components/pt-button.js` instead.
 
 ## Themes and Design
 
@@ -47,12 +47,12 @@ Pinta ships 20 custom-element modules (with zero runtime dependencies):
 
 ## Accessibility and Performance
 
-- **Touch targets:** Interactive controls use at least `44px` height for comfortable tapping on phones.
-- **Small payload:** The full kit is `17.58 KB` JS and `2.51 KB` CSS with Brotli-11. Individual components are `0.58–2.06 KB`.
-- **Zero external assets:** Pinta loads no web fonts, no CDNs, and no `backdrop-filter` rules.
-- **Slow-network support:** `<pt-media>` keeps images deferred behind a tap-to-load placeholder. Lite mode stops animations and simplifies dividers.
-- **Cross-browser CSS:** Lite mode uses inherited CSS custom properties instead of `:host-context()`. This works in Chrome, Safari, and Firefox.
-- **Keyboard and screen readers:** Components support `Escape` dismiss, roving `tabindex`, focus traps, live regions, and `forced-colors: active`.
+- **Touch targets:** Interactive controls are at least `44px` tall, so they're easy to tap on phones.
+- **Small payload:** The full kit ships at `17.58 KB` JS and `2.51 KB` CSS with Brotli-11. Individual components run `0.58–2.06 KB`.
+- **Zero external assets:** Pinta doesn't load web fonts, CDNs, or `backdrop-filter` rules.
+- **Slow-network friendly:** `<pt-media>` holds images behind a tap-to-load placeholder. Lite mode stops animations and flattens dividers.
+- **Cross-browser CSS:** Lite mode uses inherited CSS custom properties instead of `:host-context()`, so it works across Chrome, Safari, and Firefox.
+- **Keyboard and screen readers:** Components include `Escape` dismiss, roving `tabindex`, focus traps, live regions, and `forced-colors: active` support.
 
 ## Development Commands
 

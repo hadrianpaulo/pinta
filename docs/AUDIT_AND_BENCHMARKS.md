@@ -1,6 +1,6 @@
 # Pinta (`@pinta/ui`): Audit Log and Benchmarks
 
-This report records automated checks, review fixes, Chromium screenshot audits, and size budgets for Pinta v0.2 (20 component modules).
+Here's the log of automated checks, review fixes, Chromium screenshot audits, and size budgets for Pinta v0.2 (20 component modules).
 
 ---
 
