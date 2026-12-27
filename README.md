@@ -50,9 +50,11 @@ bun run build      # Safe CSS minification, bundle + split components (shared-*.
 bun test           # Run contrast, component, DSD, a11y, and perf regression suites
 bun run perf       # Enforce Brotli budgets, zero backdrop-filter, zero external URLs & benchmark
 bun run check      # Run build + test + perf together
+bun run build:docs # Build GitHub Pages docs site into site/
 bun run visual     # Capture 11 desktop/mobile Chromium screenshots & layout audit
 ```
 
-- Interactive offline demo: [demo/index.html](./demo/index.html)
+- **Documentation (GitHub Pages)**: https://hadrianpaulo.github.io/pinta/
+- **Live Interactive Demo**: https://hadrianpaulo.github.io/pinta/demo/ (local: [demo/index.html](./demo/index.html))
 - [Cultural Research & Design Specification](./docs/RESEARCH_AND_DESIGN.md)
 - [Audit, Iteration Log & Benchmarks](./docs/AUDIT_AND_BENCHMARKS.md)
