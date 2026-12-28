@@ -36,7 +36,7 @@ const CSS = /*css*/ `
 .btn:active:not(:disabled):not([aria-disabled="true"]){transform:var(--pt-transform-override,translateY(1px));box-shadow:none}
 .btn:disabled,.btn[aria-disabled="true"]:not([aria-busy="true"]){opacity:.56;cursor:not-allowed}
 .btn[aria-busy="true"]{opacity:1;cursor:wait}
-.lbl,.spin{display:inline-flex;align-items:center;gap:var(--pt-space-2,8px)}
+.lbl,.spin{display:inline-flex;align-items:center;gap:var(--pt-space-2,8px);pointer-events:none}
 .dot{
   width:.625em;height:.625em;border:2px solid currentColor;
   border-top-color:var(--pt-dot-top,transparent);
