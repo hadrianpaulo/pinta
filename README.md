@@ -35,6 +35,15 @@ Don't need the whole kit? Import a single module like `./dist/components/pt-butt
 
 Use `setTheme('auto')` to follow OS light, dark, and high-contrast preferences. Use `setLanguage('fil')` to switch built-in component labels to Filipino.
 
+## Framework Integration
+
+Pinta runs natively in any framework and ships typed entrypoints plus `custom-elements.json`, `web-types.json`, and `vscode.html-custom-data.json`:
+
+- **React 19 and 18:** Import `@pinta/ui/jsx` for JSX types and `@pinta/ui/react` for `registerPintaForReact()` and `bindPintaEvents(ref.current, { onPtChange })`.
+- **Vue 3 and Vite:** Pass `pintaVueCompilerOptions` (or `isPintaCustomElement`) from `@pinta/ui/vue` to `@vitejs/plugin-vue`, then register `pintaVuePlugin`.
+- **Svelte and Solid:** Import `@pinta/ui/svelte` or `@pinta/ui/solid` for intrinsic element and event types, then import `@pinta/ui`.
+- **Angular and Astro:** Add `CUSTOM_ELEMENTS_SCHEMA` in Angular, or import `@pinta/ui` in an Astro `<script>` tag.
+
 ## Themes and Design
 
 - **Three themes:** `araw` (warm daylight), `gabi` (dark mode), and `tirik` (high-contrast outdoor mode at `19.38:1` AAA).

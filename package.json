@@ -1,6 +1,6 @@
 {
   "name": "@pinta/ui",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Zero-dependency Modern Filipino UI Kit and standards-based Web Components engineered for WCAG AA/AAA accessibility, low-power devices, and intermittent connectivity.",
   "type": "module",
   "sideEffects": [
@@ -13,15 +13,35 @@
   "module": "./dist/pinta.js",
   "types": "./dist/types/index.d.ts",
   "customElements": "./custom-elements.json",
+  "web-types": "./web-types.json",
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
       "default": "./dist/pinta.js"
     },
     "./custom-elements.json": "./custom-elements.json",
+    "./web-types.json": "./web-types.json",
+    "./vscode.html-custom-data.json": "./vscode.html-custom-data.json",
     "./environment": {
       "types": "./dist/types/core/environment.d.ts",
       "default": "./dist/environment.js"
+    },
+    "./react": {
+      "types": "./dist/types/frameworks/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./vue": {
+      "types": "./dist/types/frameworks/vue.d.ts",
+      "default": "./dist/vue.js"
+    },
+    "./jsx": {
+      "types": "./dist/types/frameworks/jsx.d.ts"
+    },
+    "./svelte": {
+      "types": "./dist/types/frameworks/svelte.d.ts"
+    },
+    "./solid": {
+      "types": "./dist/types/frameworks/solid.d.ts"
     },
     "./tokens.css": "./dist/tokens.css",
     "./pinta.css": "./dist/pinta.css",
@@ -38,6 +58,8 @@
     "dist",
     "docs",
     "custom-elements.json",
+    "web-types.json",
+    "vscode.html-custom-data.json",
     "README.md"
   ],
   "scripts": {

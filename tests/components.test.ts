@@ -31,6 +31,8 @@ import type { PtTooltip } from '../src/components/pt-tooltip';
 import type { PtMenu, PtMenuItem } from '../src/components/pt-menu';
 import type { PtChip } from '../src/components/pt-chip';
 import { getEnvironmentState, setLanguage, setPowerMode, setTheme } from '../src/core/environment';
+import { bindPintaEvents, registerPintaForReact } from '../src/frameworks/react';
+import { isPintaCustomElement, pintaVueCompilerOptions, pintaVuePlugin } from '../src/frameworks/vue';
 
 beforeEach(() => {
   document.body.innerHTML = '';
@@ -685,5 +687,37 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     chip.addEventListener('pt-remove', (e) => { removed = (e as CustomEvent<{ value: string }>).detail.value; });
     rm.click();
     expect(removed).toBe('ncr');
+  });
+
+  test('framework helpers (React/Vue) and generated IDE/JSX metadata work cleanly', () => {
+    registerPintaForReact();
+    const chip = document.createElement('pt-chip') as PtChip;
+    document.body.append(chip);
+    let hits = 0;
+    const off = bindPintaEvents(chip, { onPtToggle: () => { hits += 1; } });
+    chip.shadowRoot!.querySelector<HTMLButtonElement>('.main')!.click();
+    expect(hits).toBe(1);
+    off();
+    chip.shadowRoot!.querySelector<HTMLButtonElement>('.main')!.click();
+    expect(hits).toBe(1);
+
+    expect(isPintaCustomElement('pt-button')).toBe(true);
+    expect(isPintaCustomElement('div')).toBe(false);
+    expect(pintaVueCompilerOptions.isCustomElement('pt-chip')).toBe(true);
+    const fakeApp: { config: { compilerOptions?: { isCustomElement?: (t: string) => boolean } } } = { config: {} };
+    pintaVuePlugin.install(fakeApp);
+    expect(fakeApp.config.compilerOptions?.isCustomElement?.('pt-menu')).toBe(true);
+
+    const root = join(import.meta.dir, '..');
+    const jsxDts = readFileSync(join(root, 'dist', 'types', 'frameworks', 'jsx.d.ts'), 'utf8');
+    const svelteDts = readFileSync(join(root, 'dist', 'types', 'frameworks', 'svelte.d.ts'), 'utf8');
+    const solidDts = readFileSync(join(root, 'dist', 'types', 'frameworks', 'solid.d.ts'), 'utf8');
+    const vscode = JSON.parse(readFileSync(join(root, 'vscode.html-custom-data.json'), 'utf8')) as { tags: Array<{ name: string }> };
+    const webTypes = JSON.parse(readFileSync(join(root, 'web-types.json'), 'utf8')) as { contributions: { html: { elements: Array<{ name: string }> } } };
+    expect(jsxDts).toContain("'pt-chip'");
+    expect(svelteDts).toContain('svelteHTML');
+    expect(solidDts).toContain("declare module 'solid-js'");
+    expect(vscode.tags.length).toBe(33);
+    expect(webTypes.contributions.html.elements.length).toBe(33);
   });
 });

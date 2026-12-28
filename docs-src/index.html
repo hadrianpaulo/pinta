@@ -227,7 +227,7 @@
   <main id="main" class="pt-container pt-stack pt-stack-lg">
     <section id="start" class="hero" aria-labelledby="hero-title">
       <div class="pt-stack">
-        <p class="pt-eyebrow">Official Documentation · @pinta/ui v0.5</p>
+        <p class="pt-eyebrow">Official Documentation · @pinta/ui v0.6</p>
         <h1 id="hero-title" class="pt-display">Modern Filipino UI Kit &amp; Web Components.</h1>
         <p class="pt-lead">
           Pinta gives you zero-dependency Web Components shaped by Philippine pigments and calm architectural spacing.
@@ -672,6 +672,71 @@ toast.show('Saved to your offline list.');</pre></div>
           <div slot="footer" class="space-between"><span class="comp-meta">Placements: top, bottom, start, end</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-tooltip text=&quot;Copy code&quot;&gt;&lt;pt-button variant=&quot;outline&quot;&gt;Hover me&lt;/pt-button&gt;&lt;/pt-tooltip&gt;">Copy</pt-button></div>
         </pt-card>
       </div>
+    </section>
+
+    <pt-weave-divider pattern="banig" label="Framework Guides"></pt-weave-divider>
+
+    <section id="frameworks" class="section pt-stack" aria-labelledby="fw-title">
+      <div class="section-head">
+        <p class="pt-eyebrow">Zero-Dependency Helpers · JSX, Vue, Svelte, Solid, Angular, Astro</p>
+        <h2 id="fw-title" class="pt-display">Use Pinta in Your Framework</h2>
+        <p class="pt-lead">Pinta ships typed entrypoints, <code>custom-elements.json</code>, <code>web-types.json</code>, and VS Code custom data with zero framework lock-in.</p>
+      </div>
+
+      <pt-tabs variant="capiz" label="Framework integration guides">
+        <pt-tab selected>React 19 / 18</pt-tab>
+        <pt-tab>Vue 3 / Vite</pt-tab>
+        <pt-tab>Svelte 5</pt-tab>
+        <pt-tab>Solid</pt-tab>
+        <pt-tab>Angular &amp; Astro</pt-tab>
+
+        <pt-tab-panel>
+          <div class="code-box"><pre>// tsconfig.json or env.d.ts: import '@pinta/ui/jsx';
+import '@pinta/ui/pinta.css';
+import { registerPintaForReact, bindPintaEvents } from '@pinta/ui/react';
+registerPintaForReact();
+
+// React 19: use &lt;pt-input onpt-input={(e) =&gt; setVal(e.detail.value)} /&gt; directly.
+// React 18: attach events in useEffect(() =&gt; bindPintaEvents(ref.current, { onPtChange }), []);</pre></div>
+        </pt-tab-panel>
+
+        <pt-tab-panel>
+          <div class="code-box"><pre>// vite.config.ts
+import vue from '@vitejs/plugin-vue';
+import { pintaVueCompilerOptions } from '@pinta/ui/vue';
+export default { plugins: [vue({ template: { compilerOptions: pintaVueCompilerOptions } })] };
+
+// main.ts
+import '@pinta/ui/pinta.css';
+import { pintaVuePlugin } from '@pinta/ui/vue';
+createApp(App).use(pintaVuePlugin).mount('#app');</pre></div>
+        </pt-tab-panel>
+
+        <pt-tab-panel>
+          <div class="code-box"><pre>// app.d.ts: import '@pinta/ui/svelte';
+&lt;script&gt;
+  import '@pinta/ui/pinta.css';
+  import '@pinta/ui';
+&lt;/script&gt;
+&lt;pt-button variant="primary" on:click={save}&gt;Save&lt;/pt-button&gt;</pre></div>
+        </pt-tab-panel>
+
+        <pt-tab-panel>
+          <div class="code-box"><pre>// src/env.d.ts: import '@pinta/ui/solid';
+import '@pinta/ui/pinta.css';
+import '@pinta/ui';
+
+export function App() {
+  return &lt;pt-chip selected on:pt-toggle={(e) =&gt; console.log(e.detail)}&gt;NCR&lt;/pt-chip&gt;;
+}</pre></div>
+        </pt-tab-panel>
+
+        <pt-tab-panel>
+          <div class="code-box"><pre>// Angular: add CUSTOM_ELEMENTS_SCHEMA to your component, then import '@pinta/ui'.
+// Astro: import '@pinta/ui/pinta.css' in frontmatter and import '@pinta/ui' in a &lt;script&gt; tag.
+// SSR-only helpers (Node/Bun/Deno): import { setTheme, setLanguage } from '@pinta/ui/environment';</pre></div>
+        </pt-tab-panel>
+      </pt-tabs>
     </section>
 
     <pt-weave-divider pattern="capiz" label="A11y &amp; Budgets"></pt-weave-divider>

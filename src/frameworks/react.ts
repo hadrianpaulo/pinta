@@ -1,0 +1,69 @@
+import { registerAll } from '../index';
+
+export type PintaEventHandler<T = unknown> = (event: CustomEvent<T>) => void;
+
+export interface PintaEventMap {
+  onPtInput?: PintaEventHandler<{ value: string; name?: string }>;
+  onPtChange?: PintaEventHandler<{ value?: string; checked?: boolean; name?: string }>;
+  onPtToggle?: PintaEventHandler<{ selected?: boolean; value?: string; open?: boolean }>;
+  onPtRemove?: PintaEventHandler<{ value: string }>;
+  onPtOpen?: PintaEventHandler<Record<string, never>>;
+  onPtClose?: PintaEventHandler<{ reason: string }>;
+  onPtDismiss?: PintaEventHandler<{ reason?: string; heading?: string }>;
+  onPtTabChange?: PintaEventHandler<{ index: number }>;
+  onPtPageChange?: PintaEventHandler<{ page: number; total: number }>;
+  onPtNavToggle?: PintaEventHandler<{ open: boolean }>;
+  onPtMenuSelect?: PintaEventHandler<{ value: string }>;
+  onPtCardSelect?: PintaEventHandler<{ id: string | null }>;
+  onPtAccordionToggle?: PintaEventHandler<{ open: boolean }>;
+  onPtRetry?: PintaEventHandler<{ status: string }>;
+  onPtToggleSaver?: PintaEventHandler<{ lite: boolean }>;
+  onPtLoad?: PintaEventHandler<{ src: string }>;
+}
+
+const PROP_TO_EVENT: Record<keyof PintaEventMap, string> = {
+  onPtInput: 'pt-input',
+  onPtChange: 'pt-change',
+  onPtToggle: 'pt-toggle',
+  onPtRemove: 'pt-remove',
+  onPtOpen: 'pt-open',
+  onPtClose: 'pt-close',
+  onPtDismiss: 'pt-dismiss',
+  onPtTabChange: 'pt-tab-change',
+  onPtPageChange: 'pt-page-change',
+  onPtNavToggle: 'pt-nav-toggle',
+  onPtMenuSelect: 'pt-menu-select',
+  onPtCardSelect: 'pt-card-select',
+  onPtAccordionToggle: 'pt-accordion-toggle',
+  onPtRetry: 'pt-retry',
+  onPtToggleSaver: 'pt-toggle-saver',
+  onPtLoad: 'pt-load',
+};
+
+/**
+ * Registers all Pinta custom elements once (safe in SSR and React StrictMode).
+ */
+export function registerPintaForReact(): void {
+  registerAll();
+}
+
+/**
+ * Binds Pinta custom events to a DOM element ref (for React 18 or imperative refs).
+ * Returns a cleanup function suitable for `useEffect`.
+ */
+export function bindPintaEvents(el: EventTarget | null | undefined, handlers: PintaEventMap): () => void {
+  if (!el) return () => {};
+  const bound: Array<[string, EventListener]> = [];
+  for (const key of Object.keys(handlers) as Array<keyof PintaEventMap>) {
+    const fn = handlers[key];
+    const eventName = PROP_TO_EVENT[key];
+    if (typeof fn === 'function' && eventName) {
+      const listener: EventListener = (e) => fn(e as CustomEvent);
+      el.addEventListener(eventName, listener);
+      bound.push([eventName, listener]);
+    }
+  }
+  return () => {
+    for (const [name, listener] of bound) el.removeEventListener(name, listener);
+  };
+}

@@ -1,0 +1,697 @@
+{
+  "version": 1.1,
+  "tags": [
+    {
+      "name": "pt-accordion-item",
+      "description": "Pinta PtAccordionItem custom element (<pt-accordion-item>).",
+      "attributes": [
+        {
+          "name": "heading"
+        },
+        {
+          "name": "heading-level"
+        },
+        {
+          "name": "open"
+        }
+      ]
+    },
+    {
+      "name": "pt-accordion",
+      "description": "Pinta PtAccordion custom element (<pt-accordion>).",
+      "attributes": [
+        {
+          "name": "single"
+        }
+      ]
+    },
+    {
+      "name": "pt-alert",
+      "description": "Pinta PtAlert custom element (<pt-alert>).",
+      "attributes": [
+        {
+          "name": "tone"
+        },
+        {
+          "name": "heading"
+        },
+        {
+          "name": "dismissible"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-avatar",
+      "description": "Pinta PtAvatar custom element (<pt-avatar>).",
+      "attributes": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "src"
+        },
+        {
+          "name": "alt"
+        },
+        {
+          "name": "size"
+        },
+        {
+          "name": "tone"
+        },
+        {
+          "name": "defer"
+        }
+      ]
+    },
+    {
+      "name": "pt-badge",
+      "description": "Pinta PtBadge custom element (<pt-badge>).",
+      "attributes": [
+        {
+          "name": "tone"
+        },
+        {
+          "name": "dot"
+        },
+        {
+          "name": "compact"
+        }
+      ]
+    },
+    {
+      "name": "pt-breadcrumbs",
+      "description": "Pinta PtBreadcrumbs custom element (<pt-breadcrumbs>).",
+      "attributes": [
+        {
+          "name": "label"
+        },
+        {
+          "name": "separator"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-button",
+      "description": "Pinta PtButton custom element (<pt-button>).",
+      "attributes": [
+        {
+          "name": "variant"
+        },
+        {
+          "name": "size"
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "loading"
+        },
+        {
+          "name": "loading-label"
+        },
+        {
+          "name": "href"
+        },
+        {
+          "name": "target"
+        },
+        {
+          "name": "download"
+        },
+        {
+          "name": "type"
+        },
+        {
+          "name": "full-width"
+        },
+        {
+          "name": "pressed"
+        },
+        {
+          "name": "aria-label"
+        },
+        {
+          "name": "icon-only"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-card",
+      "description": "Pinta PtCard custom element (<pt-card>).",
+      "attributes": [
+        {
+          "name": "variant"
+        },
+        {
+          "name": "accent"
+        },
+        {
+          "name": "padding"
+        },
+        {
+          "name": "interactive"
+        }
+      ]
+    },
+    {
+      "name": "pt-checkbox",
+      "description": "Pinta PtCheckbox custom element (<pt-checkbox>).",
+      "attributes": [
+        {
+          "name": "checked"
+        },
+        {
+          "name": "indeterminate"
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "required"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "label"
+        },
+        {
+          "name": "description"
+        },
+        {
+          "name": "error"
+        }
+      ]
+    },
+    {
+      "name": "pt-chip",
+      "description": "Pinta PtChip custom element (<pt-chip>).",
+      "attributes": [
+        {
+          "name": "selected"
+        },
+        {
+          "name": "removable"
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "tone"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-dialog",
+      "description": "Pinta PtDialog custom element (<pt-dialog>).",
+      "attributes": [
+        {
+          "name": "open"
+        },
+        {
+          "name": "heading"
+        },
+        {
+          "name": "dismissible"
+        },
+        {
+          "name": "size"
+        },
+        {
+          "name": "accent"
+        },
+        {
+          "name": "close-label"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-drawer",
+      "description": "Pinta PtDrawer custom element (<pt-drawer>).",
+      "attributes": [
+        {
+          "name": "open"
+        },
+        {
+          "name": "heading"
+        },
+        {
+          "name": "placement"
+        },
+        {
+          "name": "accent"
+        },
+        {
+          "name": "dismissible"
+        },
+        {
+          "name": "close-label"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-input",
+      "description": "Pinta PtInput custom element (<pt-input>).",
+      "attributes": [
+        {
+          "name": "label"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "hint"
+        },
+        {
+          "name": "error"
+        },
+        {
+          "name": "prefix"
+        },
+        {
+          "name": "suffix"
+        },
+        {
+          "name": "required"
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "readonly"
+        }
+      ]
+    },
+    {
+      "name": "pt-media",
+      "description": "Pinta PtMedia custom element (<pt-media>).",
+      "attributes": [
+        {
+          "name": "src"
+        },
+        {
+          "name": "alt"
+        },
+        {
+          "name": "aspect"
+        },
+        {
+          "name": "size-kb"
+        },
+        {
+          "name": "defer"
+        },
+        {
+          "name": "load-label"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-menu-item",
+      "description": "Pinta PtMenuItem custom element (<pt-menu-item>).",
+      "attributes": [
+        {
+          "name": "value"
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "tone"
+        }
+      ]
+    },
+    {
+      "name": "pt-menu",
+      "description": "Pinta PtMenu custom element (<pt-menu>).",
+      "attributes": [
+        {
+          "name": "open"
+        },
+        {
+          "name": "placement"
+        },
+        {
+          "name": "label"
+        }
+      ]
+    },
+    {
+      "name": "pt-navbar",
+      "description": "Pinta PtNavbar custom element (<pt-navbar>).",
+      "attributes": [
+        {
+          "name": "label"
+        },
+        {
+          "name": "menu-label"
+        },
+        {
+          "name": "open"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-network-banner",
+      "description": "Pinta PtNetworkBanner custom element (<pt-network-banner>).",
+      "attributes": [
+        {
+          "name": "status"
+        },
+        {
+          "name": "lang"
+        },
+        {
+          "name": "show-online"
+        }
+      ]
+    },
+    {
+      "name": "pt-pagination",
+      "description": "Pinta PtPagination custom element (<pt-pagination>).",
+      "attributes": [
+        {
+          "name": "page"
+        },
+        {
+          "name": "total"
+        },
+        {
+          "name": "siblings"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-progress",
+      "description": "Pinta PtProgress custom element (<pt-progress>).",
+      "attributes": [
+        {
+          "name": "value"
+        },
+        {
+          "name": "max"
+        },
+        {
+          "name": "label"
+        },
+        {
+          "name": "tone"
+        },
+        {
+          "name": "steps"
+        },
+        {
+          "name": "show-value"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-radio",
+      "description": "Pinta PtRadio custom element (<pt-radio>).",
+      "attributes": [
+        {
+          "name": "value"
+        },
+        {
+          "name": "checked"
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "description"
+        }
+      ]
+    },
+    {
+      "name": "pt-radio-group",
+      "description": "Pinta PtRadioGroup custom element (<pt-radio-group>).",
+      "attributes": [
+        {
+          "name": "label"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "orientation"
+        },
+        {
+          "name": "error"
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "required"
+        }
+      ]
+    },
+    {
+      "name": "pt-select",
+      "description": "Pinta PtSelect custom element (<pt-select>).",
+      "attributes": [
+        {
+          "name": "label"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "placeholder"
+        },
+        {
+          "name": "hint"
+        },
+        {
+          "name": "error"
+        },
+        {
+          "name": "required"
+        },
+        {
+          "name": "disabled"
+        }
+      ]
+    },
+    {
+      "name": "pt-skeleton",
+      "description": "Pinta PtSkeleton custom element (<pt-skeleton>).",
+      "attributes": [
+        {
+          "name": "variant"
+        },
+        {
+          "name": "lines"
+        },
+        {
+          "name": "width"
+        },
+        {
+          "name": "height"
+        },
+        {
+          "name": "label"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-switch",
+      "description": "Pinta PtSwitch custom element (<pt-switch>).",
+      "attributes": [
+        {
+          "name": "checked"
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "label"
+        },
+        {
+          "name": "description"
+        }
+      ]
+    },
+    {
+      "name": "pt-table",
+      "description": "Pinta PtTable custom element (<pt-table>).",
+      "attributes": [
+        {
+          "name": "label"
+        },
+        {
+          "name": "variant"
+        },
+        {
+          "name": "striped"
+        },
+        {
+          "name": "compact"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-tab",
+      "description": "Pinta PtTab custom element (<pt-tab>).",
+      "attributes": [
+        {
+          "name": "selected"
+        },
+        {
+          "name": "disabled"
+        }
+      ]
+    },
+    {
+      "name": "pt-tab-panel",
+      "description": "Pinta PtTabPanel custom element (<pt-tab-panel>).",
+      "attributes": []
+    },
+    {
+      "name": "pt-tabs",
+      "description": "Pinta PtTabs custom element (<pt-tabs>).",
+      "attributes": [
+        {
+          "name": "label"
+        },
+        {
+          "name": "variant"
+        }
+      ]
+    },
+    {
+      "name": "pt-textarea",
+      "description": "Pinta PtTextarea custom element (<pt-textarea>).",
+      "attributes": [
+        {
+          "name": "label"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "hint"
+        },
+        {
+          "name": "error"
+        },
+        {
+          "name": "auto-grow"
+        }
+      ]
+    },
+    {
+      "name": "pt-toast",
+      "description": "Pinta PtToast custom element (<pt-toast>).",
+      "attributes": [
+        {
+          "name": "open"
+        },
+        {
+          "name": "tone"
+        },
+        {
+          "name": "duration"
+        },
+        {
+          "name": "dismissible"
+        },
+        {
+          "name": "close-label"
+        },
+        {
+          "name": "placement"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-tooltip",
+      "description": "Pinta PtTooltip custom element (<pt-tooltip>).",
+      "attributes": [
+        {
+          "name": "text"
+        },
+        {
+          "name": "placement"
+        },
+        {
+          "name": "open"
+        }
+      ]
+    },
+    {
+      "name": "pt-weave-divider",
+      "description": "Pinta PtWeaveDivider custom element (<pt-weave-divider>).",
+      "attributes": [
+        {
+          "name": "pattern"
+        },
+        {
+          "name": "label"
+        },
+        {
+          "name": "accent"
+        }
+      ]
+    }
+  ]
+}

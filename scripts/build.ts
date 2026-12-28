@@ -79,18 +79,25 @@ async function run(): Promise<void> {
     process.exit(1);
   }
 
-  // 2.5 SSR-safe environment entrypoint: dist/environment.js
-  const envResult = await Bun.build({
-    entrypoints: [join(SRC, 'core', 'environment.ts')],
-    outdir: DIST,
-    naming: 'environment.js',
-    target: 'browser',
-    format: 'esm',
-    minify: true,
-  });
-  if (!envResult.success) {
-    console.error('Environment bundle failed:', envResult.logs);
-    process.exit(1);
+  // 2.5 SSR-safe environment + framework entrypoints
+  for (const [entry, outName] of [
+    [join(SRC, 'core', 'environment.ts'), 'environment.js'],
+    [join(SRC, 'frameworks', 'react.ts'), 'react.js'],
+    [join(SRC, 'frameworks', 'vue.ts'), 'vue.js'],
+  ] as const) {
+    const res = await Bun.build({
+      entrypoints: [entry],
+      outdir: DIST,
+      naming: outName,
+      target: 'browser',
+      format: 'esm',
+      minify: true,
+      plugins: [cssTemplatePlugin],
+    });
+    if (!res.success) {
+      console.error(`Bundle failed (${outName}):`, res.logs);
+      process.exit(1);
+    }
   }
 
   // 3. Per-component entrypoints: dist/components/pt-*.js
@@ -191,7 +198,85 @@ async function run(): Promise<void> {
     JSON.stringify({ schemaVersion: '1.0.0', readme: 'README.md', modules: cemModules }, null, 2) + '\n',
   );
 
-  console.log(`Built Pinta dist/: pinta.js, environment.js, pinta.css, tokens.css, ${compFiles.length} component modules, dist/types, and custom-elements.json.`);
+  // 6. IDE metadata (VS Code HTML Custom Data + JetBrains/Volar Web-Types) & Framework JSX/Svelte/Solid/Vue .d.ts
+  const allDecls = cemModules.flatMap((m) =>
+    m.declarations as Array<{
+      name: string;
+      tagName: string;
+      attributes: Array<{ name: string }>;
+      events: Array<{ name: string }>;
+      slots: Array<{ name: string }>;
+      cssParts: Array<{ name: string }>;
+    }>,
+  );
+
+  writeFileSync(
+    join(ROOT, 'vscode.html-custom-data.json'),
+    JSON.stringify(
+      {
+        version: 1.1,
+        tags: allDecls.map((d) => ({
+          name: d.tagName,
+          description: `Pinta ${d.name} custom element (<${d.tagName}>).`,
+          attributes: d.attributes.map((a) => ({ name: a.name })),
+        })),
+      },
+      null,
+      2,
+    ) + '\n',
+  );
+
+  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { version: string };
+  writeFileSync(
+    join(ROOT, 'web-types.json'),
+    JSON.stringify(
+      {
+        $schema: 'https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json',
+        name: '@pinta/ui',
+        version: pkg.version,
+        'js-types-syntax': 'typescript',
+        contributions: {
+          html: {
+            elements: allDecls.map((d) => ({
+              name: d.tagName,
+              description: `Pinta ${d.name} custom element.`,
+              attributes: d.attributes.map((a) => ({ name: a.name })),
+              js: { events: d.events.map((e) => ({ name: e.name })) },
+              slots: d.slots.map((s) => ({ name: s.name || 'default' })),
+            })),
+          },
+        },
+      },
+      null,
+      2,
+    ) + '\n',
+  );
+
+  const fwTypesDir = join(DIST, 'types', 'frameworks');
+  mkdirSync(fwTypesDir, { recursive: true });
+  const attrPropLine = (d: (typeof allDecls)[number], evtPrefix: string) => {
+    const attrs = d.attributes.map((a) => `'${a.name}'?: string | boolean | number`).join('; ');
+    const evts = d.events.map((e) => `'${evtPrefix}${e.name}'?: (e: CustomEvent) => void`).join('; ');
+    const base = `children?: unknown; class?: string; className?: string; id?: string; slot?: string; style?: unknown; hidden?: boolean; lang?: string; ref?: unknown`;
+    return `{ ${[base, attrs, evts].filter(Boolean).join('; ')} }`;
+  };
+  const jsxEntries = allDecls.map((d) => `  '${d.tagName}': ${attrPropLine(d, 'on')};`).join('\n');
+  writeFileSync(
+    join(fwTypesDir, 'jsx.d.ts'),
+    `// Auto-generated Pinta JSX intrinsic element declarations (React 19, Preact, global JSX)\nexport interface PintaIntrinsicElements {\n${jsxEntries}\n}\ndeclare global {\n  namespace JSX {\n    interface IntrinsicElements extends PintaIntrinsicElements {}\n  }\n}\n`,
+  );
+  const svelteEntries = allDecls.map((d) => `    '${d.tagName}': ${attrPropLine(d, 'on:')};`).join('\n');
+  writeFileSync(
+    join(fwTypesDir, 'svelte.d.ts'),
+    `// Auto-generated Pinta Svelte intrinsic element declarations\ndeclare namespace svelteHTML {\n  interface IntrinsicElements {\n${svelteEntries}\n  }\n}\nexport {};\n`,
+  );
+  const solidEntries = allDecls.map((d) => `      '${d.tagName}': ${attrPropLine(d, 'on:')};`).join('\n');
+  writeFileSync(
+    join(fwTypesDir, 'solid.d.ts'),
+    `// Auto-generated Pinta SolidJS JSX declarations\ndeclare module 'solid-js' {\n  namespace JSX {\n    interface IntrinsicElements {\n${solidEntries}\n    }\n  }\n}\nexport {};\n`,
+  );
+
+  console.log(`Built Pinta dist/: pinta.js, environment.js, react.js, vue.js, pinta.css, tokens.css, ${compFiles.length} component modules, dist/types, custom-elements.json, vscode.html-custom-data.json, and web-types.json.`);
 }
 
 run();
