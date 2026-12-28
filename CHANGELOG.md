@@ -2,6 +2,16 @@
 
 All notable changes to Pinta (`@pinta/ui`) live here.
 
+## 0.8.0 (2026-12-28)
+
+- Fixed cross-root ARIA references in `<pt-tooltip>` (same-root light-DOM tooltip node, preserving existing `aria-describedby` tokens) and `<pt-menu>` (removed cross-root `aria-controls` and forwarded `aria-haspopup`/`aria-expanded` through `<pt-button>`).
+- Migrated `<pt-tooltip>`, `<pt-menu>`, and `<pt-toast-group>` to the native Popover API (`popover="manual"`) so overlays do not clip inside `overflow: hidden` or `auto` containers.
+- Shared `deepActiveElement()` from `src/core/base.ts` across `<pt-menu>`, `<pt-dialog>`, and `<pt-drawer>` so keyboard navigation works inside nested Shadow DOM roots.
+- Added `formStateRestoreCallback()` and `name` setters across `<pt-input>`, `<pt-select>`, `<pt-checkbox>`, `<pt-switch>`, and `<pt-radio-group>`.
+- Preserved `var(--pt-*, fallback)` CSS fallbacks in standalone component bundles and wrapped `pinta.css` utilities and table rules in `@layer pinta`.
+- Added `<pt-toast-group>` with `PtToast.notify()` stacking and `<pt-file-input>` with Tipid Data size warnings and optional client-side image compression (now 32 modules and 38 tags).
+- Added side-effect-free `@pinta/ui/elements` exports (`dist/elements.js`), rich compiler-backed CEM/IDE/JSX typings (literal unions, typed `CustomEvent<Detail>`, members, descriptions, and `--pt-*` CSS properties), and `tsconfig.check.json` covering `src/`, `scripts/`, and `tests/`.
+
 ## 0.7.0 (2026-12-28)
 
 - Added `<pt-otp-input>`, `<pt-combobox>`, and `<pt-date-input>` (now 31 modules and 36 tags).

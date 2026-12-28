@@ -27,10 +27,27 @@
     },
     {
       "name": "pt-alert",
-      "description": "Pinta PtAlert custom element (<pt-alert>).",
+      "description": "Inline semantic callout and advisory banner (`<pt-alert>`). Uses `role=\"alert\"` for `danger` and `role=\"status\"` for other tones.",
       "attributes": [
         {
-          "name": "tone"
+          "name": "tone",
+          "values": [
+            {
+              "name": "neutral"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            },
+            {
+              "name": "danger"
+            }
+          ]
         },
         {
           "name": "heading"
@@ -39,13 +56,21 @@
           "name": "dismissible"
         },
         {
-          "name": "lang"
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
     {
       "name": "pt-avatar",
-      "description": "Pinta PtAvatar custom element (<pt-avatar>).",
+      "description": "Identity avatar with automatic Tipid Data initials fallback (`<pt-avatar>`). Never fetches `src` when deferred in Lite mode.",
       "attributes": [
         {
           "name": "name"
@@ -57,10 +82,38 @@
           "name": "alt"
         },
         {
-          "name": "size"
+          "name": "size",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
         },
         {
-          "name": "tone"
+          "name": "tone",
+          "values": [
+            {
+              "name": "neutral"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            },
+            {
+              "name": "danger"
+            }
+          ]
         },
         {
           "name": "defer"
@@ -72,7 +125,24 @@
       "description": "Pinta PtBadge custom element (<pt-badge>).",
       "attributes": [
         {
-          "name": "tone"
+          "name": "tone",
+          "values": [
+            {
+              "name": "neutral"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            },
+            {
+              "name": "danger"
+            }
+          ]
         },
         {
           "name": "dot"
@@ -84,7 +154,7 @@
     },
     {
       "name": "pt-breadcrumbs",
-      "description": "Pinta PtBreadcrumbs custom element (<pt-breadcrumbs>).",
+      "description": "Accessible breadcrumb trail (`<pt-breadcrumbs>`). Marks the last slotted item with `aria-current=\"page\"` and preserves 44px touch targets.",
       "attributes": [
         {
           "name": "label"
@@ -93,7 +163,15 @@
           "name": "separator"
         },
         {
-          "name": "lang"
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
@@ -102,10 +180,41 @@
       "description": "Pinta PtButton custom element (<pt-button>).",
       "attributes": [
         {
-          "name": "variant"
+          "name": "variant",
+          "values": [
+            {
+              "name": "primary"
+            },
+            {
+              "name": "secondary"
+            },
+            {
+              "name": "tonal"
+            },
+            {
+              "name": "outline"
+            },
+            {
+              "name": "ghost"
+            },
+            {
+              "name": "danger"
+            }
+          ]
         },
         {
-          "name": "size"
+          "name": "size",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
         },
         {
           "name": "disabled"
@@ -138,10 +247,24 @@
           "name": "aria-label"
         },
         {
+          "name": "aria-haspopup"
+        },
+        {
+          "name": "aria-expanded"
+        },
+        {
           "name": "icon-only"
         },
         {
-          "name": "lang"
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
@@ -150,10 +273,38 @@
       "description": "Pinta PtCard custom element (<pt-card>).",
       "attributes": [
         {
-          "name": "variant"
+          "name": "variant",
+          "values": [
+            {
+              "name": "capiz"
+            },
+            {
+              "name": "machuca"
+            },
+            {
+              "name": "bato"
+            },
+            {
+              "name": "outlined"
+            }
+          ]
         },
         {
-          "name": "accent"
+          "name": "accent",
+          "values": [
+            {
+              "name": "loko"
+            },
+            {
+              "name": "tayum"
+            },
+            {
+              "name": "anahaw"
+            },
+            {
+              "name": "dulaw"
+            }
+          ]
         },
         {
           "name": "padding"
@@ -198,7 +349,7 @@
     },
     {
       "name": "pt-chip",
-      "description": "Pinta PtChip custom element (<pt-chip>).",
+      "description": "Interactive filter, toggle, or removable chip (`<pt-chip>`). Keeps 44px touch targets for both the label button and optional remove button.",
       "attributes": [
         {
           "name": "selected"
@@ -210,19 +361,44 @@
           "name": "disabled"
         },
         {
-          "name": "tone"
+          "name": "tone",
+          "values": [
+            {
+              "name": "neutral"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            },
+            {
+              "name": "danger"
+            }
+          ]
         },
         {
           "name": "value"
         },
         {
-          "name": "lang"
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
     {
       "name": "pt-combobox",
-      "description": "Pinta PtCombobox custom element (<pt-combobox>).",
+      "description": "Form-associated searchable combobox (`<pt-combobox>`). Reads light-DOM `<option>` children and filters them with full keyboard navigation.",
       "attributes": [
         {
           "name": "label"
@@ -246,13 +422,21 @@
           "name": "required"
         },
         {
-          "name": "lang"
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
     {
       "name": "pt-date-input",
-      "description": "Pinta PtDateInput custom element (<pt-date-input>).",
+      "description": "Form-associated native date input (`<pt-date-input>`). Uses the OS mobile calendar picker with Pinta surfaces, min/max bounds, and error alerts.",
       "attributes": [
         {
           "name": "label"
@@ -300,16 +484,49 @@
           "name": "dismissible"
         },
         {
-          "name": "size"
+          "name": "size",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
         },
         {
-          "name": "accent"
+          "name": "accent",
+          "values": [
+            {
+              "name": "loko"
+            },
+            {
+              "name": "tayum"
+            },
+            {
+              "name": "anahaw"
+            },
+            {
+              "name": "dulaw"
+            }
+          ]
         },
         {
           "name": "close-label"
         },
         {
-          "name": "lang"
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
@@ -324,10 +541,38 @@
           "name": "heading"
         },
         {
-          "name": "placement"
+          "name": "placement",
+          "values": [
+            {
+              "name": "top"
+            },
+            {
+              "name": "bottom"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
         },
         {
-          "name": "accent"
+          "name": "accent",
+          "values": [
+            {
+              "name": "loko"
+            },
+            {
+              "name": "tayum"
+            },
+            {
+              "name": "anahaw"
+            },
+            {
+              "name": "dulaw"
+            }
+          ]
         },
         {
           "name": "dismissible"
@@ -336,7 +581,68 @@
           "name": "close-label"
         },
         {
-          "name": "lang"
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pt-file-input",
+      "description": "Low-bandwidth form-associated file picker and dropzone (`<pt-file-input>`). Surfaces Tipid Data size warnings and optional client-side image compression.",
+      "attributes": [
+        {
+          "name": "label"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "accept"
+        },
+        {
+          "name": "multiple"
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "required"
+        },
+        {
+          "name": "error"
+        },
+        {
+          "name": "warn-kb"
+        },
+        {
+          "name": "max-kb"
+        },
+        {
+          "name": "compress"
+        },
+        {
+          "name": "max-width"
+        },
+        {
+          "name": "quality"
+        },
+        {
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
@@ -396,13 +702,21 @@
           "name": "load-label"
         },
         {
-          "name": "lang"
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
     {
       "name": "pt-menu-item",
-      "description": "Pinta PtMenuItem custom element (<pt-menu-item>).",
+      "description": "Action item inside a `<pt-menu>`.",
       "attributes": [
         {
           "name": "value"
@@ -411,19 +725,50 @@
           "name": "disabled"
         },
         {
-          "name": "tone"
+          "name": "tone",
+          "values": [
+            {
+              "name": "neutral"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            },
+            {
+              "name": "danger"
+            }
+          ]
         }
       ]
     },
     {
       "name": "pt-menu",
-      "description": "Pinta PtMenu custom element (<pt-menu>).",
+      "description": "Accessible dropdown menu (`<pt-menu>` + `<pt-menu-item>`). Uses Popover API top-layer rendering to avoid overflow clipping, resolves focus across nested Shadow DOM roots, and supports ArrowUp/ArrowDown/Home/End/Escape.",
       "attributes": [
         {
           "name": "open"
         },
         {
-          "name": "placement"
+          "name": "placement",
+          "values": [
+            {
+              "name": "top"
+            },
+            {
+              "name": "bottom"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
         },
         {
           "name": "label"
@@ -444,7 +789,15 @@
           "name": "open"
         },
         {
-          "name": "lang"
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
@@ -456,7 +809,15 @@
           "name": "status"
         },
         {
-          "name": "lang"
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         },
         {
           "name": "show-online"
@@ -465,7 +826,7 @@
     },
     {
       "name": "pt-otp-input",
-      "description": "Pinta PtOtpInput custom element (<pt-otp-input>).",
+      "description": "Form-associated SMS OTP verification input (`<pt-otp-input>`). Supports numeric auto-advance, backspace navigation, and full-code paste.",
       "attributes": [
         {
           "name": "length"
@@ -492,7 +853,15 @@
           "name": "required"
         },
         {
-          "name": "lang"
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
@@ -510,13 +879,21 @@
           "name": "siblings"
         },
         {
-          "name": "lang"
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
     {
       "name": "pt-progress",
-      "description": "Pinta PtProgress custom element (<pt-progress>).",
+      "description": "Determinate, indeterminate, and segmented step progress indicator (`<pt-progress>`). Freezes indeterminate animation in Lite mode via inherited CSS tokens.",
       "attributes": [
         {
           "name": "value"
@@ -528,7 +905,24 @@
           "name": "label"
         },
         {
-          "name": "tone"
+          "name": "tone",
+          "values": [
+            {
+              "name": "neutral"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            },
+            {
+              "name": "danger"
+            }
+          ]
         },
         {
           "name": "steps"
@@ -537,7 +931,15 @@
           "name": "show-value"
         },
         {
-          "name": "lang"
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
@@ -621,7 +1023,21 @@
       "description": "Pinta PtSkeleton custom element (<pt-skeleton>).",
       "attributes": [
         {
-          "name": "variant"
+          "name": "variant",
+          "values": [
+            {
+              "name": "text"
+            },
+            {
+              "name": "card"
+            },
+            {
+              "name": "circle"
+            },
+            {
+              "name": "rect"
+            }
+          ]
         },
         {
           "name": "lines"
@@ -636,7 +1052,15 @@
           "name": "label"
         },
         {
-          "name": "lang"
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
@@ -672,7 +1096,15 @@
           "name": "label"
         },
         {
-          "name": "variant"
+          "name": "variant",
+          "values": [
+            {
+              "name": "capiz"
+            },
+            {
+              "name": "plain"
+            }
+          ]
         },
         {
           "name": "striped"
@@ -681,7 +1113,15 @@
           "name": "compact"
         },
         {
-          "name": "lang"
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
@@ -710,13 +1150,21 @@
           "name": "label"
         },
         {
-          "name": "variant"
+          "name": "variant",
+          "values": [
+            {
+              "name": "line"
+            },
+            {
+              "name": "capiz"
+            }
+          ]
         }
       ]
     },
     {
       "name": "pt-textarea",
-      "description": "Pinta PtTextarea custom element (<pt-textarea>).",
+      "description": "Form-associated multiline input (`<pt-textarea>`). Matches `<pt-input>` accessibility with tabular character count and persistent error alerts.",
       "attributes": [
         {
           "name": "label"
@@ -736,14 +1184,54 @@
       ]
     },
     {
+      "name": "pt-toast-group",
+      "description": "Top-layer stacking container for concurrent `<pt-toast>` notifications (`<pt-toast-group>`). Uses Popover API (`popover=\"manual\"`) when supported so toasts float above dialogs and overflow containers.",
+      "attributes": [
+        {
+          "name": "placement",
+          "values": [
+            {
+              "name": "top"
+            },
+            {
+              "name": "bottom"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "pt-toast",
-      "description": "Pinta PtToast custom element (<pt-toast>).",
+      "description": "Accessible toast notification (`<pt-toast>`) with persistent live region, pause-on-hover/focus, Escape dismiss, and static `PtToast.notify()` stacking queue helper.",
       "attributes": [
         {
           "name": "open"
         },
         {
-          "name": "tone"
+          "name": "tone",
+          "values": [
+            {
+              "name": "neutral"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            },
+            {
+              "name": "danger"
+            }
+          ]
         },
         {
           "name": "duration"
@@ -755,22 +1243,61 @@
           "name": "close-label"
         },
         {
-          "name": "placement"
+          "name": "placement",
+          "values": [
+            {
+              "name": "top"
+            },
+            {
+              "name": "bottom"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
         },
         {
-          "name": "lang"
+          "name": "stacked"
+        },
+        {
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
     {
       "name": "pt-tooltip",
-      "description": "Pinta PtTooltip custom element (<pt-tooltip>).",
+      "description": "Accessible hover/focus/Escape tooltip (`<pt-tooltip>`). Uses Popover API top-layer positioning to avoid overflow clipping and links the light-DOM trigger via a same-root `aria-describedby` tooltip node.",
       "attributes": [
         {
           "name": "text"
         },
         {
-          "name": "placement"
+          "name": "placement",
+          "values": [
+            {
+              "name": "top"
+            },
+            {
+              "name": "bottom"
+            },
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            }
+          ]
         },
         {
           "name": "open"
@@ -782,13 +1309,41 @@
       "description": "Pinta PtWeaveDivider custom element (<pt-weave-divider>).",
       "attributes": [
         {
-          "name": "pattern"
+          "name": "pattern",
+          "values": [
+            {
+              "name": "calado"
+            },
+            {
+              "name": "banig"
+            },
+            {
+              "name": "capiz"
+            },
+            {
+              "name": "inabel"
+            }
+          ]
         },
         {
           "name": "label"
         },
         {
-          "name": "accent"
+          "name": "accent",
+          "values": [
+            {
+              "name": "loko"
+            },
+            {
+              "name": "tayum"
+            },
+            {
+              "name": "anahaw"
+            },
+            {
+              "name": "dulaw"
+            }
+          ]
         }
       ]
     }

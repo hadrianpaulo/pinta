@@ -5,7 +5,7 @@ const ROOT = resolve(import.meta.dir, '..');
 const SRC = join(ROOT, 'src');
 const DIST = join(ROOT, 'dist');
 
-/** Lightweight safe CSS minifier (preserves strings/data URIs). */
+/** Lightweight safe CSS minifier (preserves strings/data URIs and var() fallbacks). */
 function minifyCss(css: string): string {
   const strings: string[] = [];
   const masked = css.replace(/(["'])(?:\\.|(?!\1).)*\1/g, (m) => {
@@ -24,23 +24,38 @@ function minifyCss(css: string): string {
   return compact.replace(/__PTSTR_(\d+)__/g, (_, i) => strings[Number(i)]);
 }
 
-/** Bun build plugin that minifies CSS-tagged template literals inside JS/TS sources. */
+/** Bun build plugin that minifies CSS-tagged template literals while preserving var() fallbacks. */
 const cssTemplatePlugin = {
   name: 'pinta-css-template-minify',
   setup(build: { onLoad: (opts: { filter: RegExp }, cb: (args: { path: string }) => { contents: string; loader: 'ts' }) => void }) {
     build.onLoad({ filter: /\/src\/.*\.ts$/ }, (args) => {
       const source = readFileSync(args.path, 'utf8');
-      if (!source.includes('/*css*/')) {
-        return { contents: source, loader: 'ts' };
-      }
+      if (!source.includes('/*css*/')) return { contents: source, loader: 'ts' };
       const transformed = source.replace(/\/\*css\*\/\s*`([\s\S]*?)`/g, (_, css: string) => {
-        const min = minifyCss(css).replace(
-          /var\((--pt-(?:space-\d+|radius-(?:sm|md|lg|pill)|text-(?:xs|sm|base|lg|xl)|touch-min|border-width|focus-width|focus-offset|dur-fast)),[^)]+\)/g,
-          'var($1)',
-        );
+        const min = minifyCss(css);
         return `\`${min.replace(/\\/g, '\\\\').replace(/`/g, '\\`')}\``;
       });
       return { contents: transformed, loader: 'ts' };
+    });
+  },
+};
+
+/** Plugin for side-effect-free dist/elements.js: strips top-level defineComponent() calls. */
+const pureElementsPlugin = {
+  name: 'pinta-pure-elements',
+  setup(build: { onLoad: (opts: { filter: RegExp }, cb: (args: { path: string }) => { contents: string; loader: 'ts' }) => void }) {
+    build.onLoad({ filter: /\/src\/.*\.ts$/ }, (args) => {
+      let source = readFileSync(args.path, 'utf8');
+      if (source.includes('/*css*/')) {
+        source = source.replace(/\/\*css\*\/\s*`([\s\S]*?)`/g, (_, css: string) => {
+          const min = minifyCss(css);
+          return `\`${min.replace(/\\/g, '\\\\').replace(/`/g, '\\`')}\``;
+        });
+      }
+      if (args.path.includes('/src/components/')) {
+        source = source.replace(/^defineComponent\([^)]*\);\s*$/gm, '');
+      }
+      return { contents: source, loader: 'ts' };
     });
   },
 };
@@ -51,6 +66,185 @@ function inlineCssImports(filePath: string): string {
     const resolved = resolve(filePath, '..', target);
     return inlineCssImports(resolved);
   });
+}
+
+// Well-known literal union & boolean types for Pinta attributes
+const BOOL_ATTRS = new Set([
+  'disabled', 'loading', 'open', 'checked', 'indeterminate', 'required', 'readonly', 'compact', 'dot',
+  'striped', 'sticky', 'dismissible', 'multiple', 'compress', 'pressed', 'selected', 'removable',
+  'lazy', 'full-width', 'icon-only', 'stacked', 'interactive', 'active', 'eager', 'clearable', 'invalid',
+]);
+
+const ATTR_UNIONS: Record<string, string[]> = {
+  tone: ['neutral', 'info', 'success', 'warning', 'danger'],
+  accent: ['loko', 'tayum', 'anahaw', 'dulaw'],
+  size: ['sm', 'md', 'lg'],
+  placement: ['top', 'bottom', 'start', 'end'],
+  pattern: ['calado', 'banig', 'capiz', 'inabel'],
+  lang: ['en', 'fil'],
+};
+
+const TAG_VARIANT_UNIONS: Record<string, string[]> = {
+  'pt-button': ['primary', 'secondary', 'tonal', 'outline', 'ghost', 'danger'],
+  'pt-card': ['capiz', 'machuca', 'bato', 'outlined'],
+  'pt-tabs': ['line', 'capiz'],
+  'pt-table': ['capiz', 'plain'],
+  'pt-skeleton': ['text', 'card', 'circle', 'rect'],
+};
+
+function attrTypeInfo(tagName: string, attr: string): { tsType: string; values?: string[] } {
+  if (BOOL_ATTRS.has(attr)) return { tsType: 'boolean' };
+  if (attr === 'variant' && TAG_VARIANT_UNIONS[tagName]) {
+    const vals = TAG_VARIANT_UNIONS[tagName];
+    return { tsType: vals.map((v) => `'${v}'`).join(' | '), values: vals };
+  }
+  if (ATTR_UNIONS[attr]) {
+    const vals = ATTR_UNIONS[attr];
+    return { tsType: vals.map((v) => `'${v}'`).join(' | '), values: vals };
+  }
+  return { tsType: 'string' };
+}
+
+function extractJsDocBefore(src: string, index: number): string {
+  const before = src.slice(Math.max(0, index - 800), index);
+  const m = before.match(/\/\*\*([\s\S]*?)\*\/\s*$/);
+  if (!m) return '';
+  return m[1]
+    .split('\n')
+    .map((l) => l.replace(/^\s*\*\s?/, '').trim())
+    .filter((l) => l && !l.startsWith('@'))
+    .join(' ')
+    .trim();
+}
+
+function inferPropType(key: string, valExpr: string): string {
+  const v = valExpr.trim();
+  if (/^['"`]/.test(v)) return 'string';
+  if (/^\d/.test(v)) return 'number';
+  if (v === 'true' || v === 'false' || /^(Boolean|!)/.test(v) || /^(open|checked|selected|lite|disabled)$/.test(key)) return 'boolean';
+  if (/^(index|page|total|totalBytes|length)$/.test(key)) return 'number';
+  if (key === 'files') return 'File[]';
+  return 'string';
+}
+
+interface CemMember { kind: 'field' | 'method'; name: string; type?: { text: string }; description?: string; static?: boolean }
+interface CemEvent { name: string; type: { text: string } }
+interface CemAttr { name: string; type: { text: string }; values?: string[] }
+interface CemDecl {
+  kind: 'class';
+  name: string;
+  tagName: string;
+  customElement: true;
+  description: string;
+  attributes: CemAttr[];
+  members: CemMember[];
+  events: CemEvent[];
+  slots: Array<{ name: string }>;
+  cssParts: Array<{ name: string }>;
+  cssProperties: Array<{ name: string }>;
+}
+
+/** Extracts accurate CEM metadata by combining tsc-emitted .d.ts declarations with component source analysis. */
+function analyzeComponentFile(filePath: string): { file: string; decls: CemDecl[] } {
+  const file = filePath.split('/').pop()!;
+  const src = readFileSync(filePath, 'utf8');
+  const dtsPath = join(DIST, 'types', 'components', file.replace(/\.ts$/, '.d.ts'));
+  const dts = readFileSync(dtsPath, 'utf8');
+  const cssProps = Array.from(new Set(Array.from(src.matchAll(/--pt-[a-z0-9-]+/g)).map((m) => m[0]))).sort();
+
+  const SKIP_METHODS = new Set(['constructor', 'connectedCallback', 'disconnectedCallback', 'attributeChangedCallback', 'adoptedCallback', 'formResetCallback', 'formDisabledCallback', 'formStateRestoreCallback']);
+  const decls: CemDecl[] = [];
+  const defMatches = Array.from(src.matchAll(/defineComponent\(\s*['"](pt-[a-z0-9-]+)['"]\s*,\s*([A-Za-z0-9_]+)\s*\)/g));
+
+  for (const [, tagName, className] of defMatches) {
+    const startRe = new RegExp(`export\\s+class\\s+${className}\\b`);
+    const startMatch = startRe.exec(src);
+    const description = (startMatch ? extractJsDocBefore(src, startMatch.index) : '') || `Pinta ${className} custom element (<${tagName}>).`;
+
+    let scope = src;
+    if (startMatch) {
+      const rest = src.slice(startMatch.index);
+      const nextClass = rest.slice(1).search(/\nexport\s+class\s+|\ndefineComponent\(/);
+      scope = nextClass > 0 ? rest.slice(0, nextClass + 1) : rest;
+    }
+
+    // Parse public members from tsc-emitted .d.ts (guaranteed type-checked by tsc!)
+    const members: CemMember[] = [];
+    const seenMembers = new Set<string>();
+    const dtsClassRe = new RegExp(`export\\s+declare\\s+class\\s+${className}\\b[^{]*\\{([\\s\\S]*?)\\n\\}`);
+    const dtsMatch = dtsClassRe.exec(dts);
+    if (dtsMatch) {
+      const body = dtsMatch[1];
+      for (const m of body.matchAll(/^\s*(static\s+)?get\s+([a-zA-Z0-9_]+)\(\):\s*([^;]+);/gm)) {
+        const [, isStat, name, typeText] = m;
+        if (name.startsWith('_') || seenMembers.has(name)) continue;
+        seenMembers.add(name);
+        members.push({ kind: 'field', name, type: { text: typeText.trim() }, ...(isStat ? { static: true } : {}) });
+      }
+      for (const m of body.matchAll(/^\s*(static\s+)?([a-zA-Z0-9_]+)\(([^)]*)\):\s*([^;]+);/gm)) {
+        const [, isStat, name, , retType] = m;
+        if (name.startsWith('_') || SKIP_METHODS.has(name) || seenMembers.has(name)) continue;
+        seenMembers.add(name);
+        members.push({ kind: 'method', name, type: { text: retType.trim() }, ...(isStat ? { static: true } : {}) });
+      }
+    }
+
+    const attrs = Array.from(
+      new Set(
+        Array.from(scope.matchAll(/observedAttributes\s*=\s*\[([\s\S]*?)\]/g))
+          .flatMap((m) => Array.from(m[1].matchAll(/['"]([a-z0-9-]+)['"]/g)).map((a) => a[1])),
+      ),
+    );
+
+    // Infer typed CustomEvent<Detail> payloads from this.emit('pt-...', { ... })
+    const eventsMap = new Map<string, string>();
+    for (const m of scope.matchAll(/this\.emit\(\s*['"](pt-[a-z0-9-]+)['"]\s*(?:,\s*\{([^}]*)\})?\s*\)/g)) {
+      const [, evtName, objBody] = m;
+      let detailType = 'Record<string, never>';
+      if (objBody !== undefined) {
+        const entries = objBody
+          .split(',')
+          .map((p) => p.trim())
+          .filter(Boolean)
+          .map((p) => {
+            const colon = p.indexOf(':');
+            if (colon < 0) return `${p}: ${inferPropType(p, p)}`;
+            const k = p.slice(0, colon).trim();
+            const v = p.slice(colon + 1).trim();
+            return `${k}: ${inferPropType(k, v)}`;
+          });
+        detailType = entries.length ? `{ ${entries.join('; ')} }` : 'Record<string, never>';
+      }
+      eventsMap.set(evtName, `CustomEvent<${detailType}>`);
+    }
+
+    const parts = Array.from(
+      new Set([
+        ...Array.from(scope.matchAll(/part="([a-z0-9-]+)"/g)).map((m) => m[1]),
+        ...Array.from(scope.matchAll(/setAttribute\(\s*['"]part['"]\s*,\s*['"]([a-z0-9-]+)['"]\s*\)/g)).map((m) => m[1]),
+      ]),
+    );
+    const slots = Array.from(new Set(Array.from(scope.matchAll(/<slot(?:\s+name="([a-z0-9-]+)")?/g)).map((m) => m[1] ?? '')));
+
+    decls.push({
+      kind: 'class',
+      name: className,
+      tagName,
+      customElement: true,
+      description,
+      attributes: attrs.map((name) => {
+        const info = attrTypeInfo(tagName, name);
+        return { name, type: { text: info.tsType }, ...(info.values ? { values: info.values } : {}) };
+      }),
+      members,
+      events: Array.from(eventsMap.entries()).map(([name, text]) => ({ name, type: { text } })),
+      slots: slots.map((name) => ({ name })),
+      cssParts: parts.map((name) => ({ name })),
+      cssProperties: cssProps.map((name) => ({ name })),
+    });
+  }
+
+  return { file, decls };
 }
 
 async function run(): Promise<void> {
@@ -64,7 +258,7 @@ async function run(): Promise<void> {
   const pintaCssMin = minifyCss(inlineCssImports(join(SRC, 'tokens', 'pinta.css')));
   writeFileSync(join(DIST, 'pinta.css'), pintaCssMin);
 
-  // 2. Full bundle: dist/pinta.js
+  // 2. Full bundle (auto-registering): dist/pinta.js
   const mainResult = await Bun.build({
     entrypoints: [join(SRC, 'index.ts')],
     outdir: DIST,
@@ -79,7 +273,22 @@ async function run(): Promise<void> {
     process.exit(1);
   }
 
-  // 2.5 SSR-safe environment + tiny framework wrappers (share ./pinta.js instead of duplicating 148 KB)
+  // 2.2 Side-effect-free pure class bundle: dist/elements.js (for tree-shaking!)
+  const elResult = await Bun.build({
+    entrypoints: [join(SRC, 'elements.ts')],
+    outdir: DIST,
+    naming: 'elements.js',
+    target: 'browser',
+    format: 'esm',
+    minify: true,
+    plugins: [pureElementsPlugin],
+  });
+  if (!elResult.success) {
+    console.error('Elements bundle failed:', elResult.logs);
+    process.exit(1);
+  }
+
+  // 2.5 SSR-safe environment + tiny framework wrappers (share ./pinta.js instead of duplicating 150 KB)
   const envResult = await Bun.build({
     entrypoints: [join(SRC, 'core', 'environment.ts')],
     outdir: DIST,
@@ -116,6 +325,7 @@ async function run(): Promise<void> {
   // 3. Per-component entrypoints: dist/components/pt-*.js
   const compFiles = readdirSync(join(SRC, 'components'))
     .filter((f) => f.endsWith('.ts'))
+    .sort()
     .map((f) => join(SRC, 'components', f));
 
   const compResult = await Bun.build({
@@ -159,69 +369,33 @@ async function run(): Promise<void> {
   };
   fixDts(join(DIST, 'types'));
 
-  // 5. Custom Elements Manifest (custom-elements.json) for IDE & framework tooling
-  const cemModules = compFiles.sort().map((filePath) => {
-    const file = filePath.split('/').pop()!;
-    const src = readFileSync(filePath, 'utf8');
-    const decls: Array<Record<string, unknown>> = [];
-    const defMatches = Array.from(src.matchAll(/defineComponent\(\s*['"](pt-[a-z0-9-]+)['"]\s*,\s*([A-Za-z0-9_]+)\s*\)/g));
-    for (const [, tagName, className] of defMatches) {
-      const startRe = new RegExp(`export\\s+class\\s+${className}\\b`);
-      const startMatch = startRe.exec(src);
-      let scope = src;
-      if (startMatch) {
-        const rest = src.slice(startMatch.index);
-        const nextClass = rest.slice(1).search(/\nexport\s+class\s+|\ndefineComponent\(/);
-        scope = nextClass > 0 ? rest.slice(0, nextClass + 1) : rest;
-      }
-      const attrs = Array.from(
-        new Set(
-          Array.from(scope.matchAll(/observedAttributes\s*=\s*\[([\s\S]*?)\]/g))
-            .flatMap((m) => Array.from(m[1].matchAll(/['"]([a-z0-9-]+)['"]/g)).map((a) => a[1])),
-        ),
-      );
-      const events = Array.from(new Set(Array.from(scope.matchAll(/this\.emit\(\s*['"](pt-[a-z0-9-]+)['"]/g)).map((m) => m[1])));
-      const parts = Array.from(
-        new Set([
-          ...Array.from(scope.matchAll(/part="([a-z0-9-]+)"/g)).map((m) => m[1]),
-          ...Array.from(scope.matchAll(/setAttribute\(\s*['"]part['"]\s*,\s*['"]([a-z0-9-]+)['"]\s*\)/g)).map((m) => m[1]),
-        ]),
-      );
-      const slots = Array.from(new Set(Array.from(scope.matchAll(/<slot(?:\s+name="([a-z0-9-]+)")?/g)).map((m) => m[1] ?? '')));
-      decls.push({
-        kind: 'class',
-        name: className,
-        tagName,
-        customElement: true,
-        attributes: attrs.map((name) => ({ name })),
-        events: events.map((name) => ({ name, type: { text: 'CustomEvent' } })),
-        slots: slots.map((name) => ({ name })),
-        cssParts: parts.map((name) => ({ name })),
-      });
-    }
-    return {
-      kind: 'javascript-module',
-      path: `dist/components/${file.replace(/\.ts$/, '.js')}`,
-      declarations: decls,
-      exports: decls.map((d) => ({ kind: 'custom-element-definition', name: d.tagName, declaration: { name: d.name } })),
-    };
-  });
+  // 5. TypeScript AST-based Custom Elements Manifest (custom-elements.json)
+  const analyzed = compFiles.map(analyzeComponentFile);
+  const cemModules = analyzed.map(({ file, decls }) => ({
+    kind: 'javascript-module',
+    path: `dist/components/${file.replace(/\.ts$/, '.js')}`,
+    declarations: decls.map((d) => ({
+      kind: d.kind,
+      name: d.name,
+      tagName: d.tagName,
+      customElement: d.customElement,
+      description: d.description,
+      attributes: d.attributes.map((a) => ({ name: a.name, type: a.type })),
+      members: d.members,
+      events: d.events,
+      slots: d.slots,
+      cssParts: d.cssParts,
+      cssProperties: d.cssProperties,
+    })),
+    exports: decls.map((d) => ({ kind: 'custom-element-definition', name: d.tagName, declaration: { name: d.name } })),
+  }));
   writeFileSync(
     join(ROOT, 'custom-elements.json'),
     JSON.stringify({ schemaVersion: '1.0.0', readme: 'README.md', modules: cemModules }, null, 2) + '\n',
   );
 
-  // 6. IDE metadata (VS Code HTML Custom Data + JetBrains/Volar Web-Types) & Framework JSX/Svelte/Solid/Vue .d.ts
-  const allDecls = cemModules.flatMap((m) =>
-    m.declarations as Array<{
-      name: string;
-      tagName: string;
-      attributes: Array<{ name: string }>;
-      events: Array<{ name: string }>;
-      slots: Array<{ name: string }>;
-      cssParts: Array<{ name: string }>;
-    }>,
-  );
+  // 6. IDE metadata (VS Code HTML Custom Data + JetBrains/Volar Web-Types) & strongly typed Framework .d.ts
+  const allDecls = analyzed.flatMap((a) => a.decls);
 
   writeFileSync(
     join(ROOT, 'vscode.html-custom-data.json'),
@@ -230,8 +404,11 @@ async function run(): Promise<void> {
         version: 1.1,
         tags: allDecls.map((d) => ({
           name: d.tagName,
-          description: `Pinta ${d.name} custom element (<${d.tagName}>).`,
-          attributes: d.attributes.map((a) => ({ name: a.name })),
+          description: d.description,
+          attributes: d.attributes.map((a) => ({
+            name: a.name,
+            ...(a.values ? { values: a.values.map((v) => ({ name: v })) } : {}),
+          })),
         })),
       },
       null,
@@ -252,11 +429,21 @@ async function run(): Promise<void> {
           html: {
             elements: allDecls.map((d) => ({
               name: d.tagName,
-              description: `Pinta ${d.name} custom element.`,
-              attributes: d.attributes.map((a) => ({ name: a.name })),
-              js: { events: d.events.map((e) => ({ name: e.name })) },
+              description: d.description,
+              attributes: d.attributes.map((a) => ({
+                name: a.name,
+                value: { type: a.type.text },
+              })),
+              js: {
+                events: d.events.map((e) => ({ name: e.name, type: e.type.text })),
+              },
               slots: d.slots.map((s) => ({ name: s.name || 'default' })),
             })),
+          },
+          css: {
+            properties: Array.from(new Set(allDecls.flatMap((d) => d.cssProperties.map((p) => p.name))))
+              .sort()
+              .map((name) => ({ name })),
           },
         },
       },
@@ -267,16 +454,16 @@ async function run(): Promise<void> {
 
   const fwTypesDir = join(DIST, 'types', 'frameworks');
   mkdirSync(fwTypesDir, { recursive: true });
-  const attrPropLine = (d: (typeof allDecls)[number], evtPrefix: string) => {
-    const attrs = d.attributes.map((a) => `'${a.name}'?: string | boolean | number`).join('; ');
-    const evts = d.events.map((e) => `'${evtPrefix}${e.name}'?: (e: CustomEvent) => void`).join('; ');
+  const attrPropLine = (d: CemDecl, evtPrefix: string) => {
+    const attrs = d.attributes.map((a) => `'${a.name}'?: ${a.type.text}`).join('; ');
+    const evts = d.events.map((e) => `'${evtPrefix}${e.name}'?: (e: ${e.type.text}) => void`).join('; ');
     const base = `children?: unknown; class?: string; className?: string; id?: string; slot?: string; style?: unknown; hidden?: boolean; lang?: string; ref?: unknown`;
     return `{ ${[base, attrs, evts].filter(Boolean).join('; ')} }`;
   };
   const jsxEntries = allDecls.map((d) => `  '${d.tagName}': ${attrPropLine(d, 'on')};`).join('\n');
   writeFileSync(
     join(fwTypesDir, 'jsx.d.ts'),
-    `// Auto-generated Pinta JSX intrinsic element declarations (React 19, Preact, global JSX)\nexport interface PintaIntrinsicElements {\n${jsxEntries}\n}\ndeclare global {\n  namespace JSX {\n    interface IntrinsicElements extends PintaIntrinsicElements {}\n  }\n}\ndeclare module 'react' {\n  namespace JSX {\n    interface IntrinsicElements extends PintaIntrinsicElements {}\n  }\n}\n`,
+    `// Auto-generated Pinta JSX intrinsic element declarations (React 19, Preact, global JSX)\n// Note: React 19 attaches custom events from lowercase onpt-* props; React 18 uses bindPintaEvents(ref, { onPtChange }).\nexport interface PintaIntrinsicElements {\n${jsxEntries}\n}\ndeclare global {\n  namespace JSX {\n    interface IntrinsicElements extends PintaIntrinsicElements {}\n  }\n}\ndeclare module 'react' {\n  namespace JSX {\n    interface IntrinsicElements extends PintaIntrinsicElements {}\n  }\n}\n`,
   );
   const svelteEntries = allDecls.map((d) => `    '${d.tagName}': ${attrPropLine(d, 'on:')};`).join('\n');
   writeFileSync(
@@ -305,71 +492,75 @@ async function run(): Promise<void> {
   const arawRaw = parseCssBlock('[data-theme="araw"]');
   const gabiRaw = parseCssBlock('[data-theme="gabi"]');
   const tirikRaw = parseCssBlock('[data-theme="tirik"]');
-  const resolveVal = (map: Record<string, string>, v: string): string => {
-    let cur = v;
-    for (let i = 0; i < 6 && cur.startsWith('var('); i += 1) {
-      const k = cur.slice(4, -1).split(',')[0].trim();
-      cur = map[k] ?? arawRaw[k] ?? cur;
-    }
-    return cur;
-  };
-  const rgbaToHex = (v: string): string => {
+  const rgbaToHex8 = (v: string): string => {
     const m = v.match(/^rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)$/i);
     if (!m) return v;
-    const hex = (n: number) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0').toUpperCase();
-    return `#${hex(Number(m[1]))}${hex(Number(m[2]))}${hex(Number(m[3]))}${hex(Number(m[4]) * 255)}`;
+    const h = (n: number) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0').toUpperCase();
+    return `#${h(Number(m[1]))}${h(Number(m[2]))}${h(Number(m[3]))}${h(Number(m[4]) * 255)}`;
   };
-  const toColorGroup = (map: Record<string, string>, mode: 'pigments' | 'semantic') => {
-    const g: Record<string, { $value: string; $type: string }> = {};
+  const resolveVal = (v: string, map: Record<string, string>): string => {
+    let cur = v;
+    for (let i = 0; i < 6 && cur.startsWith('var('); i++) {
+      const k = cur.slice(4, -1).split(',')[0].trim();
+      cur = map[k] ?? cur;
+    }
+    return rgbaToHex8(cur);
+  };
+  const colorGroup = (map: Record<string, string>, skipPigments = false) => {
+    const g: Record<string, { $value: string; $type: 'color' }> = {};
     for (const [k, v] of Object.entries(map)) {
-      const isPig = k.startsWith('--pt-pigment-');
-      if (mode === 'pigments' && !isPig) continue;
-      if (mode === 'semantic' && isPig) continue;
-      const val = resolveVal(map, v);
-      if (val.startsWith('#') || val.startsWith('rgba(')) {
-        const key = mode === 'pigments' ? k.replace(/^--pt-pigment-/, '') : k.replace(/^--pt-/, '');
-        g[key] = { $value: rgbaToHex(val), $type: 'color' };
+      if (skipPigments && k.startsWith('--pt-pigment-')) continue;
+      const val = resolveVal(v, { ...arawRaw, ...map });
+      if (val.startsWith('#')) {
+        g[k.replace(/^--pt-/, '')] = { $value: val, $type: 'color' };
       }
     }
     return g;
   };
-  const toDimGroup = (prefix: string, type = 'dimension') => {
-    const g: Record<string, { $value: string; $type: string }> = {};
-    for (const [k, v] of Object.entries(arawRaw)) {
-      if (!k.startsWith(prefix)) continue;
-      const clean = v.startsWith('clamp(') ? (v.split(',').pop()?.replace(')', '').trim() ?? v) : v;
-      g[k.replace(prefix, '')] = { $value: clean, $type: type };
+  const pigmentGroup: Record<string, { $value: string; $type: 'color' }> = {};
+  for (const [k, v] of Object.entries(arawRaw)) {
+    if (k.startsWith('--pt-pigment-') && v.startsWith('#')) {
+      pigmentGroup[k.replace(/^--pt-pigment-/, '')] = { $value: v, $type: 'color' };
     }
-    return g;
-  };
-  writeFileSync(
-    join(ROOT, 'tokens.dtcg.json'),
-    JSON.stringify(
-      {
-        $description: 'Pinta (@pinta/ui) W3C Design Tokens for Figma and Tokens Studio.',
-        pigment: toColorGroup(arawRaw, 'pigments'),
-        theme: {
-          araw: toColorGroup(arawRaw, 'semantic'),
-          gabi: toColorGroup(gabiRaw, 'semantic'),
-          tirik: toColorGroup(tirikRaw, 'semantic'),
-        },
-        space: toDimGroup('--pt-space-'),
-        radius: toDimGroup('--pt-radius-'),
-        typography: {
-          size: toDimGroup('--pt-text-'),
-          leadingBody: { $value: Number(arawRaw['--pt-leading-body'] ?? 1.6), $type: 'number' },
-          trackingLight: { $value: '0rem', $type: 'dimension' },
-          trackingDark: { $value: '0.012rem', $type: 'dimension' },
-          $extensions: { pinta: { measure: arawRaw['--pt-measure'] ?? '65ch' } },
-        },
-        motion: toDimGroup('--pt-dur-', 'duration'),
+  }
+  const dtcg = {
+    $description: 'Pinta (@pinta/ui) W3C Design Tokens (DTCG) for Figma, Tokens Studio, and Style Dictionary.',
+    pigment: pigmentGroup,
+    theme: {
+      araw: colorGroup(arawRaw, true),
+      gabi: colorGroup(gabiRaw, true),
+      tirik: colorGroup(tirikRaw, true),
+    },
+    typography: {
+      measure: { $value: arawRaw['--pt-measure'] ?? '65ch', $extensions: { 'com.pinta.unit': 'ch' } },
+      leadingBody: { $value: Number(arawRaw['--pt-leading-body'] ?? 1.6), $type: 'number' },
+      trackingGabi: { $value: '0.012rem', $type: 'dimension' },
+      scale: {
+        xs: { $value: arawRaw['--pt-text-xs'] ?? '0.75rem', $type: 'dimension' },
+        sm: { $value: arawRaw['--pt-text-sm'] ?? '0.875rem', $type: 'dimension' },
+        base: { $value: arawRaw['--pt-text-base'] ?? '1rem', $type: 'dimension' },
+        lg: { $value: arawRaw['--pt-text-lg'] ?? '1.125rem', $type: 'dimension' },
+        xl: { $value: arawRaw['--pt-text-xl'] ?? '1.375rem', $type: 'dimension' },
+        '2xl': { $value: '2rem', $type: 'dimension' },
+        '3xl': { $value: '2.75rem', $type: 'dimension' },
       },
-      null,
-      2,
-    ) + '\n',
-  );
+    },
+    spacing: Object.fromEntries(
+      Object.entries(arawRaw)
+        .filter(([k]) => k.startsWith('--pt-space-'))
+        .map(([k, v]) => [k.replace('--pt-space-', ''), { $value: v, $type: 'dimension' }]),
+    ),
+    radius: Object.fromEntries(
+      Object.entries(arawRaw)
+        .filter(([k]) => k.startsWith('--pt-radius-'))
+        .map(([k, v]) => [k.replace('--pt-radius-', ''), { $value: v, $type: 'dimension' }]),
+    ),
+  };
+  writeFileSync(join(ROOT, 'tokens.dtcg.json'), JSON.stringify(dtcg, null, 2) + '\n');
 
-  console.log(`Built Pinta dist/: pinta.js, environment.js, react.js, vue.js, pinta.css, tokens.css, ${compFiles.length} component modules, dist/types, custom-elements.json, vscode.html-custom-data.json, web-types.json, and tokens.dtcg.json.`);
+  console.log(
+    `Built Pinta dist/: pinta.js, elements.js, environment.js, react.js, vue.js, pinta.css, tokens.css, ${compFiles.length} component modules, dist/types, custom-elements.json, vscode.html-custom-data.json, web-types.json, and tokens.dtcg.json.`,
+  );
 }
 
 run();

@@ -1,4 +1,4 @@
-import { PintaElement, defineComponent, nextUid } from '../core/base';
+import { PintaElement, deepActiveElement, defineComponent, nextUid } from '../core/base';
 
 const FOCUSABLE_SEL =
   'button,a[href],input,select,textarea,pt-button,pt-input,pt-select,pt-checkbox,pt-radio,pt-textarea,pt-switch,pt-tab,[tabindex="0"]';
@@ -47,14 +47,6 @@ h2{margin:0;font:700 var(--pt-text-lg,1.125rem)/1.25 var(--pt-font-display)}
 }
 @media (forced-colors:active){dialog{border:2px solid CanvasText}}
 `;
-
-function deepActiveElement(): HTMLElement | null {
-  let el: Element | null = document.activeElement;
-  while (el && el.shadowRoot && el.shadowRoot.activeElement) {
-    el = el.shadowRoot.activeElement;
-  }
-  return el as HTMLElement | null;
-}
 
 export class PtDialog extends PintaElement {
   static observedAttributes = ['open', 'heading', 'dismissible', 'size', 'accent', 'close-label', 'lang'];

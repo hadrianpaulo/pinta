@@ -1,4 +1,4 @@
-import { PintaElement, defineComponent, nextUid } from '../core/base';
+import { PintaElement, deepActiveElement, defineComponent } from '../core/base';
 
 const ITEM_CSS = /*css*/ `
 :host{display:block;font-family:var(--pt-font-sans)}
@@ -10,6 +10,7 @@ const ITEM_CSS = /*css*/ `
 .item:disabled{opacity:.56;cursor:not-allowed}
 `;
 
+/** Action item inside a `<pt-menu>`. */
 export class PtMenuItem extends PintaElement {
   static observedAttributes = ['value', 'disabled', 'tone'];
   private _btn: HTMLButtonElement | null = null;
@@ -57,22 +58,24 @@ export class PtMenuItem extends PintaElement {
 
 const MENU_CSS = /*css*/ `
 :host{display:inline-block;position:relative;font-family:var(--pt-font-sans)}
-.pop{position:absolute;z-index:700;min-width:12rem;padding:4px;margin-top:6px;inset-block-start:100%;inset-inline-start:0;border-radius:var(--pt-radius-md,8px);border:var(--pt-border-width,1px) solid var(--pt-border-strong);background:var(--pt-surface-raised);box-shadow:var(--pt-capiz-sheen,none),var(--pt-shadow-md,none)}
-.pop.end{inset-inline-start:auto;inset-inline-end:0}
+.pop{position:fixed;inset:auto;margin:0;z-index:700;min-width:12rem;padding:4px;border-radius:var(--pt-radius-md,8px);border:var(--pt-border-width,1px) solid var(--pt-border-strong);background:var(--pt-surface-raised);box-shadow:var(--pt-capiz-sheen,none),var(--pt-shadow-md,none)}
 [hidden]{display:none!important}
 @media (forced-colors:active){.pop{border:2px solid CanvasText}}
 `;
 
 /**
  * Accessible dropdown menu (`<pt-menu>` + `<pt-menu-item>`).
- * Supports ArrowUp/ArrowDown/Home/End/Escape and click-outside close.
+ * Uses Popover API top-layer rendering to avoid overflow clipping, resolves focus
+ * across nested Shadow DOM roots, and supports ArrowUp/ArrowDown/Home/End/Escape.
  */
 export class PtMenu extends PintaElement {
   static observedAttributes = ['open', 'placement', 'label'];
-  private _id = nextUid('pt-menu');
   private _pop: HTMLDivElement | null = null;
   private _onDocClick = (e: Event) => {
     if (this.open && !e.composedPath().includes(this)) this.open = false;
+  };
+  private _onReposition = () => {
+    if (this.open) this._position();
   };
 
   get open(): boolean {
@@ -87,7 +90,7 @@ export class PtMenu extends PintaElement {
     if (!this._rendered) {
       this._rendered = true;
       this.initTemplate(
-        `<span class="trig"><slot name="trigger"></slot></span><div class="pop" id="${this._id}" part="menu" role="menu" hidden><slot></slot></div>`,
+        `<span class="trig"><slot name="trigger"></slot></span><div class="pop" part="menu" role="menu" popover="manual" hidden><slot></slot></div>`,
         '.pop',
       );
       this._pop = this._shadow.querySelector('.pop');
@@ -104,11 +107,15 @@ export class PtMenu extends PintaElement {
       this._pop = this._shadow.querySelector('.pop');
     }
     document.addEventListener('click', this._onDocClick);
+    window.addEventListener('resize', this._onReposition);
+    window.addEventListener('scroll', this._onReposition, true);
     this._sync();
   }
 
   disconnectedCallback(): void {
     document.removeEventListener('click', this._onDocClick);
+    window.removeEventListener('resize', this._onReposition);
+    window.removeEventListener('scroll', this._onReposition, true);
   }
 
   attributeChangedCallback(): void {
@@ -133,7 +140,8 @@ export class PtMenu extends PintaElement {
     }
     const items = this._items();
     if (!items.length) return;
-    const cur = items.indexOf(document.activeElement as PtMenuItem);
+    const active = deepActiveElement();
+    const cur = items.findIndex((it) => it === active || Boolean(active && it.shadowRoot?.contains(active)));
     let next = -1;
     if (e.key === 'ArrowDown') next = cur < 0 ? 0 : (cur + 1) % items.length;
     else if (e.key === 'ArrowUp') next = cur <= 0 ? items.length - 1 : cur - 1;
@@ -145,18 +153,40 @@ export class PtMenu extends PintaElement {
     }
   };
 
+  private _position(): void {
+    if (!this._pop) return;
+    const trig = this._trigger() ?? this;
+    const r = trig.getBoundingClientRect();
+    const p = this._pop.getBoundingClientRect();
+    const end = this.getAttribute('placement') === 'end';
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 1024;
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 768;
+    let left = end ? r.right - p.width : r.left;
+    let top = r.bottom + 6;
+    if (top + p.height > vh - 8 && r.top - p.height - 6 >= 8) top = r.top - p.height - 6;
+    left = Math.max(8, Math.min(left, vw - p.width - 8));
+    this._pop.style.left = `${left}px`;
+    this._pop.style.top = `${Math.max(8, top)}px`;
+  }
+
   private _sync(): void {
     if (!this._pop) return;
-    this._pop.className = this.getAttribute('placement') === 'end' ? 'pop end' : 'pop';
-    this._pop.hidden = !this.open;
+    const pop = this._pop as HTMLDivElement & { showPopover?: () => void; hidePopover?: () => void };
     const lbl = this.getAttribute('label');
-    if (lbl) this._pop.setAttribute('aria-label', lbl);
-    else this._pop.removeAttribute('aria-label');
+    if (lbl) pop.setAttribute('aria-label', lbl);
+    else pop.removeAttribute('aria-label');
     const trig = this._trigger();
     if (trig) {
       trig.setAttribute('aria-haspopup', 'menu');
       trig.setAttribute('aria-expanded', String(this.open));
-      trig.setAttribute('aria-controls', this._id);
+    }
+    if (this.open) {
+      pop.hidden = false;
+      try { pop.showPopover?.(); } catch { /* already open or unsupported */ }
+      this._position();
+    } else {
+      try { pop.hidePopover?.(); } catch { /* already closed or unsupported */ }
+      pop.hidden = true;
     }
   }
 }

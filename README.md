@@ -53,17 +53,17 @@ Pinta runs natively in any framework and ships typed entrypoints plus `custom-el
 
 ## Components
 
-Pinta ships 31 custom-element modules (36 tags, zero runtime dependencies, `custom-elements.json`, and `tokens.dtcg.json` for Figma):
+Pinta ships 32 custom-element modules (38 tags, zero runtime dependencies, `@pinta/ui/elements` tree-shakeable exports, `custom-elements.json`, and `tokens.dtcg.json` for Figma):
 
 - **Layout and navigation:** `<pt-breadcrumbs>`, `<pt-card>`, `<pt-menu>` with `<pt-menu-item>`, `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>`, and `<pt-weave-divider>`.
-- **Forms:** `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` with `<pt-radio>`, `<pt-select>`, `<pt-switch>`, and `<pt-textarea>`.
-- **Feedback and overlays:** `<pt-alert>`, `<pt-dialog>`, `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>`, and `<pt-tooltip>`.
+- **Forms:** `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-file-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` with `<pt-radio>`, `<pt-select>`, `<pt-switch>`, and `<pt-textarea>`.
+- **Feedback and overlays:** `<pt-alert>`, `<pt-dialog>`, `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>` with `<pt-toast-group>`, and `<pt-tooltip>`.
 - **Data and media:** `<pt-accordion>`, `<pt-avatar>`, `<pt-badge>`, `<pt-media>`, and `<pt-table>`.
 
 ## Accessibility and Performance
 
 - **Touch targets:** Interactive controls are at least `44px` tall, so they're easy to tap on phones.
-- **Small payload:** The full kit ships at `25.06 KB` JS and `2.74 KB` CSS with Brotli-11. Individual components run `0.59–2.19 KB`.
+- **Small payload:** The full kit ships at `27.28 KB` JS and `2.76 KB` CSS (`@layer pinta`) with Brotli-11. Individual components run `0.61–2.19 KB`.
 - **Zero external assets:** Pinta doesn't load web fonts, CDNs, or `backdrop-filter` rules.
 - **Slow-network friendly:** `<pt-media>` holds images behind a tap-to-load placeholder. Lite mode stops animations and flattens dividers.
 - **Cross-browser CSS:** Lite mode uses inherited CSS custom properties instead of `:host-context()`, so it works across Chrome, Safari, and Firefox.

@@ -56,7 +56,7 @@ const INNER_HTML =
 
 export class PtButton extends PintaElement {
   static formAssociated = true;
-  static observedAttributes = ['variant', 'size', 'disabled', 'loading', 'loading-label', 'href', 'target', 'download', 'type', 'full-width', 'pressed', 'aria-label', 'icon-only', 'lang'];
+  static observedAttributes = ['variant', 'size', 'disabled', 'loading', 'loading-label', 'href', 'target', 'download', 'type', 'full-width', 'pressed', 'aria-label', 'aria-haspopup', 'aria-expanded', 'icon-only', 'lang'];
   private _el: HTMLButtonElement | HTMLAnchorElement | null = null;
   private _wasLoading = false;
   private _onLang = () => { if (this._rendered) this._render(); };
@@ -147,9 +147,11 @@ export class PtButton extends PintaElement {
     const el = this._el;
     el.className = `btn ${variant} ${size === 'md' ? '' : size}`.trim();
 
-    const ariaLabel = this.getAttribute('aria-label');
-    if (ariaLabel) el.setAttribute('aria-label', ariaLabel);
-    else el.removeAttribute('aria-label');
+    for (const attr of ['aria-label', 'aria-haspopup', 'aria-expanded'] as const) {
+      const val = this.getAttribute(attr);
+      if (val !== null) el.setAttribute(attr, val);
+      else el.removeAttribute(attr);
+    }
 
     if (href && el instanceof HTMLAnchorElement) {
       if (disabled || loading) {

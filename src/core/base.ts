@@ -74,6 +74,15 @@ export function nextUid(prefix = 'pt'): string {
   return `${prefix}-${uidCounter}`;
 }
 
+/** Resolves the deepest focused element across nested Shadow DOM roots. */
+export function deepActiveElement(root: Document | ShadowRoot = document): HTMLElement | null {
+  let el: Element | null = root.activeElement;
+  while (el && el.shadowRoot && el.shadowRoot.activeElement) {
+    el = el.shadowRoot.activeElement;
+  }
+  return el as HTMLElement | null;
+}
+
 export interface SafeInternals {
   form: HTMLFormElement | null;
   setFormValue(value: File | string | FormData | null): void;

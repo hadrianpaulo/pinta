@@ -3,6 +3,7 @@ import { PintaElement, defineComponent } from '../core/base';
 const CSS = /*css*/ `
 :host{display:block;position:fixed;inset-block-end:calc(var(--pt-space-4,16px) + var(--pt-safe-bottom,0px));inset-inline:var(--pt-space-4,16px);z-index:900;pointer-events:none}
 :host([placement="top"]){inset-block-start:var(--pt-space-4,16px);inset-block-end:auto}
+:host([stacked]){position:static;inset:auto;z-index:auto;width:100%}
 .wrap{display:flex;justify-content:center}
 .toast{
   pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:var(--pt-space-3,12px);
@@ -29,8 +30,50 @@ const CSS = /*css*/ `
 @media (forced-colors:active){.toast{border:2px solid CanvasText}}
 `;
 
+const GROUP_CSS = /*css*/ `
+:host{display:contents}
+.stack{position:fixed;inset:auto var(--pt-space-4,16px) calc(var(--pt-space-4,16px) + var(--pt-safe-bottom,0px));margin:0;padding:0;border:0;background:transparent;width:auto;max-width:none;overflow:visible;z-index:900;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:var(--pt-space-2,8px)}
+:host([placement="top"]) .stack{inset-block-start:var(--pt-space-4,16px);inset-block-end:auto}
+`;
+
+/**
+ * Top-layer stacking container for concurrent `<pt-toast>` notifications (`<pt-toast-group>`).
+ * Uses Popover API (`popover="manual"`) when supported so toasts float above dialogs and overflow containers.
+ */
+export class PtToastGroup extends PintaElement {
+  static observedAttributes = ['placement'];
+  private _stack: HTMLDivElement | null = null;
+
+  connectedCallback(): void {
+    this.applyStyles('pt-toast-group', GROUP_CSS);
+    if (!this._rendered) {
+      this._rendered = true;
+      this.initTemplate(`<div class="stack" part="stack" popover="manual"><slot></slot></div>`, '.stack');
+      this._stack = this._shadow.querySelector('.stack');
+      this._shadow.querySelector('slot')?.addEventListener('slotchange', () => this._sync());
+    }
+    this._sync();
+  }
+
+  private _sync(): void {
+    const stack = this._stack as (HTMLDivElement & { showPopover?: () => void; hidePopover?: () => void }) | null;
+    if (!stack) return;
+    const toasts = Array.from(this.querySelectorAll('pt-toast'));
+    toasts.forEach((t) => t.setAttribute('stacked', ''));
+    if (toasts.length) {
+      try { stack.showPopover?.(); } catch { /* already open or unsupported */ }
+    } else {
+      try { stack.hidePopover?.(); } catch { /* already closed or unsupported */ }
+    }
+  }
+}
+
+/**
+ * Accessible toast notification (`<pt-toast>`) with persistent live region, pause-on-hover/focus,
+ * Escape dismiss, and static `PtToast.notify()` stacking queue helper.
+ */
 export class PtToast extends PintaElement {
-  static observedAttributes = ['open', 'tone', 'duration', 'dismissible', 'close-label', 'placement', 'lang'];
+  static observedAttributes = ['open', 'tone', 'duration', 'dismissible', 'close-label', 'placement', 'stacked', 'lang'];
   private _onLang = () => this._sync();
   private _wrap: HTMLDivElement;
   private _box: HTMLDivElement;
@@ -40,6 +83,25 @@ export class PtToast extends PintaElement {
   private _hovered = false;
   private _focused = false;
   private _escBound = false;
+
+  /** Queues and displays a stacked toast notification in a top-layer `<pt-toast-group>`. */
+  static notify(message: string, opts: { tone?: 'info' | 'success' | 'warning' | 'danger'; duration?: number; placement?: 'top' | 'bottom' } = {}): PtToast {
+    const placement = opts.placement ?? 'bottom';
+    let group = document.querySelector<PtToastGroup>(`pt-toast-group[placement="${placement}"]`);
+    if (!group) {
+      group = document.createElement('pt-toast-group') as PtToastGroup;
+      group.setAttribute('placement', placement);
+      document.body.append(group);
+    }
+    const toast = document.createElement('pt-toast') as PtToast;
+    toast.setAttribute('stacked', '');
+    if (opts.tone) toast.setAttribute('tone', opts.tone);
+    if (opts.duration !== undefined) toast.setAttribute('duration', String(opts.duration));
+    toast.addEventListener('pt-dismiss', () => toast.remove(), { once: true });
+    group.append(toast);
+    toast.show(message);
+    return toast;
+  }
 
   constructor() {
     super();
@@ -188,4 +250,5 @@ export class PtToast extends PintaElement {
   }
 }
 
+defineComponent('pt-toast-group', PtToastGroup);
 defineComponent('pt-toast', PtToast);

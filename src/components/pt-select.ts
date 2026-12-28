@@ -122,6 +122,10 @@ export class PtSelect extends PintaElement {
   get name(): string {
     return this.getAttribute('name') ?? '';
   }
+  set name(v: string) {
+    if (v) this.setAttribute('name', v);
+    else this.removeAttribute('name');
+  }
 
   get disabled(): boolean {
     return this.getBool('disabled');
@@ -159,6 +163,10 @@ export class PtSelect extends PintaElement {
 
   formDisabledCallback(disabled: boolean): void {
     this.disabled = disabled;
+  }
+
+  formStateRestoreCallback(state: string | File | FormData | null): void {
+    if (typeof state === 'string') this.value = state;
   }
 
   checkValidity(): boolean {

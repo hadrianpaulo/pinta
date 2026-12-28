@@ -1,5 +1,5 @@
 {
-  "$description": "Pinta (@pinta/ui) W3C Design Tokens for Figma and Tokens Studio.",
+  "$description": "Pinta (@pinta/ui) W3C Design Tokens (DTCG) for Figma, Tokens Studio, and Style Dictionary.",
   "pigment": {
     "apog": {
       "$value": "#FAF7F2",
@@ -446,7 +446,53 @@
       }
     }
   },
-  "space": {
+  "typography": {
+    "measure": {
+      "$value": "65ch",
+      "$extensions": {
+        "com.pinta.unit": "ch"
+      }
+    },
+    "leadingBody": {
+      "$value": 1.6,
+      "$type": "number"
+    },
+    "trackingGabi": {
+      "$value": "0.012rem",
+      "$type": "dimension"
+    },
+    "scale": {
+      "xs": {
+        "$value": "0.75rem",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "0.875rem",
+        "$type": "dimension"
+      },
+      "base": {
+        "$value": "1rem",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "1.125rem",
+        "$type": "dimension"
+      },
+      "xl": {
+        "$value": "1.375rem",
+        "$type": "dimension"
+      },
+      "2xl": {
+        "$value": "2rem",
+        "$type": "dimension"
+      },
+      "3xl": {
+        "$value": "2.75rem",
+        "$type": "dimension"
+      }
+    }
+  },
+  "spacing": {
     "1": {
       "$value": "0.25rem",
       "$type": "dimension"
@@ -496,65 +542,6 @@
     "pill": {
       "$value": "999px",
       "$type": "dimension"
-    }
-  },
-  "typography": {
-    "size": {
-      "xs": {
-        "$value": "0.75rem",
-        "$type": "dimension"
-      },
-      "sm": {
-        "$value": "0.875rem",
-        "$type": "dimension"
-      },
-      "base": {
-        "$value": "1rem",
-        "$type": "dimension"
-      },
-      "lg": {
-        "$value": "1.125rem",
-        "$type": "dimension"
-      },
-      "xl": {
-        "$value": "1.375rem",
-        "$type": "dimension"
-      },
-      "2xl": {
-        "$value": "2.25rem",
-        "$type": "dimension"
-      },
-      "3xl": {
-        "$value": "3.4rem",
-        "$type": "dimension"
-      }
-    },
-    "leadingBody": {
-      "$value": 1.6,
-      "$type": "number"
-    },
-    "trackingLight": {
-      "$value": "0rem",
-      "$type": "dimension"
-    },
-    "trackingDark": {
-      "$value": "0.012rem",
-      "$type": "dimension"
-    },
-    "$extensions": {
-      "pinta": {
-        "measure": "65ch"
-      }
-    }
-  },
-  "motion": {
-    "fast": {
-      "$value": "120ms",
-      "$type": "duration"
-    },
-    "base": {
-      "$value": "200ms",
-      "$type": "duration"
     }
   }
 }

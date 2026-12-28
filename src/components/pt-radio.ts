@@ -67,6 +67,14 @@ export class PtRadio extends PintaElement {
     this._sync();
   }
 
+  get name(): string {
+    return this.getAttribute('name') ?? '';
+  }
+  set name(v: string) {
+    if (v) this.setAttribute('name', v);
+    else this.removeAttribute('name');
+  }
+
   get value(): string {
     return this.getAttribute('value') ?? '';
   }
@@ -144,6 +152,14 @@ export class PtRadioGroup extends PintaElement {
     if (this._rendered) this._sync();
   }
 
+  get name(): string {
+    return this.getAttribute('name') ?? '';
+  }
+  set name(v: string) {
+    if (v) this.setAttribute('name', v);
+    else this.removeAttribute('name');
+  }
+
   get value(): string {
     return this.getAttribute('value') ?? '';
   }
@@ -163,6 +179,10 @@ export class PtRadioGroup extends PintaElement {
 
   formDisabledCallback(disabled: boolean): void {
     this.setBool('disabled', disabled);
+  }
+
+  formStateRestoreCallback(state: string | File | FormData | null): void {
+    if (typeof state === 'string') this.value = state;
   }
 
   checkValidity(): boolean {

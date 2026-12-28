@@ -1,4 +1,4 @@
-export { PintaElement, adoptStyles, defineComponent, getCachedSheet, getCachedSheetCount, nextUid } from './core/base';
+export { PintaElement, adoptStyles, deepActiveElement, defineComponent, getCachedSheet, getCachedSheetCount, nextUid } from './core/base';
 export {
   detectLowPowerEnvironment,
   getEnvironmentState,
@@ -29,6 +29,7 @@ export { PtChip } from './components/pt-chip';
 export { PtOtpInput } from './components/pt-otp-input';
 export { PtCombobox } from './components/pt-combobox';
 export { PtDateInput } from './components/pt-date-input';
+export { PtFileInput } from './components/pt-file-input';
 export { PtTab, PtTabPanel, PtTabs } from './components/pt-tabs';
 export { PtDialog } from './components/pt-dialog';
 export { PtAccordion, PtAccordionItem } from './components/pt-accordion';
@@ -36,7 +37,7 @@ export { PtNetworkBanner } from './components/pt-network-banner';
 export { PtMedia } from './components/pt-media';
 export { PtSkeleton } from './components/pt-skeleton';
 export { PtWeaveDivider } from './components/pt-weave-divider';
-export { PtToast } from './components/pt-toast';
+export { PtToast, PtToastGroup } from './components/pt-toast';
 export { PtSelect } from './components/pt-select';
 export { PtCheckbox } from './components/pt-checkbox';
 export { PtRadio, PtRadioGroup } from './components/pt-radio';
@@ -62,6 +63,7 @@ import { PtChip } from './components/pt-chip';
 import { PtOtpInput } from './components/pt-otp-input';
 import { PtCombobox } from './components/pt-combobox';
 import { PtDateInput } from './components/pt-date-input';
+import { PtFileInput } from './components/pt-file-input';
 import { PtTab, PtTabPanel, PtTabs } from './components/pt-tabs';
 import { PtDialog } from './components/pt-dialog';
 import { PtAccordion, PtAccordionItem } from './components/pt-accordion';
@@ -69,7 +71,7 @@ import { PtNetworkBanner } from './components/pt-network-banner';
 import { PtMedia } from './components/pt-media';
 import { PtSkeleton } from './components/pt-skeleton';
 import { PtWeaveDivider } from './components/pt-weave-divider';
-import { PtToast } from './components/pt-toast';
+import { PtToast, PtToastGroup } from './components/pt-toast';
 import { PtSelect } from './components/pt-select';
 import { PtCheckbox } from './components/pt-checkbox';
 import { PtRadio, PtRadioGroup } from './components/pt-radio';
@@ -96,6 +98,7 @@ const REGISTRY: Array<[string, CustomElementConstructor]> = [
   ['pt-otp-input', PtOtpInput],
   ['pt-combobox', PtCombobox],
   ['pt-date-input', PtDateInput],
+  ['pt-file-input', PtFileInput],
   ['pt-tab', PtTab],
   ['pt-tab-panel', PtTabPanel],
   ['pt-tabs', PtTabs],
@@ -107,6 +110,7 @@ const REGISTRY: Array<[string, CustomElementConstructor]> = [
   ['pt-skeleton', PtSkeleton],
   ['pt-weave-divider', PtWeaveDivider],
   ['pt-toast', PtToast],
+  ['pt-toast-group', PtToastGroup],
   ['pt-select', PtSelect],
   ['pt-checkbox', PtCheckbox],
   ['pt-radio', PtRadio],
@@ -141,6 +145,7 @@ declare global {
     'pt-otp-input': PtOtpInput;
     'pt-combobox': PtCombobox;
     'pt-date-input': PtDateInput;
+    'pt-file-input': PtFileInput;
     'pt-tab': PtTab;
     'pt-tab-panel': PtTabPanel;
     'pt-tabs': PtTabs;
@@ -152,6 +157,7 @@ declare global {
     'pt-skeleton': PtSkeleton;
     'pt-weave-divider': PtWeaveDivider;
     'pt-toast': PtToast;
+    'pt-toast-group': PtToastGroup;
     'pt-select': PtSelect;
     'pt-checkbox': PtCheckbox;
     'pt-radio': PtRadio;

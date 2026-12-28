@@ -1,6 +1,7 @@
 /* Pinta (@pinta/ui): Tokens + Editorial Craft + Progressive Enhancement + Layouts */
 @import "./tokens.css";
 
+@layer pinta {
 *,
 *::before,
 *::after {
@@ -185,6 +186,7 @@ pt-input:not(:defined),
 pt-otp-input:not(:defined),
 pt-combobox:not(:defined),
 pt-date-input:not(:defined),
+pt-file-input:not(:defined),
 pt-select:not(:defined),
 pt-checkbox:not(:defined),
 pt-radio-group:not(:defined),
@@ -202,7 +204,8 @@ pt-weave-divider:not(:defined) {
 
 pt-dialog:not(:defined),
 pt-drawer:not(:defined),
-pt-toast:not(:defined) {
+pt-toast:not(:defined),
+pt-toast-group:not(:defined) {
   display: none;
 }
 
@@ -286,4 +289,5 @@ pt-table[striped] tbody tr:hover {
     box-shadow: none;
     border: 2px solid CanvasText;
   }
+}
 }

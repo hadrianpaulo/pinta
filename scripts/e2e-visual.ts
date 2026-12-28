@@ -191,11 +191,22 @@ async function run(): Promise<void> {
     assert(!brgyMobOverflow, 'Barangay portal mobile horizontal overflow');
     await page.screenshot({ path: join(OUT_DIR, '07-barangay-mobile.png') });
 
-    // 3. Interactive Demo check
+    // 3. Interactive Demo check + real-browser Popover API & same-root ARIA checks
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(`${srv.url}demo/`, { waitUntil: 'networkidle' });
     const demoOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     assert(!demoOverflow, 'Demo desktop horizontal overflow');
+    const popoverOk = await page.evaluate(() => {
+      const tip = document.querySelector('pt-tooltip');
+      const trig = tip?.querySelector('button, pt-button, a');
+      const sr = tip?.querySelector('[data-pt-tip-sr]');
+      const tipSameRoot = !tip || !trig || (Boolean(sr) && (trig.getAttribute('aria-describedby') ?? '').includes(sr!.id));
+      const menu = document.querySelector('pt-menu');
+      const mTrig = menu?.querySelector('[slot="trigger"]');
+      const noCrossControls = !mTrig || mTrig.getAttribute('aria-controls') === null;
+      return { tipSameRoot, noCrossControls };
+    });
+    assert(popoverOk.tipSameRoot && popoverOk.noCrossControls, `Browser ARIA check failed: ${JSON.stringify(popoverOk)}`);
     await page.screenshot({ path: join(OUT_DIR, '08-demo-v04-desktop.png') });
 
     // 4. Theme & APCA Builder check (desktop + Gabi preset + mobile)
@@ -203,6 +214,7 @@ async function run(): Promise<void> {
     const tbOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     assert(!tbOverflow, 'Theme builder desktop horizontal overflow');
     await page.click('[data-preset="gabi"]');
+    await page.waitForTimeout(160);
     const tbState = await page.evaluate(() => ({
       css: document.getElementById('css-out')!.textContent ?? '',
       rows: document.querySelectorAll('#audit-body tr').length,

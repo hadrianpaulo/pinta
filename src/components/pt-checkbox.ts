@@ -89,6 +89,14 @@ export class PtCheckbox extends PintaElement {
     if (this._rendered) this._sync();
   }
 
+  get name(): string {
+    return this.getAttribute('name') ?? '';
+  }
+  set name(v: string) {
+    if (v) this.setAttribute('name', v);
+    else this.removeAttribute('name');
+  }
+
   get checked(): boolean {
     return this.getBool('checked');
   }
@@ -130,6 +138,10 @@ export class PtCheckbox extends PintaElement {
 
   formDisabledCallback(disabled: boolean): void {
     this.disabled = disabled;
+  }
+
+  formStateRestoreCallback(state: string | File | FormData | null): void {
+    this.checked = state !== null && state !== '';
   }
 
   checkValidity(): boolean {

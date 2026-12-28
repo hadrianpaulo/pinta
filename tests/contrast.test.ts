@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { resolve } from 'node:path';
 
 const TOKENS_PATH = resolve(import.meta.dir, '..', 'src', 'tokens', 'tokens.css');
 

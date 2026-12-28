@@ -1,29 +1,39 @@
 {
   "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
   "name": "@pinta/ui",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "js-types-syntax": "typescript",
   "contributions": {
     "html": {
       "elements": [
         {
           "name": "pt-accordion-item",
-          "description": "Pinta PtAccordionItem custom element.",
+          "description": "Pinta PtAccordionItem custom element (<pt-accordion-item>).",
           "attributes": [
             {
-              "name": "heading"
+              "name": "heading",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "heading-level"
+              "name": "heading-level",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "open"
+              "name": "open",
+              "value": {
+                "type": "boolean"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-accordion-toggle"
+                "name": "pt-accordion-toggle",
+                "type": "CustomEvent<{ open: boolean; heading: string }>"
               }
             ]
           },
@@ -38,10 +48,13 @@
         },
         {
           "name": "pt-accordion",
-          "description": "Pinta PtAccordion custom element.",
+          "description": "Pinta PtAccordion custom element (<pt-accordion>).",
           "attributes": [
             {
-              "name": "single"
+              "name": "single",
+              "value": {
+                "type": "string"
+              }
             }
           ],
           "js": {
@@ -55,25 +68,38 @@
         },
         {
           "name": "pt-alert",
-          "description": "Pinta PtAlert custom element.",
+          "description": "Inline semantic callout and advisory banner (`<pt-alert>`). Uses `role=\"alert\"` for `danger` and `role=\"status\"` for other tones.",
           "attributes": [
             {
-              "name": "tone"
+              "name": "tone",
+              "value": {
+                "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              }
             },
             {
-              "name": "heading"
+              "name": "heading",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "dismissible"
+              "name": "dismissible",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "lang"
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-dismiss"
+                "name": "pt-dismiss",
+                "type": "CustomEvent<{ heading: string }>"
               }
             ]
           },
@@ -88,25 +114,43 @@
         },
         {
           "name": "pt-avatar",
-          "description": "Pinta PtAvatar custom element.",
+          "description": "Identity avatar with automatic Tipid Data initials fallback (`<pt-avatar>`). Never fetches `src` when deferred in Lite mode.",
           "attributes": [
             {
-              "name": "name"
+              "name": "name",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "src"
+              "name": "src",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "alt"
+              "name": "alt",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "size"
+              "name": "size",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'"
+              }
             },
             {
-              "name": "tone"
+              "name": "tone",
+              "value": {
+                "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              }
             },
             {
-              "name": "defer"
+              "name": "defer",
+              "value": {
+                "type": "string"
+              }
             }
           ],
           "js": {
@@ -116,16 +160,25 @@
         },
         {
           "name": "pt-badge",
-          "description": "Pinta PtBadge custom element.",
+          "description": "Pinta PtBadge custom element (<pt-badge>).",
           "attributes": [
             {
-              "name": "tone"
+              "name": "tone",
+              "value": {
+                "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              }
             },
             {
-              "name": "dot"
+              "name": "dot",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "compact"
+              "name": "compact",
+              "value": {
+                "type": "boolean"
+              }
             }
           ],
           "js": {
@@ -139,16 +192,25 @@
         },
         {
           "name": "pt-breadcrumbs",
-          "description": "Pinta PtBreadcrumbs custom element.",
+          "description": "Accessible breadcrumb trail (`<pt-breadcrumbs>`). Marks the last slotted item with `aria-current=\"page\"` and preserves 44px touch targets.",
           "attributes": [
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "separator"
+              "name": "separator",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "lang"
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
@@ -162,49 +224,103 @@
         },
         {
           "name": "pt-button",
-          "description": "Pinta PtButton custom element.",
+          "description": "Pinta PtButton custom element (<pt-button>).",
           "attributes": [
             {
-              "name": "variant"
+              "name": "variant",
+              "value": {
+                "type": "'primary' | 'secondary' | 'tonal' | 'outline' | 'ghost' | 'danger'"
+              }
             },
             {
-              "name": "size"
+              "name": "size",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'"
+              }
             },
             {
-              "name": "disabled"
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "loading"
+              "name": "loading",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "loading-label"
+              "name": "loading-label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "href"
+              "name": "href",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "target"
+              "name": "target",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "download"
+              "name": "download",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "type"
+              "name": "type",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "full-width"
+              "name": "full-width",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "pressed"
+              "name": "pressed",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "aria-label"
+              "name": "aria-label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "icon-only"
+              "name": "aria-haspopup",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "lang"
+              "name": "aria-expanded",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "icon-only",
+              "value": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
@@ -214,25 +330,38 @@
         },
         {
           "name": "pt-card",
-          "description": "Pinta PtCard custom element.",
+          "description": "Pinta PtCard custom element (<pt-card>).",
           "attributes": [
             {
-              "name": "variant"
+              "name": "variant",
+              "value": {
+                "type": "'capiz' | 'machuca' | 'bato' | 'outlined'"
+              }
             },
             {
-              "name": "accent"
+              "name": "accent",
+              "value": {
+                "type": "'loko' | 'tayum' | 'anahaw' | 'dulaw'"
+              }
             },
             {
-              "name": "padding"
+              "name": "padding",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "interactive"
+              "name": "interactive",
+              "value": {
+                "type": "boolean"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-card-select"
+                "name": "pt-card-select",
+                "type": "CustomEvent<{ id: string }>"
               }
             ]
           },
@@ -253,40 +382,68 @@
         },
         {
           "name": "pt-checkbox",
-          "description": "Pinta PtCheckbox custom element.",
+          "description": "Pinta PtCheckbox custom element (<pt-checkbox>).",
           "attributes": [
             {
-              "name": "checked"
+              "name": "checked",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "indeterminate"
+              "name": "indeterminate",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "disabled"
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "required"
+              "name": "required",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "name"
+              "name": "name",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "value"
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "description"
+              "name": "description",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "error"
+              "name": "error",
+              "value": {
+                "type": "string"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-change"
+                "name": "pt-change",
+                "type": "CustomEvent<{ checked: boolean; name: string }>"
               }
             ]
           },
@@ -298,34 +455,54 @@
         },
         {
           "name": "pt-chip",
-          "description": "Pinta PtChip custom element.",
+          "description": "Interactive filter, toggle, or removable chip (`<pt-chip>`). Keeps 44px touch targets for both the label button and optional remove button.",
           "attributes": [
             {
-              "name": "selected"
+              "name": "selected",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "removable"
+              "name": "removable",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "disabled"
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "tone"
+              "name": "tone",
+              "value": {
+                "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              }
             },
             {
-              "name": "value"
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "lang"
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-toggle"
+                "name": "pt-toggle",
+                "type": "CustomEvent<{ selected: boolean; value: string }>"
               },
               {
-                "name": "pt-remove"
+                "name": "pt-remove",
+                "type": "CustomEvent<{ value: string }>"
               }
             ]
           },
@@ -337,37 +514,62 @@
         },
         {
           "name": "pt-combobox",
-          "description": "Pinta PtCombobox custom element.",
+          "description": "Form-associated searchable combobox (`<pt-combobox>`). Reads light-DOM `<option>` children and filters them with full keyboard navigation.",
           "attributes": [
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "name"
+              "name": "name",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "value"
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "placeholder"
+              "name": "placeholder",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "error"
+              "name": "error",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "disabled"
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "required"
+              "name": "required",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "lang"
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-change"
+                "name": "pt-change",
+                "type": "CustomEvent<{ value: string; label: string; name: string }>"
               }
             ]
           },
@@ -375,46 +577,78 @@
         },
         {
           "name": "pt-date-input",
-          "description": "Pinta PtDateInput custom element.",
+          "description": "Form-associated native date input (`<pt-date-input>`). Uses the OS mobile calendar picker with Pinta surfaces, min/max bounds, and error alerts.",
           "attributes": [
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "name"
+              "name": "name",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "value"
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "min"
+              "name": "min",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "max"
+              "name": "max",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "hint"
+              "name": "hint",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "error"
+              "name": "error",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "required"
+              "name": "required",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "readonly"
+              "name": "readonly",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "disabled"
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-input"
+                "name": "pt-input",
+                "type": "CustomEvent<{ value: string; name: string }>"
               },
               {
-                "name": "pt-change"
+                "name": "pt-change",
+                "type": "CustomEvent<{ value: string; name: string }>"
               }
             ]
           },
@@ -422,37 +656,60 @@
         },
         {
           "name": "pt-dialog",
-          "description": "Pinta PtDialog custom element.",
+          "description": "Pinta PtDialog custom element (<pt-dialog>).",
           "attributes": [
             {
-              "name": "open"
+              "name": "open",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "heading"
+              "name": "heading",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "dismissible"
+              "name": "dismissible",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "size"
+              "name": "size",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'"
+              }
             },
             {
-              "name": "accent"
+              "name": "accent",
+              "value": {
+                "type": "'loko' | 'tayum' | 'anahaw' | 'dulaw'"
+              }
             },
             {
-              "name": "close-label"
+              "name": "close-label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "lang"
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-open"
+                "name": "pt-open",
+                "type": "CustomEvent<Record<string, never>>"
               },
               {
-                "name": "pt-close"
+                "name": "pt-close",
+                "type": "CustomEvent<{ reason: string }>"
               }
             ]
           },
@@ -467,37 +724,60 @@
         },
         {
           "name": "pt-drawer",
-          "description": "Pinta PtDrawer custom element.",
+          "description": "Pinta PtDrawer custom element (<pt-drawer>).",
           "attributes": [
             {
-              "name": "open"
+              "name": "open",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "heading"
+              "name": "heading",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "placement"
+              "name": "placement",
+              "value": {
+                "type": "'top' | 'bottom' | 'start' | 'end'"
+              }
             },
             {
-              "name": "accent"
+              "name": "accent",
+              "value": {
+                "type": "'loko' | 'tayum' | 'anahaw' | 'dulaw'"
+              }
             },
             {
-              "name": "dismissible"
+              "name": "dismissible",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "close-label"
+              "name": "close-label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "lang"
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-open"
+                "name": "pt-open",
+                "type": "CustomEvent<Record<string, never>>"
               },
               {
-                "name": "pt-close"
+                "name": "pt-close",
+                "type": "CustomEvent<{ reason: string }>"
               }
             ]
           },
@@ -511,44 +791,166 @@
           ]
         },
         {
-          "name": "pt-input",
-          "description": "Pinta PtInput custom element.",
+          "name": "pt-file-input",
+          "description": "Low-bandwidth form-associated file picker and dropzone (`<pt-file-input>`). Surfaces Tipid Data size warnings and optional client-side image compression.",
           "attributes": [
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "value"
+              "name": "name",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "hint"
+              "name": "accept",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "error"
+              "name": "multiple",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "prefix"
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "suffix"
+              "name": "required",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "required"
+              "name": "error",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "disabled"
+              "name": "warn-kb",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "readonly"
+              "name": "max-kb",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "compress",
+              "value": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "max-width",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "quality",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-input"
+                "name": "pt-change",
+                "type": "CustomEvent<{ files: File[]; name: string; totalBytes: number; f) => s + f.size: string; 0): number }>"
+              }
+            ]
+          },
+          "slots": []
+        },
+        {
+          "name": "pt-input",
+          "description": "Pinta PtInput custom element (<pt-input>).",
+          "attributes": [
+            {
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "hint",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "error",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "prefix",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "suffix",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "required",
+              "value": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "readonly",
+              "value": {
+                "type": "boolean"
+              }
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "pt-input",
+                "type": "CustomEvent<{ value: string; name: string }>"
               },
               {
-                "name": "pt-change"
+                "name": "pt-change",
+                "type": "CustomEvent<{ value: string; name: string }>"
               }
             ]
           },
@@ -556,34 +958,56 @@
         },
         {
           "name": "pt-media",
-          "description": "Pinta PtMedia custom element.",
+          "description": "Pinta PtMedia custom element (<pt-media>).",
           "attributes": [
             {
-              "name": "src"
+              "name": "src",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "alt"
+              "name": "alt",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "aspect"
+              "name": "aspect",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "size-kb"
+              "name": "size-kb",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "defer"
+              "name": "defer",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "load-label"
+              "name": "load-label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "lang"
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-load"
+                "name": "pt-load",
+                "type": "CustomEvent<{ src: string }>"
               }
             ]
           },
@@ -591,22 +1015,32 @@
         },
         {
           "name": "pt-menu-item",
-          "description": "Pinta PtMenuItem custom element.",
+          "description": "Action item inside a `<pt-menu>`.",
           "attributes": [
             {
-              "name": "value"
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "disabled"
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "tone"
+              "name": "tone",
+              "value": {
+                "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-menu-select"
+                "name": "pt-menu-select",
+                "type": "CustomEvent<{ value: string }>"
               }
             ]
           },
@@ -618,16 +1052,25 @@
         },
         {
           "name": "pt-menu",
-          "description": "Pinta PtMenu custom element.",
+          "description": "Accessible dropdown menu (`<pt-menu>` + `<pt-menu-item>`). Uses Popover API top-layer rendering to avoid overflow clipping, resolves focus across nested Shadow DOM roots, and supports ArrowUp/ArrowDown/Home/End/Escape.",
           "attributes": [
             {
-              "name": "open"
+              "name": "open",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "placement"
+              "name": "placement",
+              "value": {
+                "type": "'top' | 'bottom' | 'start' | 'end'"
+              }
             },
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             }
           ],
           "js": {
@@ -644,25 +1087,38 @@
         },
         {
           "name": "pt-navbar",
-          "description": "Pinta PtNavbar custom element.",
+          "description": "Pinta PtNavbar custom element (<pt-navbar>).",
           "attributes": [
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "menu-label"
+              "name": "menu-label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "open"
+              "name": "open",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "lang"
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-nav-toggle"
+                "name": "pt-nav-toggle",
+                "type": "CustomEvent<{ open: boolean }>"
               }
             ]
           },
@@ -680,25 +1136,36 @@
         },
         {
           "name": "pt-network-banner",
-          "description": "Pinta PtNetworkBanner custom element.",
+          "description": "Pinta PtNetworkBanner custom element (<pt-network-banner>).",
           "attributes": [
             {
-              "name": "status"
+              "name": "status",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "lang"
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             },
             {
-              "name": "show-online"
+              "name": "show-online",
+              "value": {
+                "type": "string"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-retry"
+                "name": "pt-retry",
+                "type": "CustomEvent<{ status: string }>"
               },
               {
-                "name": "pt-toggle-saver"
+                "name": "pt-toggle-saver",
+                "type": "CustomEvent<{ lite: boolean }>"
               }
             ]
           },
@@ -706,43 +1173,72 @@
         },
         {
           "name": "pt-otp-input",
-          "description": "Pinta PtOtpInput custom element.",
+          "description": "Form-associated SMS OTP verification input (`<pt-otp-input>`). Supports numeric auto-advance, backspace navigation, and full-code paste.",
           "attributes": [
             {
-              "name": "length"
+              "name": "length",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "name"
+              "name": "name",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "value"
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "hint"
+              "name": "hint",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "error"
+              "name": "error",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "disabled"
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "required"
+              "name": "required",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "lang"
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-input"
+                "name": "pt-input",
+                "type": "CustomEvent<{ value: string; name: string }>"
               },
               {
-                "name": "pt-complete"
+                "name": "pt-complete",
+                "type": "CustomEvent<{ value: string; name: string }>"
               }
             ]
           },
@@ -750,25 +1246,38 @@
         },
         {
           "name": "pt-pagination",
-          "description": "Pinta PtPagination custom element.",
+          "description": "Pinta PtPagination custom element (<pt-pagination>).",
           "attributes": [
             {
-              "name": "page"
+              "name": "page",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "total"
+              "name": "total",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "siblings"
+              "name": "siblings",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "lang"
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-page-change"
+                "name": "pt-page-change",
+                "type": "CustomEvent<{ page: number; total: number }>"
               }
             ]
           },
@@ -776,28 +1285,49 @@
         },
         {
           "name": "pt-progress",
-          "description": "Pinta PtProgress custom element.",
+          "description": "Determinate, indeterminate, and segmented step progress indicator (`<pt-progress>`). Freezes indeterminate animation in Lite mode via inherited CSS tokens.",
           "attributes": [
             {
-              "name": "value"
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "max"
+              "name": "max",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "tone"
+              "name": "tone",
+              "value": {
+                "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              }
             },
             {
-              "name": "steps"
+              "name": "steps",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "show-value"
+              "name": "show-value",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "lang"
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
@@ -807,19 +1337,31 @@
         },
         {
           "name": "pt-radio",
-          "description": "Pinta PtRadio custom element.",
+          "description": "Pinta PtRadio custom element (<pt-radio>).",
           "attributes": [
             {
-              "name": "value"
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "checked"
+              "name": "checked",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "disabled"
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "description"
+              "name": "description",
+              "value": {
+                "type": "string"
+              }
             }
           ],
           "js": {
@@ -833,34 +1375,56 @@
         },
         {
           "name": "pt-radio-group",
-          "description": "Pinta PtRadioGroup custom element.",
+          "description": "Pinta PtRadioGroup custom element (<pt-radio-group>).",
           "attributes": [
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "name"
+              "name": "name",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "value"
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "orientation"
+              "name": "orientation",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "error"
+              "name": "error",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "disabled"
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "required"
+              "name": "required",
+              "value": {
+                "type": "boolean"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-change"
+                "name": "pt-change",
+                "type": "CustomEvent<{ value: string; name: string }>"
               }
             ]
           },
@@ -872,37 +1436,62 @@
         },
         {
           "name": "pt-select",
-          "description": "Pinta PtSelect custom element.",
+          "description": "Pinta PtSelect custom element (<pt-select>).",
           "attributes": [
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "name"
+              "name": "name",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "value"
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "placeholder"
+              "name": "placeholder",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "hint"
+              "name": "hint",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "error"
+              "name": "error",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "required"
+              "name": "required",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "disabled"
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-change"
+                "name": "pt-change",
+                "type": "CustomEvent<{ value: string; name: string }>"
               }
             ]
           },
@@ -914,25 +1503,43 @@
         },
         {
           "name": "pt-skeleton",
-          "description": "Pinta PtSkeleton custom element.",
+          "description": "Pinta PtSkeleton custom element (<pt-skeleton>).",
           "attributes": [
             {
-              "name": "variant"
+              "name": "variant",
+              "value": {
+                "type": "'text' | 'card' | 'circle' | 'rect'"
+              }
             },
             {
-              "name": "lines"
+              "name": "lines",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "width"
+              "name": "width",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "height"
+              "name": "height",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "lang"
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
@@ -942,31 +1549,50 @@
         },
         {
           "name": "pt-switch",
-          "description": "Pinta PtSwitch custom element.",
+          "description": "Pinta PtSwitch custom element (<pt-switch>).",
           "attributes": [
             {
-              "name": "checked"
+              "name": "checked",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "disabled"
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "name"
+              "name": "name",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "value"
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "description"
+              "name": "description",
+              "value": {
+                "type": "string"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-change"
+                "name": "pt-change",
+                "type": "CustomEvent<{ checked: boolean; name: string }>"
               }
             ]
           },
@@ -978,22 +1604,37 @@
         },
         {
           "name": "pt-table",
-          "description": "Pinta PtTable custom element.",
+          "description": "Pinta PtTable custom element (<pt-table>).",
           "attributes": [
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "variant"
+              "name": "variant",
+              "value": {
+                "type": "'capiz' | 'plain'"
+              }
             },
             {
-              "name": "striped"
+              "name": "striped",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "compact"
+              "name": "compact",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "lang"
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
@@ -1007,13 +1648,19 @@
         },
         {
           "name": "pt-tab",
-          "description": "Pinta PtTab custom element.",
+          "description": "Pinta PtTab custom element (<pt-tab>).",
           "attributes": [
             {
-              "name": "selected"
+              "name": "selected",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "disabled"
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
             }
           ],
           "js": {
@@ -1027,7 +1674,7 @@
         },
         {
           "name": "pt-tab-panel",
-          "description": "Pinta PtTabPanel custom element.",
+          "description": "Pinta PtTabPanel custom element (<pt-tab-panel>).",
           "attributes": [],
           "js": {
             "events": []
@@ -1040,19 +1687,26 @@
         },
         {
           "name": "pt-tabs",
-          "description": "Pinta PtTabs custom element.",
+          "description": "Pinta PtTabs custom element (<pt-tabs>).",
           "attributes": [
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "variant"
+              "name": "variant",
+              "value": {
+                "type": "'line' | 'capiz'"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-tab-change"
+                "name": "pt-tab-change",
+                "type": "CustomEvent<{ index: number; tabId: string }>"
               }
             ]
           },
@@ -1067,66 +1721,131 @@
         },
         {
           "name": "pt-textarea",
-          "description": "Pinta PtTextarea custom element.",
+          "description": "Form-associated multiline input (`<pt-textarea>`). Matches `<pt-input>` accessibility with tabular character count and persistent error alerts.",
           "attributes": [
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "value"
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "hint"
+              "name": "hint",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "error"
+              "name": "error",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "auto-grow"
+              "name": "auto-grow",
+              "value": {
+                "type": "string"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-input"
+                "name": "pt-input",
+                "type": "CustomEvent<{ value: string; name: string }>"
               },
               {
-                "name": "pt-change"
+                "name": "pt-change",
+                "type": "CustomEvent<{ value: string; name: string }>"
               }
             ]
           },
           "slots": []
         },
         {
-          "name": "pt-toast",
-          "description": "Pinta PtToast custom element.",
+          "name": "pt-toast-group",
+          "description": "Top-layer stacking container for concurrent `<pt-toast>` notifications (`<pt-toast-group>`). Uses Popover API (`popover=\"manual\"`) when supported so toasts float above dialogs and overflow containers.",
           "attributes": [
             {
-              "name": "open"
+              "name": "placement",
+              "value": {
+                "type": "'top' | 'bottom' | 'start' | 'end'"
+              }
+            }
+          ],
+          "js": {
+            "events": []
+          },
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
+          "name": "pt-toast",
+          "description": "Accessible toast notification (`<pt-toast>`) with persistent live region, pause-on-hover/focus, Escape dismiss, and static `PtToast.notify()` stacking queue helper.",
+          "attributes": [
+            {
+              "name": "open",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "tone"
+              "name": "tone",
+              "value": {
+                "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              }
             },
             {
-              "name": "duration"
+              "name": "duration",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "dismissible"
+              "name": "dismissible",
+              "value": {
+                "type": "boolean"
+              }
             },
             {
-              "name": "close-label"
+              "name": "close-label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "placement"
+              "name": "placement",
+              "value": {
+                "type": "'top' | 'bottom' | 'start' | 'end'"
+              }
             },
             {
-              "name": "lang"
+              "name": "stacked",
+              "value": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "lang",
+              "value": {
+                "type": "'en' | 'fil'"
+              }
             }
           ],
           "js": {
             "events": [
               {
-                "name": "pt-dismiss"
+                "name": "pt-dismiss",
+                "type": "CustomEvent<{ reason: string }>"
               }
             ]
           },
@@ -1141,16 +1860,25 @@
         },
         {
           "name": "pt-tooltip",
-          "description": "Pinta PtTooltip custom element.",
+          "description": "Accessible hover/focus/Escape tooltip (`<pt-tooltip>`). Uses Popover API top-layer positioning to avoid overflow clipping and links the light-DOM trigger via a same-root `aria-describedby` tooltip node.",
           "attributes": [
             {
-              "name": "text"
+              "name": "text",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "placement"
+              "name": "placement",
+              "value": {
+                "type": "'top' | 'bottom' | 'start' | 'end'"
+              }
             },
             {
-              "name": "open"
+              "name": "open",
+              "value": {
+                "type": "boolean"
+              }
             }
           ],
           "js": {
@@ -1164,22 +1892,260 @@
         },
         {
           "name": "pt-weave-divider",
-          "description": "Pinta PtWeaveDivider custom element.",
+          "description": "Pinta PtWeaveDivider custom element (<pt-weave-divider>).",
           "attributes": [
             {
-              "name": "pattern"
+              "name": "pattern",
+              "value": {
+                "type": "'calado' | 'banig' | 'capiz' | 'inabel'"
+              }
             },
             {
-              "name": "label"
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
             },
             {
-              "name": "accent"
+              "name": "accent",
+              "value": {
+                "type": "'loko' | 'tayum' | 'anahaw' | 'dulaw'"
+              }
             }
           ],
           "js": {
             "events": []
           },
           "slots": []
+        }
+      ]
+    },
+    "css": {
+      "properties": [
+        {
+          "name": "--pt-accent-anahaw"
+        },
+        {
+          "name": "--pt-accent-dulaw"
+        },
+        {
+          "name": "--pt-anim-override"
+        },
+        {
+          "name": "--pt-backdrop"
+        },
+        {
+          "name": "--pt-bc-sep"
+        },
+        {
+          "name": "--pt-bg"
+        },
+        {
+          "name": "--pt-border"
+        },
+        {
+          "name": "--pt-border-strong"
+        },
+        {
+          "name": "--pt-border-subtle"
+        },
+        {
+          "name": "--pt-border-width"
+        },
+        {
+          "name": "--pt-capiz-grid-bg"
+        },
+        {
+          "name": "--pt-capiz-sheen"
+        },
+        {
+          "name": "--pt-danger-bg"
+        },
+        {
+          "name": "--pt-danger-border"
+        },
+        {
+          "name": "--pt-danger-fg"
+        },
+        {
+          "name": "--pt-dot-radius"
+        },
+        {
+          "name": "--pt-dot-top"
+        },
+        {
+          "name": "--pt-dot-transform"
+        },
+        {
+          "name": "--pt-dur-base"
+        },
+        {
+          "name": "--pt-dur-fast"
+        },
+        {
+          "name": "--pt-ease"
+        },
+        {
+          "name": "--pt-focus"
+        },
+        {
+          "name": "--pt-focus-offset"
+        },
+        {
+          "name": "--pt-focus-width"
+        },
+        {
+          "name": "--pt-font-display"
+        },
+        {
+          "name": "--pt-font-mono"
+        },
+        {
+          "name": "--pt-font-sans"
+        },
+        {
+          "name": "--pt-info-bg"
+        },
+        {
+          "name": "--pt-info-border"
+        },
+        {
+          "name": "--pt-info-fg"
+        },
+        {
+          "name": "--pt-ink"
+        },
+        {
+          "name": "--pt-ink-muted"
+        },
+        {
+          "name": "--pt-media-border"
+        },
+        {
+          "name": "--pt-media-radius"
+        },
+        {
+          "name": "--pt-on-primary"
+        },
+        {
+          "name": "--pt-on-secondary"
+        },
+        {
+          "name": "--pt-press-shadow"
+        },
+        {
+          "name": "--pt-primary"
+        },
+        {
+          "name": "--pt-primary-hover"
+        },
+        {
+          "name": "--pt-radius-lg"
+        },
+        {
+          "name": "--pt-radius-md"
+        },
+        {
+          "name": "--pt-radius-pill"
+        },
+        {
+          "name": "--pt-radius-sm"
+        },
+        {
+          "name": "--pt-safe-bottom"
+        },
+        {
+          "name": "--pt-secondary"
+        },
+        {
+          "name": "--pt-secondary-hover"
+        },
+        {
+          "name": "--pt-shadow-md"
+        },
+        {
+          "name": "--pt-shadow-sm"
+        },
+        {
+          "name": "--pt-space-1"
+        },
+        {
+          "name": "--pt-space-2"
+        },
+        {
+          "name": "--pt-space-3"
+        },
+        {
+          "name": "--pt-space-4"
+        },
+        {
+          "name": "--pt-space-5"
+        },
+        {
+          "name": "--pt-space-6"
+        },
+        {
+          "name": "--pt-space-8"
+        },
+        {
+          "name": "--pt-success-bg"
+        },
+        {
+          "name": "--pt-success-border"
+        },
+        {
+          "name": "--pt-success-fg"
+        },
+        {
+          "name": "--pt-surface"
+        },
+        {
+          "name": "--pt-surface-alt"
+        },
+        {
+          "name": "--pt-surface-raised"
+        },
+        {
+          "name": "--pt-text-base"
+        },
+        {
+          "name": "--pt-text-lg"
+        },
+        {
+          "name": "--pt-text-sm"
+        },
+        {
+          "name": "--pt-text-xs"
+        },
+        {
+          "name": "--pt-tonal-bg"
+        },
+        {
+          "name": "--pt-tonal-bg-hover"
+        },
+        {
+          "name": "--pt-tonal-fg"
+        },
+        {
+          "name": "--pt-touch-min"
+        },
+        {
+          "name": "--pt-transform-override"
+        },
+        {
+          "name": "--pt-warning-bg"
+        },
+        {
+          "name": "--pt-warning-border"
+        },
+        {
+          "name": "--pt-warning-fg"
+        },
+        {
+          "name": "--pt-weave-height"
+        },
+        {
+          "name": "--pt-weave-mask"
         }
       ]
     }

@@ -227,15 +227,15 @@
   <main id="main" class="pt-container pt-stack pt-stack-lg">
     <section id="start" class="hero" aria-labelledby="hero-title">
       <div class="pt-stack">
-        <p class="pt-eyebrow">Official Documentation · @pinta/ui v0.7</p>
+        <p class="pt-eyebrow">Official Documentation · @pinta/ui v0.8</p>
         <h1 id="hero-title" class="pt-display">Modern Filipino UI Kit &amp; Web Components.</h1>
         <p class="pt-lead">
           Pinta gives you zero-dependency Web Components shaped by Philippine pigments and calm architectural spacing.
           It's built for strong WCAG 2.2 AA/AAA contrast and fast loads on spotty connections.
         </p>
         <div class="pt-cluster">
-          <pt-badge tone="info" dot>31 Modules</pt-badge>
-          <pt-badge tone="success" dot>25.06 KB Brotli</pt-badge>
+          <pt-badge tone="info" dot>32 Modules</pt-badge>
+          <pt-badge tone="success" dot>27.28 KB Brotli</pt-badge>
           <pt-badge tone="warning" dot>0 Runtime Deps</pt-badge>
           <pt-badge tone="neutral" dot>WCAG AA/AAA</pt-badge>
         </div>
@@ -459,11 +459,20 @@
 
         <!-- 6e. pt-date-input -->
         <pt-card variant="capiz" accent="dulaw" data-cat="forms" data-tags="date input calendar birthdate appointment form">
-          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-date-input&gt;</h3><pt-badge compact tone="info">1.39 KB br</pt-badge></div>
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-date-input&gt;</h3><pt-badge compact tone="info">1.42 KB br</pt-badge></div>
           <p class="comp-meta">Native date picker with <code>min</code>/<code>max</code> bounds, error alerts, and form reset.</p>
           <div class="preview"><pt-date-input label="Claim Date" value="2026-12-28" min="2026-01-01"></pt-date-input></div>
           <div class="code-box"><pre>&lt;pt-date-input label="Claim Date" min="2026-01-01"&gt;&lt;/pt-date-input&gt;</pre></div>
           <div slot="footer" class="space-between"><span class="comp-meta">Events: pt-input, pt-change</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-date-input label=&quot;Claim Date&quot;&gt;&lt;/pt-date-input&gt;">Copy</pt-button></div>
+        </pt-card>
+
+        <!-- 6f. pt-file-input -->
+        <pt-card variant="capiz" accent="loko" data-cat="forms" data-tags="file upload dropzone tipid data compress image form">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-file-input&gt;</h3><pt-badge compact tone="info">2.17 KB br</pt-badge></div>
+          <p class="comp-meta">Low-bandwidth dropzone with Tipid Data size warnings and optional client-side image compression.</p>
+          <div class="preview"><pt-file-input label="Barangay ID Photo" accept="image/*" warn-kb="500" compress></pt-file-input></div>
+          <div class="code-box"><pre>&lt;pt-file-input label="ID Photo" accept="image/*" warn-kb="500" compress&gt;&lt;/pt-file-input&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">Form-associated · Event: pt-change</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-file-input label=&quot;ID Photo&quot; accept=&quot;image/*&quot; warn-kb=&quot;500&quot; compress&gt;&lt;/pt-file-input&gt;">Copy</pt-button></div>
         </pt-card>
 
         <!-- 7. pt-card -->
@@ -780,7 +789,7 @@ export function App() {
       <div class="section-head">
         <p class="pt-eyebrow">Tested in CI and Headless Chromium</p>
         <h2 id="bench-title" class="pt-display">A11y &amp; Low-Connectivity Budgets</h2>
-        <p class="pt-lead">CI runs 57 tests, checks contrast straight from <code>tokens.css</code>, enforces Brotli budgets, and blocks external URLs.</p>
+        <p class="pt-lead">CI runs 59 tests, checks contrast straight from <code>tokens.css</code>, enforces Brotli budgets, and blocks external URLs.</p>
       </div>
 
       <div class="two-col">
@@ -790,11 +799,11 @@ export function App() {
             <table style="min-width:0">
               <thead><tr><th scope="col">Artifact</th><th scope="col" data-num>Brotli</th><th scope="col" data-num>Budget</th></tr></thead>
               <tbody>
-                <tr><th scope="row">dist/pinta.js (31 modules)</th><td data-num>25.06 KB</td><td data-num>30.00 KB</td></tr>
-                <tr><th scope="row">dist/pinta.css (3 themes)</th><td data-num>2.74 KB</td><td data-num>4.50 KB</td></tr>
+                <tr><th scope="row">dist/pinta.js (32 modules)</th><td data-num>27.28 KB</td><td data-num>30.00 KB</td></tr>
+                <tr><th scope="row">dist/pinta.css (@layer pinta)</th><td data-num>2.76 KB</td><td data-num>4.50 KB</td></tr>
                 <tr><th scope="row">dist/tokens.css</th><td data-num>1.60 KB</td><td data-num>1.80 KB</td></tr>
-                <tr><th scope="row">shared core chunk</th><td data-num>1.38 KB</td><td data-num>1.80 KB</td></tr>
-                <tr><th scope="row">Single component</th><td data-num>0.59–2.19 KB</td><td data-num>2.20 KB</td></tr>
+                <tr><th scope="row">shared core chunk</th><td data-num>1.42 KB</td><td data-num>1.80 KB</td></tr>
+                <tr><th scope="row">Single component</th><td data-num>0.61–2.19 KB</td><td data-num>2.20 KB</td></tr>
               </tbody>
             </table>
           </pt-table>
@@ -803,11 +812,11 @@ export function App() {
         <pt-card variant="machuca" accent="anahaw">
           <h3 slot="header" style="margin:0;font-family:var(--pt-font-display)">CLI Scripts &amp; Local Build</h3>
           <div class="code-box"><pre>bun run build       # Bundle JS/CSS + .d.ts
-bun test            # 57 pass, 0 fail
+bun test            # 59 pass, 0 fail
 bun run perf        # Brotli budgets + bench
 bun run build:docs  # Build GitHub Pages site
 bun run visual      # Headless Chromium audit</pre></div>
-          <p class="comp-meta">Total full-kit payload (JS and CSS, Brotli-11): <strong>27.80 KB</strong>. Zero web fonts, zero <code>backdrop-filter</code>, and zero <code>:host-context()</code>.</p>
+          <p class="comp-meta">Total full-kit payload (JS and CSS, Brotli-11): <strong>30.04 KB</strong>. Zero web fonts, zero <code>backdrop-filter</code>, and zero <code>:host-context()</code>.</p>
           <p class="comp-meta">Deep docs: <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/RESEARCH_AND_DESIGN.md" target="_blank" rel="noopener">Research &amp; Design ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/EYE_COMFORT_AND_TYPOGRAPHY.md" target="_blank" rel="noopener">Eye Comfort ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/AUDIT_AND_BENCHMARKS.md" target="_blank" rel="noopener">Audit &amp; Benchmarks ↗</a></p>
           <div slot="footer" class="space-between">
             <pt-badge tone="success" dot>CI Checked</pt-badge>

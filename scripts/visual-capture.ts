@@ -22,7 +22,7 @@ function startServer() {
   return Bun.serve({
     hostname: '127.0.0.1',
     port: 0,
-    fetch(req) {
+    fetch(req: Request) {
       const url = new URL(req.url);
       let rel = decodeURIComponent(url.pathname);
       if (rel === '/') rel = '/demo/index.html';

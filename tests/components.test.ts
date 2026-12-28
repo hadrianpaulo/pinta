@@ -10,7 +10,8 @@ import type { PtDialog } from '../src/components/pt-dialog';
 import type { PtNetworkBanner } from '../src/components/pt-network-banner';
 import type { PtMedia } from '../src/components/pt-media';
 import type { PtWeaveDivider } from '../src/components/pt-weave-divider';
-import type { PtToast } from '../src/components/pt-toast';
+import { PtToast } from '../src/components/pt-toast';
+import type { PtFileInput } from '../src/components/pt-file-input';
 import type { PtAccordionItem } from '../src/components/pt-accordion';
 import type { PtTabs } from '../src/components/pt-tabs';
 import type { PtSelect } from '../src/components/pt-select';
@@ -608,37 +609,42 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     setPowerMode('standard');
   });
 
-  test('packaging outputs node16 .js specifiers in dist/types and lists all 29 tags in custom-elements.json', () => {
+  test('packaging outputs node16 .js specifiers in dist/types and lists all 38 tags with rich CEM metadata', () => {
     const root = join(import.meta.dir, '..');
     const dts = readFileSync(join(root, 'dist', 'types', 'index.d.ts'), 'utf8');
     expect(dts).toContain("from './components/pt-avatar.js'");
     const cem = JSON.parse(readFileSync(join(root, 'custom-elements.json'), 'utf8')) as {
-      modules: Array<{ declarations: Array<{ tagName: string }> }>;
+      modules: Array<{ declarations: Array<{ tagName: string; description: string; members: unknown[]; cssProperties: unknown[] }> }>;
     };
-    const tags = cem.modules.flatMap((m) => m.declarations.map((d) => d.tagName));
-    expect(tags.length).toBe(36);
+    const decls = cem.modules.flatMap((m) => m.declarations);
+    const tags = decls.map((d) => d.tagName);
+    expect(tags.length).toBe(38);
+    expect(tags).toContain('pt-file-input');
+    expect(tags).toContain('pt-toast-group');
     expect(tags).toContain('pt-otp-input');
     expect(tags).toContain('pt-combobox');
     expect(tags).toContain('pt-date-input');
-    expect(tags).toContain('pt-alert');
-    expect(tags).toContain('pt-textarea');
-    expect(tags).toContain('pt-progress');
-    expect(tags).toContain('pt-breadcrumbs');
-    expect(tags).toContain('pt-avatar');
-    expect(tags).toContain('pt-tooltip');
-    expect(tags).toContain('pt-menu');
-    expect(tags).toContain('pt-menu-item');
-    expect(tags).toContain('pt-chip');
+    const btnDecl = decls.find((d) => d.tagName === 'pt-button')!;
+    expect(btnDecl.description.length).toBeGreaterThan(5);
+    expect(btnDecl.members.length).toBeGreaterThan(0);
+    expect(btnDecl.cssProperties.length).toBeGreaterThan(0);
+
+    // Side-effect-free dist/elements.js must not auto-register components at top level
+    const elementsJs = readFileSync(join(root, 'dist', 'elements.js'), 'utf8');
+    expect(elementsJs).not.toContain('customElements.define("pt-button"');
   });
 
-  test('pt-tooltip wires aria-describedby and opens/closes on focus and Escape', () => {
+  test('pt-tooltip uses same-root aria-describedby, preserves existing tokens, and opens/closes on focus and Escape', () => {
     const tip = document.createElement('pt-tooltip') as PtTooltip;
     tip.setAttribute('text', 'Copy reference code');
-    tip.innerHTML = `<button type="button">Copy</button>`;
+    tip.innerHTML = `<button type="button" aria-describedby="existing-hint">Copy</button>`;
     document.body.append(tip);
     const btn = tip.querySelector('button')!;
+    const sr = tip.querySelector('[data-pt-tip-sr]')!;
     const box = tip.shadowRoot!.querySelector('.tip')!;
-    expect(btn.getAttribute('aria-describedby')).toBe(box.id);
+    expect(sr.getAttribute('role')).toBe('tooltip');
+    expect(sr.textContent).toBe('Copy reference code');
+    expect(btn.getAttribute('aria-describedby')).toBe(`existing-hint ${sr.id}`);
     expect(box.hasAttribute('hidden')).toBe(true);
 
     tip.dispatchEvent(new Event('focusin', { bubbles: true }));
@@ -722,10 +728,12 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     const webTypes = JSON.parse(readFileSync(join(root, 'web-types.json'), 'utf8')) as { contributions: { html: { elements: Array<{ name: string }> } } };
     expect(jsxDts).toContain("'pt-chip'");
     expect(jsxDts).toContain("declare module 'react'");
+    expect(jsxDts).toContain("'primary' | 'secondary'");
+    expect(jsxDts).toContain('CustomEvent<{');
     expect(svelteDts).toContain('svelteHTML');
     expect(solidDts).toContain("declare module 'solid-js'");
-    expect(vscode.tags.length).toBe(36);
-    expect(webTypes.contributions.html.elements.length).toBe(36);
+    expect(vscode.tags.length).toBe(38);
+    expect(webTypes.contributions.html.elements.length).toBe(38);
 
     const dtcg = JSON.parse(readFileSync(join(root, 'tokens.dtcg.json'), 'utf8')) as {
       pigment: Record<string, { $value: string }>;
@@ -762,5 +770,65 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     document.body.append(dt);
     expect(dt.value).toBe('2026-12-28');
     expect(dt.shadowRoot!.querySelector('input')!.getAttribute('min')).toBe('2026-01-01');
+  });
+
+  test('FACE controls support formStateRestoreCallback and name setter; pt-menu avoids cross-root aria-controls', () => {
+    const inp = document.createElement('pt-input') as PtInput;
+    const sel = document.createElement('pt-select') as PtSelect;
+    sel.innerHTML = `<option value="a">A</option><option value="b">B</option>`;
+    const chk = document.createElement('pt-checkbox') as PtCheckbox;
+    const sw = document.createElement('pt-switch') as PtSwitch;
+    const rg = document.createElement('pt-radio-group') as PtRadioGroup;
+    rg.innerHTML = `<pt-radio value="x">X</pt-radio><pt-radio value="y">Y</pt-radio>`;
+    document.body.append(inp, sel, chk, sw, rg);
+
+    inp.name = 'ref';
+    sel.name = 'method';
+    chk.name = 'agree';
+    sw.name = 'tipid';
+    rg.name = 'tier';
+    expect(inp.name).toBe('ref');
+    expect(sel.name).toBe('method');
+
+    inp.formStateRestoreCallback('REF-99');
+    sel.formStateRestoreCallback('b');
+    chk.formStateRestoreCallback('on');
+    sw.formStateRestoreCallback('on');
+    rg.formStateRestoreCallback('y');
+    expect(inp.value).toBe('REF-99');
+    expect(sel.value).toBe('b');
+    expect(chk.checked).toBe(true);
+    expect(sw.checked).toBe(true);
+    expect(rg.value).toBe('y');
+
+    const menu = document.createElement('pt-menu') as PtMenu;
+    menu.innerHTML = `<pt-button slot="trigger">More</pt-button><pt-menu-item value="edit">Edit</pt-menu-item>`;
+    document.body.append(menu);
+    const trig = menu.querySelector('pt-button') as PtButton;
+    expect(trig.getAttribute('aria-controls')).toBeNull();
+    expect(trig.shadowRoot!.querySelector('button')!.getAttribute('aria-haspopup')).toBe('menu');
+  });
+
+  test('PtToast.notify stacks toasts in pt-toast-group and pt-file-input warns on large uploads', () => {
+    const t1 = PtToast.notify('Saved draft', { tone: 'success', duration: 0 });
+    const t2 = PtToast.notify('Offline queue updated', { tone: 'warning', duration: 0 });
+    const group = document.querySelector('pt-toast-group');
+    expect(group).not.toBeNull();
+    expect(group!.querySelectorAll('pt-toast').length).toBe(2);
+    t1.dismiss('button');
+    expect(group!.querySelectorAll('pt-toast').length).toBe(1);
+    t2.dismiss('button');
+
+    const fi = document.createElement('pt-file-input') as PtFileInput;
+    fi.setAttribute('warn-kb', '1');
+    fi.setAttribute('lang', 'fil');
+    document.body.append(fi);
+    expect(fi.shadowRoot!.querySelector('.l')!.textContent).toBe('Mag-upload ng file');
+    const big = new File(['x'.repeat(2048)], 'id-photo.jpg', { type: 'image/jpeg' });
+    fi.formStateRestoreCallback(big);
+    expect(fi.files.length).toBe(1);
+    expect(fi.shadowRoot!.querySelector('.m')!.hasAttribute('hidden')).toBe(false);
+    fi.formResetCallback();
+    expect(fi.files.length).toBe(0);
   });
 });

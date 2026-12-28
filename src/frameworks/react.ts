@@ -2,6 +2,13 @@ import { registerAll } from '../index';
 
 export type PintaEventHandler<T = unknown> = (event: CustomEvent<T>) => void;
 
+/**
+ * Event handler map for React 18 / imperative refs via `bindPintaEvents(ref, handlers)`.
+ *
+ * Naming note: React 19 attaches custom event listeners directly from lowercase JSX props
+ * (`onpt-change`, `onpt-input`, typed in `@pinta/ui/jsx`), whereas React 18 requires
+ * `addEventListener` via a ref (`bindPintaEvents` with camelCase `onPtChange`, `onPtInput`).
+ */
 export interface PintaEventMap {
   onPtInput?: PintaEventHandler<{ value: string; name?: string }>;
   onPtChange?: PintaEventHandler<{ value?: string; checked?: boolean; name?: string }>;
@@ -22,7 +29,7 @@ export interface PintaEventMap {
   onPtComplete?: PintaEventHandler<{ value: string; name?: string }>;
 }
 
-const PROP_TO_EVENT: Record<keyof PintaEventMap, string> = {
+export const PINTA_EVENT_NAMES: Readonly<Record<keyof PintaEventMap, string>> = {
   onPtInput: 'pt-input',
   onPtChange: 'pt-change',
   onPtToggle: 'pt-toggle',
@@ -58,7 +65,7 @@ export function bindPintaEvents(el: EventTarget | null | undefined, handlers: Pi
   const bound: Array<[string, EventListener]> = [];
   for (const key of Object.keys(handlers) as Array<keyof PintaEventMap>) {
     const fn = handlers[key];
-    const eventName = PROP_TO_EVENT[key];
+    const eventName = PINTA_EVENT_NAMES[key];
     if (typeof fn === 'function' && eventName) {
       const listener: EventListener = (e) => fn(e as CustomEvent);
       el.addEventListener(eventName, listener);
