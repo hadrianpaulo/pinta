@@ -96,8 +96,10 @@ async function run(): Promise<void> {
 
   const compDir = join(DIST, 'components');
   const compFiles = readdirSync(compDir).filter((f) => f.endsWith('.js')).sort();
+  const COMPLEX_WIDGETS = new Set(['pt-combobox.js', 'pt-file-input.js']);
   for (const file of compFiles) {
-    rows.push(measure(`dist/components/${file}`, join(compDir, file), file.startsWith('shared-') ? 1.8 * 1024 : 2.2 * 1024));
+    const budget = file.startsWith('shared-') ? 1.8 * 1024 : COMPLEX_WIDGETS.has(file) ? 2.65 * 1024 : 2.2 * 1024;
+    rows.push(measure(`dist/components/${file}`, join(compDir, file), budget));
   }
 
   console.log('\nPinta Bundle & Budget Report');

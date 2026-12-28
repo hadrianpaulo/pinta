@@ -398,7 +398,7 @@
     },
     {
       "name": "pt-combobox",
-      "description": "Form-associated searchable combobox (`<pt-combobox>`). Reads light-DOM `<option>` children and filters them with full keyboard navigation.",
+      "description": "Form-associated searchable combobox (`<pt-combobox>`). Uses Popover API top-layer listbox, result capping (`max-results`), blur sync, and full FACE validity.",
       "attributes": [
         {
           "name": "label"
@@ -422,6 +422,9 @@
           "name": "required"
         },
         {
+          "name": "max-results"
+        },
+        {
           "name": "lang",
           "values": [
             {
@@ -436,7 +439,7 @@
     },
     {
       "name": "pt-date-input",
-      "description": "Form-associated native date input (`<pt-date-input>`). Uses the OS mobile calendar picker with Pinta surfaces, min/max bounds, and error alerts.",
+      "description": "Form-associated native date input (`<pt-date-input>`). Uses the OS mobile calendar picker with Pinta surfaces, min/max bounds, and live validity sync.",
       "attributes": [
         {
           "name": "label"
@@ -467,6 +470,17 @@
         },
         {
           "name": "disabled"
+        },
+        {
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
         }
       ]
     },
@@ -1102,7 +1116,7 @@
               "name": "capiz"
             },
             {
-              "name": "plain"
+              "name": "bato"
             }
           ]
         },
@@ -1277,7 +1291,7 @@
     },
     {
       "name": "pt-tooltip",
-      "description": "Accessible hover/focus/Escape tooltip (`<pt-tooltip>`). Uses Popover API top-layer positioning to avoid overflow clipping and links the light-DOM trigger via a same-root `aria-describedby` tooltip node.",
+      "description": "Accessible hover/focus/Escape tooltip (`<pt-tooltip>`). Uses Popover API top-layer positioning with scroll/resize tracking and syncs `aria-description` on the trigger without mutating framework-owned light DOM.",
       "attributes": [
         {
           "name": "text"

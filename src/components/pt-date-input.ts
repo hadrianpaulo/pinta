@@ -18,19 +18,28 @@ input:disabled{opacity:.56;cursor:not-allowed}
 
 /**
  * Form-associated native date input (`<pt-date-input>`).
- * Uses the OS mobile calendar picker with Pinta surfaces, min/max bounds, and error alerts.
+ * Uses the OS mobile calendar picker with Pinta surfaces, min/max bounds, and live validity sync.
  */
 export class PtDateInput extends PintaElement {
   static formAssociated = true;
-  static observedAttributes = ['label', 'name', 'value', 'min', 'max', 'hint', 'error', 'required', 'readonly', 'disabled'];
+  static observedAttributes = ['label', 'name', 'value', 'min', 'max', 'hint', 'error', 'required', 'readonly', 'disabled', 'lang'];
 
   private _id = nextUid('pt-dt');
   private _inp: HTMLInputElement | null = null;
   private _value = '';
   private _formDisabled = false;
+  private _onLang = () => { if (this._rendered) this._syncValidity(); };
 
   constructor() {
     super({ delegatesFocus: true });
+  }
+
+  get name(): string {
+    return this.getAttribute('name') ?? '';
+  }
+  set name(v: string) {
+    if (v) this.setAttribute('name', v);
+    else this.removeAttribute('name');
   }
 
   get value(): string {
@@ -39,7 +48,7 @@ export class PtDateInput extends PintaElement {
   set value(v: string) {
     this._value = String(v ?? '');
     if (this._inp) this._inp.value = this._value;
-    this._internals?.setFormValue(this._value);
+    this._syncValidity();
   }
 
   get error(): string {
@@ -48,6 +57,17 @@ export class PtDateInput extends PintaElement {
   set error(v: string) {
     if (v) this.setAttribute('error', v);
     else this.removeAttribute('error');
+  }
+
+  checkValidity(): boolean {
+    return (this._inp ? this._inp.checkValidity() : true) && !this.error;
+  }
+
+  reportValidity(): boolean {
+    const nativeOk = this._inp ? this._inp.reportValidity() : true;
+    const ok = nativeOk && !this.error;
+    if (!ok && nativeOk) this._inp?.focus();
+    return ok;
   }
 
   connectedCallback(): void {
@@ -63,19 +83,24 @@ export class PtDateInput extends PintaElement {
       this._inp?.addEventListener('input', () => {
         if (!this._inp) return;
         this._value = this._inp.value;
-        this._internals?.setFormValue(this._value);
-        this.emit('pt-input', { value: this._value, name: this.getAttribute('name') ?? '' });
+        this._syncValidity();
+        this.emit('pt-input', { value: this._value, name: this.name });
       });
       this._inp?.addEventListener('change', () => {
         if (!this._inp) return;
         this._value = this._inp.value;
-        this._internals?.setFormValue(this._value);
-        this.emit('pt-change', { value: this._value, name: this.getAttribute('name') ?? '' });
+        this._syncValidity();
+        this.emit('pt-change', { value: this._value, name: this.name });
       });
     } else {
       this._inp = this._shadow.querySelector('input');
     }
+    document.addEventListener('pt-lang-change', this._onLang);
     this._sync();
+  }
+
+  disconnectedCallback(): void {
+    document.removeEventListener('pt-lang-change', this._onLang);
   }
 
   attributeChangedCallback(name: string, _o: string | null, val: string | null): void {
@@ -95,6 +120,22 @@ export class PtDateInput extends PintaElement {
 
   formStateRestoreCallback(state: string | File | FormData | null): void {
     if (typeof state === 'string') this.value = state;
+  }
+
+  private _syncValidity(): void {
+    const inp = this._inp;
+    const dis = this.getBool('disabled') || this._formDisabled;
+    this._internals?.setFormValue(dis ? null : this._value);
+    const e = this.getAttribute('error') ?? '';
+    if (e) {
+      this._internals?.setValidity({ customError: true }, e, inp ?? undefined);
+    } else if (inp?.validity && !inp.validity.valid) {
+      this._internals?.setValidity(inp.validity, inp.validationMessage || this.t('date.invalid', 'Invalid date.', 'Hindi wastong petsa.'), inp);
+    } else if (this.getBool('required') && !this._value) {
+      this._internals?.setValidity({ valueMissing: true }, this.t('date.required', 'Please choose a date.', 'Kinakailangan ang petsa.'), inp ?? undefined);
+    } else {
+      this._internals?.setValidity({});
+    }
   }
 
   private _sync(): void {
@@ -127,10 +168,7 @@ export class PtDateInput extends PintaElement {
     const desc = [h ? `${this._id}-h` : '', e ? `${this._id}-e` : ''].filter(Boolean).join(' ');
     if (desc) inp.setAttribute('aria-describedby', desc);
     else inp.removeAttribute('aria-describedby');
-    this._internals?.setFormValue(inp.disabled ? null : this._value);
-    if (e) this._internals?.setValidity({ customError: true }, e, inp);
-    else if (inp.validity && !inp.validity.valid) this._internals?.setValidity(inp.validity, inp.validationMessage || 'Invalid date', inp);
-    else this._internals?.setValidity({});
+    this._syncValidity();
   }
 }
 

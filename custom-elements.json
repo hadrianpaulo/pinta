@@ -1546,7 +1546,7 @@
           "name": "PtCombobox",
           "tagName": "pt-combobox",
           "customElement": true,
-          "description": "Form-associated searchable combobox (`<pt-combobox>`). Reads light-DOM `<option>` children and filters them with full keyboard navigation.",
+          "description": "Form-associated searchable combobox (`<pt-combobox>`). Uses Popover API top-layer listbox, result capping (`max-results`), blur sync, and full FACE validity.",
           "attributes": [
             {
               "name": "label",
@@ -1591,6 +1591,12 @@
               }
             },
             {
+              "name": "max-results",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
               "name": "lang",
               "type": {
                 "text": "'en' | 'fil'"
@@ -1598,6 +1604,13 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
             {
               "kind": "field",
               "name": "value",
@@ -1610,6 +1623,20 @@
               "name": "error",
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "type": {
+                "text": "boolean"
               }
             }
           ],
@@ -1728,7 +1755,7 @@
           "name": "PtDateInput",
           "tagName": "pt-date-input",
           "customElement": true,
-          "description": "Form-associated native date input (`<pt-date-input>`). Uses the OS mobile calendar picker with Pinta surfaces, min/max bounds, and error alerts.",
+          "description": "Form-associated native date input (`<pt-date-input>`). Uses the OS mobile calendar picker with Pinta surfaces, min/max bounds, and live validity sync.",
           "attributes": [
             {
               "name": "label",
@@ -1789,9 +1816,22 @@
               "type": {
                 "text": "boolean"
               }
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "'en' | 'fil'"
+              }
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
             {
               "kind": "field",
               "name": "value",
@@ -1804,6 +1844,20 @@
               "name": "error",
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "type": {
+                "text": "boolean"
               }
             }
           ],
@@ -3570,6 +3624,13 @@
             },
             {
               "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
               "name": "value",
               "type": {
                 "text": "string"
@@ -3580,6 +3641,20 @@
               "name": "error",
               "type": {
                 "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "type": {
+                "text": "boolean"
               }
             }
           ],
@@ -4829,7 +4904,7 @@
             {
               "name": "variant",
               "type": {
-                "text": "'capiz' | 'plain'"
+                "text": "'capiz' | 'bato'"
               }
             },
             {
@@ -5776,7 +5851,7 @@
           "name": "PtTooltip",
           "tagName": "pt-tooltip",
           "customElement": true,
-          "description": "Accessible hover/focus/Escape tooltip (`<pt-tooltip>`). Uses Popover API top-layer positioning to avoid overflow clipping and links the light-DOM trigger via a same-root `aria-describedby` tooltip node.",
+          "description": "Accessible hover/focus/Escape tooltip (`<pt-tooltip>`). Uses Popover API top-layer positioning with scroll/resize tracking and syncs `aria-description` on the trigger without mutating framework-owned light DOM.",
           "attributes": [
             {
               "name": "text",

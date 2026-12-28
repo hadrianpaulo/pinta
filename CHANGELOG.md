@@ -2,6 +2,17 @@
 
 All notable changes to Pinta (`@pinta/ui`) live here.
 
+## 1.0.0 (2026-12-28)
+
+- Froze the v1.0.0 public API across all 32 modules (38 custom elements), tokens, parts, and framework exports under strict SemVer ([docs/API_STABILITY.md](./docs/API_STABILITY.md)).
+- Fixed `<pt-date-input>`, `<pt-combobox>`, and `<pt-otp-input>` live `ElementInternals.setValidity()` synchronization, localized validation copy, and added uniform `name` setters plus `checkValidity()` and `reportValidity()`.
+- Upgraded `<pt-combobox>` to Popover API top-layer positioning, `max-results` capping (default 50) for large Philippine barangay lists, and blur-value sync.
+- Fixed five `<pt-file-input>` edge cases: re-selecting removed files, disabled drop guards, `accept` filtering on drag-and-drop, clean `.jpg` extension replacement on compression, and filename-specific remove labels.
+- Improved `<pt-otp-input>` single-keystroke Backspace, `<pt-menu>` Tab and `focusout` dismissal, `<pt-tooltip>` zero light-DOM mutation (`aria-description`) with scroll tracking, `PtToast.notify()` auto-registration under `@pinta/ui/elements`, and `<pt-table>` `'capiz' | 'bato'` types.
+- Deduplicated `src/tokens/tokens.css` (expanding OS dark and high-contrast media blocks at build time) and converted `src/tokens/pinta.css` alignment rules to logical properties for `dir="rtl"`.
+- Added `registerLocale()` and `getLocaleString()` for Cebuano, Ilocano, Hiligaynon, and custom locales.
+- Added DOM-less SSR import tests (`tests/ssr.test.ts`), automated `axe-core` WCAG 2.2 AA E2E gates, RTL overflow checks, `./package.json` export, [CONTRIBUTING.md](./CONTRIBUTING.md), and [SECURITY.md](./SECURITY.md).
+
 ## 0.8.0 (2026-12-28)
 
 - Fixed cross-root ARIA references in `<pt-tooltip>` (same-root light-DOM tooltip node, preserving existing `aria-describedby` tokens) and `<pt-menu>` (removed cross-root `aria-controls` and forwarded `aria-haspopup`/`aria-expanded` through `<pt-button>`).

@@ -103,6 +103,7 @@ export class PtMenu extends PintaElement {
         this._trigger()?.focus();
       });
       this.addEventListener('keydown', this._onKeydown);
+      this.addEventListener('focusout', this._onFocusOut);
     } else {
       this._pop = this._shadow.querySelector('.pop');
     }
@@ -130,8 +131,18 @@ export class PtMenu extends PintaElement {
     return Array.from(this.querySelectorAll<PtMenuItem>('pt-menu-item')).filter((i) => !i.disabled && !i.hidden);
   }
 
+  private _onFocusOut = (e: FocusEvent): void => {
+    if (!this.open) return;
+    const next = e.relatedTarget as Node | null;
+    if (next && !this.contains(next)) this.open = false;
+  };
+
   private _onKeydown = (e: KeyboardEvent): void => {
     if (!this.open) return;
+    if (e.key === 'Tab') {
+      this.open = false;
+      return;
+    }
     if (e.key === 'Escape') {
       e.preventDefault();
       this.open = false;

@@ -1,5 +1,5 @@
 {
-  "$description": "Pinta (@pinta/ui) W3C Design Tokens (DTCG) for Figma, Tokens Studio, and Style Dictionary.",
+  "$description": "Pinta (@pinta/ui) W3C Design Tokens (DTCG) for Figma Variables, Tokens Studio, and Style Dictionary.",
   "pigment": {
     "apog": {
       "$value": "#FAF7F2",
@@ -37,11 +37,11 @@
   "theme": {
     "araw": {
       "bg": {
-        "$value": "#FAF7F2",
+        "$value": "{pigment.apog}",
         "$type": "color"
       },
       "surface": {
-        "$value": "#F2ECE1",
+        "$value": "{pigment.capiz}",
         "$type": "color"
       },
       "surface-raised": {
@@ -53,7 +53,7 @@
         "$type": "color"
       },
       "ink": {
-        "$value": "#231A14",
+        "$value": "{pigment.narra}",
         "$type": "color"
       },
       "ink-muted": {
@@ -69,11 +69,11 @@
         "$type": "color"
       },
       "border-strong": {
-        "$value": "#231A14",
+        "$value": "{pigment.narra}",
         "$type": "color"
       },
       "primary": {
-        "$value": "#8C2626",
+        "$value": "{pigment.loko}",
         "$type": "color"
       },
       "primary-hover": {
@@ -97,7 +97,7 @@
         "$type": "color"
       },
       "secondary": {
-        "$value": "#1D3B60",
+        "$value": "{pigment.tayum}",
         "$type": "color"
       },
       "secondary-hover": {
@@ -109,11 +109,11 @@
         "$type": "color"
       },
       "accent-anahaw": {
-        "$value": "#1B5E3A",
+        "$value": "{pigment.anahaw}",
         "$type": "color"
       },
       "accent-dulaw": {
-        "$value": "#7A4B00",
+        "$value": "{pigment.dulaw}",
         "$type": "color"
       },
       "info-bg": {
@@ -171,6 +171,10 @@
       "backdrop": {
         "$value": "#231A148F",
         "$type": "color"
+      },
+      "borderWidth": {
+        "$value": "1px",
+        "$type": "dimension"
       }
     },
     "gabi": {
@@ -309,6 +313,10 @@
       "backdrop": {
         "$value": "#0A0806B8",
         "$type": "color"
+      },
+      "borderWidth": {
+        "$value": "1px",
+        "$type": "dimension"
       }
     },
     "tirik": {
@@ -443,12 +451,35 @@
       "focus": {
         "$value": "#0F294A",
         "$type": "color"
+      },
+      "backdrop": {
+        "$value": "#231A148F",
+        "$type": "color"
+      },
+      "borderWidth": {
+        "$value": "2px",
+        "$type": "dimension"
       }
     }
   },
   "typography": {
+    "fontFamily": {
+      "sans": {
+        "$value": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Liberation Sans\", sans-serif",
+        "$type": "fontFamily"
+      },
+      "display": {
+        "$value": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \"Noto Serif\", serif",
+        "$type": "fontFamily"
+      },
+      "mono": {
+        "$value": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "$type": "fontFamily"
+      }
+    },
     "measure": {
       "$value": "65ch",
+      "$type": "dimension",
       "$extensions": {
         "com.pinta.unit": "ch"
       }
@@ -458,7 +489,7 @@
       "$type": "number"
     },
     "trackingGabi": {
-      "$value": "0.012rem",
+      "$value": "0.012em",
       "$type": "dimension"
     },
     "scale": {
@@ -491,6 +522,10 @@
         "$type": "dimension"
       }
     }
+  },
+  "touchMin": {
+    "$value": "44px",
+    "$type": "dimension"
   },
   "spacing": {
     "1": {

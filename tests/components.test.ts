@@ -34,7 +34,7 @@ import type { PtChip } from '../src/components/pt-chip';
 import type { PtOtpInput } from '../src/components/pt-otp-input';
 import type { PtCombobox } from '../src/components/pt-combobox';
 import type { PtDateInput } from '../src/components/pt-date-input';
-import { getEnvironmentState, setLanguage, setPowerMode, setTheme } from '../src/core/environment';
+import { getEnvironmentState, registerLocale, setLanguage, setPowerMode, setTheme } from '../src/core/environment';
 import { bindPintaEvents, registerPintaForReact } from '../src/frameworks/react';
 import { isPintaCustomElement, pintaVueCompilerOptions, pintaVuePlugin } from '../src/frameworks/vue';
 
@@ -634,17 +634,15 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     expect(elementsJs).not.toContain('customElements.define("pt-button"');
   });
 
-  test('pt-tooltip uses same-root aria-describedby, preserves existing tokens, and opens/closes on focus and Escape', () => {
+  test('pt-tooltip syncs aria-description without mutating light DOM and opens/closes on focus and Escape', () => {
     const tip = document.createElement('pt-tooltip') as PtTooltip;
     tip.setAttribute('text', 'Copy reference code');
-    tip.innerHTML = `<button type="button" aria-describedby="existing-hint">Copy</button>`;
+    tip.innerHTML = `<button type="button">Copy</button>`;
     document.body.append(tip);
     const btn = tip.querySelector('button')!;
-    const sr = tip.querySelector('[data-pt-tip-sr]')!;
     const box = tip.shadowRoot!.querySelector('.tip')!;
-    expect(sr.getAttribute('role')).toBe('tooltip');
-    expect(sr.textContent).toBe('Copy reference code');
-    expect(btn.getAttribute('aria-describedby')).toBe(`existing-hint ${sr.id}`);
+    expect(tip.children.length).toBe(1);
+    expect(btn.getAttribute('aria-description')).toBe('Copy reference code');
     expect(box.hasAttribute('hidden')).toBe(true);
 
     tip.dispatchEvent(new Event('focusin', { bubbles: true }));
@@ -729,6 +727,7 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     expect(jsxDts).toContain("'pt-chip'");
     expect(jsxDts).toContain("declare module 'react'");
     expect(jsxDts).toContain("'primary' | 'secondary'");
+    expect(jsxDts).toContain("'capiz' | 'bato'");
     expect(jsxDts).toContain('CustomEvent<{');
     expect(svelteDts).toContain('svelteHTML');
     expect(solidDts).toContain("declare module 'solid-js'");
@@ -737,10 +736,18 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
 
     const dtcg = JSON.parse(readFileSync(join(root, 'tokens.dtcg.json'), 'utf8')) as {
       pigment: Record<string, { $value: string }>;
-      theme: { araw: Record<string, unknown>; gabi: Record<string, unknown>; tirik: Record<string, unknown> };
+      theme: { araw: Record<string, { $value: string }>; gabi: Record<string, { $value: string }>; tirik: Record<string, { $value: string }> };
+      typography: { fontFamily: Record<string, { $type: string }>; measure: { $type: string }; trackingGabi: { $value: string } };
+      touchMin: { $value: string; $type: string };
     };
     expect(dtcg.pigment.loko.$value).toBe('#8C2626');
-    expect(Object.keys(dtcg.theme.gabi).length).toBeGreaterThan(10);
+    expect(dtcg.theme.araw.bg.$value).toBe('{pigment.apog}');
+    expect(Object.keys(dtcg.theme.araw).sort()).toEqual(Object.keys(dtcg.theme.gabi).sort());
+    expect(Object.keys(dtcg.theme.araw).sort()).toEqual(Object.keys(dtcg.theme.tirik).sort());
+    expect(dtcg.typography.measure.$type).toBe('dimension');
+    expect(dtcg.typography.trackingGabi.$value).toBe('0.012em');
+    expect(dtcg.typography.fontFamily.sans.$type).toBe('fontFamily');
+    expect(dtcg.touchMin.$value).toBe('44px');
   });
 
   test('pt-otp-input, pt-combobox, and pt-date-input support values, filtering, and Filipino labels', () => {
@@ -827,8 +834,76 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     const big = new File(['x'.repeat(2048)], 'id-photo.jpg', { type: 'image/jpeg' });
     fi.formStateRestoreCallback(big);
     expect(fi.files.length).toBe(1);
+    expect(fi.shadowRoot!.querySelector('.rm')!.getAttribute('aria-label')).toBe('Alisin ang id-photo.jpg');
     expect(fi.shadowRoot!.querySelector('.m')!.hasAttribute('hidden')).toBe(false);
     fi.formResetCallback();
     expect(fi.files.length).toBe(0);
+  });
+
+  test('v1.0 validation, combobox capping/blur, otp single-backspace, and menu Tab close', () => {
+    const dt = document.createElement('pt-date-input') as PtDateInput;
+    dt.setAttribute('required', '');
+    dt.name = 'claim_date';
+    document.body.append(dt);
+    expect(dt.name).toBe('claim_date');
+    expect(dt.checkValidity()).toBe(false);
+    const dtIn = dt.shadowRoot!.querySelector('input')!;
+    dtIn.value = '2026-12-28';
+    dtIn.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(dt.checkValidity()).toBe(true);
+
+    const cb = document.createElement('pt-combobox') as PtCombobox;
+    cb.setAttribute('required', '');
+    cb.setAttribute('max-results', '2');
+    cb.name = 'province';
+    cb.innerHTML = `<option value="cebu">Cebu</option><option value="iloilo">Iloilo</option><option value="davao">Davao</option><option value="bataan">Bataan</option>`;
+    document.body.append(cb);
+    expect(cb.checkValidity()).toBe(false);
+    expect(cb.shadowRoot!.querySelectorAll('.o').length).toBe(2);
+    expect(cb.shadowRoot!.querySelector('.empty')!.textContent).toContain('Showing 2 of 4');
+    cb.value = 'cebu';
+    expect(cb.checkValidity()).toBe(true);
+    const cbIn = cb.shadowRoot!.querySelector('input')!;
+    cbIn.value = 'unmatched text';
+    cbIn.dispatchEvent(new Event('blur'));
+    expect(cbIn.value).toBe('Cebu');
+
+    const otp = document.createElement('pt-otp-input') as PtOtpInput;
+    otp.setAttribute('length', '4');
+    otp.setAttribute('required', '');
+    otp.name = 'otp';
+    document.body.append(otp);
+    expect(otp.checkValidity()).toBe(false);
+    otp.value = '1234';
+    expect(otp.checkValidity()).toBe(true);
+    const cells = Array.from(otp.shadowRoot!.querySelectorAll<HTMLInputElement>('.cell'));
+    cells[3].value = '';
+    cells[3].dispatchEvent(new Event('input', { bubbles: true }));
+    cells[3].dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true }));
+    expect(otp.value).toBe('12');
+
+    const menu = document.createElement('pt-menu') as PtMenu;
+    menu.innerHTML = `<button slot="trigger" type="button">Menu</button><pt-menu-item value="a">A</pt-menu-item>`;
+    document.body.append(menu);
+    menu.open = true;
+    menu.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    expect(menu.open).toBe(false);
+
+    // Live registerLocale() overrides on built-in components + tokens.css dark high-contrast cascade order
+    registerLocale('ceb', { 'dialog.close': 'Sirad-i ang dialog', 'combobox.empty': 'Walay nakita' });
+    setLanguage('ceb');
+    const dlg = document.createElement('pt-dialog') as PtDialog;
+    document.body.append(dlg);
+    expect(dlg.shadowRoot!.querySelector('.x')!.getAttribute('aria-label')).toBe('Sirad-i ang dialog');
+    cbIn.value = 'zzzz';
+    cbIn.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(cb.shadowRoot!.querySelector('.empty')!.textContent).toBe('Walay nakita');
+    setLanguage('en');
+
+    const distTokens = readFileSync(join(import.meta.dir, '..', 'dist', 'tokens.css'), 'utf8');
+    const darkIdx = distTokens.indexOf('@media (prefers-color-scheme:dark)');
+    const darkHcIdx = distTokens.indexOf('@media (prefers-contrast:more) and (prefers-color-scheme:dark)');
+    expect(darkIdx).toBeGreaterThan(-1);
+    expect(darkHcIdx).toBeGreaterThan(darkIdx);
   });
 });

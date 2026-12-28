@@ -60,11 +60,38 @@ const pureElementsPlugin = {
   },
 };
 
+function expandThemeMedia(css: string): string {
+  const grab = (sel: string): string => {
+    const idx = css.indexOf(sel);
+    if (idx < 0) return '';
+    const s = css.indexOf('{', idx);
+    const e = css.indexOf('}', s);
+    return s >= 0 && e > s ? css.slice(s + 1, e).trim() : '';
+  };
+  let out = css;
+  const gabi = grab('[data-theme="gabi"]');
+  if (gabi) {
+    out = out.replace(
+      '[data-theme="gabi"]',
+      `@media (prefers-color-scheme: dark) { :root:not([data-theme]) { ${gabi} } }\n[data-theme="gabi"]`,
+    );
+  }
+  const tirik = grab('[data-theme="tirik"]');
+  if (tirik) {
+    out = out.replace(
+      '[data-theme="tirik"]',
+      `@media (prefers-contrast: more) and (prefers-color-scheme: light) { :root:not([data-theme]) { ${tirik} } }\n[data-theme="tirik"]`,
+    );
+  }
+  return out;
+}
+
 function inlineCssImports(filePath: string): string {
   const raw = readFileSync(filePath, 'utf8');
   return raw.replace(/@import\s+["']([^"']+)["'];/g, (_, target: string) => {
     const resolved = resolve(filePath, '..', target);
-    return inlineCssImports(resolved);
+    const body = inlineCssImports(resolved);
+    return target.endsWith('tokens.css') ? expandThemeMedia(body) : body;
   });
 }
 
@@ -88,7 +115,7 @@ const TAG_VARIANT_UNIONS: Record<string, string[]> = {
   'pt-button': ['primary', 'secondary', 'tonal', 'outline', 'ghost', 'danger'],
   'pt-card': ['capiz', 'machuca', 'bato', 'outlined'],
   'pt-tabs': ['line', 'capiz'],
-  'pt-table': ['capiz', 'plain'],
+  'pt-table': ['capiz', 'bato'],
   'pt-skeleton': ['text', 'card', 'circle', 'rect'],
 };
 
@@ -154,9 +181,12 @@ function analyzeComponentFile(filePath: string): { file: string; decls: CemDecl[
 
   const SKIP_METHODS = new Set(['constructor', 'connectedCallback', 'disconnectedCallback', 'attributeChangedCallback', 'adoptedCallback', 'formResetCallback', 'formDisabledCallback', 'formStateRestoreCallback']);
   const decls: CemDecl[] = [];
+  const seenTags = new Set<string>();
   const defMatches = Array.from(src.matchAll(/defineComponent\(\s*['"](pt-[a-z0-9-]+)['"]\s*,\s*([A-Za-z0-9_]+)\s*\)/g));
 
   for (const [, tagName, className] of defMatches) {
+    if (seenTags.has(tagName)) continue;
+    seenTags.add(tagName);
     const startRe = new RegExp(`export\\s+class\\s+${className}\\b`);
     const startMatch = startRe.exec(src);
     const description = (startMatch ? extractJsDocBefore(src, startMatch.index) : '') || `Pinta ${className} custom element (<${tagName}>).`;
@@ -251,8 +281,8 @@ async function run(): Promise<void> {
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(join(DIST, 'components'), { recursive: true });
 
-  // 1. Minify CSS outputs (inline @import so dist/pinta.css is a single request!)
-  const tokensMin = minifyCss(readFileSync(join(SRC, 'tokens', 'tokens.css'), 'utf8'));
+  // 1. Minify CSS outputs (expand deduplicated theme media rules & inline @import)
+  const tokensMin = minifyCss(expandThemeMedia(readFileSync(join(SRC, 'tokens', 'tokens.css'), 'utf8')));
   writeFileSync(join(DIST, 'tokens.css'), tokensMin);
 
   const pintaCssMin = minifyCss(inlineCssImports(join(SRC, 'tokens', 'pinta.css')));
@@ -506,15 +536,24 @@ async function run(): Promise<void> {
     }
     return rgbaToHex8(cur);
   };
-  const colorGroup = (map: Record<string, string>, skipPigments = false) => {
-    const g: Record<string, { $value: string; $type: 'color' }> = {};
-    for (const [k, v] of Object.entries(map)) {
-      if (skipPigments && k.startsWith('--pt-pigment-')) continue;
-      const val = resolveVal(v, { ...arawRaw, ...map });
+  const colorGroup = (map: Record<string, string>, baseMap: Record<string, string>, preserveAliases = false) => {
+    const merged = { ...baseMap, ...map };
+    const g: Record<string, { $value: string; $type: 'color' | 'dimension' }> = {};
+    for (const [k, rawV] of Object.entries(merged)) {
+      if (k.startsWith('--pt-pigment-')) continue;
+      if (preserveAliases) {
+        const aliasMatch = rawV.match(/^var\(--pt-pigment-([a-z0-9-]+)\)$/i);
+        if (aliasMatch) {
+          g[k.replace(/^--pt-/, '')] = { $value: `{pigment.${aliasMatch[1]}}`, $type: 'color' };
+          continue;
+        }
+      }
+      const val = resolveVal(rawV, merged);
       if (val.startsWith('#')) {
         g[k.replace(/^--pt-/, '')] = { $value: val, $type: 'color' };
       }
     }
+    g.borderWidth = { $value: map['--pt-border-width'] ?? baseMap['--pt-border-width'] ?? '1px', $type: 'dimension' };
     return g;
   };
   const pigmentGroup: Record<string, { $value: string; $type: 'color' }> = {};
@@ -524,17 +563,22 @@ async function run(): Promise<void> {
     }
   }
   const dtcg = {
-    $description: 'Pinta (@pinta/ui) W3C Design Tokens (DTCG) for Figma, Tokens Studio, and Style Dictionary.',
+    $description: 'Pinta (@pinta/ui) W3C Design Tokens (DTCG) for Figma Variables, Tokens Studio, and Style Dictionary.',
     pigment: pigmentGroup,
     theme: {
-      araw: colorGroup(arawRaw, true),
-      gabi: colorGroup(gabiRaw, true),
-      tirik: colorGroup(tirikRaw, true),
+      araw: colorGroup(arawRaw, arawRaw, true),
+      gabi: colorGroup(gabiRaw, arawRaw, false),
+      tirik: colorGroup(tirikRaw, arawRaw, false),
     },
     typography: {
-      measure: { $value: arawRaw['--pt-measure'] ?? '65ch', $extensions: { 'com.pinta.unit': 'ch' } },
+      fontFamily: {
+        sans: { $value: arawRaw['--pt-font-sans'] ?? 'system-ui, sans-serif', $type: 'fontFamily' },
+        display: { $value: arawRaw['--pt-font-display'] ?? 'Georgia, serif', $type: 'fontFamily' },
+        mono: { $value: arawRaw['--pt-font-mono'] ?? 'ui-monospace, monospace', $type: 'fontFamily' },
+      },
+      measure: { $value: arawRaw['--pt-measure'] ?? '65ch', $type: 'dimension', $extensions: { 'com.pinta.unit': 'ch' } },
       leadingBody: { $value: Number(arawRaw['--pt-leading-body'] ?? 1.6), $type: 'number' },
-      trackingGabi: { $value: '0.012rem', $type: 'dimension' },
+      trackingGabi: { $value: gabiRaw['--pt-tracking-body'] ?? '0.012em', $type: 'dimension' },
       scale: {
         xs: { $value: arawRaw['--pt-text-xs'] ?? '0.75rem', $type: 'dimension' },
         sm: { $value: arawRaw['--pt-text-sm'] ?? '0.875rem', $type: 'dimension' },
@@ -545,6 +589,7 @@ async function run(): Promise<void> {
         '3xl': { $value: '2.75rem', $type: 'dimension' },
       },
     },
+    touchMin: { $value: arawRaw['--pt-touch-min'] ?? '44px', $type: 'dimension' },
     spacing: Object.fromEntries(
       Object.entries(arawRaw)
         .filter(([k]) => k.startsWith('--pt-space-'))

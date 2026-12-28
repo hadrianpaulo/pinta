@@ -2,7 +2,9 @@ export { PintaElement, adoptStyles, deepActiveElement, defineComponent, getCache
 export {
   detectLowPowerEnvironment,
   getEnvironmentState,
+  getLocaleString,
   initPintaEnvironment,
+  registerLocale,
   setLanguage,
   setPowerMode,
   setTheme,

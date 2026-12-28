@@ -11,15 +11,18 @@ Pinta is a zero-dependency Web Components UI kit built around Modern Filipino wa
 
 ## Quick Start
 
-1. Clone this repository.
-2. Run `bun install` to install development tools.
-3. Run `bun run build` to build `dist/`.
-4. Link `dist/pinta.css` and import `dist/pinta.js` in your HTML page.
+Install from npm:
+
+```bash
+npm install @pinta/ui
+```
+
+Or use Pinta with zero build step via CDN:
 
 ```html
-<link rel="stylesheet" href="./dist/pinta.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@pinta/ui@1/dist/pinta.css">
 <script type="module">
-  import { initPintaEnvironment, setTheme } from './dist/pinta.js';
+  import { initPintaEnvironment, setTheme } from 'https://cdn.jsdelivr.net/npm/@pinta/ui@1/dist/pinta.js';
   initPintaEnvironment();
   setTheme('araw'); // 'araw' | 'gabi' | 'tirik'
 </script>
@@ -32,7 +35,15 @@ Pinta is a zero-dependency Web Components UI kit built around Modern Filipino wa
 </pt-card>
 ```
 
-Don't need the whole kit? Import a single module like `./dist/components/pt-button.js` instead. For SSR code that only needs environment helpers, import `@pinta/ui/environment`.
+Don't need the whole kit? Import a single component like `@pinta/ui/components/pt-button`, pure classes from `@pinta/ui/elements`, or SSR helpers from `@pinta/ui/environment`.
+
+## Figma and Tokens Studio
+
+Pinta ships W3C Design Tokens in [tokens.dtcg.json](./tokens.dtcg.json) (`@pinta/ui/tokens.dtcg.json`):
+
+1. Open **Tokens Studio for Figma** (or Figma Variables JSON import) and import `tokens.dtcg.json`.
+2. Bind `pigment` as your Primitive collection and map `theme.araw`, `theme.gabi`, and `theme.tirik` as three semantic Modes (all 35 keys match across modes).
+3. Use the [Theme & APCA Builder](https://hadrianpaulo.github.io/pinta/theme-builder.html) to tune colors, check WCAG/APCA scores live, and download a custom `.dtcg.json` or scoped CSS file.
 
 Use `setTheme('auto')` to follow OS light, dark, and high-contrast preferences. Use `setLanguage('fil')` to switch built-in component labels to Filipino.
 
@@ -63,7 +74,7 @@ Pinta ships 32 custom-element modules (38 tags, zero runtime dependencies, `@pin
 ## Accessibility and Performance
 
 - **Touch targets:** Interactive controls are at least `44px` tall, so they're easy to tap on phones.
-- **Small payload:** The full kit ships at `27.28 KB` JS and `2.76 KB` CSS (`@layer pinta`) with Brotli-11. Individual components run `0.61–2.19 KB`.
+- **Small payload:** The full kit ships at `27.88 KB` JS and `2.75 KB` CSS (`@layer pinta`) with Brotli-11. Individual components run `0.61–2.58 KB`.
 - **Zero external assets:** Pinta doesn't load web fonts, CDNs, or `backdrop-filter` rules.
 - **Slow-network friendly:** `<pt-media>` holds images behind a tap-to-load placeholder. Lite mode stops animations and flattens dividers.
 - **Cross-browser CSS:** Lite mode uses inherited CSS custom properties instead of `:host-context()`, so it works across Chrome, Safari, and Firefox.
@@ -85,9 +96,11 @@ bun run visual     # Capture desktop and mobile Chromium screenshots
 
 - [GitHub Pages docs](https://hadrianpaulo.github.io/pinta/)
 - [Live demo](https://hadrianpaulo.github.io/pinta/demo/) (local file: [demo/index.html](./demo/index.html))
+- [v1.0 API stability, localization, and CDN guide](./docs/API_STABILITY.md)
 - [Cultural research and design system](./docs/RESEARCH_AND_DESIGN.md)
 - [Eye comfort and typography research](./docs/EYE_COMFORT_AND_TYPOGRAPHY.md)
 - [Audit log and benchmarks](./docs/AUDIT_AND_BENCHMARKS.md)
+- [Contributing](./CONTRIBUTING.md) and [Security policy](./SECURITY.md)
 - [Changelog](./CHANGELOG.md)
 - [Framework starter templates](./examples/starters/)
 

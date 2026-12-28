@@ -130,68 +130,9 @@
   --pt-table-min-width: 34rem;
 }
 
-/* Theme: Gabi (Kamagong Dark Mode) */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-
-    --pt-bg: #161210;
-    --pt-surface: #221C18;
-    --pt-surface-raised: #2B241F;
-    --pt-surface-alt: #332B25;
-
-    --pt-ink: #EBE3D7;
-    --pt-ink-muted: #C4B8AD;
-    --pt-tracking-body: 0.012em;
-
-    --pt-border: #75685D;
-    --pt-border-subtle: #473E37;
-    --pt-border-strong: #F5EFE6;
-
-    --pt-primary: #F49E92;
-    --pt-primary-hover: #F7B4AA;
-    --pt-on-primary: #161210;
-
-    --pt-tonal-bg: #3B1E1A;
-    --pt-tonal-bg-hover: #4A2722;
-    --pt-tonal-fg: #F5C4BC;
-
-    --pt-secondary: #8BB8E8;
-    --pt-secondary-hover: #A8CBF0;
-    --pt-on-secondary: #161210;
-
-    --pt-accent-anahaw: #7CD4A0;
-    --pt-accent-dulaw: #F0B94E;
-
-    --pt-info-bg: #18283B;
-    --pt-info-fg: #C5DDF7;
-    --pt-info-border: #8BB8E8;
-
-    --pt-success-bg: #162E20;
-    --pt-success-fg: #A8E6C0;
-    --pt-success-border: #7CD4A0;
-
-    --pt-warning-bg: #33250C;
-    --pt-warning-fg: #F7D382;
-    --pt-warning-border: #F0B94E;
-
-    --pt-danger-bg: #3B1816;
-    --pt-danger-fg: #F5B8B2;
-    --pt-danger-border: #E88B7D;
-
-    --pt-focus: #F0B94E;
-
-    --pt-capiz-sheen: inset 0 1px 0 rgba(245, 239, 230, 0.08);
-    --pt-capiz-grid-bg:
-      repeating-linear-gradient(0deg, rgba(245, 239, 230, 0.08) 0 1px, transparent 1px 44px),
-      repeating-linear-gradient(90deg, rgba(245, 239, 230, 0.08) 0 1px, transparent 1px 44px);
-    --pt-press-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 0 rgba(0, 0, 0, 0.46);
-    --pt-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.36);
-    --pt-shadow-md: 0 8px 22px rgba(0, 0, 0, 0.5);
-    --pt-backdrop: rgba(10, 8, 6, 0.72);
-  }
-}
-
+/* Theme: Gabi (Kamagong Dark Mode)
+ * Build script expands this block into prefers-color-scheme: dark so source tokens stay deduplicated.
+ */
 [data-theme="gabi"] {
   color-scheme: dark;
 
@@ -251,34 +192,7 @@
   --pt-backdrop: rgba(10, 8, 6, 0.72);
 }
 
-/* OS High-Contrast Preferences (Light & Dark scoped to avoid hybrid collision) */
-@media (prefers-contrast: more) and (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    --pt-bg: #FFFDF9;
-    --pt-surface: #F7F2E8;
-    --pt-surface-raised: #FFFFFF;
-    --pt-ink: #0F0A07;
-    --pt-ink-muted: #2E241E;
-    --pt-border: #3B3028;
-    --pt-border-subtle: #3B3028;
-    --pt-border-strong: #0F0A07;
-    --pt-border-width: 2px;
-    --pt-primary: #6E1414;
-    --pt-primary-hover: #520D0D;
-    --pt-on-primary: #FFFDF9;
-    --pt-tonal-bg: #F4DFDA;
-    --pt-tonal-bg-hover: #EBCBC4;
-    --pt-tonal-fg: #591010;
-    --pt-secondary: #0F294A;
-    --pt-secondary-hover: #081A30;
-    --pt-on-secondary: #FFFDF9;
-    --pt-focus: #0F294A;
-    --pt-focus-width: 3px;
-    --pt-capiz-sheen: none;
-    --pt-press-shadow: none;
-  }
-}
-
+/* OS Dark High-Contrast Preference (Light High-Contrast is expanded from the tirik theme at build time) */
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;

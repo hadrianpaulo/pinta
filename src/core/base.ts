@@ -1,5 +1,5 @@
 import { BASE_CSS } from './styles';
-import { detectLowPowerEnvironment } from './environment';
+import { detectLowPowerEnvironment, getLocaleString } from './environment';
 
 const sheetCache = new Map<string, CSSStyleSheet>();
 let baseSheet: CSSStyleSheet | null = null;
@@ -171,6 +171,15 @@ export class PintaElement extends BaseHTMLElement {
     if (docPower === 'lite') return true;
     if (docPower === 'standard') return false;
     return detectLowPowerEnvironment().recommendedLite;
+  }
+
+  /** Resolves a localized UI string, honoring registerLocale() overrides before fil/en defaults. */
+  protected t(key: string, en: string, fil: string): string {
+    const lang =
+      this.closest?.('[lang]')?.getAttribute('lang') ||
+      (typeof document !== 'undefined' ? document.documentElement?.lang : '') ||
+      'en';
+    return getLocaleString(key, this.isFilipino() ? fil : en, lang);
   }
 
   /** Returns true when this element inherits a Filipino (`fil` or `tl`) locale. */

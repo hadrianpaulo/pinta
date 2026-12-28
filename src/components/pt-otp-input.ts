@@ -36,6 +36,14 @@ export class PtOtpInput extends PintaElement {
     return Math.max(4, Math.min(8, Number.parseInt(this.getAttribute('length') ?? '6', 10) || 6));
   }
 
+  get name(): string {
+    return this.getAttribute('name') ?? '';
+  }
+  set name(v: string) {
+    if (v) this.setAttribute('name', v);
+    else this.removeAttribute('name');
+  }
+
   get value(): string {
     return this._digits.join('');
   }
@@ -43,7 +51,19 @@ export class PtOtpInput extends PintaElement {
     const clean = String(v ?? '').replace(/\D/g, '').slice(0, this.length);
     this._digits = Array.from({ length: this.length }, (_, i) => clean[i] ?? '');
     this._syncCells();
-    this._internals?.setFormValue(this.value);
+    const dis = this.getBool('disabled') || this._formDisabled;
+    this._internals?.setFormValue(dis ? null : this.value);
+    this._syncValidity();
+  }
+
+  checkValidity(): boolean {
+    return (!this.getBool('required') || this.value.length === this.length) && !this.error;
+  }
+
+  reportValidity(): boolean {
+    const ok = this.checkValidity();
+    if (!ok) this._cells()[0]?.focus();
+    return ok;
   }
 
   get error(): string {
@@ -137,6 +157,10 @@ export class PtOtpInput extends PintaElement {
       });
       inp.addEventListener('keydown', (e) => {
         if (e.key === 'Backspace' && !inp.value && i > 0) {
+          e.preventDefault();
+          this._digits[i - 1] = '';
+          this._syncCells();
+          this._commit();
           this._cells()[i - 1]?.focus();
         } else if (e.key === 'ArrowLeft' && i > 0) {
           e.preventDefault();
@@ -180,7 +204,7 @@ export class PtOtpInput extends PintaElement {
     if (err) {
       this._internals?.setValidity({ customError: true }, err, first);
     } else if (this.getBool('required') && this.value.length < this.length) {
-      this._internals?.setValidity({ valueMissing: true }, 'Please complete the code.', first);
+      this._internals?.setValidity({ valueMissing: true }, this.t('otp.required', 'Please complete the code.', 'Kumpletuhin ang kodigo.'), first);
     } else {
       this._internals?.setValidity({});
     }

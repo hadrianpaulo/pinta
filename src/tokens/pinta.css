@@ -109,7 +109,7 @@
 .pt-skip-link {
   position: fixed;
   top: -100%;
-  left: var(--pt-space-4);
+  inset-inline-start: var(--pt-space-4);
   z-index: 1000;
   min-height: var(--pt-touch-min);
   padding: var(--pt-space-2) var(--pt-space-4);
@@ -219,7 +219,7 @@ pt-table table {
 }
 
 pt-table caption {
-  text-align: left;
+  text-align: start;
   padding: var(--pt-space-3) var(--pt-space-4);
   font-family: var(--pt-font-display);
   font-weight: 700;
@@ -230,7 +230,7 @@ pt-table caption {
 }
 
 pt-table thead th {
-  text-align: left;
+  text-align: start;
   padding: var(--pt-space-3) var(--pt-space-4);
   font-size: var(--pt-text-xs);
   font-weight: 700;
@@ -244,7 +244,7 @@ pt-table thead th {
 
 pt-table tbody td,
 pt-table tbody th {
-  text-align: left;
+  text-align: start;
   padding: var(--pt-space-3) var(--pt-space-4);
   border-bottom: 1px solid var(--pt-border-subtle);
   vertical-align: middle;
@@ -270,7 +270,7 @@ pt-table[compact] tbody th {
 }
 
 pt-table [data-num] {
-  text-align: right;
+  text-align: end;
   font-family: var(--pt-font-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Pinta Theme &amp; APCA Builder: @pinta/ui v0.7</title>
+  <title>Pinta Theme &amp; APCA Builder: @pinta/ui v1.0</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%238C2626' transform='rotate(45 16 16)'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23FAF7F2' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
   <meta name="description" content="Interactive Pinta theme customizer with live WCAG 2.2 and APCA-W3 contrast scores, halation guard, and CSS export.">
   <link rel="stylesheet" href="./assets/pinta.css">
@@ -124,10 +124,11 @@
 
         <pt-card variant="machuca" accent="loko" padding="md">
           <div slot="header" class="space-between">
-            <h2 style="margin:0;font-family:var(--pt-font-display);font-size:var(--pt-text-lg);">Export CSS Overrides</h2>
+            <h2 style="margin:0;font-family:var(--pt-font-display);font-size:var(--pt-text-lg);">Export CSS &amp; Figma DTCG</h2>
             <div class="pt-cluster" style="gap:6px">
               <pt-button variant="tonal" size="sm" id="copy-css">Copy CSS</pt-button>
-              <pt-button variant="outline" size="sm" id="dl-css">Download</pt-button>
+              <pt-button variant="outline" size="sm" id="dl-css">CSS</pt-button>
+              <pt-button variant="outline" size="sm" id="dl-dtcg">DTCG JSON</pt-button>
             </div>
           </div>
           <div class="code-box"><pre id="css-out"></pre></div>
@@ -138,7 +139,7 @@
 
   <footer class="footer-site">
     <div class="pt-container space-between">
-      <span><strong>Pinta (@pinta/ui) v0.7</strong>: Theme &amp; Eye-Comfort Builder.</span>
+      <span><strong>Pinta (@pinta/ui) v1.0</strong>: Theme &amp; Eye-Comfort Builder.</span>
       <span class="pt-mono">WCAG 2.2 · APCA-W3 · W3C DTCG tokens</span>
     </div>
   </footer>
@@ -296,8 +297,13 @@
         }),
       );
 
+      const scopeSel = activePreset === 'gabi' || (!activePreset && lum(state['--pt-bg']) < 0.2)
+        ? '[data-theme="gabi"]'
+        : activePreset === 'tirik'
+          ? '[data-theme="tirik"]'
+          : ':root';
       const lines = [
-        ':root {',
+        `${scopeSel} {`,
         ...FIELDS.map(([k]) => `  ${k}: ${state[k]};`),
         `  --pt-measure: ${state.measure}ch;`,
         `  --pt-leading-body: ${state.leading};`,
@@ -338,6 +344,29 @@
       a.download = 'pinta-theme.css';
       a.click();
       URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById('dl-dtcg').addEventListener('click', () => {
+      const mode = activePreset || (lum(state['--pt-bg']) < 0.2 ? 'gabi' : 'araw');
+      const colors = Object.fromEntries(FIELDS.map(([k]) => [k.replace(/^--pt-/, ''), { $value: state[k], $type: 'color' }]));
+      const dtcg = {
+        $description: `Custom Pinta (${mode}) theme tokens for Figma Variables and Tokens Studio.`,
+        theme: { [mode]: colors },
+        typography: {
+          measure: { $value: `${state.measure}ch`, $type: 'dimension' },
+          leadingBody: { $value: state.leading, $type: 'number' },
+          trackingBody: { $value: `${state.tracking}em`, $type: 'dimension' },
+        },
+        radius: { md: { $value: `${state.radius}px`, $type: 'dimension' } },
+      };
+      const blob = new Blob([JSON.stringify(dtcg, null, 2) + '\n'], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `pinta-${mode}.dtcg.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast.setAttribute('tone', 'success');
+      toast.show(`Downloaded pinta-${mode}.dtcg.json for Figma.`);
     });
 
     render();

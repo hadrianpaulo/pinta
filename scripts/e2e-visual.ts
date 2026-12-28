@@ -191,7 +191,7 @@ async function run(): Promise<void> {
     assert(!brgyMobOverflow, 'Barangay portal mobile horizontal overflow');
     await page.screenshot({ path: join(OUT_DIR, '07-barangay-mobile.png') });
 
-    // 3. Interactive Demo check + real-browser Popover API & same-root ARIA checks
+    // 3. Interactive Demo check + real-browser Popover API, ARIA, RTL, & axe-core WCAG 2.2 AA audit
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(`${srv.url}demo/`, { waitUntil: 'networkidle' });
     const demoOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
@@ -199,15 +199,39 @@ async function run(): Promise<void> {
     const popoverOk = await page.evaluate(() => {
       const tip = document.querySelector('pt-tooltip');
       const trig = tip?.querySelector('button, pt-button, a');
-      const sr = tip?.querySelector('[data-pt-tip-sr]');
-      const tipSameRoot = !tip || !trig || (Boolean(sr) && (trig.getAttribute('aria-describedby') ?? '').includes(sr!.id));
+      const tipDesc = !tip || !trig || Boolean(trig.getAttribute('aria-description'));
+      const noLightDomMutation = !tip || !tip.querySelector('[data-pt-tip-sr]');
       const menu = document.querySelector('pt-menu');
       const mTrig = menu?.querySelector('[slot="trigger"]');
       const noCrossControls = !mTrig || mTrig.getAttribute('aria-controls') === null;
-      return { tipSameRoot, noCrossControls };
+      return { tipDesc, noLightDomMutation, noCrossControls };
     });
-    assert(popoverOk.tipSameRoot && popoverOk.noCrossControls, `Browser ARIA check failed: ${JSON.stringify(popoverOk)}`);
+    assert(popoverOk.tipDesc && popoverOk.noLightDomMutation && popoverOk.noCrossControls, `Browser ARIA check failed: ${JSON.stringify(popoverOk)}`);
     await page.screenshot({ path: join(OUT_DIR, '08-demo-v04-desktop.png') });
+
+    // Automated axe-core WCAG 2.2 AA scan (serious/critical gate) across demo & barangay portal
+    const axePath = join(ROOT, 'node_modules', 'axe-core', 'axe.min.js');
+    if (existsSync(axePath)) {
+      const axeSrc = readFileSync(axePath, 'utf8');
+      for (const relUrl of ['demo/', 'examples/barangay-portal/', 'theme-builder.html']) {
+        await page.goto(`${srv.url}${relUrl}`, { waitUntil: 'networkidle' });
+        await page.addScriptTag({ content: axeSrc });
+        const axeRes = await page.evaluate(async () => {
+          const w = window as unknown as { axe: { run: (ctx: Document, opts: unknown) => Promise<{ violations: Array<{ id: string; impact?: string; nodes: unknown[] }> }> } };
+          const r = await w.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } });
+          return r.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious').map((v) => ({ id: v.id, impact: v.impact, count: v.nodes.length }));
+        });
+        assert(axeRes.length === 0, `axe-core serious/critical violations on ${relUrl}: ${JSON.stringify(axeRes)}`);
+      }
+    }
+
+    // RTL directionality smoke check (zero overflow under dir="rtl")
+    await page.goto(`${srv.url}demo/`, { waitUntil: 'networkidle' });
+    const rtlOverflow = await page.evaluate(() => {
+      document.documentElement.dir = 'rtl';
+      return document.documentElement.scrollWidth > window.innerWidth;
+    });
+    assert(!rtlOverflow, 'Demo desktop horizontal overflow in dir="rtl"');
 
     // 4. Theme & APCA Builder check (desktop + Gabi preset + mobile)
     await page.goto(`${srv.url}theme-builder.html`, { waitUntil: 'networkidle' });

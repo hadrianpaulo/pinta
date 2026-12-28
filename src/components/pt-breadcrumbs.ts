@@ -24,7 +24,7 @@ export class PtBreadcrumbs extends PintaElement {
     this.applyStyles('pt-breadcrumbs', CSS);
     if (!this._rendered) {
       this._rendered = true;
-      this.initTemplate(`<nav part="nav" aria-label="Breadcrumb"><ol class="list" part="list"><slot></slot></ol></nav>`, 'nav');
+      this.initTemplate(`<nav part="nav" aria-label="Breadcrumb"><div class="list" part="list"><slot></slot></div></nav>`, 'nav');
       this._shadow.querySelector('slot')?.addEventListener('slotchange', () => this._markCurrent());
     }
     document.addEventListener('pt-lang-change', this._onLang);

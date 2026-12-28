@@ -86,6 +86,8 @@ export class PtToast extends PintaElement {
 
   /** Queues and displays a stacked toast notification in a top-layer `<pt-toast-group>`. */
   static notify(message: string, opts: { tone?: 'info' | 'success' | 'warning' | 'danger'; duration?: number; placement?: 'top' | 'bottom' } = {}): PtToast {
+    defineComponent('pt-toast-group', PtToastGroup);
+    defineComponent('pt-toast', PtToast);
     const placement = opts.placement ?? 'bottom';
     let group = document.querySelector<PtToastGroup>(`pt-toast-group[placement="${placement}"]`);
     if (!group) {

@@ -12,12 +12,24 @@ const CSS = /*css*/ `
 .z:disabled{opacity:.56;cursor:not-allowed}
 .m{margin:0;font-weight:600;color:var(--pt-warning-fg)}
 .m.err{color:var(--pt-danger-fg)}
-.it{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 4px 4px 10px;border-radius:var(--pt-radius-sm,4px);border:1px solid var(--pt-border-subtle);background:var(--pt-surface-raised)}
-.rm{min-width:var(--pt-touch-min,44px);min-height:var(--pt-touch-min,44px);border:0;background:none;color:inherit;cursor:pointer}
+.it{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:4px;padding-inline:10px 4px;border-radius:var(--pt-radius-sm,4px);border:1px solid var(--pt-border-subtle);background:var(--pt-surface-raised)}
+.rm{min-width:var(--pt-touch-min,44px);min-height:var(--pt-touch-min,44px);border:0;background:none;color:inherit;border-radius:var(--pt-radius-sm,4px);cursor:pointer}
+.rm:focus-visible{outline:var(--pt-focus-width,2px) solid var(--pt-focus);outline-offset:-2px}
 @media (forced-colors:active){.z,.it{border:2px solid FieldText}}
 `;
 
 const fmt = (b: number) => (b >= 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.ceil(b / 1024)} KB`);
+
+function matchesAccept(f: File, accept: string): boolean {
+  if (!accept.trim()) return true;
+  return accept.split(',').some((raw) => {
+    const r = raw.trim().toLowerCase();
+    if (!r) return false;
+    if (r.startsWith('.')) return f.name.toLowerCase().endsWith(r);
+    if (r.endsWith('/*')) return f.type.toLowerCase().startsWith(r.slice(0, -1));
+    return f.type.toLowerCase() === r;
+  });
+}
 
 /**
  * Low-bandwidth form-associated file picker and dropzone (`<pt-file-input>`).
@@ -55,10 +67,21 @@ export class PtFileInput extends PintaElement {
       this._z = this._shadow.querySelector('.z')!;
       this._ls = this._shadow.querySelector('.ls')!;
       this._z.onclick = () => this._in.click();
-      this._z.ondragover = (e) => { e.preventDefault(); this._z.classList.add('dr'); };
+      this._z.ondragover = (e) => { e.preventDefault(); if (!this.disabled) this._z.classList.add('dr'); };
       this._z.ondragleave = () => this._z.classList.remove('dr');
-      this._z.ondrop = (e) => { e.preventDefault(); this._z.classList.remove('dr'); if (e.dataTransfer?.files.length) void this._add([...e.dataTransfer.files]); };
-      this._in.onchange = () => { if (this._in.files?.length) void this._add([...this._in.files]); };
+      this._z.ondrop = (e) => {
+        e.preventDefault();
+        this._z.classList.remove('dr');
+        if (this.disabled || !e.dataTransfer?.files.length) return;
+        const acc = this.getAttribute('accept') ?? '';
+        const ok = [...e.dataTransfer.files].filter((f) => matchesAccept(f, acc));
+        if (ok.length) void this._add(ok);
+      };
+      this._in.onchange = () => {
+        const list = this._in.files?.length ? [...this._in.files] : [];
+        this._in.value = '';
+        if (list.length) void this._add(list);
+      };
     }
     document.addEventListener('pt-lang-change', this._onLang);
     this._sync();
@@ -88,7 +111,7 @@ export class PtFileInput extends PintaElement {
             c.getContext('2d')?.drawImage(b, 0, 0, c.width, c.height);
             b.close?.();
             const bl = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/jpeg', +this.getAttribute('quality')! || .82));
-            if (bl && bl.size < f.size) return new File([bl], `${f.name}.jpg`, { type: 'image/jpeg' });
+            if (bl && bl.size < f.size) return new File([bl], `${f.name.replace(/\.[^.]+$/, '')}.jpg`, { type: 'image/jpeg' });
           } catch {}
           return f;
         }))
@@ -107,8 +130,8 @@ export class PtFileInput extends PintaElement {
     const q = <T extends HTMLElement>(sel: string) => this._shadow.querySelector<T>(sel)!;
     const warnKb = +(this.getAttribute('warn-kb') ?? 500);
     const maxKb = +(this.getAttribute('max-kb') ?? 0);
-    q('.l').textContent = this.getAttribute('label') ?? (fil ? 'Mag-upload ng file' : 'Upload file');
-    q('.c').textContent = fil ? 'Pumili o i-drop' : 'Choose or drop';
+    q('.l').textContent = this.getAttribute('label') ?? this.t('file.label', 'Upload file', 'Mag-upload ng file');
+    q('.c').textContent = this.t('file.cta', 'Choose or drop', 'Pumili o i-drop');
     q('.h').textContent = `<= ${maxKb || warnKb} KB`;
     this._in.accept = this.getAttribute('accept') ?? '';
     this._in.multiple = this.getBool('multiple');
@@ -118,9 +141,11 @@ export class PtFileInput extends PintaElement {
     this._ls.replaceChildren(...this._files.map((f, i) => {
       const li = document.createElement('li');
       li.className = 'it';
-      li.innerHTML = `<span></span><button type="button" class="rm" aria-label="${fil ? 'Alisin' : 'Remove'}">×</button>`;
+      li.innerHTML = `<span></span><button type="button" class="rm">×</button>`;
       li.firstElementChild!.textContent = `${f.name} (${fmt(f.size)})`;
-      (li.lastElementChild as HTMLElement).onclick = () => { this._files.splice(i, 1); this._sync(); this._emit(); };
+      const btn = li.lastElementChild as HTMLElement;
+      btn.setAttribute('aria-label', `${fil ? 'Alisin ang' : 'Remove'} ${f.name}`);
+      btn.onclick = () => { this._files.splice(i, 1); this._sync(); this._emit(); };
       return li;
     }));
 
@@ -130,7 +155,7 @@ export class PtFileInput extends PintaElement {
     const mEl = q('.m');
     mEl.className = err ? 'm err' : 'm';
     mEl.setAttribute('role', err ? 'alert' : 'status');
-    mEl.textContent = err || (warn ? (fil ? `Malaki (${fmt(bytes)})` : `Large (${fmt(bytes)})`) : '');
+    mEl.textContent = err || (warn ? (fil ? `Malaking file (${fmt(bytes)}): dagdag sa data` : `Large file (${fmt(bytes)}): high data use`) : '');
     mEl.hidden = !mEl.textContent;
     this._z.classList.toggle('inv', !!err);
     mEl.hidden ? this._z.removeAttribute('aria-describedby') : this._z.setAttribute('aria-describedby', mEl.id);
@@ -138,7 +163,11 @@ export class PtFileInput extends PintaElement {
     if (this._internals) {
       const f = this._files;
       this._internals.setFormValue(this.disabled || !f.length ? null : f.length < 2 ? f[0] : f.reduce((d, x) => (d.append(this.name || 'f', x), d), new FormData()));
-      this._internals.setValidity(err ? { customError: true } : this.getBool('required') && !f.length ? { valueMissing: true } : {}, err || 'Required', this._z);
+      this._internals.setValidity(
+        err ? { customError: true } : this.getBool('required') && !f.length ? { valueMissing: true } : {},
+        err || this.t('file.required', 'File required.', 'Kinakailangan ang file.'),
+        this._z,
+      );
     }
   }
 }

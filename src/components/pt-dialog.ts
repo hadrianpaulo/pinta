@@ -233,7 +233,7 @@ export class PtDialog extends PintaElement {
       this._dialog.setAttribute('aria-label', this.getAttribute('aria-label') ?? (fil ? 'Dayalogo' : 'Dialog'));
     }
     this._closeBtn.hidden = !this.dismissible;
-    this._closeBtn.setAttribute('aria-label', this.getAttribute('close-label') ?? (fil ? 'Isara ang dayalogo' : 'Close dialog'));
+    this._closeBtn.setAttribute('aria-label', this.getAttribute('close-label') ?? this.t('dialog.close', 'Close dialog', 'Isara ang dayalogo'));
   }
 }
 

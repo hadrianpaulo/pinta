@@ -56,6 +56,28 @@ export function setTheme(theme: PintaTheme | 'auto', root?: HTMLElement): void {
   el.dispatchEvent(new CustomEvent('pt-theme-change', { detail: { theme }, bubbles: true }));
 }
 
+const LOCALE_REGISTRY = new Map<string, Record<string, string>>();
+
+/**
+ * Registers or merges custom UI strings for a language code (e.g. `ceb` for Cebuano,
+ * `ilo` for Ilocano, `hil` for Hiligaynon, or custom `en`/`fil` overrides).
+ */
+export function registerLocale(lang: string, messages: Record<string, string>): void {
+  const code = lang.trim().toLowerCase();
+  if (!code) return;
+  LOCALE_REGISTRY.set(code, { ...(LOCALE_REGISTRY.get(code) ?? {}), ...messages });
+  if (typeof document !== 'undefined') {
+    document.documentElement.dispatchEvent(new CustomEvent('pt-lang-change', { detail: { lang: code }, bubbles: true }));
+  }
+}
+
+/** Resolves a registered locale string by key with base-language fallback (e.g. `ceb-ph` -> `ceb`). */
+export function getLocaleString(key: string, fallback: string, lang?: string): string {
+  const raw = (lang ?? (typeof document !== 'undefined' ? document.documentElement.lang : '') ?? 'en').trim().toLowerCase();
+  const base = raw.split('-')[0];
+  return LOCALE_REGISTRY.get(raw)?.[key] ?? LOCALE_REGISTRY.get(base)?.[key] ?? fallback;
+}
+
 /** Sets document or subtree language and notifies Pinta components. */
 export function setLanguage(lang: string, root?: HTMLElement): void {
   const el = root ?? (typeof document !== 'undefined' ? document.documentElement : undefined);
