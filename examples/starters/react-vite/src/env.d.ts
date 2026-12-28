@@ -1,1 +1,1 @@
-import '@pinta/ui/jsx';
+import 'pinta-ui/jsx';

@@ -1,6 +1,6 @@
 ![Pinta: Modern Filipino Web Components](./docs/assets/pinta-banner.jpg)
 
-# Pinta (`@pinta/ui`)
+# Pinta (`pinta-ui`)
 
 Pinta is a zero-dependency Web Components UI kit built around Modern Filipino warmth and clarity. It pulls colors and textures from *kapis* shell panes, *machuca* tiles, and *bahay na bato* spaces. Everything runs on native browser APIs, so it stays light on low-end phones and slow connections.
 
@@ -14,15 +14,15 @@ Pinta is a zero-dependency Web Components UI kit built around Modern Filipino wa
 Install from npm:
 
 ```bash
-npm install @pinta/ui
+npm install pinta-ui
 ```
 
 Or use Pinta with zero build step via CDN:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@pinta/ui@1/dist/pinta.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pinta-ui@1/dist/pinta.css">
 <script type="module">
-  import { initPintaEnvironment, setTheme } from 'https://cdn.jsdelivr.net/npm/@pinta/ui@1/dist/pinta.js';
+  import { initPintaEnvironment, setTheme } from 'https://cdn.jsdelivr.net/npm/pinta-ui@1/dist/pinta.js';
   initPintaEnvironment();
   setTheme('araw'); // 'araw' | 'gabi' | 'tirik'
 </script>
@@ -35,11 +35,11 @@ Or use Pinta with zero build step via CDN:
 </pt-card>
 ```
 
-Don't need the whole kit? Import a single component like `@pinta/ui/components/pt-button`, pure classes from `@pinta/ui/elements`, or SSR helpers from `@pinta/ui/environment`.
+Don't need the whole kit? Import a single component like `pinta-ui/components/pt-button`, pure classes from `pinta-ui/elements`, or SSR helpers from `pinta-ui/environment`.
 
 ## Figma and Tokens Studio
 
-Pinta ships W3C Design Tokens in [tokens.dtcg.json](./tokens.dtcg.json) (`@pinta/ui/tokens.dtcg.json`):
+Pinta ships W3C Design Tokens in [tokens.dtcg.json](./tokens.dtcg.json) (`pinta-ui/tokens.dtcg.json`):
 
 1. Open **Tokens Studio for Figma** (or Figma Variables JSON import) and import `tokens.dtcg.json`.
 2. Bind `pigment` as your Primitive collection and map `theme.araw`, `theme.gabi`, and `theme.tirik` as three semantic Modes (all 35 keys match across modes).
@@ -51,10 +51,10 @@ Use `setTheme('auto')` to follow OS light, dark, and high-contrast preferences. 
 
 Pinta runs natively in any framework and ships typed entrypoints plus `custom-elements.json`, `web-types.json`, and `vscode.html-custom-data.json`:
 
-- **React 19 and 18:** Import `@pinta/ui/jsx` for JSX types and `@pinta/ui/react` for `registerPintaForReact()` and `bindPintaEvents(ref.current, { onPtChange })`.
-- **Vue 3 and Vite:** Pass `pintaVueCompilerOptions` (or `isPintaCustomElement`) from `@pinta/ui/vue` to `@vitejs/plugin-vue`, then register `pintaVuePlugin`.
-- **Svelte and Solid:** Import `@pinta/ui/svelte` or `@pinta/ui/solid` for intrinsic element and event types, then import `@pinta/ui`.
-- **Angular and Astro:** Add `CUSTOM_ELEMENTS_SCHEMA` in Angular, or import `@pinta/ui` in an Astro `<script>` tag.
+- **React 19 and 18:** Import `pinta-ui/jsx` for JSX types and `pinta-ui/react` for `registerPintaForReact()` and `bindPintaEvents(ref.current, { onPtChange })`.
+- **Vue 3 and Vite:** Pass `pintaVueCompilerOptions` (or `isPintaCustomElement`) from `pinta-ui/vue` to `@vitejs/plugin-vue`, then register `pintaVuePlugin`.
+- **Svelte and Solid:** Import `pinta-ui/svelte` or `pinta-ui/solid` for intrinsic element and event types, then import `pinta-ui`.
+- **Angular and Astro:** Add `CUSTOM_ELEMENTS_SCHEMA` in Angular, or import `pinta-ui` in an Astro `<script>` tag.
 
 ## Themes and Design
 
@@ -64,7 +64,7 @@ Pinta runs natively in any framework and ships typed entrypoints plus `custom-el
 
 ## Components
 
-Pinta ships 32 custom-element modules (38 tags, zero runtime dependencies, `@pinta/ui/elements` tree-shakeable exports, `custom-elements.json`, and `tokens.dtcg.json` for Figma):
+Pinta ships 32 custom-element modules (38 tags, zero runtime dependencies, `pinta-ui/elements` tree-shakeable exports, `custom-elements.json`, and `tokens.dtcg.json` for Figma):
 
 - **Layout and navigation:** `<pt-breadcrumbs>`, `<pt-card>`, `<pt-menu>` with `<pt-menu-item>`, `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>`, and `<pt-weave-divider>`.
 - **Forms:** `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-file-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` with `<pt-radio>`, `<pt-select>`, `<pt-switch>`, and `<pt-textarea>`.

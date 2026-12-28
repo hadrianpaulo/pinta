@@ -22,7 +22,7 @@ Breaking changes to these interfaces require a major version bump (`2.0.0`):
 Pinta ships with English (`en`) and Filipino (`fil`) built in. You can register regional Philippine languages (such as Cebuano `ceb`, Ilocano `ilo`, or Hiligaynon `hil`) at runtime:
 
 ```js
-import { registerLocale, setLanguage } from '@pinta/ui/environment';
+import { registerLocale, setLanguage } from 'pinta-ui/environment';
 
 registerLocale('ceb', {
   'dialog.close': 'Sirad-i ang dialog',
@@ -38,17 +38,17 @@ Built-in override keys include `dialog.close`, `combobox.empty`, `combobox.requi
 Load Pinta directly from jsDelivr or unpkg with zero build step:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@pinta/ui@1/dist/pinta.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pinta-ui@1/dist/pinta.css">
 <script type="importmap">
   {
     "imports": {
-      "@pinta/ui": "https://cdn.jsdelivr.net/npm/@pinta/ui@1/dist/pinta.js",
-      "@pinta/ui/elements": "https://cdn.jsdelivr.net/npm/@pinta/ui@1/dist/elements.js"
+      "pinta-ui": "https://cdn.jsdelivr.net/npm/pinta-ui@1/dist/pinta.js",
+      "pinta-ui/elements": "https://cdn.jsdelivr.net/npm/pinta-ui@1/dist/elements.js"
     }
   }
 </script>
 <script type="module">
-  import { initPintaEnvironment } from '@pinta/ui';
+  import { initPintaEnvironment } from 'pinta-ui';
   initPintaEnvironment();
 </script>
 ```

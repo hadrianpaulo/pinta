@@ -1,4 +1,4 @@
-# Pinta (`@pinta/ui`): Audit Log and Benchmarks
+# Pinta (`pinta-ui`): Audit Log and Benchmarks
 
 Here's the log of automated checks, review fixes, Chromium screenshot audits, and size budgets for Pinta v1.1.0 (32 component modules, 38 custom elements).
 

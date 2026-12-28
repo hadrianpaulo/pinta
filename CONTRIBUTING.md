@@ -1,4 +1,4 @@
-# Contributing to Pinta (`@pinta/ui`)
+# Contributing to Pinta (`pinta-ui`)
 
 Thank you for helping improve Pinta. We keep the library small, accessible, and dependency-free.
 

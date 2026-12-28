@@ -452,7 +452,7 @@ async function run(): Promise<void> {
     JSON.stringify(
       {
         $schema: 'https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json',
-        name: '@pinta/ui',
+        name: 'pinta-ui',
         version: pkg.version,
         'js-types-syntax': 'typescript',
         contributions: {
@@ -563,7 +563,7 @@ async function run(): Promise<void> {
     }
   }
   const dtcg = {
-    $description: 'Pinta (@pinta/ui) W3C Design Tokens (DTCG) for Figma Variables, Tokens Studio, and Style Dictionary.',
+    $description: 'Pinta (pinta-ui) W3C Design Tokens (DTCG) for Figma Variables, Tokens Studio, and Style Dictionary.',
     pigment: pigmentGroup,
     theme: {
       araw: colorGroup(arawRaw, arawRaw, true),

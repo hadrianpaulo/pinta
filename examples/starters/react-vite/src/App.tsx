@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import '@pinta/ui/pinta.css';
-import { bindPintaEvents, registerPintaForReact } from '@pinta/ui/react';
-import { initPintaEnvironment, setTheme } from '@pinta/ui/environment';
+import 'pinta-ui/pinta.css';
+import { bindPintaEvents, registerPintaForReact } from 'pinta-ui/react';
+import { initPintaEnvironment, setTheme } from 'pinta-ui/environment';
 
 registerPintaForReact();
 

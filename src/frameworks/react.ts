@@ -6,7 +6,7 @@ export type PintaEventHandler<T = unknown> = (event: CustomEvent<T>) => void;
  * Event handler map for React 18 / imperative refs via `bindPintaEvents(ref, handlers)`.
  *
  * Naming note: React 19 attaches custom event listeners directly from lowercase JSX props
- * (`onpt-change`, `onpt-input`, typed in `@pinta/ui/jsx`), whereas React 18 requires
+ * (`onpt-change`, `onpt-input`, typed in `pinta-ui/jsx`), whereas React 18 requires
  * `addEventListener` via a ref (`bindPintaEvents` with camelCase `onPtChange`, `onPtInput`).
  */
 export interface PintaEventMap {

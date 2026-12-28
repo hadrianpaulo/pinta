@@ -1,6 +1,10 @@
 # Changelog
 
-All notable changes to Pinta (`@pinta/ui`) live here.
+All notable changes to Pinta (`pinta-ui`) live here.
+
+## 1.1.3 (2026-12-28)
+
+- Renamed the npm package to unscoped `pinta-ui` across source, scripts, examples, starters, and docs so it publishes without an npm organization.
 
 ## 1.1.2 (2026-12-28)
 
@@ -23,7 +27,7 @@ All notable changes to Pinta (`@pinta/ui`) live here.
 - Fixed `<pt-date-input>`, `<pt-combobox>`, and `<pt-otp-input>` live `ElementInternals.setValidity()` synchronization, localized validation copy, and added uniform `name` setters plus `checkValidity()` and `reportValidity()`.
 - Upgraded `<pt-combobox>` to Popover API top-layer positioning, `max-results` capping (default 50) for large Philippine barangay lists, and blur-value sync.
 - Fixed five `<pt-file-input>` edge cases: re-selecting removed files, disabled drop guards, `accept` filtering on drag-and-drop, clean `.jpg` extension replacement on compression, and filename-specific remove labels.
-- Improved `<pt-otp-input>` single-keystroke Backspace, `<pt-menu>` Tab and `focusout` dismissal, `<pt-tooltip>` zero light-DOM mutation (`aria-description`) with scroll tracking, `PtToast.notify()` auto-registration under `@pinta/ui/elements`, and `<pt-table>` `'capiz' | 'bato'` types.
+- Improved `<pt-otp-input>` single-keystroke Backspace, `<pt-menu>` Tab and `focusout` dismissal, `<pt-tooltip>` zero light-DOM mutation (`aria-description`) with scroll tracking, `PtToast.notify()` auto-registration under `pinta-ui/elements`, and `<pt-table>` `'capiz' | 'bato'` types.
 - Deduplicated `src/tokens/tokens.css` (expanding OS dark and high-contrast media blocks at build time) and converted `src/tokens/pinta.css` alignment rules to logical properties for `dir="rtl"`.
 - Added `registerLocale()` and `getLocaleString()` for Cebuano, Ilocano, Hiligaynon, and custom locales.
 - Added DOM-less SSR import tests (`tests/ssr.test.ts`), automated `axe-core` WCAG 2.2 AA E2E gates, RTL overflow checks, `./package.json` export, [CONTRIBUTING.md](./CONTRIBUTING.md), and [SECURITY.md](./SECURITY.md).
@@ -36,7 +40,7 @@ All notable changes to Pinta (`@pinta/ui`) live here.
 - Added `formStateRestoreCallback()` and `name` setters across `<pt-input>`, `<pt-select>`, `<pt-checkbox>`, `<pt-switch>`, and `<pt-radio-group>`.
 - Preserved `var(--pt-*, fallback)` CSS fallbacks in standalone component bundles and wrapped `pinta.css` utilities and table rules in `@layer pinta`.
 - Added `<pt-toast-group>` with `PtToast.notify()` stacking and `<pt-file-input>` with Tipid Data size warnings and optional client-side image compression (now 32 modules and 38 tags).
-- Added side-effect-free `@pinta/ui/elements` exports (`dist/elements.js`), rich compiler-backed CEM/IDE/JSX typings (literal unions, typed `CustomEvent<Detail>`, members, descriptions, and `--pt-*` CSS properties), and `tsconfig.check.json` covering `src/`, `scripts/`, and `tests/`.
+- Added side-effect-free `pinta-ui/elements` exports (`dist/elements.js`), rich compiler-backed CEM/IDE/JSX typings (literal unions, typed `CustomEvent<Detail>`, members, descriptions, and `--pt-*` CSS properties), and `tsconfig.check.json` covering `src/`, `scripts/`, and `tests/`.
 
 ## 0.7.0 (2026-12-28)
 
@@ -48,7 +52,7 @@ All notable changes to Pinta (`@pinta/ui`) live here.
 
 ## 0.6.0 (2026-12-28)
 
-- Added zero-dependency framework entrypoints (`@pinta/ui/react`, `@pinta/ui/vue`, `@pinta/ui/jsx`, `@pinta/ui/svelte`, `@pinta/ui/solid`).
+- Added zero-dependency framework entrypoints (`pinta-ui/react`, `pinta-ui/vue`, `pinta-ui/jsx`, `pinta-ui/svelte`, `pinta-ui/solid`).
 - Generated `vscode.html-custom-data.json` and `web-types.json` for IDE autocomplete.
 - Integrated eye-comfort color and typography updates: APCA-W3 perceptual contrast tests, softened `gabi` dark ink (`#EBE3D7`, `#C4B8AD`, `#F49E92`), dark-mode `0.012em` tracking, `.pt-prose` (`65ch`, `1.6` leading), and [docs/EYE_COMFORT_AND_TYPOGRAPHY.md](./docs/EYE_COMFORT_AND_TYPOGRAPHY.md).
 - Fixed `<pt-card>` overlay clipping for nested tooltips and menus.
@@ -68,7 +72,7 @@ All notable changes to Pinta (`@pinta/ui`) live here.
 
 - Added `<pt-alert>` and `<pt-textarea>`.
 - Added SSR-safe `PintaElement`, global `isFilipino()`, `setLanguage()`, `setTheme('auto')`, `localStorage` persistence, and `HTMLElementTagNameMap` typings.
-- Added `@pinta/ui/environment` standalone entrypoint and GitHub Actions PR CI.
+- Added `pinta-ui/environment` standalone entrypoint and GitHub Actions PR CI.
 
 ## 0.2.0 (2026-12-27)
 

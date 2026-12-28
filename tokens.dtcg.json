@@ -1,5 +1,5 @@
 {
-  "$description": "Pinta (@pinta/ui) W3C Design Tokens (DTCG) for Figma Variables, Tokens Studio, and Style Dictionary.",
+  "$description": "Pinta (pinta-ui) W3C Design Tokens (DTCG) for Figma Variables, Tokens Studio, and Style Dictionary.",
   "pigment": {
     "apog": {
       "$value": "#FAF7F2",

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Pinta (@pinta/ui): Documentation and Component Reference</title>
+  <title>Pinta (pinta-ui): Documentation and Component Reference</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%238C2626' transform='rotate(45 16 16)'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23FAF7F2' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
-  <meta name="description" content="Official documentation and interactive reference for Pinta (@pinta/ui): zero-dependency Modern Filipino UI Kit and standards-based Web Components.">
+  <meta name="description" content="Official documentation and interactive reference for Pinta (pinta-ui): zero-dependency Modern Filipino UI Kit and standards-based Web Components.">
   <link rel="stylesheet" href="./assets/pinta.css">
   <style>
     .brand {
@@ -227,7 +227,7 @@
   <main id="main" class="pt-container pt-stack pt-stack-lg">
     <section id="start" class="hero" aria-labelledby="hero-title">
       <div class="pt-stack">
-        <p class="pt-eyebrow">Official Documentation · @pinta/ui v1.1</p>
+        <p class="pt-eyebrow">Official Documentation · pinta-ui v1.1</p>
         <h1 id="hero-title" class="pt-display">Modern Filipino UI Kit &amp; Web Components.</h1>
         <p class="pt-lead">
           Pinta gives you zero-dependency Web Components shaped by Philippine pigments and calm architectural spacing.
@@ -735,9 +735,9 @@ toast.show('Saved to your offline list.');</pre></div>
         <pt-tab>Angular &amp; Astro</pt-tab>
 
         <pt-tab-panel>
-          <div class="code-box"><pre>// tsconfig.json or env.d.ts: import '@pinta/ui/jsx';
-import '@pinta/ui/pinta.css';
-import { registerPintaForReact, bindPintaEvents } from '@pinta/ui/react';
+          <div class="code-box"><pre>// tsconfig.json or env.d.ts: import 'pinta-ui/jsx';
+import 'pinta-ui/pinta.css';
+import { registerPintaForReact, bindPintaEvents } from 'pinta-ui/react';
 registerPintaForReact();
 
 // React 19: use &lt;pt-input onpt-input={(e) =&gt; setVal(e.detail.value)} /&gt; directly.
@@ -747,28 +747,28 @@ registerPintaForReact();
         <pt-tab-panel>
           <div class="code-box"><pre>// vite.config.ts
 import vue from '@vitejs/plugin-vue';
-import { pintaVueCompilerOptions } from '@pinta/ui/vue';
+import { pintaVueCompilerOptions } from 'pinta-ui/vue';
 export default { plugins: [vue({ template: { compilerOptions: pintaVueCompilerOptions } })] };
 
 // main.ts
-import '@pinta/ui/pinta.css';
-import { pintaVuePlugin } from '@pinta/ui/vue';
+import 'pinta-ui/pinta.css';
+import { pintaVuePlugin } from 'pinta-ui/vue';
 createApp(App).use(pintaVuePlugin).mount('#app');</pre></div>
         </pt-tab-panel>
 
         <pt-tab-panel>
-          <div class="code-box"><pre>// app.d.ts: import '@pinta/ui/svelte';
+          <div class="code-box"><pre>// app.d.ts: import 'pinta-ui/svelte';
 &lt;script&gt;
-  import '@pinta/ui/pinta.css';
-  import '@pinta/ui';
+  import 'pinta-ui/pinta.css';
+  import 'pinta-ui';
 &lt;/script&gt;
 &lt;pt-button variant="primary" on:click={save}&gt;Save&lt;/pt-button&gt;</pre></div>
         </pt-tab-panel>
 
         <pt-tab-panel>
-          <div class="code-box"><pre>// src/env.d.ts: import '@pinta/ui/solid';
-import '@pinta/ui/pinta.css';
-import '@pinta/ui';
+          <div class="code-box"><pre>// src/env.d.ts: import 'pinta-ui/solid';
+import 'pinta-ui/pinta.css';
+import 'pinta-ui';
 
 export function App() {
   return &lt;pt-chip selected on:pt-toggle={(e) =&gt; console.log(e.detail)}&gt;NCR&lt;/pt-chip&gt;;
@@ -776,9 +776,9 @@ export function App() {
         </pt-tab-panel>
 
         <pt-tab-panel>
-          <div class="code-box"><pre>// Angular: add CUSTOM_ELEMENTS_SCHEMA to your component, then import '@pinta/ui'.
-// Astro: import '@pinta/ui/pinta.css' in frontmatter and import '@pinta/ui' in a &lt;script&gt; tag.
-// SSR-only helpers (Node/Bun/Deno): import { setTheme, setLanguage } from '@pinta/ui/environment';</pre></div>
+          <div class="code-box"><pre>// Angular: add CUSTOM_ELEMENTS_SCHEMA to your component, then import 'pinta-ui'.
+// Astro: import 'pinta-ui/pinta.css' in frontmatter and import 'pinta-ui' in a &lt;script&gt; tag.
+// SSR-only helpers (Node/Bun/Deno): import { setTheme, setLanguage } from 'pinta-ui/environment';</pre></div>
         </pt-tab-panel>
       </pt-tabs>
     </section>
@@ -882,7 +882,7 @@ bun run e2e         # Chromium + axe-core + RTL</pre></div>
 
   <footer class="footer-site">
     <div class="pt-container space-between">
-      <span><strong>Pinta (@pinta/ui)</strong>: MIT License. Modern Filipino Web Components.</span>
+      <span><strong>Pinta (pinta-ui)</strong>: MIT License. Modern Filipino Web Components.</span>
       <span class="pt-mono">Offline-ready · WCAG 2.2 AA/AAA · 0 external requests</span>
     </div>
   </footer>
