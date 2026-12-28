@@ -20,6 +20,9 @@ export { PtTextarea } from './components/pt-textarea';
 export { PtSwitch } from './components/pt-switch';
 export { PtBadge } from './components/pt-badge';
 export { PtAlert } from './components/pt-alert';
+export { PtProgress } from './components/pt-progress';
+export { PtBreadcrumbs } from './components/pt-breadcrumbs';
+export { PtAvatar } from './components/pt-avatar';
 export { PtTab, PtTabPanel, PtTabs } from './components/pt-tabs';
 export { PtDialog } from './components/pt-dialog';
 export { PtAccordion, PtAccordionItem } from './components/pt-accordion';
@@ -44,6 +47,9 @@ import { PtTextarea } from './components/pt-textarea';
 import { PtSwitch } from './components/pt-switch';
 import { PtBadge } from './components/pt-badge';
 import { PtAlert } from './components/pt-alert';
+import { PtProgress } from './components/pt-progress';
+import { PtBreadcrumbs } from './components/pt-breadcrumbs';
+import { PtAvatar } from './components/pt-avatar';
 import { PtTab, PtTabPanel, PtTabs } from './components/pt-tabs';
 import { PtDialog } from './components/pt-dialog';
 import { PtAccordion, PtAccordionItem } from './components/pt-accordion';
@@ -68,6 +74,9 @@ const REGISTRY: Array<[string, CustomElementConstructor]> = [
   ['pt-switch', PtSwitch],
   ['pt-badge', PtBadge],
   ['pt-alert', PtAlert],
+  ['pt-progress', PtProgress],
+  ['pt-breadcrumbs', PtBreadcrumbs],
+  ['pt-avatar', PtAvatar],
   ['pt-tab', PtTab],
   ['pt-tab-panel', PtTabPanel],
   ['pt-tabs', PtTabs],
@@ -103,6 +112,9 @@ declare global {
     'pt-switch': PtSwitch;
     'pt-badge': PtBadge;
     'pt-alert': PtAlert;
+    'pt-progress': PtProgress;
+    'pt-breadcrumbs': PtBreadcrumbs;
+    'pt-avatar': PtAvatar;
     'pt-tab': PtTab;
     'pt-tab-panel': PtTabPanel;
     'pt-tabs': PtTabs;

@@ -19,9 +19,14 @@ import type { PtRadioGroup } from '../src/components/pt-radio';
 import type { PtDrawer } from '../src/components/pt-drawer';
 import type { PtNavbar } from '../src/components/pt-navbar';
 import type { PtPagination } from '../src/components/pt-pagination';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { PtTable } from '../src/components/pt-table';
 import type { PtAlert } from '../src/components/pt-alert';
 import type { PtTextarea } from '../src/components/pt-textarea';
+import type { PtProgress } from '../src/components/pt-progress';
+import type { PtBreadcrumbs } from '../src/components/pt-breadcrumbs';
+import type { PtAvatar } from '../src/components/pt-avatar';
 import { getEnvironmentState, setLanguage, setPowerMode, setTheme } from '../src/core/environment';
 
 beforeEach(() => {
@@ -543,5 +548,71 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     expect(cards.length).toBe(1);
     card.connectedCallback();
     expect(card.shadowRoot!.querySelectorAll('.card').length).toBe(1);
+  });
+
+  test('pt-progress supports determinate, indeterminate, segmented steps, and Filipino label', () => {
+    const pr = document.createElement('pt-progress') as PtProgress;
+    pr.setAttribute('value', '60');
+    pr.setAttribute('show-value', '');
+    document.body.append(pr);
+    const bar = pr.shadowRoot!.querySelector('.bar')!;
+    expect(bar.getAttribute('role')).toBe('progressbar');
+    expect(bar.getAttribute('aria-valuenow')).toBe('60');
+    expect(pr.shadowRoot!.querySelector('.val')!.textContent).toBe('60%');
+
+    pr.setAttribute('steps', '4');
+    pr.setAttribute('max', '4');
+    pr.setAttribute('value', '3');
+    expect(bar.querySelectorAll('.seg.on').length).toBe(3);
+
+    pr.removeAttribute('value');
+    expect(bar.hasAttribute('aria-valuenow')).toBe(false);
+
+    setLanguage('fil');
+    expect(bar.getAttribute('aria-label')).toBe('Progreso');
+    setLanguage('en');
+  });
+
+  test('pt-breadcrumbs marks last item aria-current="page" and supports Filipino nav label', () => {
+    const bc = document.createElement('pt-breadcrumbs') as PtBreadcrumbs;
+    bc.innerHTML = `<a href="#a">Home</a><a href="#b">Services</a><span>Clearance</span>`;
+    document.body.append(bc);
+    const items = Array.from(bc.children);
+    expect(items[0].hasAttribute('aria-current')).toBe(false);
+    expect(items[2].getAttribute('aria-current')).toBe('page');
+
+    setLanguage('fil');
+    expect(bc.shadowRoot!.querySelector('nav')!.getAttribute('aria-label')).toBe('Landas ng pahina');
+    setLanguage('en');
+  });
+
+  test('pt-avatar renders initials and skips img fetch in Tipid Data Lite mode', () => {
+    setPowerMode('standard');
+    const av = document.createElement('pt-avatar') as PtAvatar;
+    av.setAttribute('name', 'Roberto Dizon');
+    av.setAttribute('src', 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"/>');
+    document.body.append(av);
+    expect(av.shadowRoot!.querySelector('img')).not.toBeNull();
+
+    setPowerMode('lite');
+    expect(av.shadowRoot!.querySelector('img')).toBeNull();
+    expect(av.shadowRoot!.querySelector('.av')!.textContent).toBe('RD');
+    setPowerMode('standard');
+  });
+
+  test('packaging outputs node16 .js specifiers in dist/types and lists all 29 tags in custom-elements.json', () => {
+    const root = join(import.meta.dir, '..');
+    const dts = readFileSync(join(root, 'dist', 'types', 'index.d.ts'), 'utf8');
+    expect(dts).toContain("from './components/pt-avatar.js'");
+    const cem = JSON.parse(readFileSync(join(root, 'custom-elements.json'), 'utf8')) as {
+      modules: Array<{ declarations: Array<{ tagName: string }> }>;
+    };
+    const tags = cem.modules.flatMap((m) => m.declarations.map((d) => d.tagName));
+    expect(tags.length).toBe(29);
+    expect(tags).toContain('pt-alert');
+    expect(tags).toContain('pt-textarea');
+    expect(tags).toContain('pt-progress');
+    expect(tags).toContain('pt-breadcrumbs');
+    expect(tags).toContain('pt-avatar');
   });
 });

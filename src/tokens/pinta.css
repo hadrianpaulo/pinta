@@ -131,6 +131,7 @@
 /* Progressive enhancement before custom element upgrade */
 pt-button:not(:defined),
 pt-badge:not(:defined),
+pt-avatar:not(:defined),
 pt-switch:not(:defined) {
   display: inline-flex;
   align-items: center;
@@ -147,6 +148,8 @@ pt-card:not(:defined) {
 }
 
 pt-alert:not(:defined),
+pt-progress:not(:defined),
+pt-breadcrumbs:not(:defined),
 pt-textarea:not(:defined),
 pt-network-banner:not(:defined),
 pt-input:not(:defined),

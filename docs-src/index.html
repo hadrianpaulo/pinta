@@ -38,7 +38,7 @@
       display: inline-flex;
       align-items: center;
       min-height: var(--pt-touch-min);
-      padding: 0 var(--pt-space-3);
+      padding: 0 var(--pt-space-2);
       border-radius: var(--pt-radius-sm);
       color: var(--pt-ink);
       text-decoration: none;
@@ -211,13 +211,14 @@
     </a>
     <a class="nav-link" href="#start">Start</a>
     <a class="nav-link" href="#pigments">Pigments</a>
-    <a class="nav-link" href="#components">Components</a>
-    <a class="nav-link" href="#benchmarks">A11y &amp; Perf</a>
-    <a class="nav-link" href="./demo/">Live Demo ↗</a>
-    <div slot="actions" class="pt-cluster nav-actions" role="group" aria-label="Theme and data mode">
+    <a class="nav-link" href="#components">Catalog</a>
+    <a class="nav-link" href="#benchmarks">Perf</a>
+    <a class="nav-link" href="./demo/">Demo ↗</a>
+    <a class="nav-link" href="./examples/barangay-portal/">Barangay ↗</a>
+    <div slot="actions" class="pt-cluster nav-actions" style="gap:4px" role="group" aria-label="Theme and data mode">
       <pt-button variant="ghost" size="sm" data-set-theme="araw" pressed="true">Araw</pt-button>
       <pt-button variant="ghost" size="sm" data-set-theme="gabi" pressed="false">Gabi</pt-button>
-      <pt-button variant="ghost" size="sm" data-set-theme="tirik" pressed="false">Tirik AAA</pt-button>
+      <pt-button variant="ghost" size="sm" data-set-theme="tirik" pressed="false" aria-label="Tirik AAA outdoor theme">Tirik</pt-button>
       <pt-button variant="outline" size="sm" id="toggle-lang" pressed="false" aria-label="Toggle Filipino labels">FIL</pt-button>
       <pt-button variant="outline" size="sm" id="toggle-lite" pressed="false">Tipid Data</pt-button>
     </div>
@@ -226,21 +227,22 @@
   <main id="main" class="pt-container pt-stack pt-stack-lg">
     <section id="start" class="hero" aria-labelledby="hero-title">
       <div class="pt-stack">
-        <p class="pt-eyebrow">Official Documentation · @pinta/ui v0.3</p>
+        <p class="pt-eyebrow">Official Documentation · @pinta/ui v0.4</p>
         <h1 id="hero-title" class="pt-display">Modern Filipino UI Kit &amp; Web Components.</h1>
         <p class="pt-lead">
           Pinta gives you zero-dependency Web Components shaped by Philippine pigments and calm architectural spacing.
           It's built for strong WCAG 2.2 AA/AAA contrast and fast loads on spotty connections.
         </p>
         <div class="pt-cluster">
-          <pt-badge tone="info" dot>22 Modules</pt-badge>
-          <pt-badge tone="success" dot>19.59 KB Brotli</pt-badge>
+          <pt-badge tone="info" dot>25 Modules</pt-badge>
+          <pt-badge tone="success" dot>21.26 KB Brotli</pt-badge>
           <pt-badge tone="warning" dot>0 Runtime Deps</pt-badge>
           <pt-badge tone="neutral" dot>WCAG AA/AAA</pt-badge>
         </div>
         <div class="pt-cluster">
           <pt-button variant="primary" href="#components">Browse Components</pt-button>
           <pt-button variant="tonal" href="./demo/">Open Full Demo</pt-button>
+          <pt-button variant="outline" href="./examples/barangay-portal/">Barangay Portal App</pt-button>
           <pt-button variant="outline" href="https://github.com/hadrianpaulo/pinta" target="_blank">GitHub Repo ↗</pt-button>
         </div>
       </div>
@@ -313,7 +315,7 @@
 
     <section id="components" class="section" aria-labelledby="comp-title">
       <div class="section-head">
-        <p class="pt-eyebrow">22 Component Modules · Standards-Based Web Components</p>
+        <p class="pt-eyebrow">25 Component Modules · Standards-Based Web Components</p>
         <h2 id="comp-title" class="pt-display">Component Catalog</h2>
         <p class="pt-lead">Each card below runs a live Pinta element. Search by name, pick a category, or copy the markup right into your app.</p>
       </div>
@@ -321,14 +323,14 @@
       <div class="ref-toolbar">
         <pt-input id="comp-search" type="search" label="Filter components (press /)" placeholder="Search e.g. button, drawer, alert, textarea…"></pt-input>
         <pt-tabs id="comp-cat" variant="capiz" label="Component categories">
-          <pt-tab selected>All (21)</pt-tab>
+          <pt-tab selected>All (24)</pt-tab>
           <pt-tab>Forms (7)</pt-tab>
-          <pt-tab>Layout &amp; Data (5)</pt-tab>
-          <pt-tab>Nav &amp; Overlays (4)</pt-tab>
-          <pt-tab>Feedback &amp; Lite (5)</pt-tab>
+          <pt-tab>Layout &amp; Data (6)</pt-tab>
+          <pt-tab>Nav &amp; Overlays (5)</pt-tab>
+          <pt-tab>Feedback &amp; Lite (6)</pt-tab>
         </pt-tabs>
       </div>
-      <p id="comp-count" class="comp-meta" role="status" aria-live="polite" style="margin:0 0 var(--pt-space-3)">Showing 21 component cards (22 modules).</p>
+      <p id="comp-count" class="comp-meta" role="status" aria-live="polite" style="margin:0 0 var(--pt-space-3)">Showing 24 component cards (25 modules).</p>
       <pt-alert id="comp-empty" tone="info" heading="No matching components" hidden>Try another keyword or clear the search box with Escape.</pt-alert>
 
       <div class="ref-grid" id="ref-grid">
@@ -440,9 +442,22 @@
           <div slot="footer" class="space-between"><span class="comp-meta">AAA contrast in all 3 themes</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-badge tone=&quot;success&quot; dot&gt;Ready&lt;/pt-badge&gt;">Copy</pt-button></div>
         </pt-card>
 
+        <!-- 8b. pt-avatar -->
+        <pt-card variant="capiz" accent="tayum" data-cat="layout" data-tags="avatar profile initials tipid data photo user">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-avatar&gt;</h3><pt-badge compact tone="info">1.16 KB br</pt-badge></div>
+          <p class="comp-meta">Profile avatar with deterministic pigment initials. Skips photo fetches in Lite mode.</p>
+          <div class="preview pt-cluster">
+            <pt-avatar name="Maria Santos" tone="loko" size="sm"></pt-avatar>
+            <pt-avatar name="Roberto Dizon" tone="tayum"></pt-avatar>
+            <pt-avatar name="Clarissa Mendoza" tone="anahaw" size="lg"></pt-avatar>
+          </div>
+          <div class="code-box"><pre>&lt;pt-avatar name="Maria Santos" tone="tayum"&gt;&lt;/pt-avatar&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">Sizes: sm, md, lg · defer="auto"</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-avatar name=&quot;Maria Santos&quot; tone=&quot;tayum&quot;&gt;&lt;/pt-avatar&gt;">Copy</pt-button></div>
+        </pt-card>
+
         <!-- 9. pt-table -->
         <pt-card variant="capiz" accent="tayum" data-cat="layout" data-tags="table ledger data striped scroll numeric">
-          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-table&gt;</h3><pt-badge compact tone="info">0.58 KB br</pt-badge></div>
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-table&gt;</h3><pt-badge compact tone="info">0.66 KB br</pt-badge></div>
           <p class="comp-meta">Wraps a native <code>&lt;table&gt;</code> in a scrollable region. Aligns numeric <code>[data-num]</code> columns.</p>
           <div class="preview">
             <pt-table variant="capiz" compact striped label="Mini ledger">
@@ -522,6 +537,21 @@
           <div slot="footer" class="space-between"><span class="comp-meta">Event: pt-page-change</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-pagination page=&quot;1&quot; total=&quot;5&quot; lang=&quot;fil&quot;&gt;&lt;/pt-pagination&gt;">Copy</pt-button></div>
         </pt-card>
 
+        <!-- 14b. pt-breadcrumbs -->
+        <pt-card variant="capiz" accent="anahaw" data-cat="nav" data-tags="breadcrumbs trail path navigation location filipino">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-breadcrumbs&gt;</h3><pt-badge compact tone="info">0.84 KB br</pt-badge></div>
+          <p class="comp-meta">Location trail with 44px tap targets and automatic <code>aria-current="page"</code> on the last item.</p>
+          <div class="preview">
+            <pt-breadcrumbs>
+              <a href="#start">Home</a>
+              <a href="#components">Services</a>
+              <span>Clearance</span>
+            </pt-breadcrumbs>
+          </div>
+          <div class="code-box"><pre>&lt;pt-breadcrumbs&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;span&gt;Page&lt;/span&gt;&lt;/pt-breadcrumbs&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">Attrs: label, separator, lang</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-breadcrumbs&gt;&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;span&gt;Page&lt;/span&gt;&lt;/pt-breadcrumbs&gt;">Copy</pt-button></div>
+        </pt-card>
+
         <!-- 15. pt-dialog & pt-drawer -->
         <pt-card variant="capiz" accent="loko" data-cat="nav" data-tags="dialog modal bottom sheet drawer panel overlay">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-dialog&gt; &amp; &lt;pt-drawer&gt;</h3><pt-badge compact tone="info">1.99 / 2.09 KB</pt-badge></div>
@@ -579,6 +609,18 @@
           <div slot="footer" class="space-between"><span class="comp-meta">Variants: text, rect, circle, card</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-skeleton variant=&quot;text&quot; lines=&quot;3&quot;&gt;&lt;/pt-skeleton&gt;">Copy</pt-button></div>
         </pt-card>
 
+        <!-- 18b. pt-progress -->
+        <pt-card variant="capiz" accent="tayum" data-cat="feedback" data-tags="progress bar steps meter loading status">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-progress&gt;</h3><pt-badge compact tone="info">1.40 KB br</pt-badge></div>
+          <p class="comp-meta">Determinate, indeterminate, or segmented <code>steps</code> bar. Freezes animation in Lite mode.</p>
+          <div class="preview pt-stack" style="gap:10px">
+            <pt-progress label="Upload" value="72" show-value tone="success"></pt-progress>
+            <pt-progress label="Application steps" steps="4" value="3" max="4" show-value tone="secondary"></pt-progress>
+          </div>
+          <div class="code-box"><pre>&lt;pt-progress label="Step" steps="4" value="2" max="4" show-value&gt;&lt;/pt-progress&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">role="progressbar" · lang="fil"</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-progress label=&quot;Upload&quot; value=&quot;72&quot; show-value&gt;&lt;/pt-progress&gt;">Copy</pt-button></div>
+        </pt-card>
+
         <!-- 19. pt-toast -->
         <pt-card variant="capiz" accent="loko" data-cat="feedback" data-tags="toast alert notification live region wcag">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-toast&gt;</h3><pt-badge compact tone="info">1.51 KB br</pt-badge></div>
@@ -607,8 +649,8 @@ toast.show('Saved to your offline list.');</pre></div>
             <table style="min-width:0">
               <thead><tr><th scope="col">Artifact</th><th scope="col" data-num>Brotli</th><th scope="col" data-num>Budget</th></tr></thead>
               <tbody>
-                <tr><th scope="row">dist/pinta.js (22 modules)</th><td data-num>19.59 KB</td><td data-num>20.00 KB</td></tr>
-                <tr><th scope="row">dist/pinta.css (3 themes)</th><td data-num>2.56 KB</td><td data-num>4.50 KB</td></tr>
+                <tr><th scope="row">dist/pinta.js (25 modules)</th><td data-num>21.26 KB</td><td data-num>23.00 KB</td></tr>
+                <tr><th scope="row">dist/pinta.css (3 themes)</th><td data-num>2.57 KB</td><td data-num>4.50 KB</td></tr>
                 <tr><th scope="row">dist/tokens.css</th><td data-num>1.57 KB</td><td data-num>1.80 KB</td></tr>
                 <tr><th scope="row">shared core chunk</th><td data-num>1.38 KB</td><td data-num>1.80 KB</td></tr>
                 <tr><th scope="row">Single component</th><td data-num>0.59–2.09 KB</td><td data-num>2.20 KB</td></tr>
@@ -624,7 +666,7 @@ bun test            # 40 pass, 0 fail
 bun run perf        # Brotli budgets + bench
 bun run build:docs  # Build GitHub Pages site
 bun run visual      # Headless Chromium audit</pre></div>
-          <p class="comp-meta">Total full-kit payload (JS and CSS, Brotli-11): <strong>22.15 KB</strong>. Zero web fonts, zero <code>backdrop-filter</code>, and zero <code>:host-context()</code>.</p>
+          <p class="comp-meta">Total full-kit payload (JS and CSS, Brotli-11): <strong>23.83 KB</strong>. Zero web fonts, zero <code>backdrop-filter</code>, and zero <code>:host-context()</code>.</p>
           <p class="comp-meta">Deep docs: <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/RESEARCH_AND_DESIGN.md" target="_blank" rel="noopener">Research &amp; Design ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/AUDIT_AND_BENCHMARKS.md" target="_blank" rel="noopener">Audit &amp; Benchmarks ↗</a></p>
           <div slot="footer" class="space-between">
             <pt-badge tone="success" dot>CI Checked</pt-badge>
@@ -734,7 +776,7 @@ bun run visual      # Headless Chromium audit</pre></div>
         c.hidden = !show;
         if (show) visible += 1;
       });
-      countEl.textContent = `Showing ${visible} of ${cards.length} component cards (22 modules).`;
+      countEl.textContent = `Showing ${visible} of ${cards.length} component cards (25 modules).`;
       emptyEl.hidden = visible > 0;
     };
     document.getElementById('comp-cat').addEventListener('pt-tab-change', (e) => {

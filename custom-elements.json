@@ -1,0 +1,1753 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "README.md",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-accordion.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtAccordionItem",
+          "tagName": "pt-accordion-item",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "heading"
+            },
+            {
+              "name": "heading-level"
+            },
+            {
+              "name": "open"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-accordion-toggle",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "heading"
+            },
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "heading"
+            },
+            {
+              "name": "trigger"
+            },
+            {
+              "name": "panel"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "PtAccordion",
+          "tagName": "pt-accordion",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "single"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-accordion-item",
+          "declaration": {
+            "name": "PtAccordionItem"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-accordion",
+          "declaration": {
+            "name": "PtAccordion"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-alert.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtAlert",
+          "tagName": "pt-alert",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "tone"
+            },
+            {
+              "name": "heading"
+            },
+            {
+              "name": "dismissible"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-dismiss",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "action"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base"
+            },
+            {
+              "name": "heading"
+            },
+            {
+              "name": "close"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-alert",
+          "declaration": {
+            "name": "PtAlert"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-avatar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtAvatar",
+          "tagName": "pt-avatar",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "name"
+            },
+            {
+              "name": "src"
+            },
+            {
+              "name": "alt"
+            },
+            {
+              "name": "size"
+            },
+            {
+              "name": "tone"
+            },
+            {
+              "name": "defer"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "avatar"
+            },
+            {
+              "name": "image"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-avatar",
+          "declaration": {
+            "name": "PtAvatar"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-badge.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtBadge",
+          "tagName": "pt-badge",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "tone"
+            },
+            {
+              "name": "dot"
+            },
+            {
+              "name": "compact"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "badge"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-badge",
+          "declaration": {
+            "name": "PtBadge"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-breadcrumbs.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtBreadcrumbs",
+          "tagName": "pt-breadcrumbs",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "separator"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "nav"
+            },
+            {
+              "name": "list"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-breadcrumbs",
+          "declaration": {
+            "name": "PtBreadcrumbs"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-button.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtButton",
+          "tagName": "pt-button",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "variant"
+            },
+            {
+              "name": "size"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "loading"
+            },
+            {
+              "name": "loading-label"
+            },
+            {
+              "name": "href"
+            },
+            {
+              "name": "target"
+            },
+            {
+              "name": "download"
+            },
+            {
+              "name": "type"
+            },
+            {
+              "name": "full-width"
+            },
+            {
+              "name": "pressed"
+            },
+            {
+              "name": "aria-label"
+            },
+            {
+              "name": "icon-only"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "button"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-button",
+          "declaration": {
+            "name": "PtButton"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-card.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtCard",
+          "tagName": "pt-card",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "variant"
+            },
+            {
+              "name": "accent"
+            },
+            {
+              "name": "padding"
+            },
+            {
+              "name": "interactive"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-card-select",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "media"
+            },
+            {
+              "name": "header"
+            },
+            {
+              "name": ""
+            },
+            {
+              "name": "footer"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "card"
+            },
+            {
+              "name": "lintel"
+            },
+            {
+              "name": "body"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-card",
+          "declaration": {
+            "name": "PtCard"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-checkbox.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtCheckbox",
+          "tagName": "pt-checkbox",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "checked"
+            },
+            {
+              "name": "indeterminate"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "required"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "description"
+            },
+            {
+              "name": "error"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "field"
+            },
+            {
+              "name": "row"
+            },
+            {
+              "name": "input"
+            },
+            {
+              "name": "box"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "description"
+            },
+            {
+              "name": "error"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-checkbox",
+          "declaration": {
+            "name": "PtCheckbox"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-dialog.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtDialog",
+          "tagName": "pt-dialog",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "open"
+            },
+            {
+              "name": "heading"
+            },
+            {
+              "name": "dismissible"
+            },
+            {
+              "name": "size"
+            },
+            {
+              "name": "accent"
+            },
+            {
+              "name": "close-label"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-open",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "pt-close",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "footer"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "lintel"
+            },
+            {
+              "name": "header"
+            },
+            {
+              "name": "title"
+            },
+            {
+              "name": "close"
+            },
+            {
+              "name": "body"
+            },
+            {
+              "name": "footer"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-dialog",
+          "declaration": {
+            "name": "PtDialog"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-drawer.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtDrawer",
+          "tagName": "pt-drawer",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "open"
+            },
+            {
+              "name": "heading"
+            },
+            {
+              "name": "placement"
+            },
+            {
+              "name": "accent"
+            },
+            {
+              "name": "dismissible"
+            },
+            {
+              "name": "close-label"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-open",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "pt-close",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "footer"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "drawer"
+            },
+            {
+              "name": "lintel"
+            },
+            {
+              "name": "header"
+            },
+            {
+              "name": "title"
+            },
+            {
+              "name": "close"
+            },
+            {
+              "name": "body"
+            },
+            {
+              "name": "footer"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-drawer",
+          "declaration": {
+            "name": "PtDrawer"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-input.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtInput",
+          "tagName": "pt-input",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "hint"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "prefix"
+            },
+            {
+              "name": "suffix"
+            },
+            {
+              "name": "required"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "readonly"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-input",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "pt-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "field"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "count"
+            },
+            {
+              "name": "control"
+            },
+            {
+              "name": "prefix"
+            },
+            {
+              "name": "input"
+            },
+            {
+              "name": "suffix"
+            },
+            {
+              "name": "hint"
+            },
+            {
+              "name": "error"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-input",
+          "declaration": {
+            "name": "PtInput"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-media.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtMedia",
+          "tagName": "pt-media",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "src"
+            },
+            {
+              "name": "alt"
+            },
+            {
+              "name": "aspect"
+            },
+            {
+              "name": "size-kb"
+            },
+            {
+              "name": "defer"
+            },
+            {
+              "name": "load-label"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-load",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "frame"
+            },
+            {
+              "name": "placeholder"
+            },
+            {
+              "name": "load-button"
+            },
+            {
+              "name": "image"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-media",
+          "declaration": {
+            "name": "PtMedia"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-navbar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtNavbar",
+          "tagName": "pt-navbar",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "menu-label"
+            },
+            {
+              "name": "open"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-nav-toggle",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "brand"
+            },
+            {
+              "name": ""
+            },
+            {
+              "name": "actions"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "navbar"
+            },
+            {
+              "name": "brand"
+            },
+            {
+              "name": "toggle"
+            },
+            {
+              "name": "nav"
+            },
+            {
+              "name": "actions"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-navbar",
+          "declaration": {
+            "name": "PtNavbar"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-network-banner.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtNetworkBanner",
+          "tagName": "pt-network-banner",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "status"
+            },
+            {
+              "name": "lang"
+            },
+            {
+              "name": "show-online"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-retry",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "pt-toggle-saver",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "banner"
+            },
+            {
+              "name": "message"
+            },
+            {
+              "name": "retry"
+            },
+            {
+              "name": "saver"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-network-banner",
+          "declaration": {
+            "name": "PtNetworkBanner"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-pagination.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtPagination",
+          "tagName": "pt-pagination",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "page"
+            },
+            {
+              "name": "total"
+            },
+            {
+              "name": "siblings"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-page-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "nav"
+            },
+            {
+              "name": "list"
+            },
+            {
+              "name": "summary"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-pagination",
+          "declaration": {
+            "name": "PtPagination"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-progress.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtProgress",
+          "tagName": "pt-progress",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "max"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "tone"
+            },
+            {
+              "name": "steps"
+            },
+            {
+              "name": "show-value"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "base"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "bar"
+            },
+            {
+              "name": "fill"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-progress",
+          "declaration": {
+            "name": "PtProgress"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-radio.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtRadio",
+          "tagName": "pt-radio",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "checked"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "description"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "row"
+            },
+            {
+              "name": "dot"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "description"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "PtRadioGroup",
+          "tagName": "pt-radio-group",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "orientation"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "required"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "items"
+            },
+            {
+              "name": "error"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-radio",
+          "declaration": {
+            "name": "PtRadio"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-radio-group",
+          "declaration": {
+            "name": "PtRadioGroup"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-select.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtSelect",
+          "tagName": "pt-select",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "placeholder"
+            },
+            {
+              "name": "hint"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "required"
+            },
+            {
+              "name": "disabled"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "field"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "control"
+            },
+            {
+              "name": "select"
+            },
+            {
+              "name": "hint"
+            },
+            {
+              "name": "error"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-select",
+          "declaration": {
+            "name": "PtSelect"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-skeleton.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtSkeleton",
+          "tagName": "pt-skeleton",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "variant"
+            },
+            {
+              "name": "lines"
+            },
+            {
+              "name": "width"
+            },
+            {
+              "name": "height"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "skeleton"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-skeleton",
+          "declaration": {
+            "name": "PtSkeleton"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-switch.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtSwitch",
+          "tagName": "pt-switch",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "checked"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "description"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "row"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "description"
+            },
+            {
+              "name": "switch"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-switch",
+          "declaration": {
+            "name": "PtSwitch"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-table.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtTable",
+          "tagName": "pt-table",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "variant"
+            },
+            {
+              "name": "striped"
+            },
+            {
+              "name": "compact"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "scroller"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-table",
+          "declaration": {
+            "name": "PtTable"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-tabs.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtTab",
+          "tagName": "pt-tab",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "selected"
+            },
+            {
+              "name": "disabled"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "tab"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "PtTabPanel",
+          "tagName": "pt-tab-panel",
+          "customElement": true,
+          "attributes": [],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": []
+        },
+        {
+          "kind": "class",
+          "name": "PtTabs",
+          "tagName": "pt-tabs",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "variant"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-tab-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "tab"
+            },
+            {
+              "name": "panel"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "tablist"
+            },
+            {
+              "name": "panels"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-tab",
+          "declaration": {
+            "name": "PtTab"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-tab-panel",
+          "declaration": {
+            "name": "PtTabPanel"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-tabs",
+          "declaration": {
+            "name": "PtTabs"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-textarea.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtTextarea",
+          "tagName": "pt-textarea",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "hint"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "auto-grow"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-input",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "pt-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "control"
+            },
+            {
+              "name": "textarea"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-textarea",
+          "declaration": {
+            "name": "PtTextarea"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-toast.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtToast",
+          "tagName": "pt-toast",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "open"
+            },
+            {
+              "name": "tone"
+            },
+            {
+              "name": "duration"
+            },
+            {
+              "name": "dismissible"
+            },
+            {
+              "name": "close-label"
+            },
+            {
+              "name": "placement"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-dismiss",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "action"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "toast"
+            },
+            {
+              "name": "message"
+            },
+            {
+              "name": "close"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-toast",
+          "declaration": {
+            "name": "PtToast"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-weave-divider.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtWeaveDivider",
+          "tagName": "pt-weave-divider",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "pattern"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "accent"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "divider"
+            },
+            {
+              "name": "label"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-weave-divider",
+          "declaration": {
+            "name": "PtWeaveDivider"
+          }
+        }
+      ]
+    }
+  ]
+}

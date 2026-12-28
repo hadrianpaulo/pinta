@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-theme="araw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Barangay San Isidro e-Serbisyo: Built with Pinta (@pinta/ui)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%231D3B60' transform='rotate(45 16 16)'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23FAF7F2' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+  <meta name="description" content="Offline-ready Philippine barangay clearance and resident service portal built with Pinta Web Components.">
+  <link rel="stylesheet" href="../../dist/pinta.css">
+  <style>
+    .brand { display: inline-flex; align-items: center; gap: var(--pt-space-2); text-decoration: none; color: var(--pt-ink); font-family: var(--pt-font-display); font-size: var(--pt-text-lg); font-weight: 700; min-height: var(--pt-touch-min); }
+    .brand-mark { width: 16px; height: 16px; background: var(--pt-secondary); transform: rotate(45deg); border: 2px solid var(--pt-border-strong); flex-shrink: 0; }
+    .nav-link { display: inline-flex; align-items: center; min-height: var(--pt-touch-min); padding: 0 var(--pt-space-2); color: var(--pt-ink-muted); text-decoration: none; font-weight: 600; font-size: var(--pt-text-sm); border-radius: var(--pt-radius-sm); }
+    .nav-link:hover { color: var(--pt-ink); background: var(--pt-surface); }
+    .page-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: var(--pt-space-6); align-items: start; }
+    .page-grid > *, .pt-stack > * { min-width: 0; }
+    @media (max-width: 860px) { .page-grid { grid-template-columns: 1fr; } }
+    .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--pt-space-3); }
+    .row-2 > * { min-width: 0; }
+    .space-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--pt-space-3); }
+    .person { display: flex; align-items: center; gap: var(--pt-space-3); padding: var(--pt-space-2) 0; border-bottom: 1px solid var(--pt-border-subtle); }
+    .person:last-child { border-bottom: 0; }
+    .person-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .person-name { font-weight: 700; font-size: var(--pt-text-sm); color: var(--pt-ink); }
+    .person-role { font-size: var(--pt-text-xs); color: var(--pt-ink-muted); }
+    .footer-site { margin-top: var(--pt-space-8); padding-block: var(--pt-space-6); border-top: var(--pt-border-width) solid var(--pt-border); color: var(--pt-ink-muted); font-size: var(--pt-text-sm); }
+  </style>
+</head>
+<body class="pt-app">
+  <a class="pt-skip-link" href="#main">Skip to main content</a>
+
+  <pt-navbar id="portal-nav" sticky label="Barangay portal sections" menu-label="Toggle portal menu">
+    <a slot="brand" class="brand" href="#apply">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Brgy. San Isidro</span>
+    </a>
+    <a class="nav-link" href="#apply">Clearance</a>
+    <a class="nav-link" href="#officials">Officials</a>
+    <a class="nav-link" href="#requests">Requests</a>
+    <a class="nav-link" href="../../">Pinta Docs ↗</a>
+    <div slot="actions" class="pt-cluster" role="group" aria-label="Theme, language, and data mode">
+      <pt-button variant="ghost" size="sm" data-set-theme="araw" pressed="true">Araw</pt-button>
+      <pt-button variant="ghost" size="sm" data-set-theme="gabi" pressed="false">Gabi</pt-button>
+      <pt-button variant="ghost" size="sm" data-set-theme="tirik" pressed="false">Tirik AAA</pt-button>
+      <pt-button variant="outline" size="sm" id="toggle-lang" pressed="false" aria-label="Toggle Filipino labels">FIL</pt-button>
+      <pt-button variant="outline" size="sm" id="toggle-lite" pressed="false">Tipid Data</pt-button>
+    </div>
+  </pt-navbar>
+
+  <main id="main" class="pt-container pt-stack pt-stack-lg" style="padding-block: var(--pt-space-5) var(--pt-space-8);">
+    <pt-network-banner id="portal-net" status="slow"></pt-network-banner>
+
+    <div class="pt-stack" style="gap: var(--pt-space-2);">
+      <pt-breadcrumbs id="portal-bc">
+        <a href="../../">Pinta</a>
+        <a href="#apply">Barangay Services</a>
+        <span>Barangay Clearance</span>
+      </pt-breadcrumbs>
+      <h1 class="pt-display" style="margin:0;">Barangay Clearance Request</h1>
+      <p class="pt-lead" style="margin:0;">Fill out your details once. You can queue a request on weak 3G and pick up your stamped certificate at the hall.</p>
+    </div>
+
+    <pt-alert tone="info" heading="First-time jobseekers pay ₱0 (RA 11261)" dismissible>
+      Bring one valid ID and your oath of undertaking when claiming your clearance. Standard fee is ₱50 at the treasurer window.
+    </pt-alert>
+
+    <div class="page-grid" id="apply">
+      <pt-card variant="bato" accent="tayum" padding="lg">
+        <div slot="header" class="pt-stack" style="gap: var(--pt-space-2);">
+          <div class="space-between">
+            <h2 style="margin:0;font-family:var(--pt-font-display);font-size:var(--pt-text-xl);">Resident Application</h2>
+            <pt-badge id="step-badge" tone="info" dot>Step 1 of 4</pt-badge>
+          </div>
+          <pt-progress id="app-progress" label="Application progress" steps="4" value="1" max="4" show-value tone="secondary"></pt-progress>
+        </div>
+
+        <form id="clearance-form" class="pt-stack" novalidate>
+          <div class="row-2">
+            <pt-input id="f-name" name="fullName" label="Full Name" placeholder="e.g. Marisol Villanueva" required></pt-input>
+            <pt-input id="f-mobile" name="mobile" label="Mobile Number" prefix="+63" inputmode="tel" placeholder="917 555 0198" maxlength="12" required></pt-input>
+          </div>
+
+          <div class="row-2">
+            <pt-select id="f-purok" name="purok" label="Purok / Sitio" value="purok-3" required>
+              <option value="purok-1">Purok 1 (Mabini)</option>
+              <option value="purok-2">Purok 2 (Rizal)</option>
+              <option value="purok-3">Purok 3 (Magsaysay)</option>
+              <option value="purok-4">Purok 4 (Sitio Maligaya)</option>
+            </pt-select>
+            <pt-input id="f-years" name="years" label="Years of Residency" type="number" min="1" max="99" step="1" value="5" required></pt-input>
+          </div>
+
+          <pt-radio-group id="f-purpose" name="purpose" label="Purpose" value="employment" orientation="horizontal">
+            <pt-radio value="employment">Local Employment</pt-radio>
+            <pt-radio value="first-time">First-Time Jobseeker</pt-radio>
+            <pt-radio value="postal">Postal / Bank ID</pt-radio>
+          </pt-radio-group>
+
+          <pt-textarea id="f-landmark" name="landmark" label="House Landmark or Delivery Note" placeholder="e.g. Beside Mang Tony's sari-sari store, green gate" rows="3" maxlength="160" auto-grow></pt-textarea>
+
+          <pt-checkbox id="f-confirm" name="confirmed" value="yes" required description="I confirm that I live in Barangay San Isidro.">
+            Details above are true and accurate
+          </pt-checkbox>
+
+          <div class="space-between" style="padding-top: var(--pt-space-2);">
+            <pt-button variant="outline" id="btn-prev-step" disabled>Back</pt-button>
+            <div class="pt-cluster">
+              <pt-button variant="tonal" id="btn-next-step">Next Step</pt-button>
+              <pt-button variant="primary" type="submit" id="btn-submit">Submit Request</pt-button>
+            </div>
+          </div>
+        </form>
+      </pt-card>
+
+      <div class="pt-stack" id="officials">
+        <pt-card variant="machuca" accent="loko" padding="md">
+          <div slot="header" class="space-between">
+            <h2 style="margin:0;font-family:var(--pt-font-display);font-size:var(--pt-text-lg);">Desk Officers on Duty</h2>
+            <pt-badge tone="success" dot compact>Open 8 AM–5 PM</pt-badge>
+          </div>
+          <div class="person">
+            <pt-avatar id="av-captain" name="Roberto Dizon" alt="" tone="tayum" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231D3B60'/%3E%3Ccircle cx='32' cy='24' r='12' fill='%23FAF7F2'/%3E%3Cpath d='M12 58c3-12 37-12 40 0' fill='%23FAF7F2'/%3E%3C/svg%3E"></pt-avatar>
+            <div class="person-meta">
+              <span class="person-name">Punong Barangay Roberto Dizon</span>
+              <span class="person-role">Signatory · Office of the Punong Barangay</span>
+            </div>
+          </div>
+          <div class="person">
+            <pt-avatar name="Clarissa Mendoza" alt="" tone="anahaw"></pt-avatar>
+            <div class="person-meta">
+              <span class="person-name">Clarissa Mendoza</span>
+              <span class="person-role">Barangay Secretary · Clearance Records</span>
+            </div>
+          </div>
+          <div class="person">
+            <pt-avatar name="Nestor Soriano" alt="" tone="dulaw"></pt-avatar>
+            <div class="person-meta">
+              <span class="person-name">Nestor Soriano</span>
+              <span class="person-role">Barangay Treasurer · Official Receipts</span>
+            </div>
+          </div>
+          <p slot="footer" style="margin:0;font-size:var(--pt-text-xs);color:var(--pt-ink-muted);">
+            Turn on <strong>Tipid Data</strong> in the navbar to watch photo avatars switch to zero-fetch initials.
+          </p>
+        </pt-card>
+
+        <pt-card variant="capiz" accent="anahaw" padding="md" id="requests">
+          <div slot="header" class="space-between">
+            <h2 style="margin:0;font-family:var(--pt-font-display);font-size:var(--pt-text-lg);">Recent Queue</h2>
+            <pt-badge tone="neutral" compact>Today</pt-badge>
+          </div>
+          <pt-table variant="capiz" compact striped label="Recent barangay clearance queue" style="--pt-table-min-width: 18rem;">
+            <table>
+              <thead>
+                <tr><th scope="col">Ticket</th><th scope="col">Resident</th><th scope="col">Status</th></tr>
+              </thead>
+              <tbody id="queue-body">
+                <tr><th scope="row" class="pt-mono">SI-041</th><td>R. Bautista</td><td><pt-badge tone="success" compact dot>Ready</pt-badge></td></tr>
+                <tr><th scope="row" class="pt-mono">SI-042</th><td>E. Magno</td><td><pt-badge tone="info" compact dot>Printing</pt-badge></td></tr>
+                <tr><th scope="row" class="pt-mono">SI-043</th><td>L. Corpuz</td><td><pt-badge tone="warning" compact dot>Queued</pt-badge></td></tr>
+              </tbody>
+            </table>
+          </pt-table>
+        </pt-card>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-site">
+    <div class="pt-container space-between">
+      <span><strong>Barangay San Isidro e-Serbisyo</strong>: Sample app built with Pinta (@pinta/ui) v0.4.</span>
+      <span class="pt-mono">Zero external requests · Offline-ready</span>
+    </div>
+  </footer>
+
+  <pt-dialog id="receipt-dialog" heading="Clearance Request Queued" accent="anahaw">
+    <p id="receipt-body" style="margin:0;"></p>
+    <div slot="footer">
+      <pt-button variant="primary" id="receipt-close">Done</pt-button>
+    </div>
+  </pt-dialog>
+
+  <pt-toast id="portal-toast" tone="success" duration="4000"></pt-toast>
+
+  <script type="module">
+    import { initPintaEnvironment, setLanguage, setPowerMode, setTheme } from '../../dist/pinta.js';
+
+    initPintaEnvironment();
+    const root = document.documentElement;
+    const nav = document.getElementById('portal-nav');
+    const toast = document.getElementById('portal-toast');
+    const liteBtn = document.getElementById('toggle-lite');
+    const langBtn = document.getElementById('toggle-lang');
+    const progress = document.getElementById('app-progress');
+    const stepBadge = document.getElementById('step-badge');
+    const prevBtn = document.getElementById('btn-prev-step');
+    const nextBtn = document.getElementById('btn-next-step');
+    const form = document.getElementById('clearance-form');
+    const receiptDlg = document.getElementById('receipt-dialog');
+    const receiptBody = document.getElementById('receipt-body');
+    const queueBody = document.getElementById('queue-body');
+
+    const syncLite = () => liteBtn.setAttribute('pressed', String(root.dataset.power === 'lite'));
+    const syncLang = () => langBtn.setAttribute('pressed', String(root.lang === 'fil'));
+    syncLite();
+    syncLang();
+
+    document.querySelectorAll('#portal-nav a.nav-link').forEach((a) => {
+      a.addEventListener('click', () => { nav.open = false; });
+    });
+
+    document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setTheme(btn.getAttribute('data-set-theme'));
+        document.querySelectorAll('[data-set-theme]').forEach((b) => b.setAttribute('pressed', String(b === btn)));
+      });
+    });
+
+    langBtn.addEventListener('click', () => {
+      const next = root.lang === 'fil' ? 'en' : 'fil';
+      setLanguage(next);
+      syncLang();
+    });
+
+    liteBtn.addEventListener('click', () => {
+      const next = root.dataset.power === 'lite' ? 'standard' : 'lite';
+      setPowerMode(next);
+      syncLite();
+    });
+
+    let step = 1;
+    const setStep = (n) => {
+      step = Math.max(1, Math.min(4, n));
+      progress.setAttribute('value', String(step));
+      stepBadge.textContent = `Step ${step} of 4`;
+      prevBtn.disabled = step <= 1;
+      nextBtn.disabled = step >= 4;
+    };
+    prevBtn.addEventListener('click', () => setStep(step - 1));
+    nextBtn.addEventListener('click', () => setStep(step + 1));
+
+    let ticketNum = 44;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameEl = document.getElementById('f-name');
+      const mobileEl = document.getElementById('f-mobile');
+      const confirmEl = document.getElementById('f-confirm');
+      let ok = true;
+      if (!nameEl.value.trim()) { nameEl.error = 'Enter your full name.'; ok = false; } else nameEl.error = '';
+      if (mobileEl.value.replace(/\D/g, '').length < 10) { mobileEl.error = 'Enter a 10-digit mobile number.'; ok = false; } else mobileEl.error = '';
+      if (!confirmEl.checked) { confirmEl.error = 'Confirm your residency details.'; ok = false; } else confirmEl.error = '';
+      if (!ok) {
+        toast.setAttribute('tone', 'danger');
+        toast.show('Please check the highlighted fields.');
+        return;
+      }
+      const fd = new FormData(form);
+      const ref = `SI-0${ticketNum++}`;
+      const resident = String(fd.get('fullName') || nameEl.value).trim();
+      const purok = String(fd.get('purok') || document.getElementById('f-purok').value);
+      const purpose = String(fd.get('purpose') || document.getElementById('f-purpose').value);
+      setStep(4);
+
+      const tr = document.createElement('tr');
+      const th = document.createElement('th');
+      th.scope = 'row';
+      th.className = 'pt-mono';
+      th.textContent = ref;
+      const tdName = document.createElement('td');
+      tdName.textContent = resident;
+      const tdStat = document.createElement('td');
+      const badge = document.createElement('pt-badge');
+      badge.setAttribute('tone', 'warning');
+      badge.setAttribute('compact', '');
+      badge.setAttribute('dot', '');
+      badge.textContent = 'Queued';
+      tdStat.append(badge);
+      tr.append(th, tdName, tdStat);
+      queueBody.prepend(tr);
+
+      receiptBody.textContent = `Ticket ${ref} queued for ${resident} (${purok}, ${purpose}). Bring one valid ID to the barangay hall window.`;
+      receiptDlg.show();
+      toast.setAttribute('tone', 'success');
+      toast.show(`Request ${ref} queued.`);
+    });
+
+    document.getElementById('receipt-close').addEventListener('click', () => receiptDlg.close('done'));
+  </script>
+</body>
+</html>

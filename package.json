@@ -1,6 +1,6 @@
 {
   "name": "@pinta/ui",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Zero-dependency Modern Filipino UI Kit and standards-based Web Components engineered for WCAG AA/AAA accessibility, low-power devices, and intermittent connectivity.",
   "type": "module",
   "sideEffects": [
@@ -12,17 +12,23 @@
   "main": "./dist/pinta.js",
   "module": "./dist/pinta.js",
   "types": "./dist/types/index.d.ts",
+  "customElements": "./custom-elements.json",
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
       "default": "./dist/pinta.js"
     },
+    "./custom-elements.json": "./custom-elements.json",
     "./environment": {
       "types": "./dist/types/core/environment.d.ts",
       "default": "./dist/environment.js"
     },
     "./tokens.css": "./dist/tokens.css",
     "./pinta.css": "./dist/pinta.css",
+    "./components/*.js": {
+      "types": "./dist/types/components/*.d.ts",
+      "default": "./dist/components/*.js"
+    },
     "./components/*": {
       "types": "./dist/types/components/*.d.ts",
       "default": "./dist/components/*.js"
@@ -31,6 +37,7 @@
   "files": [
     "dist",
     "docs",
+    "custom-elements.json",
     "README.md"
   ],
   "scripts": {
@@ -40,6 +47,7 @@
     "test": "bun test",
     "perf": "bun run scripts/perf-budget.ts",
     "check": "bun run build && bun run typecheck && bun test && bun run perf",
+    "e2e": "bun run scripts/e2e-visual.ts",
     "visual": "bun run scripts/visual-capture.ts"
   },
   "keywords": [

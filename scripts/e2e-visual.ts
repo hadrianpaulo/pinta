@@ -1,0 +1,207 @@
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { extname, join, resolve } from 'node:path';
+import { createServer } from 'node:http';
+import { chromium } from 'playwright-core';
+
+const ROOT = resolve(import.meta.dir, '..');
+const SITE = join(ROOT, 'site');
+const OUT_DIR = process.env.PINTA_VISUAL_OUT || join(ROOT, '.tmp', 'v04-visual');
+const DEFAULT_CHROME = '/root/.cache/ms-playwright/chromium-1217/chrome-linux64/chrome';
+const CHROME_PATH = process.env.CHROME_PATH || (existsSync(DEFAULT_CHROME) ? DEFAULT_CHROME : undefined);
+
+const MIME: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+};
+
+function startServer(): Promise<{ url: string; close: () => Promise<void> }> {
+  return new Promise((res) => {
+    const server = createServer((req, resp) => {
+      const clean = (req.url || '/').split('?')[0];
+      const stripped = clean.startsWith('/pinta/') ? clean.slice('/pinta/'.length) : clean.replace(/^\/+/, '');
+      let target = join(SITE, stripped || 'index.html');
+      if (existsSync(target) && !extname(target)) target = join(target, 'index.html');
+      if (!existsSync(target)) {
+        resp.writeHead(404);
+        resp.end('Not found');
+        return;
+      }
+      resp.writeHead(200, { 'Content-Type': MIME[extname(target)] ?? 'application/octet-stream' });
+      resp.end(readFileSync(target));
+    });
+    server.listen(0, '127.0.0.1', () => {
+      const addr = server.address();
+      const port = typeof addr === 'object' && addr ? addr.port : 0;
+      res({
+        url: `http://127.0.0.1:${port}/pinta/`,
+        close: () => new Promise<void>((r) => server.close(() => r())),
+      });
+    });
+  });
+}
+
+function assert(cond: unknown, msg: string): void {
+  if (!cond) throw new Error(`E2E ASSERTION FAILED: ${msg}`);
+}
+
+async function run(): Promise<void> {
+  mkdirSync(OUT_DIR, { recursive: true });
+  const srv = await startServer();
+  const browser = await chromium.launch(CHROME_PATH ? { executablePath: CHROME_PATH, headless: true } : { headless: true });
+
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await ctx.newPage();
+    const errors: string[] = [];
+    const failed: string[] = [];
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('pageerror', (e) => errors.push(String(e)));
+    page.on('requestfailed', (r) => failed.push(`${r.url()} (${r.failure()?.errorText})`));
+
+    // 1. Docs v0.4 desktop + single-row navbar + search + screenshots
+    await page.goto(srv.url, { waitUntil: 'networkidle' });
+    const docsLayout = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth > window.innerWidth,
+      navHeight: document.getElementById('site-nav')!.getBoundingClientRect().height,
+    }));
+    assert(!docsLayout.overflow, 'Docs desktop horizontal overflow');
+    assert(docsLayout.navHeight <= 76, `Docs desktop navbar wrapped onto multiple rows (${docsLayout.navHeight}px)`);
+    await page.screenshot({ path: join(OUT_DIR, '01-docs-v04-desktop.png') });
+
+    await page.locator('#components').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(150);
+    await page.screenshot({ path: join(OUT_DIR, '02-docs-v04-new-components.png') });
+
+    // Search filter + empty state + Escape
+    await page.evaluate(() => {
+      const s = document.getElementById('comp-search') as HTMLElement & { value: string };
+      s.value = 'avatar';
+      s.dispatchEvent(new CustomEvent('pt-input', { detail: { value: 'avatar' }, bubbles: true }));
+    });
+    const avatarVisible = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('#ref-grid > pt-card')).filter((c) => !(c as HTMLElement).hidden).length,
+    );
+    assert(avatarVisible === 1, `Expected 1 visible card for "avatar", got ${avatarVisible}`);
+
+    // Clear search so all 24 cards (including #doc-open-dlg) are visible again
+    await page.evaluate(() => {
+      const s = document.getElementById('comp-search') as HTMLElement & { value: string };
+      s.value = '';
+      s.dispatchEvent(new CustomEvent('pt-input', { detail: { value: '' }, bubbles: true }));
+    });
+
+    // Real <dialog>.showModal() + Escape focus restore
+    await page.click('#doc-open-dlg');
+    const dlgOpen = await page.evaluate(() => (document.getElementById('doc-dlg') as HTMLElement & { open: boolean }).open);
+    assert(dlgOpen, 'Docs dialog failed to open');
+    await page.keyboard.press('Escape');
+    const dlgClosed = await page.evaluate(() => !(document.getElementById('doc-dlg') as HTMLElement & { open: boolean }).open);
+    assert(dlgClosed, 'Docs dialog failed to close on Escape');
+
+    // Mobile docs check
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(srv.url, { waitUntil: 'networkidle' });
+    const docsMobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert(!docsMobileOverflow, 'Docs mobile horizontal overflow');
+    await page.screenshot({ path: join(OUT_DIR, '03-docs-v04-mobile.png') });
+
+    // 2. Barangay Portal sample app E2E (desktop Araw, Gabi, Tirik + FormData + Tipid Data + FIL + mobile)
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${srv.url}examples/barangay-portal/`, { waitUntil: 'networkidle' });
+    const brgyOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert(!brgyOverflow, 'Barangay portal desktop horizontal overflow');
+    await page.screenshot({ path: join(OUT_DIR, '04-barangay-desktop-araw.png') });
+
+    // Verify Tipid Data switches <pt-avatar> from <img> to zero-fetch initials
+    const avHasImgBefore = await page.evaluate(() => Boolean(document.getElementById('av-captain')!.shadowRoot!.querySelector('img')));
+    assert(avHasImgBefore, 'Expected captain avatar to render <img> in standard mode');
+    await page.click('#toggle-lite');
+    const avAfterLite = await page.evaluate(() => ({
+      hasImg: Boolean(document.getElementById('av-captain')!.shadowRoot!.querySelector('img')),
+      text: document.getElementById('av-captain')!.shadowRoot!.querySelector('.av')!.textContent,
+    }));
+    assert(!avAfterLite.hasImg && avAfterLite.text === 'RD', `Expected RD initials in Lite mode, got ${JSON.stringify(avAfterLite)}`);
+    await page.click('#toggle-lite');
+
+    // Verify FIL toggle propagates globally to breadcrumbs & progress
+    await page.click('#toggle-lang');
+    const filLabels = await page.evaluate(() => ({
+      htmlLang: document.documentElement.lang,
+      bc: document.getElementById('portal-bc')!.shadowRoot!.querySelector('nav')!.getAttribute('aria-label'),
+      net: document.getElementById('portal-net')!.shadowRoot!.querySelector('.txt')!.textContent,
+    }));
+    assert(filLabels.htmlLang === 'fil' && filLabels.bc === 'Landas ng pahina', `FIL propagation failed: ${JSON.stringify(filLabels)}`);
+    await page.click('#toggle-lang');
+
+    // Verify real ElementInternals FormData submission + receipt dialog + progress advance
+    await page.evaluate(() => {
+      (document.getElementById('f-name') as HTMLElement & { value: string }).value = 'Marisol Villanueva';
+      (document.getElementById('f-mobile') as HTMLElement & { value: string }).value = '9175550198';
+      (document.getElementById('f-landmark') as HTMLElement & { value: string }).value = 'Near green gate';
+      (document.getElementById('f-confirm') as HTMLElement & { checked: boolean }).checked = true;
+    });
+    await page.click('#btn-submit');
+    const submitState = await page.evaluate(() => ({
+      dlgOpen: (document.getElementById('receipt-dialog') as HTMLElement & { open: boolean }).open,
+      receipt: document.getElementById('receipt-body')!.textContent ?? '',
+      progressVal: document.getElementById('app-progress')!.getAttribute('value'),
+    }));
+    assert(
+      submitState.dlgOpen && submitState.receipt.includes('Marisol Villanueva') && submitState.progressVal === '4',
+      `Barangay form submission failed: ${JSON.stringify(submitState)}`,
+    );
+
+    // Verify pt-progress ARIA, pt-breadcrumbs aria-current, and pt-avatar broken-img fallback
+    const a11yChecks = await page.evaluate(() => {
+      const bar = document.getElementById('app-progress')!.shadowRoot!.querySelector('.bar')!;
+      const lastCrumb = document.querySelector('#portal-bc > :last-child')!;
+      return {
+        role: bar.getAttribute('role'),
+        now: bar.getAttribute('aria-valuenow'),
+        max: bar.getAttribute('aria-valuemax'),
+        current: lastCrumb.getAttribute('aria-current'),
+      };
+    });
+    assert(
+      a11yChecks.role === 'progressbar' && a11yChecks.now === '4' && a11yChecks.max === '4' && a11yChecks.current === 'page',
+      `Progress/Breadcrumb ARIA check failed: ${JSON.stringify(a11yChecks)}`,
+    );
+    await page.keyboard.press('Escape');
+
+    // Themes Gabi & Tirik screenshots
+    await page.click('[data-set-theme="gabi"]');
+    await page.waitForTimeout(100);
+    await page.screenshot({ path: join(OUT_DIR, '05-barangay-desktop-gabi.png') });
+    await page.click('[data-set-theme="tirik"]');
+    await page.waitForTimeout(100);
+    await page.screenshot({ path: join(OUT_DIR, '06-barangay-desktop-tirik.png') });
+    await page.click('[data-set-theme="araw"]');
+
+    // Mobile Barangay Portal
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(`${srv.url}examples/barangay-portal/`, { waitUntil: 'networkidle' });
+    const brgyMobOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert(!brgyMobOverflow, 'Barangay portal mobile horizontal overflow');
+    await page.screenshot({ path: join(OUT_DIR, '07-barangay-mobile.png') });
+
+    // 3. Interactive Demo v0.4 check
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${srv.url}demo/`, { waitUntil: 'networkidle' });
+    const demoOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert(!demoOverflow, 'Demo desktop horizontal overflow');
+    await page.screenshot({ path: join(OUT_DIR, '08-demo-v04-desktop.png') });
+
+    assert(errors.length === 0, `Console/page errors: ${errors.join('; ')}`);
+    assert(failed.length === 0, `Failed requests: ${failed.join('; ')}`);
+    console.log(`Playwright E2E + 8 visual captures PASSED (0 errors, 0 failed requests, 0 overflow). Screenshots: ${OUT_DIR}`);
+  } finally {
+    await browser.close();
+    await srv.close();
+  }
+}
+
+run();

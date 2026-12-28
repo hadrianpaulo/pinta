@@ -114,7 +114,7 @@ async function run(): Promise<void> {
     process.exit(1);
   }
 
-  // 4. TypeScript declarations
+  // 4. TypeScript declarations + node16/nodenext .js specifier fix
   const tsc = Bun.spawnSync(['bunx', 'tsc', '--emitDeclarationOnly'], {
     cwd: ROOT,
     stdout: 'inherit',
@@ -124,8 +124,74 @@ async function run(): Promise<void> {
     console.error('TypeScript declaration emit failed.');
     process.exit(tsc.exitCode ?? 1);
   }
+  const fixDts = (dir: string): void => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) fixDts(full);
+      else if (entry.name.endsWith('.d.ts')) {
+        const src = readFileSync(full, 'utf8');
+        const fixed = src.replace(/(from\s+['"])(\.\.?\/[^'"]+?)(['"])/g, (m, pre, spec, post) =>
+          spec.endsWith('.js') || spec.endsWith('.css') ? m : `${pre}${spec}.js${post}`,
+        );
+        if (fixed !== src) writeFileSync(full, fixed);
+      }
+    }
+  };
+  fixDts(join(DIST, 'types'));
 
-  console.log(`Built Pinta dist/: pinta.js, environment.js, pinta.css, tokens.css, ${compFiles.length} component modules, and dist/types.`);
+  // 5. Custom Elements Manifest (custom-elements.json) for IDE & framework tooling
+  const cemModules = compFiles.sort().map((filePath) => {
+    const file = filePath.split('/').pop()!;
+    const src = readFileSync(filePath, 'utf8');
+    const decls: Array<Record<string, unknown>> = [];
+    const defMatches = Array.from(src.matchAll(/defineComponent\(\s*['"](pt-[a-z0-9-]+)['"]\s*,\s*([A-Za-z0-9_]+)\s*\)/g));
+    for (const [, tagName, className] of defMatches) {
+      const startRe = new RegExp(`export\\s+class\\s+${className}\\b`);
+      const startMatch = startRe.exec(src);
+      let scope = src;
+      if (startMatch) {
+        const rest = src.slice(startMatch.index);
+        const nextClass = rest.slice(1).search(/\nexport\s+class\s+|\ndefineComponent\(/);
+        scope = nextClass > 0 ? rest.slice(0, nextClass + 1) : rest;
+      }
+      const attrs = Array.from(
+        new Set(
+          Array.from(scope.matchAll(/observedAttributes\s*=\s*\[([\s\S]*?)\]/g))
+            .flatMap((m) => Array.from(m[1].matchAll(/['"]([a-z0-9-]+)['"]/g)).map((a) => a[1])),
+        ),
+      );
+      const events = Array.from(new Set(Array.from(scope.matchAll(/this\.emit\(\s*['"](pt-[a-z0-9-]+)['"]/g)).map((m) => m[1])));
+      const parts = Array.from(
+        new Set([
+          ...Array.from(scope.matchAll(/part="([a-z0-9-]+)"/g)).map((m) => m[1]),
+          ...Array.from(scope.matchAll(/setAttribute\(\s*['"]part['"]\s*,\s*['"]([a-z0-9-]+)['"]\s*\)/g)).map((m) => m[1]),
+        ]),
+      );
+      const slots = Array.from(new Set(Array.from(scope.matchAll(/<slot(?:\s+name="([a-z0-9-]+)")?/g)).map((m) => m[1] ?? '')));
+      decls.push({
+        kind: 'class',
+        name: className,
+        tagName,
+        customElement: true,
+        attributes: attrs.map((name) => ({ name })),
+        events: events.map((name) => ({ name, type: { text: 'CustomEvent' } })),
+        slots: slots.map((name) => ({ name })),
+        cssParts: parts.map((name) => ({ name })),
+      });
+    }
+    return {
+      kind: 'javascript-module',
+      path: `dist/components/${file.replace(/\.ts$/, '.js')}`,
+      declarations: decls,
+      exports: decls.map((d) => ({ kind: 'custom-element-definition', name: d.tagName, declaration: { name: d.name } })),
+    };
+  });
+  writeFileSync(
+    join(ROOT, 'custom-elements.json'),
+    JSON.stringify({ schemaVersion: '1.0.0', readme: 'README.md', modules: cemModules }, null, 2) + '\n',
+  );
+
+  console.log(`Built Pinta dist/: pinta.js, environment.js, pinta.css, tokens.css, ${compFiles.length} component modules, dist/types, and custom-elements.json.`);
 }
 
 run();
