@@ -2,6 +2,15 @@
 
 All notable changes to Pinta (`pinta-ui`) live here.
 
+## 1.3.0 (2026-12-28)
+
+- Added `.pt-bottom-nav` (with `.pt-has-bottom-nav`) mobile thumb-zone bar in `@layer pinta` and wired it into `examples/tindahan/index.html`.
+- Completed `this.t()` localization across all form and identity controls (32 built-in keys), and added tree-shakeable regional locale packs at `pinta-ui/locales/{ceb,ilo,hil,war}`.
+- Added zero-dependency Philippine helpers at `pinta-ui/ph` (`formatPHP`, `normalizePHMobile`, `isValidPHMobile`, 18 `PH_REGIONS` including NIR and BARMM, and PSGC cascading lookups).
+- Emitted `llms.txt` and `llms-full.txt` in `scripts/build-docs.ts` and exposed `AGENTS.md` in the npm package.
+- Added docs sections for Tailwind CSS v4 coexistence, PSGC cascading address demo, `.pt-bottom-nav`, and a zero-dependency CodePen launcher.
+- Added a CI `starters` job that packs `pinta-ui` and builds the React, Vue, and Astro starters against the local tarball.
+
 ## 1.2.0 (2026-12-28)
 
 - Completed a four-persona cultural, historical, linguistic, and visual design audit with unanimous Pass 3 approval.

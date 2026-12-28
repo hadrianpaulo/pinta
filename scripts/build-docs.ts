@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 const ROOT = resolve(import.meta.dir, '..');
 const DIST = join(ROOT, 'dist');
 const SITE = join(ROOT, 'site');
+const BASE_URL = 'https://hadrianpaulo.github.io/pinta';
 
 async function run(): Promise<void> {
   // Always ensure dist/ is fresh
@@ -16,16 +17,20 @@ async function run(): Promise<void> {
 
   rmSync(SITE, { recursive: true, force: true });
   mkdirSync(join(SITE, 'assets', 'components'), { recursive: true });
+  mkdirSync(join(SITE, 'assets', 'locales'), { recursive: true });
   mkdirSync(join(SITE, 'demo'), { recursive: true });
   mkdirSync(join(SITE, 'examples', 'barangay-portal'), { recursive: true });
   mkdirSync(join(SITE, 'examples', 'tindahan'), { recursive: true });
 
   // Copy built assets into site/assets/
-  for (const file of ['pinta.css', 'tokens.css', 'pinta.js']) {
+  for (const file of ['pinta.css', 'tokens.css', 'pinta.js', 'ph.js']) {
     cpSync(join(DIST, file), join(SITE, 'assets', file));
   }
   if (existsSync(join(DIST, 'components'))) {
     cpSync(join(DIST, 'components'), join(SITE, 'assets', 'components'), { recursive: true });
+  }
+  if (existsSync(join(DIST, 'locales'))) {
+    cpSync(join(DIST, 'locales'), join(SITE, 'assets', 'locales'), { recursive: true });
   }
 
   // Copy docs landing page + Theme & APCA Builder
@@ -42,10 +47,47 @@ async function run(): Promise<void> {
   const tindahanHtml = readFileSync(join(ROOT, 'examples', 'tindahan', 'index.html'), 'utf8').replaceAll('../../dist/', '../../assets/');
   writeFileSync(join(SITE, 'examples', 'tindahan', 'index.html'), tindahanHtml);
 
+  // Emit llms.txt and llms-full.txt for AI coding agents and web-fetching tools
+  const llmsTxt = `# Pinta (pinta-ui)
+
+> Zero-dependency Modern Filipino UI Kit and standards-based Web Components (32 modules, 38 tags) built for WCAG 2.2 AA/AAA accessibility, APCA-W3 contrast, low-power devices, and slow connections.
+
+## Quick Links
+- [Documentation](${BASE_URL}/)
+- [Theme and APCA Builder](${BASE_URL}/theme-builder.html)
+- [Live Demo](${BASE_URL}/demo/)
+- [Barangay Portal Sample](${BASE_URL}/examples/barangay-portal/)
+- [Tindahan Ledger Sample](${BASE_URL}/examples/tindahan/)
+- [Full Agent Reference (llms-full.txt)](${BASE_URL}/llms-full.txt)
+- [npm Package](https://www.npmjs.com/package/pinta-ui)
+- [GitHub Repository](https://github.com/hadrianpaulo/pinta)
+
+## Core Entrypoints
+- \`pinta-ui\`: Full auto-registering bundle + helpers
+- \`pinta-ui/pinta.css\`: Tokens + \`@layer pinta\` layout and typography primitives (including \`.pt-bottom-nav\`, \`.pt-shell\`, \`.pt-split\`, \`.pt-bar\`, \`.pt-auth-shell\`, \`.pt-display-sans\`)
+- \`pinta-ui/tokens.css\`: Design tokens only (\`araw\`, \`gabi\`, \`tirik\`, Lite mode)
+- \`pinta-ui/elements\`: Side-effect-free element classes for tree-shaking
+- \`pinta-ui/environment\`: SSR-safe \`initPintaEnvironment\`, \`setTheme\`, \`setPowerMode\`, \`setLanguage\`, \`registerLocale\`
+- \`pinta-ui/ph\`: \`formatPHP\`, \`normalizePHMobile\`, \`isValidPHMobile\`, \`PH_REGIONS\`, \`getProvincesByRegion\`, \`getCitiesByProvince\`
+- \`pinta-ui/locales/{ceb,ilo,hil,war}\`: Ready-to-import Philippine regional locale packs
+- \`pinta-ui/react\`, \`pinta-ui/vue\`, \`pinta-ui/jsx\`, \`pinta-ui/svelte\`, \`pinta-ui/solid\`: Framework adapters and types
+
+## Key Rules
+- Use \`accent="sibukaw"\` (secular sappanwood red) in new code; \`loko\` is retained for v1.x compatibility only.
+- Do not add external web fonts or \`backdrop-filter\`.
+- Keep all interactive touch targets at least \`44px\`.
+`;
+  writeFileSync(join(SITE, 'llms.txt'), llmsTxt);
+
+  const sections = ['AGENTS.md', 'docs/API_STABILITY.md', 'docs/RESEARCH_AND_DESIGN.md', 'docs/EYE_COMFORT_AND_TYPOGRAPHY.md']
+    .map((rel) => readFileSync(join(ROOT, rel), 'utf8').trim())
+    .join('\n\n---\n\n');
+  writeFileSync(join(SITE, 'llms-full.txt'), sections + '\n');
+
   // Disable Jekyll processing on GitHub Pages
   writeFileSync(join(SITE, '.nojekyll'), '');
 
-  console.log('Built GitHub Pages site at site/ (index.html, demo/index.html, examples/barangay-portal/index.html, examples/tindahan/index.html, assets/*).');
+  console.log('Built GitHub Pages site at site/ (index.html, llms.txt, llms-full.txt, demo/index.html, examples/barangay-portal/index.html, examples/tindahan/index.html, assets/*).');
 }
 
 run();

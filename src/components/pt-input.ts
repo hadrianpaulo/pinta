@@ -203,7 +203,8 @@ export class PtInput extends PintaElement {
     if (customErr) {
       this._internals?.setValidity({ customError: true }, customErr, this._input);
     } else if (this._input.validity && !this._input.validity.valid) {
-      this._internals?.setValidity(this._input.validity, this._input.validationMessage, this._input);
+      const m = this.t('input.required', 'Required.', 'Punan ito.');
+      this._internals?.setValidity(this._input.validity, this._input.validity.valueMissing && (this.isFilipino() || m !== 'Required.') ? m : this._input.validationMessage || m, this._input);
     } else {
       this._internals?.setValidity({});
     }

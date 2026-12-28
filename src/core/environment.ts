@@ -56,7 +56,9 @@ export function setTheme(theme: PintaTheme | 'auto', root?: HTMLElement): void {
   el.dispatchEvent(new CustomEvent('pt-theme-change', { detail: { theme }, bubbles: true }));
 }
 
-const LOCALE_REGISTRY = new Map<string, Record<string, string>>();
+const LOCALE_KEY = Symbol.for('pinta.locales');
+const g = globalThis as Record<symbol, Map<string, Record<string, string>> | undefined>;
+const LOCALE_REGISTRY: Map<string, Record<string, string>> = (g[LOCALE_KEY] ??= new Map());
 
 /**
  * Registers or merges custom UI strings for a language code (e.g. `ceb` for Cebuano,

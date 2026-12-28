@@ -15,6 +15,8 @@ Use this guide when you generate apps with `pinta-ui` or change this repository.
 | `pinta-ui/tokens.css` | Design tokens only (`araw`, `gabi`, `tirik`, Lite mode). |
 | `pinta-ui/elements` | Pure element classes with no top-level registration side effects. |
 | `pinta-ui/environment` | SSR-safe helpers: `initPintaEnvironment`, `setTheme`, `setPowerMode`, `setLanguage`, `registerLocale`, `getLocaleString`. |
+| `pinta-ui/ph` | Philippine helpers: `formatPHP`, `normalizePHMobile`, `isValidPHMobile`, `PH_REGIONS` (18 regions), `getProvincesByRegion`, `getCitiesByProvince`. |
+| `pinta-ui/locales/*` | Regional locale packs for Cebuano (`ceb`), Ilocano (`ilo`), Hiligaynon (`hil`), and Waray (`war`). |
 | `pinta-ui/components/<tag>` | Single-component import that registers one module (for example `pinta-ui/components/pt-button`). |
 | `pinta-ui/react` | React helpers: `registerPintaForReact()`, `bindPintaEvents()`. |
 | `pinta-ui/vue` | Vue 3 helpers: `pintaVueCompilerOptions`, `isPintaCustomElement`, `pintaVuePlugin`. |
@@ -39,7 +41,7 @@ Load `pinta-ui/pinta.css`, add `class="pt-app"` to `<body>`, and call `initPinta
 
 - **Themes:** `araw` (warm daylight default), `gabi` (*Kamagong* dark mode), `tirik` (outdoor sunlight `19.38:1` AAA), and `auto` (OS preference).
 - **Power mode:** `lite` (*Tipid Data*) sets motion to `0ms`, removes decorative shadows/masks, and defers `<pt-media>` and `<pt-avatar>` image fetches.
-- **Regional locales:** Register languages like Cebuano (`ceb`) with `registerLocale(tag, map)` before calling `setLanguage(tag)`. All 26 override keys live in [docs/API_STABILITY.md](./docs/API_STABILITY.md).
+- **Regional locales:** Register languages like Cebuano (`ceb`) with `registerLocale(tag, map)` or `pinta-ui/locales/{ceb,ilo,hil,war}` before calling `setLanguage(tag)`. All 32 override keys live in [docs/API_STABILITY.md](./docs/API_STABILITY.md).
 
 ## 3. Components and CSS Layout Primitives
 
@@ -53,7 +55,7 @@ Pinta ships **32 modules (38 custom elements)**:
 Use these `@layer pinta` classes from `pinta-ui/pinta.css`:
 
 - **App and text:** `.pt-app`, `.pt-display` (serif editorial headings), `.pt-display-sans` (bold sans product headings), `.pt-eyebrow`, `.pt-lead`, `.pt-prose` (`65ch` measure, `1.6` leading), `.pt-muted`, `.pt-mono`, `.pt-skip-link`, `.pt-sr-only`.
-- **Layout:** `.pt-container`, `.pt-stack`, `.pt-stack-lg`, `.pt-cluster`, `.pt-capiz-grid`, `.pt-shell` + `.pt-shell-aside`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`.
+- **Layout:** `.pt-container`, `.pt-stack`, `.pt-stack-lg`, `.pt-cluster`, `.pt-capiz-grid`, `.pt-shell` + `.pt-shell-aside`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, `.pt-bottom-nav` (+ `.pt-has-bottom-nav`).
 
 ## 4. Framework Integration Patterns
 

@@ -1,0 +1,42 @@
+import { registerLocale } from '../core/environment';
+
+/** Cebuano (Bisaya) locale pack covering Pinta's built-in UI keys. */
+export const CEBUANO_LOCALE: Record<string, string> = {
+  'alert.close': 'Sirad-i ang pahibalo',
+  'avatar.label': 'Avatar',
+  'breadcrumbs.label': 'Breadcrumb',
+  'button.loading': 'Hulat usa…',
+  'checkbox.required': 'I-check una kini nga box.',
+  'combobox.empty': 'Walay nakita',
+  'combobox.required': 'Palihog pagpili og usa.',
+  'date.invalid': 'Dili sakto ang petsa.',
+  'date.required': 'Pagpili og petsa.',
+  'dialog.close': 'Sirad-i ang dialog',
+  'dialog.label': 'Dialog',
+  'drawer.close': 'Sirad-i ang panel',
+  'drawer.label': 'Panel',
+  'file.cta': 'Pilia ang file',
+  'file.label': 'Mag-upload og file',
+  'file.required': 'Kinahanglan og file.',
+  'input.required': 'Sulati una kini.',
+  'navbar.label': 'Main menu',
+  'navbar.toggle': 'Ablihi o sirad-i ang menu',
+  'otp.label': 'OTP code',
+  'otp.required': 'Kompletoha ang code.',
+  'pagination.next': 'Sunod',
+  'pagination.nextPage': 'Sunod nga panid',
+  'pagination.prev': 'Miagi',
+  'pagination.prevPage': 'Miaging panid',
+  'progress.label': 'Progress',
+  'radio.required': 'Palihog pagpili og usa.',
+  'select.required': 'Palihog pagpili og usa.',
+  'skeleton.loading': 'Nag-load og content…',
+  'table.label': 'Table sa data',
+  'textarea.invalid': 'Dili sakto ang gisulat.',
+  'toast.close': 'Sirad-i ang notification',
+};
+
+/** Registers the built-in Cebuano (`ceb`) locale pack in Pinta. */
+export function registerCebuanoLocale(): void {
+  registerLocale('ceb', CEBUANO_LOCALE);
+}

@@ -84,12 +84,12 @@ export class PtAvatar extends PintaElement {
       else box.removeAttribute('aria-hidden');
       const existing = box.querySelector('img');
       if (existing && existing.getAttribute('src') === src) {
-        existing.alt = decorative ? '' : (alt || 'Avatar');
+        existing.alt = decorative ? '' : (alt || this.t('avatar.label', 'Avatar', 'Avatar'));
         return;
       }
       const img = document.createElement('img');
       img.src = src;
-      img.alt = decorative ? '' : (alt || 'Avatar');
+      img.alt = decorative ? '' : (alt || this.t('avatar.label', 'Avatar', 'Avatar'));
       img.loading = 'lazy';
       img.decoding = 'async';
       img.setAttribute('part', 'image');
@@ -106,7 +106,7 @@ export class PtAvatar extends PintaElement {
       } else {
         box.removeAttribute('aria-hidden');
         box.setAttribute('role', 'img');
-        box.setAttribute('aria-label', alt || 'Avatar');
+        box.setAttribute('aria-label', alt || this.t('avatar.label', 'Avatar', 'Avatar'));
       }
       box.textContent = getInitials(name);
     }

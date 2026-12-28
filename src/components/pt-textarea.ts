@@ -151,9 +151,10 @@ export class PtTextarea extends PintaElement {
     if (err) {
       this._internals?.setValidity({ customError: true }, err, this._ta);
     } else if (!this._ta.validity.valid) {
+      const m = this.t('textarea.invalid', 'Invalid value.', 'Hindi tama ang nakalagay.');
       this._internals?.setValidity(
         { valueMissing: this._ta.validity.valueMissing, tooShort: this._ta.validity.tooShort, tooLong: this._ta.validity.tooLong },
-        this._ta.validationMessage || 'Invalid value',
+        this.isFilipino() || m !== 'Invalid value.' ? m : this._ta.validationMessage || m,
         this._ta,
       );
     } else {

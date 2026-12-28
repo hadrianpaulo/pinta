@@ -189,7 +189,7 @@ export class PtCheckbox extends PintaElement {
     this._internals?.setFormValue(val);
     if (this.isConnected) {
       if (err) this._internals?.setValidity({ customError: true }, err, this._input);
-      else if (this._input.required && !this.checked) this._internals?.setValidity({ valueMissing: true }, 'Please check this box.', this._input);
+      else if (this._input.required && !this.checked) this._internals?.setValidity({ valueMissing: true }, this.t('checkbox.required', 'Please check this box.', 'I-check muna ang box na ito.'), this._input);
       else this._internals?.setValidity({});
     }
   }

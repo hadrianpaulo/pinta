@@ -273,7 +273,7 @@ export class PtRadioGroup extends PintaElement {
     this._internals?.setFormValue(this.disabled ? null : this.value || null);
     if (this.isConnected) {
       if (err) this._internals?.setValidity({ customError: true }, err, this._group);
-      else if (req && !this.value) this._internals?.setValidity({ valueMissing: true }, 'Please choose an option.', this._group);
+      else if (req && !this.value) this._internals?.setValidity({ valueMissing: true }, this.t('radio.required', 'Please choose an option.', 'Pumili muna ng isa.'), this._group);
       else this._internals?.setValidity({});
     }
     this._syncRadios();

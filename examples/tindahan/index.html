@@ -21,7 +21,7 @@
     .footer-site { margin-top: var(--pt-space-8); padding-block: var(--pt-space-6); border-top: var(--pt-border-width) solid var(--pt-border); color: var(--pt-ink-muted); font-size: var(--pt-text-sm); }
   </style>
 </head>
-<body class="pt-app">
+<body class="pt-app pt-has-bottom-nav">
   <a class="pt-skip-link" href="#main">Skip to main content</a>
 
   <pt-navbar sticky label="Tindahan navigation" menu-label="Toggle menu">
@@ -140,26 +140,23 @@
 
   <footer class="footer-site">
     <div class="pt-container pt-bar">
-      <span><strong>Tindahan Ledger</strong>: Sample app built with Pinta (pinta-ui) v1.2.</span>
+      <span><strong>Tindahan Ledger</strong>: Sample app built with Pinta (pinta-ui) v1.3.</span>
       <span class="pt-mono">Zero dependencies · Offline-first · EN / FIL / CEB</span>
     </div>
   </footer>
 
+  <nav class="pt-bottom-nav" aria-label="Store quick navigation">
+    <a href="#padala" aria-current="page">New Order</a>
+    <a href="#ledger">Ledger</a>
+    <a href="#cashier-otp">OTP</a>
+  </nav>
+
   <script type="module">
-    import { PtToast, initPintaEnvironment, registerLocale, setLanguage, setPowerMode, setTheme } from '../../dist/pinta.js';
+    import { PtToast, initPintaEnvironment, setLanguage, setPowerMode, setTheme } from '../../dist/pinta.js';
+    import { registerCebuanoLocale } from '../../dist/locales/ceb.js';
 
     initPintaEnvironment();
-    registerLocale('ceb', {
-      'dialog.close': 'Sirad-i ang dialog',
-      'combobox.empty': 'Walay nakita',
-      'combobox.required': 'Palihog pagpili og usa.',
-      'date.invalid': 'Dili sakto ang petsa.',
-      'date.required': 'Pagpili og petsa.',
-      'otp.required': 'Kompletuha ang code.',
-      'file.label': 'Mag-upload og file',
-      'file.cta': 'Pilia ang file',
-      'file.required': 'Kinahanglan og file.',
-    });
+    registerCebuanoLocale();
 
     const langs = ['en', 'fil', 'ceb'];
     const LANG_TOAST = {

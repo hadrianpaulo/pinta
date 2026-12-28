@@ -211,7 +211,8 @@ export class PtSelect extends PintaElement {
     if (customErr) {
       this._internals?.setValidity({ customError: true }, customErr, this._select);
     } else if (this._select.validity && !this._select.validity.valid) {
-      this._internals?.setValidity(this._select.validity, this._select.validationMessage, this._select);
+      const m = this.t('select.required', 'Please select an option.', 'Pumili muna.');
+      this._internals?.setValidity(this._select.validity, this._select.validity.valueMissing && (this.isFilipino() || m !== 'Please select an option.') ? m : this._select.validationMessage || m, this._select);
     } else {
       this._internals?.setValidity({});
     }

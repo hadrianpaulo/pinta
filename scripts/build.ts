@@ -318,7 +318,7 @@ async function run(): Promise<void> {
     process.exit(1);
   }
 
-  // 2.5 SSR-safe environment + tiny framework wrappers (share ./pinta.js instead of duplicating 150 KB)
+  // 2.5 SSR-safe environment, PH helpers, locale packs, and tiny framework wrappers
   const envResult = await Bun.build({
     entrypoints: [join(SRC, 'core', 'environment.ts')],
     outdir: DIST,
@@ -330,6 +330,36 @@ async function run(): Promise<void> {
   if (!envResult.success) {
     console.error('Bundle failed (environment.js):', envResult.logs);
     process.exit(1);
+  }
+  const phResult = await Bun.build({
+    entrypoints: [join(SRC, 'core', 'ph.ts')],
+    outdir: DIST,
+    naming: 'ph.js',
+    target: 'browser',
+    format: 'esm',
+    minify: true,
+  });
+  if (!phResult.success) {
+    console.error('Bundle failed (ph.js):', phResult.logs);
+    process.exit(1);
+  }
+  mkdirSync(join(DIST, 'locales'), { recursive: true });
+  for (const loc of ['index', 'ceb', 'ilo', 'hil', 'war'] as const) {
+    const res = await Bun.build({
+      entrypoints: [join(SRC, 'locales', `${loc}.ts`)],
+      outdir: join(DIST, 'locales'),
+      naming: `${loc}.js`,
+      target: 'browser',
+      format: 'esm',
+      minify: true,
+      external: ['../core/environment'],
+    });
+    if (!res.success) {
+      console.error(`Bundle failed (${loc}.js):`, res.logs);
+      process.exit(1);
+    }
+    const locOut = join(DIST, 'locales', `${loc}.js`);
+    writeFileSync(locOut, readFileSync(locOut, 'utf8').replaceAll('../core/environment', '../environment.js'));
   }
   for (const [entry, outName] of [
     [join(SRC, 'frameworks', 'react.ts'), 'react.js'],
@@ -604,7 +634,7 @@ async function run(): Promise<void> {
   writeFileSync(join(ROOT, 'tokens.dtcg.json'), JSON.stringify(dtcg, null, 2) + '\n');
 
   console.log(
-    `Built Pinta dist/: pinta.js, elements.js, environment.js, react.js, vue.js, pinta.css, tokens.css, ${compFiles.length} component modules, dist/types, custom-elements.json, vscode.html-custom-data.json, web-types.json, and tokens.dtcg.json.`,
+    `Built Pinta dist/: pinta.js, elements.js, environment.js, ph.js, locales/*, react.js, vue.js, pinta.css, tokens.css, ${compFiles.length} component modules, dist/types, custom-elements.json, vscode.html-custom-data.json, web-types.json, and tokens.dtcg.json.`,
   );
 }
 

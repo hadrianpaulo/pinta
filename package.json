@@ -1,6 +1,6 @@
 {
   "name": "pinta-ui",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Zero-dependency Modern Filipino UI Kit and standards-based Web Components engineered for WCAG AA/AAA accessibility, low-power devices, and intermittent connectivity.",
   "type": "module",
   "sideEffects": [
@@ -30,6 +30,22 @@
     "./environment": {
       "types": "./dist/types/core/environment.d.ts",
       "default": "./dist/environment.js"
+    },
+    "./ph": {
+      "types": "./dist/types/core/ph.d.ts",
+      "default": "./dist/ph.js"
+    },
+    "./locales": {
+      "types": "./dist/types/locales/index.d.ts",
+      "default": "./dist/locales/index.js"
+    },
+    "./locales/*.js": {
+      "types": "./dist/types/locales/*.d.ts",
+      "default": "./dist/locales/*.js"
+    },
+    "./locales/*": {
+      "types": "./dist/types/locales/*.d.ts",
+      "default": "./dist/locales/*.js"
     },
     "./elements": {
       "types": "./dist/types/elements.d.ts",

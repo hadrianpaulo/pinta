@@ -227,7 +227,7 @@
   <main id="main" class="pt-container pt-stack pt-stack-lg">
     <section id="start" class="hero" aria-labelledby="hero-title">
       <div class="pt-stack">
-        <p class="pt-eyebrow">Official Documentation · pinta-ui v1.2</p>
+        <p class="pt-eyebrow">Official Documentation · pinta-ui v1.3</p>
         <h1 id="hero-title" class="pt-display">Modern Filipino UI Kit &amp; Web Components.</h1>
         <p class="pt-lead">
           Pinta gives you zero-dependency Web Components shaped by Philippine pigments and calm architectural spacing.
@@ -249,7 +249,13 @@
       <pt-card variant="bato" accent="sibukaw" padding="md">
         <div slot="header" class="space-between">
           <strong class="pt-eyebrow" style="color:var(--pt-ink)">Quick Start (Zero Build)</strong>
-          <pt-button variant="tonal" size="sm" data-copy-target="qs-code">Copy</pt-button>
+          <div class="pt-cluster" style="gap:6px">
+            <form action="https://codepen.io/pen/define" method="POST" target="_blank" style="margin:0">
+              <input type="hidden" name="data" id="codepen-data" value="">
+              <pt-button variant="outline" size="sm" type="submit">CodePen ↗</pt-button>
+            </form>
+            <pt-button variant="tonal" size="sm" data-copy-target="qs-code">Copy</pt-button>
+          </div>
         </div>
         <div class="code-box"><pre id="qs-code">&lt;link rel="stylesheet" href="./assets/pinta.css"&gt;
 &lt;script type="module"&gt;
@@ -844,7 +850,50 @@ export function App() {
 &lt;/div&gt;</pre></div>
           <div slot="footer" class="pt-bar"><span class="comp-meta">Pairs with .pt-cluster</span><pt-button variant="tonal" size="sm" data-copy="&lt;div class=&quot;pt-bar&quot;&gt;&lt;h3&gt;Title&lt;/h3&gt;&lt;pt-button size=&quot;sm&quot;&gt;Action&lt;/pt-button&gt;&lt;/div&gt;">Copy</pt-button></div>
         </pt-card>
+
+        <pt-card variant="capiz" accent="tayum">
+          <div slot="header" class="pt-bar"><h3 class="comp-title">.pt-bottom-nav (Mobile Thumb Bar)</h3><pt-badge compact tone="info">&lt;= 860px</pt-badge></div>
+          <p class="comp-meta">Fixed mobile bottom bar with <code>44px</code> touch targets and safe-area padding. Add <code>.pt-has-bottom-nav</code> on <code>&lt;body&gt;</code>.</p>
+          <div class="code-box"><pre>&lt;nav class="pt-bottom-nav" aria-label="App"&gt;
+  &lt;a href="#home" aria-current="page"&gt;Home&lt;/a&gt;
+  &lt;a href="#ledger"&gt;Ledger&lt;/a&gt;
+  &lt;a href="#otp"&gt;OTP&lt;/a&gt;
+&lt;/nav&gt;</pre></div>
+          <div slot="footer" class="pt-bar"><span class="comp-meta">Hidden on desktop</span><pt-button variant="tonal" size="sm" data-copy="&lt;nav class=&quot;pt-bottom-nav&quot; aria-label=&quot;App&quot;&gt;&lt;a href=&quot;#home&quot; aria-current=&quot;page&quot;&gt;Home&lt;/a&gt;&lt;a href=&quot;#ledger&quot;&gt;Ledger&lt;/a&gt;&lt;/nav&gt;">Copy</pt-button></div>
+        </pt-card>
+
+        <pt-card variant="capiz" accent="anahaw">
+          <div slot="header" class="pt-bar"><h3 class="comp-title">Tailwind CSS v4 Coexistence</h3><pt-badge compact tone="success">@layer pinta</pt-badge></div>
+          <p class="comp-meta">Pinta wraps utilities inside <code>@layer pinta</code>, so Tailwind v4 utility classes override spacing or layout cleanly without <code>!important</code>.</p>
+          <div class="code-box"><pre>@import "pinta-ui/pinta.css";
+@import "tailwindcss";</pre></div>
+          <div slot="footer" class="pt-bar"><span class="comp-meta">Zero specificity fights</span><pt-button variant="tonal" size="sm" data-copy='@import "pinta-ui/pinta.css";&#10;@import "tailwindcss";'>Copy</pt-button></div>
+        </pt-card>
       </div>
+
+      <pt-card variant="bato" accent="sibukaw" padding="md">
+        <div slot="header" class="pt-bar">
+          <h3 class="comp-title">Philippine Helpers &amp; PSGC Cascading Address (<code>pinta-ui/ph</code>)</h3>
+          <pt-badge compact tone="info">18 Regions incl. NIR</pt-badge>
+        </div>
+        <p class="comp-meta">Try cascading PSGC Region, Province, and City selectors plus deterministic <code>formatPHP()</code> and <code>normalizePHMobile()</code> helpers.</p>
+        <div class="two-col" style="margin-block: var(--pt-space-2);">
+          <div class="pt-stack" style="gap: var(--pt-space-2);">
+            <pt-combobox id="ph-region" label="Region (PSGC)" placeholder="Search region…"></pt-combobox>
+            <pt-combobox id="ph-province" label="Province" placeholder="Pick a region first…"></pt-combobox>
+            <pt-combobox id="ph-city" label="City / Municipality" placeholder="Pick a province first…"></pt-combobox>
+          </div>
+          <div class="pt-stack" style="gap: var(--pt-space-2);">
+            <pt-input id="ph-mobile" label="Mobile Check" prefix="+63" inputmode="tel" placeholder="0917 555 0142"></pt-input>
+            <pt-input id="ph-amount" label="Peso Amount" type="number" prefix="₱" value="1500.5"></pt-input>
+            <p class="comp-meta pt-mono" id="ph-output" style="margin:0;">Formatted: ₱1,500.50 · Mobile: enter 10–11 digits</p>
+          </div>
+        </div>
+        <div slot="footer" class="pt-bar">
+          <span class="comp-meta">Locale packs: <code>pinta-ui/locales/{ceb,ilo,hil,war}</code></span>
+          <a class="nav-link" href="./llms.txt">llms.txt ↗</a>
+        </div>
+      </pt-card>
     </section>
 
     <pt-weave-divider pattern="capiz" label="A11y &amp; Budgets"></pt-weave-divider>
@@ -881,7 +930,7 @@ bun run perf        # Brotli budgets + bench
 bun run build:docs  # Build GitHub Pages site
 bun run e2e         # Chromium + axe-core + RTL</pre></div>
           <p class="comp-meta">Total full-kit payload (JS and CSS, Brotli-11): <strong>30.90 KB</strong>. Zero web fonts, zero <code>backdrop-filter</code>, and zero <code>:host-context()</code>.</p>
-          <p class="comp-meta">Deep docs: <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/API_STABILITY.md" target="_blank" rel="noopener">v1.2 API &amp; CDN ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/tokens.dtcg.json" target="_blank" rel="noopener">Figma DTCG Tokens ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/RESEARCH_AND_DESIGN.md" target="_blank" rel="noopener">Research &amp; Design ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/EYE_COMFORT_AND_TYPOGRAPHY.md" target="_blank" rel="noopener">Eye Comfort ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/AUDIT_AND_BENCHMARKS.md" target="_blank" rel="noopener">Audit &amp; Benchmarks ↗</a></p>
+          <p class="comp-meta">Deep docs: <a href="./llms.txt">llms.txt ↗</a> · <a href="./llms-full.txt">llms-full.txt ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/API_STABILITY.md" target="_blank" rel="noopener">v1.x API &amp; CDN ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/tokens.dtcg.json" target="_blank" rel="noopener">Figma DTCG Tokens ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/RESEARCH_AND_DESIGN.md" target="_blank" rel="noopener">Research &amp; Design ↗</a></p>
           <div slot="footer" class="space-between">
             <pt-badge tone="success" dot>CI Checked</pt-badge>
             <pt-button variant="primary" size="sm" href="./demo/">Explore Live Demo</pt-button>
@@ -1024,6 +1073,51 @@ bun run e2e         # Chromium + axe-core + RTL</pre></div>
       toast.setAttribute('tone', 'success');
       toast.show('Saved to your offline list.');
     });
+
+    // CodePen launcher payload (uses jsDelivr v1 CDN)
+    const cpInput = document.getElementById('codepen-data');
+    if (cpInput) {
+      cpInput.value = JSON.stringify({
+        title: 'Pinta (pinta-ui) Quick Start',
+        html: '<div class="pt-app pt-container" style="padding:2rem 0">\n  <pt-card variant="bato" accent="sibukaw" padding="lg">\n    <h2 slot="header" class="pt-display-sans">Magpadala · Transfer</h2>\n    <pt-input label="Mobile" prefix="+63" inputmode="tel" placeholder="917 555 0142"></pt-input>\n    <pt-input label="Amount" prefix="₱" suffix="PHP" inputmode="decimal" value="1500.00"></pt-input>\n    <pt-button variant="primary">Continue</pt-button>\n  </pt-card>\n</div>',
+        head: '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pinta-ui@1/dist/pinta.css">',
+        js: 'import { initPintaEnvironment, setTheme } from "https://cdn.jsdelivr.net/npm/pinta-ui@1/dist/pinta.js";\ninitPintaEnvironment();\nsetTheme("araw");',
+        js_pre_processor: 'none',
+        editors: '101',
+      });
+    }
+
+    // Live Philippine helpers & PSGC cascading address demo
+    import('./assets/ph.js').then(({ PH_REGIONS, formatPHP, normalizePHMobile, getProvincesByRegion, getCitiesByProvince }) => {
+      const regEl = document.getElementById('ph-region');
+      const provEl = document.getElementById('ph-province');
+      const cityEl = document.getElementById('ph-city');
+      const mobEl = document.getElementById('ph-mobile');
+      const amtEl = document.getElementById('ph-amount');
+      const outEl = document.getElementById('ph-output');
+      const fillOpts = (el, items) => {
+        el.innerHTML = items.map((x) => `<option value="${x.code}">${x.name}</option>`).join('');
+      };
+      fillOpts(regEl, PH_REGIONS);
+      regEl.addEventListener('pt-change', (e) => {
+        const provs = getProvincesByRegion(e.detail.value);
+        fillOpts(provEl, provs);
+        provEl.value = '';
+        fillOpts(cityEl, []);
+        cityEl.value = '';
+      });
+      provEl.addEventListener('pt-change', (e) => {
+        fillOpts(cityEl, getCitiesByProvince(e.detail.value));
+        cityEl.value = '';
+      });
+      const updateOut = () => {
+        const m = normalizePHMobile(mobEl.value || '');
+        const amt = formatPHP(Number(amtEl.value) || 0);
+        outEl.textContent = `Formatted: ${amt} · Mobile: ${m.valid ? m.national : 'enter 10–11 digits'}`;
+      };
+      mobEl.addEventListener('pt-input', updateOut);
+      amtEl.addEventListener('pt-input', updateOut);
+    }).catch(() => {});
   </script>
 </body>
 </html>

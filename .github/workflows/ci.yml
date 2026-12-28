@@ -42,3 +42,28 @@ jobs:
         env:
           PINTA_BROWSER: ${{ matrix.browser }}
         run: bun run e2e
+
+  starters:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+      - name: Build and pack pinta-ui
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+          npm pack --pack-destination /tmp
+      - name: Build React, Vue, and Astro starters
+        run: |
+          TARBALL=$(ls /tmp/pinta-ui-*.tgz | head -n 1)
+          for dir in examples/starters/react-vite examples/starters/vue-vite examples/starters/astro; do
+            echo "=== Building $dir ==="
+            (cd "$dir" && npm install --no-audit --no-fund && npm install --no-audit --no-fund "$TARBALL" && npm run build)
+          done
