@@ -67,8 +67,8 @@ Accent bars use botanical pigment names: `loko`, `tayum`, `anahaw`, and `dulaw`.
 - **System fonts only:** Pinta uses `--pt-font-display`, `--pt-font-sans`, and `--pt-font-mono` with zero font downloads.
 - **Cross-browser Lite mode (*Tipid Data*):** Inherited CSS custom properties on `[data-power="lite"]` and `[data-power="standard"]` avoid `:host-context()` for Chrome, Safari, and Firefox support.
 - **Separate motion and data controls:** `prefers-reduced-motion: reduce` stops animation without blocking images on fast connections.
-- **Component inventory (25 modules):**
-  - Layout and navigation: `<pt-breadcrumbs>`, `<pt-card>` (opt-in `lazy`), `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>` (`<pt-tab>`, `<pt-tab-panel>`), and `<pt-weave-divider>`.
-  - Forms: `<pt-button>`, `<pt-checkbox>`, `<pt-input>`, `<pt-radio-group>` (`<pt-radio>`), `<pt-select>`, `<pt-switch>`, and `<pt-textarea>`.
-  - Feedback and overlays: `<pt-alert>`, `<pt-dialog>`, `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, and `<pt-toast>`.
+- **Component inventory (28 modules):**
+  - Layout and navigation: `<pt-breadcrumbs>`, `<pt-card>` (opt-in `lazy`), `<pt-menu>` (`<pt-menu-item>`), `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>` (`<pt-tab>`, `<pt-tab-panel>`), and `<pt-weave-divider>`.
+  - Forms: `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-input>`, `<pt-radio-group>` (`<pt-radio>`), `<pt-select>`, `<pt-switch>`, and `<pt-textarea>`.
+  - Feedback and overlays: `<pt-alert>`, `<pt-dialog>`, `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>`, and `<pt-tooltip>`.
   - Data and media: `<pt-accordion>` (`<pt-accordion-item>`), `<pt-avatar>`, `<pt-badge>`, `<pt-media>`, and `<pt-table>`.

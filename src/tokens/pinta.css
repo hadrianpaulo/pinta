@@ -132,6 +132,9 @@
 pt-button:not(:defined),
 pt-badge:not(:defined),
 pt-avatar:not(:defined),
+pt-chip:not(:defined),
+pt-tooltip:not(:defined),
+pt-menu:not(:defined),
 pt-switch:not(:defined) {
   display: inline-flex;
   align-items: center;

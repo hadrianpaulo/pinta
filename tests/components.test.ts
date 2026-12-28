@@ -27,6 +27,9 @@ import type { PtTextarea } from '../src/components/pt-textarea';
 import type { PtProgress } from '../src/components/pt-progress';
 import type { PtBreadcrumbs } from '../src/components/pt-breadcrumbs';
 import type { PtAvatar } from '../src/components/pt-avatar';
+import type { PtTooltip } from '../src/components/pt-tooltip';
+import type { PtMenu, PtMenuItem } from '../src/components/pt-menu';
+import type { PtChip } from '../src/components/pt-chip';
 import { getEnvironmentState, setLanguage, setPowerMode, setTheme } from '../src/core/environment';
 
 beforeEach(() => {
@@ -608,11 +611,79 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
       modules: Array<{ declarations: Array<{ tagName: string }> }>;
     };
     const tags = cem.modules.flatMap((m) => m.declarations.map((d) => d.tagName));
-    expect(tags.length).toBe(29);
+    expect(tags.length).toBe(33);
     expect(tags).toContain('pt-alert');
     expect(tags).toContain('pt-textarea');
     expect(tags).toContain('pt-progress');
     expect(tags).toContain('pt-breadcrumbs');
     expect(tags).toContain('pt-avatar');
+    expect(tags).toContain('pt-tooltip');
+    expect(tags).toContain('pt-menu');
+    expect(tags).toContain('pt-menu-item');
+    expect(tags).toContain('pt-chip');
+  });
+
+  test('pt-tooltip wires aria-describedby and opens/closes on focus and Escape', () => {
+    const tip = document.createElement('pt-tooltip') as PtTooltip;
+    tip.setAttribute('text', 'Copy reference code');
+    tip.innerHTML = `<button type="button">Copy</button>`;
+    document.body.append(tip);
+    const btn = tip.querySelector('button')!;
+    const box = tip.shadowRoot!.querySelector('.tip')!;
+    expect(btn.getAttribute('aria-describedby')).toBe(box.id);
+    expect(box.hasAttribute('hidden')).toBe(true);
+
+    tip.dispatchEvent(new Event('focusin', { bubbles: true }));
+    expect(tip.open).toBe(true);
+    expect(box.hasAttribute('hidden')).toBe(false);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(tip.open).toBe(false);
+  });
+
+  test('pt-menu opens from trigger, navigates items, and emits pt-menu-select', () => {
+    const menu = document.createElement('pt-menu') as PtMenu;
+    menu.setAttribute('label', 'Row actions');
+    menu.innerHTML = `<button slot="trigger" type="button">Actions</button><pt-menu-item value="view">View</pt-menu-item><pt-menu-item value="delete" tone="danger">Delete</pt-menu-item>`;
+    document.body.append(menu);
+    const trig = menu.querySelector<HTMLButtonElement>('[slot="trigger"]')!;
+    expect(trig.getAttribute('aria-haspopup')).toBe('menu');
+    expect(menu.open).toBe(false);
+
+    menu.shadowRoot!.querySelector('.trig')!.dispatchEvent(new Event('click', { bubbles: true }));
+    expect(menu.open).toBe(true);
+
+    let chosen = '';
+    menu.addEventListener('pt-menu-select', (e) => { chosen = (e as CustomEvent<{ value: string }>).detail.value; });
+    const item = menu.querySelector<PtMenuItem>('pt-menu-item[value="delete"]')!;
+    item.shadowRoot!.querySelector<HTMLButtonElement>('.item')!.click();
+    expect(chosen).toBe('delete');
+    expect(menu.open).toBe(false);
+  });
+
+  test('pt-chip toggles aria-pressed, emits pt-toggle/pt-remove, and uses Filipino remove label', () => {
+    const chip = document.createElement('pt-chip') as PtChip;
+    chip.setAttribute('removable', '');
+    chip.setAttribute('value', 'ncr');
+    chip.textContent = 'NCR';
+    document.body.append(chip);
+    const main = chip.shadowRoot!.querySelector<HTMLButtonElement>('.main')!;
+    const rm = chip.shadowRoot!.querySelector<HTMLButtonElement>('.rm')!;
+    expect(main.getAttribute('aria-pressed')).toBe('false');
+
+    let toggled = false;
+    chip.addEventListener('pt-toggle', (e) => { toggled = (e as CustomEvent<{ selected: boolean }>).detail.selected; });
+    main.click();
+    expect(toggled).toBe(true);
+    expect(main.getAttribute('aria-pressed')).toBe('true');
+
+    setLanguage('fil');
+    expect(rm.getAttribute('aria-label')).toBe('Alisin ang NCR');
+    setLanguage('en');
+
+    let removed = '';
+    chip.addEventListener('pt-remove', (e) => { removed = (e as CustomEvent<{ value: string }>).detail.value; });
+    rm.click();
+    expect(removed).toBe('ncr');
   });
 });

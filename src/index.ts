@@ -23,6 +23,9 @@ export { PtAlert } from './components/pt-alert';
 export { PtProgress } from './components/pt-progress';
 export { PtBreadcrumbs } from './components/pt-breadcrumbs';
 export { PtAvatar } from './components/pt-avatar';
+export { PtTooltip } from './components/pt-tooltip';
+export { PtMenu, PtMenuItem } from './components/pt-menu';
+export { PtChip } from './components/pt-chip';
 export { PtTab, PtTabPanel, PtTabs } from './components/pt-tabs';
 export { PtDialog } from './components/pt-dialog';
 export { PtAccordion, PtAccordionItem } from './components/pt-accordion';
@@ -50,6 +53,9 @@ import { PtAlert } from './components/pt-alert';
 import { PtProgress } from './components/pt-progress';
 import { PtBreadcrumbs } from './components/pt-breadcrumbs';
 import { PtAvatar } from './components/pt-avatar';
+import { PtTooltip } from './components/pt-tooltip';
+import { PtMenu, PtMenuItem } from './components/pt-menu';
+import { PtChip } from './components/pt-chip';
 import { PtTab, PtTabPanel, PtTabs } from './components/pt-tabs';
 import { PtDialog } from './components/pt-dialog';
 import { PtAccordion, PtAccordionItem } from './components/pt-accordion';
@@ -77,6 +83,10 @@ const REGISTRY: Array<[string, CustomElementConstructor]> = [
   ['pt-progress', PtProgress],
   ['pt-breadcrumbs', PtBreadcrumbs],
   ['pt-avatar', PtAvatar],
+  ['pt-tooltip', PtTooltip],
+  ['pt-menu', PtMenu],
+  ['pt-menu-item', PtMenuItem],
+  ['pt-chip', PtChip],
   ['pt-tab', PtTab],
   ['pt-tab-panel', PtTabPanel],
   ['pt-tabs', PtTabs],
@@ -115,6 +125,10 @@ declare global {
     'pt-progress': PtProgress;
     'pt-breadcrumbs': PtBreadcrumbs;
     'pt-avatar': PtAvatar;
+    'pt-tooltip': PtTooltip;
+    'pt-menu': PtMenu;
+    'pt-menu-item': PtMenuItem;
+    'pt-chip': PtChip;
     'pt-tab': PtTab;
     'pt-tab-panel': PtTabPanel;
     'pt-tabs': PtTabs;

@@ -227,15 +227,15 @@
   <main id="main" class="pt-container pt-stack pt-stack-lg">
     <section id="start" class="hero" aria-labelledby="hero-title">
       <div class="pt-stack">
-        <p class="pt-eyebrow">Official Documentation · @pinta/ui v0.4</p>
+        <p class="pt-eyebrow">Official Documentation · @pinta/ui v0.5</p>
         <h1 id="hero-title" class="pt-display">Modern Filipino UI Kit &amp; Web Components.</h1>
         <p class="pt-lead">
           Pinta gives you zero-dependency Web Components shaped by Philippine pigments and calm architectural spacing.
           It's built for strong WCAG 2.2 AA/AAA contrast and fast loads on spotty connections.
         </p>
         <div class="pt-cluster">
-          <pt-badge tone="info" dot>25 Modules</pt-badge>
-          <pt-badge tone="success" dot>21.26 KB Brotli</pt-badge>
+          <pt-badge tone="info" dot>28 Modules</pt-badge>
+          <pt-badge tone="success" dot>22.64 KB Brotli</pt-badge>
           <pt-badge tone="warning" dot>0 Runtime Deps</pt-badge>
           <pt-badge tone="neutral" dot>WCAG AA/AAA</pt-badge>
         </div>
@@ -315,7 +315,7 @@
 
     <section id="components" class="section" aria-labelledby="comp-title">
       <div class="section-head">
-        <p class="pt-eyebrow">25 Component Modules · Standards-Based Web Components</p>
+        <p class="pt-eyebrow">28 Component Modules · Standards-Based Web Components</p>
         <h2 id="comp-title" class="pt-display">Component Catalog</h2>
         <p class="pt-lead">Each card below runs a live Pinta element. Search by name, pick a category, or copy the markup right into your app.</p>
       </div>
@@ -323,14 +323,14 @@
       <div class="ref-toolbar">
         <pt-input id="comp-search" type="search" label="Filter components (press /)" placeholder="Search e.g. button, drawer, alert, textarea…"></pt-input>
         <pt-tabs id="comp-cat" variant="capiz" label="Component categories">
-          <pt-tab selected>All (24)</pt-tab>
-          <pt-tab>Forms (7)</pt-tab>
+          <pt-tab selected>All (27)</pt-tab>
+          <pt-tab>Forms (8)</pt-tab>
           <pt-tab>Layout &amp; Data (6)</pt-tab>
-          <pt-tab>Nav &amp; Overlays (5)</pt-tab>
-          <pt-tab>Feedback &amp; Lite (6)</pt-tab>
+          <pt-tab>Nav &amp; Overlays (6)</pt-tab>
+          <pt-tab>Feedback &amp; Lite (7)</pt-tab>
         </pt-tabs>
       </div>
-      <p id="comp-count" class="comp-meta" role="status" aria-live="polite" style="margin:0 0 var(--pt-space-3)">Showing 24 component cards (25 modules).</p>
+      <p id="comp-count" class="comp-meta" role="status" aria-live="polite" style="margin:0 0 var(--pt-space-3)">Showing 27 component cards (28 modules).</p>
       <pt-alert id="comp-empty" tone="info" heading="No matching components" hidden>Try another keyword or clear the search box with Escape.</pt-alert>
 
       <div class="ref-grid" id="ref-grid">
@@ -416,6 +416,19 @@
           <div class="preview"><pt-switch checked description="Pause heavy media on 3G.">Tipid Data mode</pt-switch></div>
           <div class="code-box"><pre>&lt;pt-switch checked&gt;Tipid Data mode&lt;/pt-switch&gt;</pre></div>
           <div slot="footer" class="space-between"><span class="comp-meta">Form-associated · Event: pt-change</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-switch checked&gt;Tipid Data mode&lt;/pt-switch&gt;">Copy</pt-button></div>
+        </pt-card>
+
+        <!-- 6b. pt-chip -->
+        <pt-card variant="capiz" accent="loko" data-cat="forms" data-tags="chip tag filter pill toggle removable">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-chip&gt;</h3><pt-badge compact tone="info">1.08 KB br</pt-badge></div>
+          <p class="comp-meta">Toggleable or removable filter pill with 44px touch targets and Filipino remove labels.</p>
+          <div class="preview pt-cluster">
+            <pt-chip selected tone="tayum">Metro Manila</pt-chip>
+            <pt-chip tone="loko" removable>Weak 3G</pt-chip>
+            <pt-chip tone="anahaw">Cleared</pt-chip>
+          </div>
+          <div class="code-box"><pre>&lt;pt-chip selected removable tone="tayum"&gt;NCR&lt;/pt-chip&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">Events: pt-toggle, pt-remove</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-chip selected removable tone=&quot;tayum&quot;&gt;NCR&lt;/pt-chip&gt;">Copy</pt-button></div>
         </pt-card>
 
         <!-- 7. pt-card -->
@@ -565,6 +578,22 @@
           <div slot="footer" class="space-between"><span class="comp-meta">Events: pt-open, pt-close</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-drawer placement=&quot;end&quot; accent=&quot;tayum&quot; heading=&quot;Filters&quot;&gt;&lt;/pt-drawer&gt;">Copy</pt-button></div>
         </pt-card>
 
+        <!-- 15b. pt-menu -->
+        <pt-card variant="capiz" accent="tayum" data-cat="nav" data-tags="menu dropdown actions popover menuitem keyboard">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-menu&gt;</h3><pt-badge compact tone="info">1.36 KB br</pt-badge></div>
+          <p class="comp-meta">Dropdown menu with arrow-key navigation, <code>Escape</code> close, and 44px rows.</p>
+          <div class="preview">
+            <pt-menu label="Sample actions">
+              <pt-button slot="trigger" variant="outline" size="sm">Actions ▾</pt-button>
+              <pt-menu-item value="view">View receipt</pt-menu-item>
+              <pt-menu-item value="share">Copy link</pt-menu-item>
+              <pt-menu-item value="cancel" tone="danger">Cancel request</pt-menu-item>
+            </pt-menu>
+          </div>
+          <div class="code-box"><pre>&lt;pt-menu&gt;&lt;pt-button slot="trigger"&gt;Menu&lt;/pt-button&gt;&lt;pt-menu-item&gt;Edit&lt;/pt-menu-item&gt;&lt;/pt-menu&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">Event: pt-menu-select</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-menu&gt;&lt;pt-button slot=&quot;trigger&quot; variant=&quot;outline&quot;&gt;Menu&lt;/pt-button&gt;&lt;pt-menu-item&gt;Edit&lt;/pt-menu-item&gt;&lt;/pt-menu&gt;">Copy</pt-button></div>
+        </pt-card>
+
         <!-- 16. pt-network-banner -->
         <pt-card variant="capiz" accent="dulaw" data-cat="feedback" data-tags="network banner offline slow 3g tipid data filipino">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-network-banner&gt;</h3><pt-badge compact tone="info">1.59 KB br</pt-badge></div>
@@ -630,6 +659,18 @@
 toast.show('Saved to your offline list.');</pre></div>
           <div slot="footer" class="space-between"><span class="comp-meta">Event: pt-dismiss</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-toast tone=&quot;success&quot; duration=&quot;4500&quot;&gt;&lt;/pt-toast&gt;">Copy</pt-button></div>
         </pt-card>
+        <!-- 19b. pt-tooltip -->
+        <pt-card variant="capiz" accent="dulaw" data-cat="feedback" data-tags="tooltip hint hover focus escape popover">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-tooltip&gt;</h3><pt-badge compact tone="info">0.86 KB br</pt-badge></div>
+          <p class="comp-meta">Hover and focus tooltip wired with <code>aria-describedby</code> and <code>Escape</code> dismiss.</p>
+          <div class="preview pt-cluster">
+            <pt-tooltip text="Instant transfers over ₱1,000 include a ₱15 fee." placement="top">
+              <pt-button variant="outline" size="sm">Hover or focus for fee info</pt-button>
+            </pt-tooltip>
+          </div>
+          <div class="code-box"><pre>&lt;pt-tooltip text="Copy code"&gt;&lt;pt-button icon-only aria-label="Copy"&gt;⧉&lt;/pt-button&gt;&lt;/pt-tooltip&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">Placements: top, bottom, start, end</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-tooltip text=&quot;Copy code&quot;&gt;&lt;pt-button variant=&quot;outline&quot;&gt;Hover me&lt;/pt-button&gt;&lt;/pt-tooltip&gt;">Copy</pt-button></div>
+        </pt-card>
       </div>
     </section>
 
@@ -649,8 +690,8 @@ toast.show('Saved to your offline list.');</pre></div>
             <table style="min-width:0">
               <thead><tr><th scope="col">Artifact</th><th scope="col" data-num>Brotli</th><th scope="col" data-num>Budget</th></tr></thead>
               <tbody>
-                <tr><th scope="row">dist/pinta.js (25 modules)</th><td data-num>21.26 KB</td><td data-num>23.00 KB</td></tr>
-                <tr><th scope="row">dist/pinta.css (3 themes)</th><td data-num>2.57 KB</td><td data-num>4.50 KB</td></tr>
+                <tr><th scope="row">dist/pinta.js (28 modules)</th><td data-num>22.64 KB</td><td data-num>26.00 KB</td></tr>
+                <tr><th scope="row">dist/pinta.css (3 themes)</th><td data-num>2.59 KB</td><td data-num>4.50 KB</td></tr>
                 <tr><th scope="row">dist/tokens.css</th><td data-num>1.57 KB</td><td data-num>1.80 KB</td></tr>
                 <tr><th scope="row">shared core chunk</th><td data-num>1.38 KB</td><td data-num>1.80 KB</td></tr>
                 <tr><th scope="row">Single component</th><td data-num>0.59–2.09 KB</td><td data-num>2.20 KB</td></tr>
@@ -666,12 +707,24 @@ bun test            # 40 pass, 0 fail
 bun run perf        # Brotli budgets + bench
 bun run build:docs  # Build GitHub Pages site
 bun run visual      # Headless Chromium audit</pre></div>
-          <p class="comp-meta">Total full-kit payload (JS and CSS, Brotli-11): <strong>23.83 KB</strong>. Zero web fonts, zero <code>backdrop-filter</code>, and zero <code>:host-context()</code>.</p>
+          <p class="comp-meta">Total full-kit payload (JS and CSS, Brotli-11): <strong>25.23 KB</strong>. Zero web fonts, zero <code>backdrop-filter</code>, and zero <code>:host-context()</code>.</p>
           <p class="comp-meta">Deep docs: <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/RESEARCH_AND_DESIGN.md" target="_blank" rel="noopener">Research &amp; Design ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/AUDIT_AND_BENCHMARKS.md" target="_blank" rel="noopener">Audit &amp; Benchmarks ↗</a></p>
           <div slot="footer" class="space-between">
             <pt-badge tone="success" dot>CI Checked</pt-badge>
             <pt-button variant="primary" size="sm" href="./demo/">Explore Live Demo</pt-button>
           </div>
+        </pt-card>
+        <!-- 19b. pt-tooltip -->
+        <pt-card variant="capiz" accent="dulaw" data-cat="feedback" data-tags="tooltip hint hover focus escape popover">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-tooltip&gt;</h3><pt-badge compact tone="info">0.86 KB br</pt-badge></div>
+          <p class="comp-meta">Hover and focus tooltip wired with <code>aria-describedby</code> and <code>Escape</code> dismiss.</p>
+          <div class="preview pt-cluster">
+            <pt-tooltip text="Instant transfers over ₱1,000 include a ₱15 fee." placement="top">
+              <pt-button variant="outline" size="sm">Hover or focus for fee info</pt-button>
+            </pt-tooltip>
+          </div>
+          <div class="code-box"><pre>&lt;pt-tooltip text="Copy code"&gt;&lt;pt-button icon-only aria-label="Copy"&gt;⧉&lt;/pt-button&gt;&lt;/pt-tooltip&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">Placements: top, bottom, start, end</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-tooltip text=&quot;Copy code&quot;&gt;&lt;pt-button variant=&quot;outline&quot;&gt;Hover me&lt;/pt-button&gt;&lt;/pt-tooltip&gt;">Copy</pt-button></div>
         </pt-card>
       </div>
     </section>
@@ -776,7 +829,7 @@ bun run visual      # Headless Chromium audit</pre></div>
         c.hidden = !show;
         if (show) visible += 1;
       });
-      countEl.textContent = `Showing ${visible} of ${cards.length} component cards (25 modules).`;
+      countEl.textContent = `Showing ${visible} of ${cards.length} component cards (28 modules).`;
       emptyEl.hidden = visible > 0;
     };
     document.getElementById('comp-cat').addEventListener('pt-tab-change', (e) => {

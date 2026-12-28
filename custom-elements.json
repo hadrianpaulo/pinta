@@ -516,6 +516,77 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/components/pt-chip.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtChip",
+          "tagName": "pt-chip",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "selected"
+            },
+            {
+              "name": "removable"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "tone"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-toggle",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "pt-remove",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "chip"
+            },
+            {
+              "name": "button"
+            },
+            {
+              "name": "remove"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-chip",
+          "declaration": {
+            "name": "PtChip"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/components/pt-dialog.js",
       "declarations": [
         {
@@ -849,6 +920,94 @@
           "name": "pt-media",
           "declaration": {
             "name": "PtMedia"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-menu.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtMenuItem",
+          "tagName": "pt-menu-item",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "tone"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-menu-select",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "item"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "PtMenu",
+          "tagName": "pt-menu",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "open"
+            },
+            {
+              "name": "placement"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "trigger"
+            },
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "menu"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-menu-item",
+          "declaration": {
+            "name": "PtMenuItem"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-menu",
+          "declaration": {
+            "name": "PtMenu"
           }
         }
       ]
@@ -1703,6 +1862,49 @@
           "name": "pt-toast",
           "declaration": {
             "name": "PtToast"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-tooltip.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtTooltip",
+          "tagName": "pt-tooltip",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "text"
+            },
+            {
+              "name": "placement"
+            },
+            {
+              "name": "open"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "tooltip"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-tooltip",
+          "declaration": {
+            "name": "PtTooltip"
           }
         }
       ]

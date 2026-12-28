@@ -1,6 +1,6 @@
 # Pinta (`@pinta/ui`): Audit Log and Benchmarks
 
-Here's the log of automated checks, review fixes, Chromium screenshot audits, and size budgets for Pinta v0.4 (25 component modules).
+Here's the log of automated checks, review fixes, Chromium screenshot audits, and size budgets for Pinta v0.5 (28 component modules).
 
 ---
 
@@ -60,25 +60,28 @@ Three specialist subagents reviewed the v0.2 code and rendered Chromium screensh
 
 ---
 
-## 2. Bundle Sizes (v0.4, Checked with `bun run perf`)
+## 2. Bundle Sizes (v0.5, Checked with `bun run perf`)
 
 | Artifact | Raw | Gzip-9 | Brotli-11 | Budget (Brotli) | Status |
 | :--- | ---: | ---: | ---: | ---: | :---: |
-| `dist/pinta.js` (full kit, 25 modules) | 122.21 KB | 27.12 KB | **21.26 KB** | 23.00 KB | PASS |
-| `dist/pinta.css` (3 themes + utilities + table) | 12.24 KB | 3.08 KB | **2.57 KB** | 4.50 KB | PASS |
+| `dist/pinta.js` (full kit, 28 modules) | 132.16 KB | 29.04 KB | **22.64 KB** | 26.00 KB | PASS |
+| `dist/pinta.css` (3 themes + utilities + table) | 12.30 KB | 3.10 KB | **2.59 KB** | 4.50 KB | PASS |
 | `dist/tokens.css` (design tokens only) | 7.82 KB | 1.87 KB | **1.57 KB** | 1.80 KB | PASS |
 | `dist/components/shared-*.js` (shared core) | 3.70 KB | 1.65 KB | **1.38 KB** | 1.80 KB | PASS |
 | `dist/components/pt-badge.js` | 1.58 KB | 0.74 KB | **0.59 KB** | 2.20 KB | PASS |
 | `dist/components/pt-table.js` | 1.74 KB | 0.81 KB | **0.66 KB** | 2.20 KB | PASS |
 | `dist/components/pt-breadcrumbs.js` | 2.22 KB | 1.02 KB | **0.84 KB** | 2.20 KB | PASS |
+| `dist/components/pt-tooltip.js` | 2.44 KB | 1.05 KB | **0.86 KB** | 2.20 KB | PASS |
 | `dist/components/pt-skeleton.js` | 2.41 KB | 1.11 KB | **0.92 KB** | 2.20 KB | PASS |
 | `dist/components/pt-alert.js` | 2.89 KB | 1.23 KB | **1.00 KB** | 2.20 KB | PASS |
 | `dist/components/pt-weave-divider.js` | 3.03 KB | 1.22 KB | **1.03 KB** | 2.20 KB | PASS |
+| `dist/components/pt-chip.js` | 3.38 KB | 1.31 KB | **1.08 KB** | 2.20 KB | PASS |
 | `dist/components/pt-navbar.js` | 3.52 KB | 1.33 KB | **1.09 KB** | 2.20 KB | PASS |
 | `dist/components/pt-avatar.js` | 3.17 KB | 1.40 KB | **1.16 KB** | 2.20 KB | PASS |
 | `dist/components/pt-card.js` | 4.11 KB | 1.50 KB | **1.26 KB** | 2.20 KB | PASS |
 | `dist/components/pt-switch.js` | 4.53 KB | 1.59 KB | **1.32 KB** | 2.20 KB | PASS |
 | `dist/components/pt-media.js` | 4.12 KB | 1.60 KB | **1.35 KB** | 2.20 KB | PASS |
+| `dist/components/pt-menu.js` | 4.22 KB | 1.66 KB | **1.36 KB** | 2.20 KB | PASS |
 | `dist/components/pt-accordion.js` | 4.22 KB | 1.66 KB | **1.37 KB** | 2.20 KB | PASS |
 | `dist/components/pt-progress.js` | 3.75 KB | 1.65 KB | **1.40 KB** | 2.20 KB | PASS |
 | `dist/components/pt-pagination.js` | 4.29 KB | 1.70 KB | **1.45 KB** | 2.20 KB | PASS |
@@ -94,7 +97,7 @@ Three specialist subagents reviewed the v0.2 code and rendered Chromium screensh
 | `dist/components/pt-input.js` | 7.38 KB | 2.38 KB | **2.07 KB** | 2.20 KB | PASS |
 | `dist/components/pt-drawer.js` | 6.99 KB | 2.42 KB | **2.09 KB** | 2.20 KB | PASS |
 
-**Total full-kit page payload (JS + CSS, Brotli-11):** **`23.83 KB`**. This includes zero web fonts, zero runtime dependencies, zero `backdrop-filter`, and zero `:host-context()`.
+**Total full-kit page payload (JS + CSS, Brotli-11):** **`25.23 KB`**. This includes zero web fonts, zero runtime dependencies, zero `backdrop-filter`, and zero `:host-context()`.
 
 ---
 
