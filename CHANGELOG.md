@@ -2,6 +2,10 @@
 
 All notable changes to Pinta (`pinta-ui`) live here.
 
+## 1.1.4 (2026-12-28)
+
+- Migrated npm publishing to tokenless GitHub Actions OIDC Trusted Publishing with Node 24 and canonical `git+https` repository metadata.
+
 ## 1.1.3 (2026-12-28)
 
 - Renamed the npm package to unscoped `pinta-ui` across source, scripts, examples, starters, and docs so it publishes without an npm organization.
