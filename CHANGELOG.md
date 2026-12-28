@@ -2,6 +2,11 @@
 
 All notable changes to Pinta (`@pinta/ui`) live here.
 
+## 1.1.0 (2026-12-28)
+
+- Added four CSS-only layout primitives inside `@layer pinta` ([src/tokens/pinta.css](./src/tokens/pinta.css)): `.pt-shell` (with sticky `.pt-shell-aside`), `.pt-split`, `.pt-bar`, and `.pt-auth-shell`.
+- Added a Page Layouts reference section with copy-paste snippets to the documentation site (`docs-src/index.html`).
+
 ## 1.0.0 (2026-12-28)
 
 - Froze the v1.0.0 public API across all 32 modules (38 custom elements), tokens, parts, and framework exports under strict SemVer ([docs/API_STABILITY.md](./docs/API_STABILITY.md)).

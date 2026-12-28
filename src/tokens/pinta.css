@@ -155,6 +155,54 @@
   gap: var(--pt-space-4);
 }
 
+.pt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-2);
+}
+
+.pt-shell {
+  display: grid;
+  grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr);
+  gap: var(--pt-space-6);
+  align-items: start;
+}
+
+.pt-shell-aside {
+  position: sticky;
+  inset-block-start: calc(var(--pt-touch-min) + var(--pt-space-6));
+}
+
+.pt-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--pt-space-6);
+  align-items: start;
+}
+
+.pt-shell > *,
+.pt-split > * {
+  min-width: 0;
+}
+
+.pt-auth-shell {
+  width: min(100% - 2 * var(--pt-space-4), 28rem);
+  margin-inline: auto;
+  padding-block: var(--pt-space-8);
+}
+
+@media (max-width: 860px) {
+  .pt-shell,
+  .pt-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pt-shell-aside {
+    position: static;
+  }
+}
+
 /* Progressive enhancement before custom element upgrade */
 pt-button:not(:defined),
 pt-badge:not(:defined),

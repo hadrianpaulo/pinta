@@ -1,6 +1,6 @@
 # Pinta (`@pinta/ui`): Audit Log and Benchmarks
 
-Here's the log of automated checks, review fixes, Chromium screenshot audits, and size budgets for Pinta v1.0.0 (32 component modules, 38 custom elements).
+Here's the log of automated checks, review fixes, Chromium screenshot audits, and size budgets for Pinta v1.1.0 (32 component modules, 38 custom elements).
 
 ---
 
@@ -60,13 +60,13 @@ Three specialist subagents reviewed the v0.2 code and rendered Chromium screensh
 
 ---
 
-## 2. Bundle Sizes (v1.0.0, Checked with `bun run perf`)
+## 2. Bundle Sizes (v1.1.0, Checked with `bun run perf`)
 
 | Artifact | Raw | Gzip-9 | Brotli-11 | Budget (Brotli) | Status |
 | :--- | ---: | ---: | ---: | ---: | :---: |
-| `dist/pinta.js` (full kit, 32 modules) | 164.71 KB | 35.87 KB | **27.88 KB** | 30.00 KB | PASS |
-| `dist/pinta.css` (`@layer pinta` + 3 themes) | 13.08 KB | 3.26 KB | **2.75 KB** | 4.50 KB | PASS |
-| `dist/tokens.css` (design tokens only) | 7.97 KB | 1.90 KB | **1.60 KB** | 1.80 KB | PASS |
+| `dist/pinta.js` (full kit, 32 modules) | 165.31 KB | 35.98 KB | **28.00 KB** | 30.00 KB | PASS |
+| `dist/pinta.css` (`@layer pinta` + layouts) | 14.18 KB | 3.43 KB | **2.90 KB** | 4.50 KB | PASS |
+| `dist/tokens.css` (design tokens only) | 8.40 KB | 1.91 KB | **1.59 KB** | 1.80 KB | PASS |
 | `dist/components/shared-*.js` (shared core) | 4.18 KB | 1.79 KB | **1.54 KB** | 1.80 KB | PASS |
 | `dist/components/pt-badge.js` | 1.60 KB | 0.76 KB | **0.61 KB** | 2.20 KB | PASS |
 | `dist/components/pt-table.js` | 1.76 KB | 0.83 KB | **0.67 KB** | 2.20 KB | PASS |
@@ -101,7 +101,7 @@ Three specialist subagents reviewed the v0.2 code and rendered Chromium screensh
 | `dist/components/pt-file-input.js` | 6.50 KB | 2.75 KB | **2.37 KB** | 2.65 KB | PASS |
 | `dist/components/pt-combobox.js` | 8.22 KB | 3.01 KB | **2.58 KB** | 2.65 KB | PASS |
 
-**Total full-kit page payload (JS + CSS, Brotli-11):** **`30.63 KB`**. This includes zero web fonts, zero runtime dependencies, zero `backdrop-filter`, and zero `:host-context()`.
+**Total full-kit page payload (JS + CSS, Brotli-11):** **`30.90 KB`**. This includes zero web fonts, zero runtime dependencies, zero `backdrop-filter`, and zero `:host-context()`.
 
 ---
 

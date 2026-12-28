@@ -9,7 +9,7 @@ Breaking changes to these interfaces require a major version bump (`2.0.0`):
 - **Custom element tags:** All 38 `pt-*` tags listed in [custom-elements.json](../custom-elements.json).
 - **Attributes, properties, and methods:** Documented attributes, getters/setters, `checkValidity()`, `reportValidity()`, and Form-Associated Custom Element callbacks.
 - **Custom events:** All `pt-*` events and their `detail` payload shapes.
-- **CSS tokens and parts:** Public `--pt-*` custom properties in [tokens.css](../src/tokens/tokens.css) and `part="..."` shadow parts.
+- **CSS tokens, parts, and layout classes:** Public `--pt-*` custom properties in [tokens.css](../src/tokens/tokens.css), `part="..."` shadow parts, and `@layer pinta` layout primitives (`.pt-container`, `.pt-stack`, `.pt-cluster`, `.pt-capiz-grid`, `.pt-prose`, `.pt-shell`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`).
 - **Package exports:** `.`, `./elements`, `./environment`, `./react`, `./vue`, `./jsx`, `./svelte`, `./solid`, `./tokens.css`, `./pinta.css`, `./components/*`, `./custom-elements.json`, `./web-types.json`, `./vscode.html-custom-data.json`, `./tokens.dtcg.json`, and `./package.json`.
 
 ## 2. Deprecation Policy

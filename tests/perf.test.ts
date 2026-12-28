@@ -56,7 +56,12 @@ describe('Pinta Low-Power, Cross-Browser & Build Hygiene', () => {
     expect(tokens.includes(':not (')).toBe(false);
     expect(tokens.includes(':root:not([data-theme])')).toBe(true);
     expect(pintaCss.includes(':not (')).toBe(false);
+    expect(pintaCss.includes('@layer pinta')).toBe(true);
     expect(pintaCss.includes('.pt-app :focus-visible')).toBe(true);
+    expect(pintaCss.includes('.pt-shell')).toBe(true);
+    expect(pintaCss.includes('.pt-split')).toBe(true);
+    expect(pintaCss.includes('.pt-bar')).toBe(true);
+    expect(pintaCss.includes('.pt-auth-shell')).toBe(true);
     expect(pintaJs.includes(':not (')).toBe(false);
   });
 

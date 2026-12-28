@@ -227,7 +227,7 @@
   <main id="main" class="pt-container pt-stack pt-stack-lg">
     <section id="start" class="hero" aria-labelledby="hero-title">
       <div class="pt-stack">
-        <p class="pt-eyebrow">Official Documentation · @pinta/ui v1.0</p>
+        <p class="pt-eyebrow">Official Documentation · @pinta/ui v1.1</p>
         <h1 id="hero-title" class="pt-display">Modern Filipino UI Kit &amp; Web Components.</h1>
         <p class="pt-lead">
           Pinta gives you zero-dependency Web Components shaped by Philippine pigments and calm architectural spacing.
@@ -235,7 +235,7 @@
         </p>
         <div class="pt-cluster">
           <pt-badge tone="info" dot>32 Modules</pt-badge>
-          <pt-badge tone="success" dot>27.88 KB Brotli</pt-badge>
+          <pt-badge tone="success" dot>28.00 KB Brotli</pt-badge>
           <pt-badge tone="warning" dot>0 Runtime Deps</pt-badge>
           <pt-badge tone="neutral" dot>WCAG AA/AAA</pt-badge>
         </div>
@@ -783,6 +783,59 @@ export function App() {
       </pt-tabs>
     </section>
 
+    <pt-weave-divider pattern="inabel" label="Page Layouts"></pt-weave-divider>
+
+    <section id="layouts" class="section pt-stack" aria-labelledby="layouts-title">
+      <div class="section-head">
+        <p class="pt-eyebrow">Pure CSS Primitives · Zero JS · @layer pinta</p>
+        <h2 id="layouts-title" class="pt-display">Page Layouts</h2>
+        <p class="pt-lead">Lightweight CSS layout classes inside <code>@layer pinta</code> that compose with Tailwind or native CSS Grid without Shadow DOM wrappers.</p>
+      </div>
+
+      <div class="two-col">
+        <pt-card variant="capiz" accent="tayum">
+          <div slot="header" class="pt-bar"><h3 class="comp-title">.pt-shell (App Shell)</h3><pt-badge compact tone="info">Sidebar + Main</pt-badge></div>
+          <p class="comp-meta">Sticky sidebar (<code>.pt-shell-aside</code>) plus main column that collapses cleanly below <code>860px</code>.</p>
+          <div class="code-box"><pre>&lt;div class="pt-container pt-shell"&gt;
+  &lt;aside class="pt-shell-aside pt-stack"&gt;...&lt;/aside&gt;
+  &lt;main class="pt-stack"&gt;...&lt;/main&gt;
+&lt;/div&gt;</pre></div>
+          <div slot="footer" class="pt-bar"><span class="comp-meta">RTL-safe · min-width: 0</span><pt-button variant="tonal" size="sm" data-copy="&lt;div class=&quot;pt-container pt-shell&quot;&gt;&lt;aside class=&quot;pt-shell-aside pt-stack&quot;&gt;Sidebar&lt;/aside&gt;&lt;main class=&quot;pt-stack&quot;&gt;Main&lt;/main&gt;&lt;/div&gt;">Copy</pt-button></div>
+        </pt-card>
+
+        <pt-card variant="capiz" accent="anahaw">
+          <div slot="header" class="pt-bar"><h3 class="comp-title">.pt-split (Form + Summary)</h3><pt-badge compact tone="info">1.35fr / 1fr</pt-badge></div>
+          <p class="comp-meta">Two-column content and aside split for forms, checkout summaries, and LGU portals.</p>
+          <div class="code-box"><pre>&lt;div class="pt-split"&gt;
+  &lt;form class="pt-stack"&gt;...&lt;/form&gt;
+  &lt;aside class="pt-stack"&gt;...&lt;/aside&gt;
+&lt;/div&gt;</pre></div>
+          <div slot="footer" class="pt-bar"><span class="comp-meta">Stacks at &lt;= 860px</span><pt-button variant="tonal" size="sm" data-copy="&lt;div class=&quot;pt-split&quot;&gt;&lt;div class=&quot;pt-stack&quot;&gt;Primary&lt;/div&gt;&lt;aside class=&quot;pt-stack&quot;&gt;Summary&lt;/aside&gt;&lt;/div&gt;">Copy</pt-button></div>
+        </pt-card>
+
+        <pt-card variant="capiz" accent="loko">
+          <div slot="header" class="pt-bar"><h3 class="comp-title">.pt-auth-shell (Auth &amp; OTP)</h3><pt-badge compact tone="info">28rem Centered</pt-badge></div>
+          <p class="comp-meta">Centered narrow card shell for sign-in, SMS OTP verification, and receipt screens.</p>
+          <div class="code-box"><pre>&lt;main class="pt-auth-shell"&gt;
+  &lt;pt-card variant="bato" accent="loko" padding="lg"&gt;
+    &lt;pt-otp-input label="SMS Code"&gt;&lt;/pt-otp-input&gt;
+  &lt;/pt-card&gt;
+&lt;/main&gt;</pre></div>
+          <div slot="footer" class="pt-bar"><span class="comp-meta">Logical margin-inline</span><pt-button variant="tonal" size="sm" data-copy="&lt;main class=&quot;pt-auth-shell&quot;&gt;&lt;pt-card variant=&quot;bato&quot; accent=&quot;loko&quot; padding=&quot;lg&quot;&gt;...&lt;/pt-card&gt;&lt;/main&gt;">Copy</pt-button></div>
+        </pt-card>
+
+        <pt-card variant="capiz" accent="dulaw">
+          <div slot="header" class="pt-bar"><h3 class="comp-title">.pt-bar (Header &amp; Footer Row)</h3><pt-badge compact tone="info">Space-Between</pt-badge></div>
+          <p class="comp-meta">Wrapping flex bar for card headers, toolbars, and action footers.</p>
+          <div class="code-box"><pre>&lt;div slot="header" class="pt-bar"&gt;
+  &lt;h3&gt;Transactions&lt;/h3&gt;
+  &lt;pt-badge tone="success" dot&gt;Synced&lt;/pt-badge&gt;
+&lt;/div&gt;</pre></div>
+          <div slot="footer" class="pt-bar"><span class="comp-meta">Pairs with .pt-cluster</span><pt-button variant="tonal" size="sm" data-copy="&lt;div class=&quot;pt-bar&quot;&gt;&lt;h3&gt;Title&lt;/h3&gt;&lt;pt-button size=&quot;sm&quot;&gt;Action&lt;/pt-button&gt;&lt;/div&gt;">Copy</pt-button></div>
+        </pt-card>
+      </div>
+    </section>
+
     <pt-weave-divider pattern="capiz" label="A11y &amp; Budgets"></pt-weave-divider>
 
     <section id="benchmarks" class="section pt-stack" aria-labelledby="bench-title">
@@ -799,11 +852,11 @@ export function App() {
             <table style="min-width:0">
               <thead><tr><th scope="col">Artifact</th><th scope="col" data-num>Brotli</th><th scope="col" data-num>Budget</th></tr></thead>
               <tbody>
-                <tr><th scope="row">dist/pinta.js (32 modules)</th><td data-num>27.88 KB</td><td data-num>30.00 KB</td></tr>
-                <tr><th scope="row">dist/pinta.css (@layer pinta)</th><td data-num>2.75 KB</td><td data-num>4.50 KB</td></tr>
-                <tr><th scope="row">dist/tokens.css</th><td data-num>1.60 KB</td><td data-num>1.80 KB</td></tr>
+                <tr><th scope="row">dist/pinta.js (32 modules)</th><td data-num>28.00 KB</td><td data-num>30.00 KB</td></tr>
+                <tr><th scope="row">dist/pinta.css (@layer pinta)</th><td data-num>2.90 KB</td><td data-num>4.50 KB</td></tr>
+                <tr><th scope="row">dist/tokens.css</th><td data-num>1.59 KB</td><td data-num>1.80 KB</td></tr>
                 <tr><th scope="row">shared core chunk</th><td data-num>1.54 KB</td><td data-num>1.80 KB</td></tr>
-                <tr><th scope="row">Single component</th><td data-num>0.61–2.58 KB</td><td data-num>2.65 KB</td></tr>
+                <tr><th scope="row">Single component</th><td data-num>0.61–2.59 KB</td><td data-num>2.65 KB</td></tr>
               </tbody>
             </table>
           </pt-table>
@@ -816,7 +869,7 @@ bun test            # 62 pass, 0 fail
 bun run perf        # Brotli budgets + bench
 bun run build:docs  # Build GitHub Pages site
 bun run e2e         # Chromium + axe-core + RTL</pre></div>
-          <p class="comp-meta">Total full-kit payload (JS and CSS, Brotli-11): <strong>30.63 KB</strong>. Zero web fonts, zero <code>backdrop-filter</code>, and zero <code>:host-context()</code>.</p>
+          <p class="comp-meta">Total full-kit payload (JS and CSS, Brotli-11): <strong>30.90 KB</strong>. Zero web fonts, zero <code>backdrop-filter</code>, and zero <code>:host-context()</code>.</p>
           <p class="comp-meta">Deep docs: <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/API_STABILITY.md" target="_blank" rel="noopener">v1.0 API &amp; CDN ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/tokens.dtcg.json" target="_blank" rel="noopener">Figma DTCG Tokens ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/RESEARCH_AND_DESIGN.md" target="_blank" rel="noopener">Research &amp; Design ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/EYE_COMFORT_AND_TYPOGRAPHY.md" target="_blank" rel="noopener">Eye Comfort ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/AUDIT_AND_BENCHMARKS.md" target="_blank" rel="noopener">Audit &amp; Benchmarks ↗</a></p>
           <div slot="footer" class="space-between">
             <pt-badge tone="success" dot>CI Checked</pt-badge>
