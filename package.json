@@ -22,6 +22,7 @@
       "default": "./dist/pinta.js"
     },
     "./package.json": "./package.json",
+    "./AGENTS.md": "./AGENTS.md",
     "./custom-elements.json": "./custom-elements.json",
     "./web-types.json": "./web-types.json",
     "./vscode.html-custom-data.json": "./vscode.html-custom-data.json",
@@ -70,7 +71,8 @@
     "vscode.html-custom-data.json",
     "tokens.dtcg.json",
     "CHANGELOG.md",
-    "README.md"
+    "README.md",
+    "AGENTS.md"
   ],
   "scripts": {
     "build": "bun run scripts/build.ts",

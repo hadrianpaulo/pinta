@@ -99,6 +99,7 @@ bun run visual     # Capture desktop and mobile Chromium screenshots
 - [GitHub Pages docs](https://hadrianpaulo.github.io/pinta/)
 - [Live demo](https://hadrianpaulo.github.io/pinta/demo/) (local file: [demo/index.html](./demo/index.html))
 - [v1.x API stability, localization, and CDN guide](./docs/API_STABILITY.md)
+- [AI agent guide (AGENTS.md)](./AGENTS.md)
 - [Cultural research and design system](./docs/RESEARCH_AND_DESIGN.md)
 - [Eye comfort and typography research](./docs/EYE_COMFORT_AND_TYPOGRAPHY.md)
 - [Audit log and benchmarks](./docs/AUDIT_AND_BENCHMARKS.md)
