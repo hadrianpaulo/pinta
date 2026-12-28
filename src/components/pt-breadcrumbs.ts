@@ -54,7 +54,7 @@ export class PtBreadcrumbs extends PintaElement {
   private _sync(): void {
     const nav = this._shadow.querySelector('nav');
     if (!nav) return;
-    nav.setAttribute('aria-label', this.getAttribute('label') ?? (this.isFilipino() ? 'Landas ng pahina' : 'Breadcrumb'));
+    nav.setAttribute('aria-label', this.getAttribute('label') ?? this.t('breadcrumbs.label', 'Breadcrumb', 'Breadcrumb'));
     const sep = this.getAttribute('separator');
     if (sep) this.style.setProperty('--pt-bc-sep', JSON.stringify(sep));
     else this.style.removeProperty('--pt-bc-sep');

@@ -5,7 +5,7 @@ const CSS = /*css*/ `
 .av{display:inline-flex;align-items:center;justify-content:center;overflow:hidden;width:44px;height:44px;border-radius:50%;border:var(--pt-border-width,1px) solid var(--ab,var(--pt-border));background:var(--ag,var(--pt-tonal-bg));color:var(--af,var(--pt-tonal-fg));font:700 var(--pt-text-sm,.875rem)/1 var(--pt-font-sans);letter-spacing:.03em;user-select:none;flex-shrink:0}
 .av.sm{width:36px;height:36px;font-size:var(--pt-text-xs,.75rem)}
 .av.lg{width:56px;height:56px;font-size:var(--pt-text-lg,1.125rem)}
-.av.loko{--ag:var(--pt-danger-bg);--af:var(--pt-danger-fg);--ab:var(--pt-danger-border)}
+.av.loko,.av.sibukaw{--ag:var(--pt-danger-bg);--af:var(--pt-danger-fg);--ab:var(--pt-danger-border)}
 .av.tayum{--ag:var(--pt-info-bg);--af:var(--pt-info-fg);--ab:var(--pt-info-border)}
 .av.anahaw{--ag:var(--pt-success-bg);--af:var(--pt-success-fg);--ab:var(--pt-success-border)}
 .av.dulaw{--ag:var(--pt-warning-bg);--af:var(--pt-warning-fg);--ab:var(--pt-warning-border)}
@@ -73,7 +73,7 @@ export class PtAvatar extends PintaElement {
     const rawSize = this.getAttribute('size');
     const size = rawSize === 'sm' || rawSize === 'lg' ? rawSize : '';
     const rawTone = this.getAttribute('tone') ?? 'auto';
-    const tone = (TONES as readonly string[]).includes(rawTone) ? rawTone : hashTone(name || 'pinta');
+    const tone = rawTone === 'sibukaw' || (TONES as readonly string[]).includes(rawTone) ? rawTone : hashTone(name || 'pinta');
 
     box.className = `av ${size} ${tone}`.trim();
     const src = this.getAttribute('src') ?? '';

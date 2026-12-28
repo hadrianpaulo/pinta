@@ -999,7 +999,7 @@
             {
               "name": "accent",
               "type": {
-                "text": "'loko' | 'tayum' | 'anahaw' | 'dulaw'"
+                "text": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw'"
               }
             },
             {
@@ -1486,13 +1486,16 @@
               "name": "--pt-font-sans"
             },
             {
+              "name": "--pt-info-bg"
+            },
+            {
+              "name": "--pt-info-border"
+            },
+            {
+              "name": "--pt-info-fg"
+            },
+            {
               "name": "--pt-ink"
-            },
-            {
-              "name": "--pt-on-primary"
-            },
-            {
-              "name": "--pt-on-secondary"
             },
             {
               "name": "--pt-primary"
@@ -1501,10 +1504,10 @@
               "name": "--pt-radius-pill"
             },
             {
-              "name": "--pt-secondary"
+              "name": "--pt-success-bg"
             },
             {
-              "name": "--pt-success-bg"
+              "name": "--pt-success-border"
             },
             {
               "name": "--pt-success-fg"
@@ -1516,10 +1519,19 @@
               "name": "--pt-text-sm"
             },
             {
+              "name": "--pt-tonal-bg"
+            },
+            {
+              "name": "--pt-tonal-fg"
+            },
+            {
               "name": "--pt-touch-min"
             },
             {
               "name": "--pt-warning-bg"
+            },
+            {
+              "name": "--pt-warning-border"
             },
             {
               "name": "--pt-warning-fg"
@@ -1990,7 +2002,7 @@
             {
               "name": "accent",
               "type": {
-                "text": "'loko' | 'tayum' | 'anahaw' | 'dulaw'"
+                "text": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw'"
               }
             },
             {
@@ -2196,7 +2208,7 @@
             {
               "name": "accent",
               "type": {
-                "text": "'loko' | 'tayum' | 'anahaw' | 'dulaw'"
+                "text": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw'"
               }
             },
             {
@@ -2525,7 +2537,7 @@
           ],
           "cssProperties": [
             {
-              "name": "--pt-border-strong"
+              "name": "--pt-border"
             },
             {
               "name": "--pt-border-subtle"
@@ -2577,6 +2589,9 @@
             },
             {
               "name": "--pt-tonal-bg"
+            },
+            {
+              "name": "--pt-tonal-fg"
             },
             {
               "name": "--pt-touch-min"
@@ -5956,7 +5971,7 @@
             {
               "name": "accent",
               "type": {
-                "text": "'loko' | 'tayum' | 'anahaw' | 'dulaw'"
+                "text": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw'"
               }
             }
           ],

@@ -45,7 +45,7 @@ export class PtSkeleton extends PintaElement {
   private _render(rebuild: boolean): void {
     this._rendered = true;
     const rawLabel = this.getAttribute('label');
-    const label = rawLabel === null ? (this.isFilipino() ? 'Naglo-load…' : 'Loading content…') : rawLabel;
+    const label = rawLabel === null ? this.t('skeleton.loading', 'Loading content…', 'Naglo-load ng content…') : rawLabel;
     const sr = this._wrap.firstElementChild as HTMLSpanElement;
     sr.textContent = label;
     if (label) {

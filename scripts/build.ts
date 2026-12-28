@@ -104,7 +104,7 @@ const BOOL_ATTRS = new Set([
 
 const ATTR_UNIONS: Record<string, string[]> = {
   tone: ['neutral', 'info', 'success', 'warning', 'danger'],
-  accent: ['loko', 'tayum', 'anahaw', 'dulaw'],
+  accent: ['loko', 'sibukaw', 'tayum', 'anahaw', 'dulaw'],
   size: ['sm', 'md', 'lg'],
   placement: ['top', 'bottom', 'start', 'end'],
   pattern: ['calado', 'banig', 'capiz', 'inabel'],

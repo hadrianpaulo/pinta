@@ -15,7 +15,7 @@ const CSS = /*css*/ `
 .success{background:var(--pt-success-bg);color:var(--pt-success-fg);border-color:var(--pt-success-border)}
 .warning{background:var(--pt-warning-bg);color:var(--pt-warning-fg);border-color:var(--pt-warning-border)}
 .danger{background:var(--pt-danger-bg);color:var(--pt-danger-fg);border-color:var(--pt-danger-border)}
-.diamond{width:0;height:0;border:3px solid currentColor;transform:rotate(45deg);flex-shrink:0}
+.diamond{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
 @media (forced-colors:active){.badge{border:1px solid CanvasText}}
 `;
 

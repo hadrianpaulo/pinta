@@ -4,8 +4,8 @@ const CSS = /*css*/ `
 :host{display:block;font-family:var(--pt-font-sans)}
 .f,.ls{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:var(--pt-text-xs,.75rem)}
 .l,.c{font:600 var(--pt-text-sm,.875rem)/1.3 inherit;color:var(--pt-ink)}
-.c{color:var(--pt-primary)}
-.z{display:grid;place-items:center;gap:4px;width:100%;min-height:5rem;padding:16px;border-radius:var(--pt-radius-md,8px);border:2px dashed var(--pt-border-strong);background:var(--pt-surface);color:var(--pt-ink-muted);font:inherit;cursor:pointer}
+.c{color:var(--pt-tonal-fg)}
+.z{display:grid;place-items:center;gap:4px;width:100%;min-height:5rem;padding:16px;border-radius:var(--pt-radius-md,8px);border:1.5px dashed var(--pt-border);background:var(--pt-surface);color:var(--pt-ink-muted);font:inherit;cursor:pointer}
 .z:focus-visible{outline:var(--pt-focus-width,2px) solid var(--pt-focus);outline-offset:2px}
 .z.dr{border-color:var(--pt-primary);background:var(--pt-tonal-bg)}
 .z.inv{border-color:var(--pt-danger-border);background:var(--pt-danger-bg)}
@@ -131,8 +131,8 @@ export class PtFileInput extends PintaElement {
     const warnKb = +(this.getAttribute('warn-kb') ?? 500);
     const maxKb = +(this.getAttribute('max-kb') ?? 0);
     q('.l').textContent = this.getAttribute('label') ?? this.t('file.label', 'Upload file', 'Mag-upload ng file');
-    q('.c').textContent = this.t('file.cta', 'Choose or drop', 'Pumili o i-drop');
-    q('.h').textContent = `<= ${maxKb || warnKb} KB`;
+    q('.c').textContent = this.t('file.cta', 'Choose or drop', 'Pumili ng file');
+    q('.h').textContent = `≤ ${maxKb || warnKb} KB`;
     this._in.accept = this.getAttribute('accept') ?? '';
     this._in.multiple = this.getBool('multiple');
     this._in.disabled = this._z.disabled = this.disabled;
@@ -155,7 +155,7 @@ export class PtFileInput extends PintaElement {
     const mEl = q('.m');
     mEl.className = err ? 'm err' : 'm';
     mEl.setAttribute('role', err ? 'alert' : 'status');
-    mEl.textContent = err || (warn ? (fil ? `Malaking file (${fmt(bytes)}): dagdag sa data` : `Large file (${fmt(bytes)}): high data use`) : '');
+    mEl.textContent = err || (warn ? (fil ? `Malaking file (${fmt(bytes)}): malakas sa data` : `Large file (${fmt(bytes)}): high data use`) : '');
     mEl.hidden = !mEl.textContent;
     this._z.classList.toggle('inv', !!err);
     mEl.hidden ? this._z.removeAttribute('aria-describedby') : this._z.setAttribute('aria-describedby', mEl.id);
@@ -165,7 +165,7 @@ export class PtFileInput extends PintaElement {
       this._internals.setFormValue(this.disabled || !f.length ? null : f.length < 2 ? f[0] : f.reduce((d, x) => (d.append(this.name || 'f', x), d), new FormData()));
       this._internals.setValidity(
         err ? { customError: true } : this.getBool('required') && !f.length ? { valueMissing: true } : {},
-        err || this.t('file.required', 'File required.', 'Kinakailangan ang file.'),
+        err || this.t('file.required', 'File required.', 'Kailangan ng file.'),
         this._z,
       );
     }

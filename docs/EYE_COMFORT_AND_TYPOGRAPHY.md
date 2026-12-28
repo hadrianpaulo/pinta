@@ -8,7 +8,7 @@ Piepenbrock, Mayr, and Buchner (2013, 2014) found that people read faster and ca
 
 That advantage grows stronger at small font sizes and for readers with astigmatism. At the same time, pure `#000000` ink on pure `#FFFFFF` creates harsh screen glare during long sessions.
 
-- **How Pinta applies this:** `araw` is the default theme. It uses warm *Apog* limewash (`#FAF7F2`) instead of pure white, paired with aged *Narra* ink (`#231A14`) instead of pure black.
+- **How Pinta applies this:** `araw` is the default theme. It uses warm *Apog* limewash (`#FAF7F2`) instead of pure white, paired with dark-stained *Narra* ink (`#231A14`) instead of pure black.
 
 ## 2. Halation Control in Dark Mode (`gabi`)
 

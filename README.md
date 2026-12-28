@@ -2,7 +2,7 @@
 
 # Pinta (`pinta-ui`)
 
-Pinta is a zero-dependency Web Components UI kit built around Modern Filipino warmth and clarity. It pulls colors and textures from *kapis* shell panes, *machuca* tiles, and *bahay na bato* spaces. Everything runs on native browser APIs, so it stays light on low-end phones and slow connections.
+Pinta is a zero-dependency Web Components UI kit built around Modern Filipino warmth and clarity. It pairs *bahay kubo* layout rhythm with lowland *kapis* shell panes, *machuca* tile framing, and *bahay na bato* spaces. Everything runs on native browser APIs, so it stays light on low-end phones and slow connections.
 
 - **Docs:** https://hadrianpaulo.github.io/pinta/
 - **Theme & APCA Builder:** https://hadrianpaulo.github.io/pinta/theme-builder.html
@@ -27,7 +27,7 @@ Or use Pinta with zero build step via CDN:
   setTheme('araw'); // 'araw' | 'gabi' | 'tirik'
 </script>
 
-<pt-card variant="bato" accent="loko" padding="lg">
+<pt-card variant="bato" accent="sibukaw" padding="lg">
   <h2 slot="header" class="pt-display">Magpadala · Transfer</h2>
   <pt-input label="Mobile Number" prefix="+63" inputmode="tel" placeholder="917 555 0142"></pt-input>
   <pt-input label="Amount" prefix="₱" suffix="PHP" inputmode="decimal" placeholder="1500.00"></pt-input>
@@ -45,7 +45,7 @@ Pinta ships W3C Design Tokens in [tokens.dtcg.json](./tokens.dtcg.json) (`pinta-
 2. Bind `pigment` as your Primitive collection and map `theme.araw`, `theme.gabi`, and `theme.tirik` as three semantic Modes (all 35 keys match across modes).
 3. Use the [Theme & APCA Builder](https://hadrianpaulo.github.io/pinta/theme-builder.html) to tune colors, check WCAG/APCA scores live, and download a custom `.dtcg.json` or scoped CSS file.
 
-Use `setTheme('auto')` to follow OS light, dark, and high-contrast preferences. Use `setLanguage('fil')` to switch built-in component labels to Filipino.
+Use `setTheme('auto')` to follow OS light, dark, and high-contrast preferences. Use `setLanguage('fil')` to switch built-in component labels to Filipino, or `registerLocale()` for regional languages like Cebuano (`ceb`).
 
 ## Framework Integration
 
@@ -59,8 +59,8 @@ Pinta runs natively in any framework and ships typed entrypoints plus `custom-el
 ## Themes and Design
 
 - **Three themes:** `araw` (warm daylight), `gabi` (dark mode), and `tirik` (high-contrast outdoor mode at `19.38:1` AAA).
-- **Card styles:** `capiz`, `machuca`, `bato`, and `outlined`, with optional top accent bars (`loko`, `tayum`, `anahaw`, `dulaw`).
-- **Pigment tokens:** `apog`, `capiz`, `loko`, `tayum`, `anahaw`, `dulaw`, `narra`, and `kamagong`.
+- **Card styles:** `capiz`, `machuca`, `bato`, and `outlined`, with optional top accent bars (`sibukaw` / `loko`, `tayum`, `anahaw`, `dulaw`).
+- **Pigment tokens:** `apog`, `capiz`, `sibukaw` (secular alias for T'boli `loko`, retained for v1.x compatibility), `tayum`, `anahaw`, `dulaw`, `narra`, and `kamagong`.
 
 ## Components
 
@@ -97,7 +97,7 @@ bun run visual     # Capture desktop and mobile Chromium screenshots
 
 - [GitHub Pages docs](https://hadrianpaulo.github.io/pinta/)
 - [Live demo](https://hadrianpaulo.github.io/pinta/demo/) (local file: [demo/index.html](./demo/index.html))
-- [v1.0 API stability, localization, and CDN guide](./docs/API_STABILITY.md)
+- [v1.x API stability, localization, and CDN guide](./docs/API_STABILITY.md)
 - [Cultural research and design system](./docs/RESEARCH_AND_DESIGN.md)
 - [Eye comfort and typography research](./docs/EYE_COMFORT_AND_TYPOGRAPHY.md)
 - [Audit log and benchmarks](./docs/AUDIT_AND_BENCHMARKS.md)

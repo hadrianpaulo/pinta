@@ -184,7 +184,7 @@ export class PtCombobox extends PintaElement {
       const li = document.createElement('li');
       li.className = 'empty';
       li.setAttribute('role', 'presentation');
-      li.textContent = this.t('combobox.empty', 'No matches', 'Walang tugma');
+      li.textContent = this.t('combobox.empty', 'No matches', 'Walang nahanap');
       this._lb.replaceChildren(li);
       return;
     }
@@ -202,7 +202,7 @@ export class PtCombobox extends PintaElement {
       const more = document.createElement('li');
       more.className = 'empty';
       more.setAttribute('role', 'presentation');
-      more.textContent = this.isFilipino() ? `Ipinapakita ang ${cap} sa ${all.length}: mag-type pa` : `Showing ${cap} of ${all.length}: keep typing`;
+      more.textContent = this.isFilipino() ? `${cap} sa ${all.length} lang ang nakita. Mag-type pa.` : `Showing ${cap} of ${all.length}: keep typing`;
       nodes.push(more);
     }
     this._lb.replaceChildren(...nodes);
@@ -213,7 +213,7 @@ export class PtCombobox extends PintaElement {
     this._internals?.setFormValue(dis ? null : this._val);
     const e = this.error;
     if (e) this._internals?.setValidity({ customError: true }, e, this._in);
-    else if (this.getBool('required') && !this._val) this._internals?.setValidity({ valueMissing: true }, this.t('combobox.required', 'Please select an option.', 'Pumili ng opsyon.'), this._in);
+    else if (this.getBool('required') && !this._val) this._internals?.setValidity({ valueMissing: true }, this.t('combobox.required', 'Please select an option.', 'Pumili muna.'), this._in);
     else this._internals?.setValidity({});
   }
 

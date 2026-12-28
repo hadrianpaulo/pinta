@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Pinta Theme &amp; APCA Builder: pinta-ui v1.0</title>
+  <title>Pinta Theme &amp; APCA Builder: pinta-ui v1.2</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%238C2626' transform='rotate(45 16 16)'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23FAF7F2' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
   <meta name="description" content="Interactive Pinta theme customizer with live WCAG 2.2 and APCA-W3 contrast scores, halation guard, and CSS export.">
   <link rel="stylesheet" href="./assets/pinta.css">
   <style>
     .brand { display: inline-flex; align-items: center; gap: var(--pt-space-2); text-decoration: none; color: var(--pt-ink); font-family: var(--pt-font-display); font-size: var(--pt-text-lg); font-weight: 700; min-height: var(--pt-touch-min); }
-    .brand-mark { width: 16px; height: 16px; background: var(--pt-primary); transform: rotate(45deg); border: 2px solid var(--pt-border-strong); flex-shrink: 0; }
+    .brand-mark { width: 20px; height: 20px; display: inline-grid; place-items: center; background: var(--pt-primary); border-radius: var(--pt-radius-sm); transform: rotate(45deg); flex-shrink: 0; }
+    .brand-mark::after { content: ""; width: 7px; height: 7px; background: var(--pt-on-primary); }
     .nav-link { display: inline-flex; align-items: center; min-height: var(--pt-touch-min); padding: 0 var(--pt-space-2); color: var(--pt-ink-muted); text-decoration: none; font-weight: 600; font-size: var(--pt-text-sm); border-radius: var(--pt-radius-sm); }
     .nav-link:hover { color: var(--pt-ink); background: var(--pt-surface); }
     .builder-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--pt-space-6); align-items: start; }
@@ -42,10 +43,11 @@
     <a class="nav-link" href="./">Docs</a>
     <a class="nav-link" href="./demo/">Demo ↗</a>
     <a class="nav-link" href="./examples/barangay-portal/">Barangay ↗</a>
-    <div slot="actions" class="pt-cluster" style="gap:6px" role="group" aria-label="Theme presets">
-      <pt-button variant="tonal" size="sm" data-preset="araw" pressed="true">Araw</pt-button>
-      <pt-button variant="tonal" size="sm" data-preset="gabi" pressed="false">Gabi</pt-button>
-      <pt-button variant="tonal" size="sm" data-preset="tirik" pressed="false">Tirik AAA</pt-button>
+    <div slot="actions" class="pt-cluster" style="gap:6px" role="group" aria-label="Sandbox theme presets">
+      <span class="pt-muted" style="font-size:var(--pt-text-xs);font-weight:600;margin-inline-end:2px">Sandbox:</span>
+      <pt-button variant="ghost" size="sm" data-preset="araw" pressed="true">Araw</pt-button>
+      <pt-button variant="ghost" size="sm" data-preset="gabi" pressed="false">Gabi</pt-button>
+      <pt-button variant="ghost" size="sm" data-preset="tirik" pressed="false">Tirik AAA</pt-button>
     </div>
   </pt-navbar>
 
@@ -96,7 +98,7 @@
             <h2 class="pt-eyebrow" style="margin:0;">Live Preview Sandbox</h2>
             <pt-badge tone="info" dot compact>APCA + WCAG 2.2</pt-badge>
           </div>
-          <pt-card variant="bato" accent="loko" padding="md">
+          <pt-card variant="bato" accent="sibukaw" padding="md">
             <h3 slot="header" style="margin:0;font-family:var(--pt-font-display);">Sample Reading &amp; Form Surface</h3>
             <div class="pt-prose">
               <p style="margin:0;">Warm off-white surfaces, comfortable line length, and softened dark-mode ink reduce glare and keep text easy to read.</p>
@@ -122,7 +124,7 @@
           </pt-table>
         </pt-card>
 
-        <pt-card variant="machuca" accent="loko" padding="md">
+        <pt-card variant="machuca" accent="sibukaw" padding="md">
           <div slot="header" class="space-between">
             <h2 style="margin:0;font-family:var(--pt-font-display);font-size:var(--pt-text-lg);">Export CSS &amp; Figma DTCG</h2>
             <div class="pt-cluster" style="gap:6px">
@@ -139,7 +141,7 @@
 
   <footer class="footer-site">
     <div class="pt-container space-between">
-      <span><strong>Pinta (pinta-ui) v1.0</strong>: Theme &amp; Eye-Comfort Builder.</span>
+      <span><strong>Pinta (pinta-ui) v1.2</strong>: Theme &amp; Eye-Comfort Builder.</span>
       <span class="pt-mono">WCAG 2.2 · APCA-W3 · W3C DTCG tokens</span>
     </div>
   </footer>
@@ -160,8 +162,8 @@
       gabi: {
         '--pt-bg': '#161210', '--pt-surface': '#221C18', '--pt-surface-raised': '#2B241F',
         '--pt-ink': '#EBE3D7', '--pt-ink-muted': '#C4B8AD',
-        '--pt-primary': '#F49E92', '--pt-on-primary': '#161210',
-        '--pt-secondary': '#8BB8E8', '--pt-on-secondary': '#161210',
+        '--pt-primary': '#B84036', '--pt-on-primary': '#FAF7F2',
+        '--pt-secondary': '#3C69A0', '--pt-on-secondary': '#FAF7F2',
         measure: 65, leading: 1.6, tracking: 0.012, radius: 8,
       },
       tirik: {

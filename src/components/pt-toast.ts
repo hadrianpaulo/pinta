@@ -248,7 +248,7 @@ export class PtToast extends PintaElement {
     this._sr.setAttribute('aria-live', tone === 'danger' ? 'assertive' : 'polite');
     this._wrap.hidden = !this.open;
     this._x.hidden = !this.dismissible;
-    this._x.setAttribute('aria-label', this.getAttribute('close-label') ?? (this.isFilipino() ? 'Isara ang abiso' : 'Dismiss notification'));
+    this._x.setAttribute('aria-label', this.getAttribute('close-label') ?? this.t('toast.close', 'Dismiss notification', 'Isara ang notification'));
   }
 }
 

@@ -66,7 +66,7 @@ export class PtAlert extends PintaElement {
     head.hidden = !h;
     const dismissible = this.getBool('dismissible');
     close.hidden = !dismissible;
-    close.setAttribute('aria-label', this.isFilipino() ? 'Isara ang abiso' : 'Dismiss alert');
+    close.setAttribute('aria-label', this.t('alert.close', 'Dismiss alert', 'Isara ang abiso'));
   }
 }
 

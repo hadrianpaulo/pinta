@@ -3,10 +3,10 @@ import { PintaElement, defineComponent } from '../core/base';
 const CSS = /*css*/ `
 :host{display:inline-flex;vertical-align:middle;font-family:var(--pt-font-sans)}
 .chip{display:inline-flex;align-items:center;min-height:var(--pt-touch-min,44px);border-radius:var(--pt-radius-pill,999px);border:var(--pt-border-width,1px) solid var(--cb,var(--pt-border));background:var(--cg,var(--pt-surface));color:var(--cf,var(--pt-ink));overflow:hidden}
-.chip.sel{--cg:var(--pt-secondary);--cf:var(--pt-on-secondary);--cb:var(--pt-secondary)}
-.chip.loko.sel{--cg:var(--pt-primary);--cf:var(--pt-on-primary);--cb:var(--pt-primary)}
-.chip.anahaw.sel{--cg:var(--pt-success-fg);--cf:var(--pt-success-bg);--cb:var(--pt-success-fg)}
-.chip.dulaw.sel{--cg:var(--pt-warning-fg);--cf:var(--pt-warning-bg);--cb:var(--pt-warning-fg)}
+.chip.sel{--cg:var(--pt-info-bg);--cf:var(--pt-info-fg);--cb:var(--pt-info-border)}
+.chip.loko.sel,.chip.sibukaw.sel{--cg:var(--pt-tonal-bg);--cf:var(--pt-tonal-fg);--cb:var(--pt-primary)}
+.chip.anahaw.sel{--cg:var(--pt-success-bg);--cf:var(--pt-success-fg);--cb:var(--pt-success-border)}
+.chip.dulaw.sel{--cg:var(--pt-warning-bg);--cf:var(--pt-warning-fg);--cb:var(--pt-warning-border)}
 .main{display:inline-flex;align-items:center;gap:6px;min-height:var(--pt-touch-min,44px);padding:0 14px;border:0;background:transparent;color:inherit;font:600 var(--pt-text-sm,.875rem)/1 var(--pt-font-sans);cursor:pointer}
 .main:focus-visible,.rm:focus-visible{outline:var(--pt-focus-width,2px) solid var(--pt-focus);outline-offset:-2px}
 .rm{display:inline-flex;align-items:center;justify-content:center;min-width:var(--pt-touch-min,44px);min-height:var(--pt-touch-min,44px);margin-inline-start:-6px;border:0;background:transparent;color:inherit;font:700 1.1rem/1 var(--pt-font-sans);cursor:pointer}
@@ -17,7 +17,7 @@ const CSS = /*css*/ `
 @media (forced-colors:active){.chip{border:2px solid ButtonText}.chip.sel{background:Highlight;color:HighlightText;border-color:Highlight}}
 `;
 
-const TONES = new Set(['neutral', 'loko', 'tayum', 'anahaw', 'dulaw']);
+const TONES = new Set(['neutral', 'loko', 'sibukaw', 'tayum', 'anahaw', 'dulaw']);
 
 /**
  * Interactive filter, toggle, or removable chip (`<pt-chip>`).

@@ -20,7 +20,8 @@ const CSS = /*css*/ `
 .card.bato{background:var(--pt-surface-raised);border-color:var(--pt-border-strong);box-shadow:0 2px 0 var(--pt-border-strong)}
 .card.outlined{background:transparent;border-color:var(--pt-border);box-shadow:none}
 .lintel{height:4px;flex-shrink:0}
-.lintel.loko{background:var(--pt-primary)}
+.card.machuca .lintel{margin:4px 4px 0;height:3px;border-radius:2px 2px 0 0}
+.lintel.loko,.lintel.sibukaw{background:var(--pt-primary)}
 .lintel.tayum{background:var(--pt-secondary)}
 .lintel.anahaw{background:var(--pt-accent-anahaw)}
 .lintel.dulaw{background:var(--pt-accent-dulaw)}
@@ -92,7 +93,7 @@ export class PtCard extends PintaElement {
     const padding = this.getAttribute('padding') ?? 'md';
     this._card.className = `card ${variant} pad-${padding}`;
 
-    const validAccent = accent === 'loko' || accent === 'tayum' || accent === 'anahaw' || accent === 'dulaw';
+    const validAccent = accent === 'loko' || accent === 'sibukaw' || accent === 'tayum' || accent === 'anahaw' || accent === 'dulaw';
     this._lintel.hidden = !validAccent;
     this._lintel.className = validAccent ? `lintel ${accent}` : 'lintel';
 

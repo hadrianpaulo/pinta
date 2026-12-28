@@ -137,7 +137,10 @@ async function run(): Promise<void> {
       bc: document.getElementById('portal-bc')!.shadowRoot!.querySelector('nav')!.getAttribute('aria-label'),
       net: document.getElementById('portal-net')!.shadowRoot!.querySelector('.txt')!.textContent,
     }));
-    assert(filLabels.htmlLang === 'fil' && filLabels.bc === 'Landas ng pahina', `FIL propagation failed: ${JSON.stringify(filLabels)}`);
+    assert(
+      filLabels.htmlLang === 'fil' && filLabels.bc === 'Breadcrumb' && (filLabels.net ?? '').includes('Mahina ang signal'),
+      `FIL propagation failed: ${JSON.stringify(filLabels)}`,
+    );
     await page.click('#toggle-lang');
 
     // Verify real ElementInternals FormData submission + receipt dialog + progress advance

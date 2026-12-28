@@ -92,9 +92,8 @@ export class PtNavbar extends PintaElement {
   }
 
   private _sync(): void {
-    const fil = this.isFilipino();
-    this._nav.setAttribute('aria-label', this.getAttribute('label') ?? (fil ? 'Pangunahing nabigasyon' : 'Primary'));
-    this._toggle.setAttribute('aria-label', this.getAttribute('menu-label') ?? (fil ? 'Buksan o isara ang menu' : 'Toggle navigation'));
+    this._nav.setAttribute('aria-label', this.getAttribute('label') ?? this.t('navbar.label', 'Primary', 'Pangunahing menu'));
+    this._toggle.setAttribute('aria-label', this.getAttribute('menu-label') ?? this.t('navbar.toggle', 'Toggle navigation menu', 'Buksan o isara ang menu'));
     this._toggle.setAttribute('aria-expanded', String(this.open));
     this._nav.classList.toggle('open', this.open);
     this._actions.classList.toggle('open', this.open);

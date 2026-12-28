@@ -126,7 +126,7 @@ export class PtPagination extends PintaElement {
     this._sum.textContent = fil ? `Pahina ${cur} ng ${total}` : `Page ${cur} of ${total}`;
 
     const frag = document.createDocumentFragment();
-    frag.append(this._btn(fil ? 'Nauna' : 'Prev', cur - 1, cur <= 1, 'prev', fil ? 'Naunang pahina' : 'Previous page'));
+    frag.append(this._btn(this.t('pagination.prev', 'Prev', 'Nakaraan'), cur - 1, cur <= 1, 'prev', this.t('pagination.prevPage', 'Previous page', 'Nakaraang pahina')));
 
     for (const item of this._pages(cur, total, sib)) {
       if (item === 'gap') {
@@ -145,7 +145,7 @@ export class PtPagination extends PintaElement {
       }
     }
 
-    frag.append(this._btn(fil ? 'Susunod' : 'Next', cur + 1, cur >= total, 'next', fil ? 'Susunod na pahina' : 'Next page'));
+    frag.append(this._btn(this.t('pagination.next', 'Next', 'Susunod'), cur + 1, cur >= total, 'next', this.t('pagination.nextPage', 'Next page', 'Susunod na pahina')));
     this._list.replaceChildren(frag);
   }
 }

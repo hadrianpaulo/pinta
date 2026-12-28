@@ -10,11 +10,12 @@
   /* Named Philippine Pigment Primitives */
   --pt-pigment-apog: #FAF7F2;     /* Apog slaked mineral limewash */
   --pt-pigment-capiz: #F2ECE1;    /* Kapis / capiz windowpane shell */
-  --pt-pigment-loko: #8C2626;     /* Loko (Morinda citrifolia) root-bark earth red */
+  --pt-pigment-loko: #8C2626;     /* Loko (Morinda citrifolia) T'boli roots and inner bark red (retained in v1.x; see sibukaw alias) */
+  --pt-pigment-sibukaw: #8C2626;  /* Sibukaw (Biancaea sappan) sappanwood red, secular alias for loko */
   --pt-pigment-tayum: #1D3B60;    /* Tayum (Indigofera tinctoria) indigo dye */
-  --pt-pigment-anahaw: #1B5E3A;   /* Anahaw palm leaf green */
-  --pt-pigment-dulaw: #7A4B00;    /* Dulaw / luyang dilaw (Curcuma longa) turmeric ochre */
-  --pt-pigment-narra: #231A14;    /* Aged dark-stained Narra / Balayong timber ink */
+  --pt-pigment-anahaw: #1B5E3A;   /* Anahaw (Saribus rotundifolius) palm leaf green */
+  --pt-pigment-dulaw: #7A4B00;    /* Dulaw / luyang dilaw (Curcuma longa), WCAG-darkened turmeric ochre */
+  --pt-pigment-narra: #231A14;    /* Dark-stained Narra (Pterocarpus indicus) timber ink */
   --pt-pigment-kamagong: #161210; /* Kamagong (Diospyros blancoi) ebony timber */
 
   /* Surfaces (Apog & Capiz) */
@@ -33,12 +34,12 @@
   --pt-border-strong: var(--pt-pigment-narra);
   --pt-border-width: 1px;
 
-  /* Primary (Loko Earth Red) */
-  --pt-primary: var(--pt-pigment-loko);
+  /* Primary (Sibukaw / Loko Earth Red) */
+  --pt-primary: var(--pt-pigment-sibukaw);
   --pt-primary-hover: #701C1C;
   --pt-on-primary: #FAF7F2;
 
-  /* Warm Clay-Wash Tonal Accent (Tisa wash) */
+  /* Diluted clay-wash tonal accent inspired by tisa terracotta */
   --pt-tonal-bg: #F4DFDA;
   --pt-tonal-bg-hover: #EBD0C9;
   --pt-tonal-fg: #701A1A;
@@ -147,19 +148,19 @@
 
   --pt-border: #75685D;
   --pt-border-subtle: #473E37;
-  --pt-border-strong: #F5EFE6;
+  --pt-border-strong: #A89B8E;
 
-  --pt-primary: #F49E92;
-  --pt-primary-hover: #F7B4AA;
-  --pt-on-primary: #161210;
+  --pt-primary: #B84036;
+  --pt-primary-hover: #A1352C;
+  --pt-on-primary: #FAF7F2;
 
   --pt-tonal-bg: #3B1E1A;
   --pt-tonal-bg-hover: #4A2722;
   --pt-tonal-fg: #F5C4BC;
 
-  --pt-secondary: #8BB8E8;
-  --pt-secondary-hover: #A8CBF0;
-  --pt-on-secondary: #161210;
+  --pt-secondary: #3C69A0;
+  --pt-secondary-hover: #315887;
+  --pt-on-secondary: #FAF7F2;
 
   --pt-accent-anahaw: #7CD4A0;
   --pt-accent-dulaw: #F0B94E;

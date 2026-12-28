@@ -18,7 +18,7 @@ dialog.bottom{inset-block:auto 0;inset-inline:0;width:100vw;height:auto;max-heig
 dialog::backdrop{background:var(--pt-backdrop)}
 dialog:not([open]){display:none}
 .lintel{height:5px;flex-shrink:0}
-.lintel.loko{background:var(--pt-primary)}
+.lintel.loko,.lintel.sibukaw{background:var(--pt-primary)}
 .lintel.tayum{background:var(--pt-secondary)}
 .lintel.anahaw{background:var(--pt-accent-anahaw)}
 .lintel.dulaw{background:var(--pt-accent-dulaw)}
@@ -198,21 +198,20 @@ export class PtDrawer extends PintaElement {
     const p = this.getAttribute('placement');
     this._dialog.className = p === 'start' || p === 'bottom' ? p : '';
     const accent = this.getAttribute('accent') ?? 'none';
-    const valid = accent === 'loko' || accent === 'tayum' || accent === 'anahaw' || accent === 'dulaw';
+    const valid = accent === 'loko' || accent === 'sibukaw' || accent === 'tayum' || accent === 'anahaw' || accent === 'dulaw';
     this._lintel.hidden = !valid;
     this._lintel.className = valid ? `lintel ${accent}` : 'lintel';
     const heading = this.getAttribute('heading') ?? '';
     this._heading.textContent = heading;
-    const fil = this.isFilipino();
     if (heading) {
       this._dialog.setAttribute('aria-labelledby', this._heading.id);
       this._dialog.removeAttribute('aria-label');
     } else {
       this._dialog.removeAttribute('aria-labelledby');
-      this._dialog.setAttribute('aria-label', this.getAttribute('aria-label') ?? (fil ? 'Panel' : 'Drawer'));
+      this._dialog.setAttribute('aria-label', this.getAttribute('aria-label') ?? this.t('drawer.label', 'Drawer', 'Panel'));
     }
     this._closeBtn.hidden = !this.dismissible;
-    this._closeBtn.setAttribute('aria-label', this.getAttribute('close-label') ?? (fil ? 'Isara ang panel' : 'Close drawer'));
+    this._closeBtn.setAttribute('aria-label', this.getAttribute('close-label') ?? this.t('drawer.close', 'Close drawer', 'Isara ang panel'));
   }
 }
 

@@ -31,11 +31,19 @@
 
 .pt-display {
   font-family: var(--pt-font-display);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.15;
   text-wrap: balance;
   text-rendering: optimizeLegibility;
+}
+
+.pt-display-sans {
+  font-family: var(--pt-font-sans);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 .pt-eyebrow {
@@ -45,7 +53,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--pt-primary);
+  color: var(--pt-tonal-fg);
 }
 
 .pt-lead {

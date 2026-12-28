@@ -1,38 +1,42 @@
 # Pinta: Cultural Research and Design System
 
-*Pinta* means *paint* in Filipino. I built this system around Philippine pigments, warm light, and breathable layouts that don't depend on heavy frameworks.
+*Pinta* (from Spanish *pintar*) refers to painting or painted color in Filipino (*pintura* is the everyday noun for paint). I built this system around Philippine pigments, warm light, and breathable layouts that stay light without heavy frameworks.
 
 ---
 
 ## 1. Architectural and Material Heritage
 
-National Artists Leandro V. Locsin and Francisco "Bobby" Mañosa shaped Modern Filipino architecture. Their work blends two local building styles into Tropical Modernism:
+National Artists Leandro V. Locsin and Francisco "Bobby" Mañosa shaped Modern Filipino architecture in distinct ways. Locsin created monumental Brutalist concrete forms that echoed the floating volume of the *bahay kubo*. Mañosa championed Neo-Vernacular design with indigenous organic materials, drawing from *bahay kubo*, *bahay na bato*, and regional sources such as Cordillera rice terraces.
+
+Pinta's current card and surface metaphors draw primarily from lowland urban *bahay na bato* and early-20th-century Manila craft, paired with *bahay kubo* layout rhythm:
 
 | Reference | Historical Function | Translation in Pinta |
 | :--- | :--- | :--- |
-| **Bahay Kubo** *(Austronesian vernacular)* | Raised stilt frame (*silong*), steep *nipa* or *cogon* roof, bamboo slat floor (*sahig*), *tukod* awning windows. | Open whitespace, single-axis flow, flat DOM trees, and a `4px` spacing grid. |
-| **Bahay na Bato** *(arquitectura mestiza)* | *Adobe* stone base, overhanging *volada*, *media agua* awnings, *ventanilla* vents, *persiana* louvers, and pierced *calado* transoms. | Layered surfaces (`bato`, `machuca`, `capiz`), top pigment `.lintel` bars, and expandable sections (`<pt-accordion>`, `<pt-media>`). |
+| **Bahay Kubo** *(Austronesian vernacular)* | Vertical stilt posts (*haligi*) framing an open shaded understory (*silong*), steep *nipa* or *cogon* roof, bamboo slat floor (*sahig*), and awning windows propped open with *tukod* rods. | Open whitespace, single-axis flow, flat DOM trees, and a `4px` spacing grid. |
+| **Bahay na Bato** *(arquitectura mestiza)* | *Adobe* (volcanic tuff) stone base, overhanging *volada*, *media agua* awnings, low *ventanilla* windows with balusters (*barandillas*) and sliding shutters, *persiana* louvers, and pierced wooden *calado* transoms. | Layered surfaces (`bato`, `machuca`, `capiz`), top pigment `.lintel` bars, and expandable sections (`<pt-accordion>`, `<pt-media>`). |
 | **Kapis / Capiz** (*Placuna placenta*) | Small square translucent shell panes set in thin wooden frames (*palillos*). | Warm surface layers (`--pt-bg` *Apog* to `--pt-surface` *Capiz*) with zero blur and CSS square lattice placeholders. |
-| **Solihiya** *(from Spanish celosía)* | Open hexagonal or octagonal *yantok* (rattan) cane weave that lets air through furniture. | Scannable `<pt-accordion>` rows that hide detail until a user opens them. |
-| **Machuca Tiles** (*baldosas mosaicos*) | Hand-pressed hydraulic cement tiles started in San Miguel, Manila by Don José "Pepe" Machuca y Romero (1903). | Double-inset frame card (`variant="machuca"`) and stamped button press shadow (`--pt-press-shadow`). |
-| **Barong Calado** | *Piña* or *jusi* openwork embroidery that forms patterns by removing threads. | Low-byte CSS, zero blur, and zero web fonts. |
-| **Hardwoods** (*Kamagong*, aged *Narra*) | *Kamagong* (*Diospyros blancoi*) dark ebony timber and aged *Narra* (*Pterocarpus indicus*) warm brown wood. | Dark-mode canvas (`#161210` *Kamagong*) and dark text ink (`#231A14`). |
+| **Solihiya** *(from Spanish celosía)* | Six-strand hexagonal *yantok* (rattan) cane webbing that lets air through furniture. | Scannable `<pt-accordion>` rows that hide detail until a user opens them. |
+| **Machuca Tiles** (*baldosas mosaicos*) | Hand-pressed hydraulic cement tiles started in San Miguel, Manila by Spanish colonial jurist Don José "Pepe" Machuca y Romeo (1903). *Machuca Tile Inc.* remains an active family-owned heritage brand, not an anonymous folk craft. | Double-inset frame card (`variant="machuca"`) and stamped button press shadow (`--pt-press-shadow`). |
+| **Barong Calado** | *Calado* (Spanish for pierced openwork) is drawn-thread embroidery made by artisans in Lumban, Laguna and Taal, Batangas on *barong Tagalog* or *camisa* using Aklan *piña* or *jusi* (historically silk with banana or abaca fiber). It is distinct from wooden architectural *calado* transoms. | Low-byte CSS, zero blur, and zero web fonts. |
+| **Hardwoods** (*Kamagong*, dark-stained *Narra*) | *Kamagong* (*Diospyros blancoi*) dark ebony timber and dark-stained *Narra* (*Pterocarpus indicus*; natural *Narra* heartwood is golden-amber to rose-red). | Dark-mode canvas (`#161210` *Kamagong*) and dark text ink (`#231A14`). |
 
 ---
 
-## 2. Regional Dye and Textile Heritage
+## 2. Regional Dye, Textile, and Mat Heritage
 
 Philippine craft traditions use clear geometric symmetry across Luzon, Visayas, and Mindanao:
 
-- **Luzon:** Ilocos and Abra weavers make *inabel* cotton cloth, including *binakol* optical patterns. *Tayum* (*Indigofera tinctoria*) gives indigo dye, and volcanic *adobe* comes from Rizal, Bulacan, and Laguna.
-- **Visayas:** Panay and Negros produce *kapis* (*Placuna placenta*) shell craft. *Dulaw* (*Curcuma longa*, Tagalog *luyang dilaw*) gives turmeric ochre, and Aklan weaves *piña* cloth.
-- **Mindanao:** T'boli weavers in Lake Sebu use *loko* (*Morinda citrifolia* root bark) for red and *k'nalum* (*Diospyros* leaves) for dark dye. Yakan weavers in Basilan and Zamboanga weave *tennun* diagonal patterns.
+- **Luzon:** Lowland **Ilocano** and Indigenous **Itneg / Tingguian** weavers of Abra make *inabel* cotton cloth. This includes *binakol* optical patterns, historically woven to ward off spirits. *Tayum* (*Indigofera tinctoria*, Tagalog *nila*) gives indigo dye across Luzon, Visayas, and parts of Mindanao. Cavite and Bataan produce *kapis* shell craft, and volcanic *adobe* (tuff) comes from Rizal, Bulacan, and Laguna.
+- **Visayas:** **Panay (especially Capiz)** and Negros produce *kapis* (*Placuna placenta*) shell craft (*Capiz* is the Hispanicized name tied to *kapis*; *kapid* appears in legend). *Dulaw* (*Curcuma longa*, Tagalog *luyang dilaw*, Hiligaynon *kalawag*, Ilocano *kunig*) supplies turmeric pigment across Visayas and Mindanao. Aklan weaves *piña* cloth, and **Basey, Samar** *paraglaras* weavers craft *tikog* *banig* mats alongside *buri* and *pandan* traditions in Romblon, Bohol, and Luzon.
+- **Mindanao:** T'boli weavers in Lake Sebu use *loko* (*Morinda citrifolia* roots and inner bark) for red dye. They use *k'nalum* (*Diospyros* leaves, bark, or fruits) for dark dye in *t'nalak*. Yakan weavers from **Basilan** (and a hub in Zamboanga City) weave *tennun* ("woven cloth"). Common motifs include *bunga-sama*, *seputangan*, and *sinalu'an*. **Sama / Sama-Bajau** weavers in Laminusa (Siasi, Sulu) and Tawi-Tawi weave *tepo* mats, and **Maranao** artisans in Lanao weave *sesed* mats.
 
 ### Ethical Guardrail
 
-In T'boli culture, *t'nalak* is sacred ritual cloth tied to *Fu Dalu*. Pinta does not use sacred textile names for generic UI parts.
+In T'boli culture, *t'nalak* is sacred ritual cloth tied to *Fu Dalu*. Its red dye name, `loko`, is also a T'boli cultural term and collides with everyday Filipino *loko* (meaning crazy or fool).
 
-Accent bars use botanical pigment names: `loko`, `tayum`, `anahaw`, and `dulaw`. Dividers use geometric repeats (`inabel`, `banig`, `capiz`, `calado`) masked with `--pt-border` so they adapt to every theme.
+For SemVer compatibility in `v1.x`, Pinta keeps `--pt-pigment-loko` and `accent="loko"` working with explicit T'boli attribution. Pinta also adds **`--pt-pigment-sibukaw`** and **`accent="sibukaw"`** (*Biancaea sappan*, sappanwood red) as the recommended secular Philippine red dye alias. Unless guided by T'boli cultural bearers, `loko` is slated for deprecation in `v2.0`.
+
+Divider patterns (`inabel`, `banig`, `capiz`, `calado`) use abstract geometric repeats masked with `--pt-border`, not specific sacred or proprietary motifs.
 
 ---
 
@@ -46,17 +50,18 @@ Accent bars use botanical pigment names: `loko`, `tayum`, `anahaw`, and `dulaw`.
 | :--- | :--- | :--- | :--- |
 | `--pt-pigment-apog` | `#FAF7F2` | *Apog* slaked mineral limewash | Canvas (`--pt-bg`) |
 | `--pt-pigment-capiz` | `#F2ECE1` | *Kapis* shell pane | Surface (`--pt-surface`) |
-| `--pt-pigment-narra` | `#231A14` | Aged dark-stained *Narra* or *Balayong* ink | `15.99:1` on bg, `14.53:1` on surface |
+| `--pt-pigment-narra` | `#231A14` | Dark-stained *Narra* (*Pterocarpus indicus*) ink | `15.99:1` on bg, `14.53:1` on surface |
 | `--pt-ink-muted` | `#57493E` | Aged rattan | `7.36:1+` on bg and surface |
-| `--pt-border` | `#7E6F62` | *Adobe* tuff and *argamasa* mortar | `4.12:1` on surface (`> 3:1` UI) |
-| `--pt-pigment-loko` | `#8C2626` | *Loko* (*Morinda citrifolia*) root-bark red | `8.12:1` with `#FAF7F2` |
+| `--pt-border` | `#7E6F62` | *Adobe* (volcanic tuff) and *argamasa* mortar | `4.12:1` on surface (`> 3:1` UI) |
+| `--pt-pigment-sibukaw` | `#8C2626` | *Sibukaw* (*Biancaea sappan*) sappanwood red (secular alias) | `8.12:1` with `#FAF7F2` |
+| `--pt-pigment-loko` | `#8C2626` | *Loko* (*Morinda citrifolia*) T'boli root dye (v1.x compat) | `8.12:1` with `#FAF7F2` |
 | `--pt-pigment-tayum` | `#1D3B60` | *Tayum* (*Indigofera tinctoria*) indigo | `10.64:1` with `#FAF7F2` |
-| `--pt-pigment-anahaw` | `#1B5E3A` | *Anahaw* palm leaf green | Accent lintel and success family |
-| `--pt-pigment-dulaw` | `#7A4B00` | *Dulaw* or *luyang dilaw* turmeric ochre | Accent lintel and warning family |
+| `--pt-pigment-anahaw` | `#1B5E3A` | *Anahaw* (*Saribus rotundifolius*) palm green | Accent lintel and success family |
+| `--pt-pigment-dulaw` | `#7A4B00` | *Dulaw* (*Curcuma longa*), WCAG-darkened turmeric ochre | Accent lintel and warning family |
 
 ### `gabi` (Dark Mode: *Kamagong*) and `tirik` (Outdoor Sunlight AAA)
 
-- **`gabi`:** `#161210` *Kamagong* canvas, `#EBE3D7` softened off-white ink (`14.5:1` WCAG AAA, `Lc -89.7` APCA, `0.012em` tracking to reduce halation), `#F49E92` coral-loko primary (`Lc 62.9` APCA), and `#F0B94E` focus ring (`10.42:1`).
+- **`gabi`:** Uses `#161210` *Kamagong* canvas and `#EBE3D7` softened ink (`14.5:1` WCAG AAA, `Lc -89.7` APCA, `0.012em` tracking). Strong borders use muted stone (`#A89B8E`). Primary `#B84036` (*Sibukaw*) pairs with `#FAF7F2` (`5.14:1` WCAG, `Lc 76.7` APCA). Secondary `#3C69A0` (*Tayum*) pairs with `#FAF7F2` (`5.28:1` WCAG, `Lc 78.2` APCA). Focus ring uses `#F0B94E` (`10.42:1`).
 - **`tirik`** (*tirik ang araw*, high-noon sun): `#FFFDF9` canvas, `#0F0A07` ink (`19.38:1`), `2px` `#3B3028` borders (`12.61:1`), and `3px` `#0F294A` focus ring.
 - **OS high-contrast:** Separate `@media (prefers-contrast: more)` blocks handle light and dark modes independently.
 
@@ -67,8 +72,8 @@ Accent bars use botanical pigment names: `loko`, `tayum`, `anahaw`, and `dulaw`.
 - **System fonts only:** Pinta uses `--pt-font-display`, `--pt-font-sans`, and `--pt-font-mono` with zero font downloads.
 - **Cross-browser Lite mode (*Tipid Data*):** Inherited CSS custom properties on `[data-power="lite"]` and `[data-power="standard"]` avoid `:host-context()` for Chrome, Safari, and Firefox support.
 - **Separate motion and data controls:** `prefers-reduced-motion: reduce` stops animation without blocking images on fast connections.
-- **Component inventory (31 modules):**
+- **Component inventory (32 modules, 38 tags):**
   - Layout and navigation: `<pt-breadcrumbs>`, `<pt-card>` (opt-in `lazy`), `<pt-menu>` (`<pt-menu-item>`), `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>` (`<pt-tab>`, `<pt-tab-panel>`), and `<pt-weave-divider>`.
-  - Forms: `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` (`<pt-radio>`), `<pt-select>`, `<pt-switch>`, and `<pt-textarea>`.
-  - Feedback and overlays: `<pt-alert>`, `<pt-dialog>`, `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>`, and `<pt-tooltip>`.
+  - Forms: `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-file-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` (`<pt-radio>`), `<pt-select>`, `<pt-switch>`, and `<pt-textarea>`.
+  - Feedback and overlays: `<pt-alert>`, `<pt-dialog>`, `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>` (`<pt-toast-group>`), and `<pt-tooltip>`.
   - Data and media: `<pt-accordion>` (`<pt-accordion-item>`), `<pt-avatar>`, `<pt-badge>`, `<pt-media>`, and `<pt-table>`.

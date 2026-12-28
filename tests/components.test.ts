@@ -216,7 +216,7 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
 
     expect(banner.shadowRoot!.querySelector('.txt')!.textContent).toContain('naka-save lang muna');
     banner.setAttribute('status', 'saver');
-    expect(banner.shadowRoot!.querySelector('.txt')!.textContent).toContain('Hindi muna bubuksan');
+    expect(banner.shadowRoot!.querySelector('.txt')!.textContent).toContain('Naka-pause muna ang malalaking larawan');
 
     let retried = false;
     banner.addEventListener('pt-retry', () => {
@@ -415,7 +415,7 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     expect(radios.some((r) => r.tabIndex === 0)).toBe(true);
   });
 
-  test('pt-pagination honors siblings="0" and uses Nauna/Susunod in Filipino', () => {
+  test('pt-pagination honors siblings="0" and uses Nakaraan/Susunod in Filipino', () => {
     const pg = document.createElement('pt-pagination') as PtPagination;
     pg.setAttribute('page', '5');
     pg.setAttribute('total', '10');
@@ -425,7 +425,7 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
 
     const nums = Array.from(pg.shadowRoot!.querySelectorAll('li.num button')).map((b) => b.textContent);
     expect(nums).toEqual(['1', '5', '10']);
-    expect(pg.shadowRoot!.querySelector('button[data-k="prev"]')!.textContent).toBe('Nauna');
+    expect(pg.shadowRoot!.querySelector('button[data-k="prev"]')!.textContent).toBe('Nakaraan');
   });
 
   test('pt-alert supports tones, danger alert role, dismissible event, and Filipino close label', () => {
@@ -504,11 +504,11 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
 
     setLanguage('fil');
     expect(getEnvironmentState().lang).toBe('fil');
-    expect(dlg.shadowRoot!.querySelector('.x')!.getAttribute('aria-label')).toBe('Isara ang dayalogo');
-    expect(toast.shadowRoot!.querySelector('.x')!.getAttribute('aria-label')).toBe('Isara ang abiso');
+    expect(dlg.shadowRoot!.querySelector('.x')!.getAttribute('aria-label')).toBe('Isara ang dialog');
+    expect(toast.shadowRoot!.querySelector('.x')!.getAttribute('aria-label')).toBe('Isara ang notification');
     expect(nav.shadowRoot!.querySelector('.toggle')!.getAttribute('aria-label')).toBe('Buksan o isara ang menu');
-    expect(tbl.shadowRoot!.querySelector('.scroller')!.getAttribute('aria-label')).toBe('Talahanayan ng datos');
-    expect(btn.shadowRoot!.querySelector('.ltxt')!.textContent).toBe('Naglo-load…');
+    expect(tbl.shadowRoot!.querySelector('.scroller')!.getAttribute('aria-label')).toBe('Table ng data');
+    expect(btn.shadowRoot!.querySelector('.ltxt')!.textContent).toBe('Sandali lang…');
     setLanguage('en');
   });
 
@@ -578,7 +578,7 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     expect(bar.hasAttribute('aria-valuenow')).toBe(false);
 
     setLanguage('fil');
-    expect(bar.getAttribute('aria-label')).toBe('Progreso');
+    expect(bar.getAttribute('aria-label')).toBe('Progress');
     setLanguage('en');
   });
 
@@ -591,7 +591,7 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     expect(items[2].getAttribute('aria-current')).toBe('page');
 
     setLanguage('fil');
-    expect(bc.shadowRoot!.querySelector('nav')!.getAttribute('aria-label')).toBe('Landas ng pahina');
+    expect(bc.shadowRoot!.querySelector('nav')!.getAttribute('aria-label')).toBe('Breadcrumb');
     setLanguage('en');
   });
 
@@ -758,7 +758,7 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     expect(otp.value).toBe('123456');
     expect(otp.shadowRoot!.querySelectorAll('.cell').length).toBe(6);
     setLanguage('fil');
-    expect(otp.shadowRoot!.querySelector('.lbl')!.textContent).toBe('Kodigo ng beripikasyon');
+    expect(otp.shadowRoot!.querySelector('.lbl')!.textContent).toBe('OTP code');
 
     const cb = document.createElement('pt-combobox') as PtCombobox;
     cb.setAttribute('label', 'Province');
@@ -767,7 +767,7 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     const cbIn = cb.shadowRoot!.querySelector<HTMLInputElement>('input')!;
     cbIn.value = 'zzzz';
     cbIn.dispatchEvent(new Event('input', { bubbles: true }));
-    expect(cb.shadowRoot!.querySelector('.empty')!.textContent).toBe('Walang tugma');
+    expect(cb.shadowRoot!.querySelector('.empty')!.textContent).toBe('Walang nahanap');
     setLanguage('en');
 
     const dt = document.createElement('pt-date-input') as PtDateInput;

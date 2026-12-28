@@ -227,7 +227,7 @@
   <main id="main" class="pt-container pt-stack pt-stack-lg">
     <section id="start" class="hero" aria-labelledby="hero-title">
       <div class="pt-stack">
-        <p class="pt-eyebrow">Official Documentation · pinta-ui v1.1</p>
+        <p class="pt-eyebrow">Official Documentation · pinta-ui v1.2</p>
         <h1 id="hero-title" class="pt-display">Modern Filipino UI Kit &amp; Web Components.</h1>
         <p class="pt-lead">
           Pinta gives you zero-dependency Web Components shaped by Philippine pigments and calm architectural spacing.
@@ -235,20 +235,18 @@
         </p>
         <div class="pt-cluster">
           <pt-badge tone="info" dot>32 Modules</pt-badge>
-          <pt-badge tone="success" dot>28.00 KB Brotli</pt-badge>
-          <pt-badge tone="warning" dot>0 Runtime Deps</pt-badge>
+          <pt-badge tone="success" dot>28.07 KB Brotli</pt-badge>
+          <pt-badge tone="neutral" dot>0 Runtime Deps</pt-badge>
           <pt-badge tone="neutral" dot>WCAG AA/AAA</pt-badge>
         </div>
         <div class="pt-cluster">
           <pt-button variant="primary" href="#components">Browse Components</pt-button>
           <pt-button variant="tonal" href="./demo/">Open Full Demo</pt-button>
-          <pt-button variant="outline" href="./theme-builder.html">Theme &amp; APCA Builder</pt-button>
-          <pt-button variant="outline" href="./examples/barangay-portal/">Barangay Portal App</pt-button>
           <pt-button variant="outline" href="https://github.com/hadrianpaulo/pinta" target="_blank">GitHub Repo ↗</pt-button>
         </div>
       </div>
 
-      <pt-card variant="bato" accent="loko" padding="md">
+      <pt-card variant="bato" accent="sibukaw" padding="md">
         <div slot="header" class="space-between">
           <strong class="pt-eyebrow" style="color:var(--pt-ink)">Quick Start (Zero Build)</strong>
           <pt-button variant="tonal" size="sm" data-copy-target="qs-code">Copy</pt-button>
@@ -282,11 +280,11 @@
         <div class="pigment-grid" id="pigment-grid">
           <button type="button" class="swatch" data-copy="--pt-pigment-apog"><span class="swatch-chip" style="background:var(--pt-pigment-apog)"></span><span class="swatch-name">Apog</span><span class="swatch-note">Limewash</span><span class="swatch-tok">--pt-pigment-apog</span></button>
           <button type="button" class="swatch" data-copy="--pt-pigment-capiz"><span class="swatch-chip" style="background:var(--pt-pigment-capiz)"></span><span class="swatch-name">Capiz</span><span class="swatch-note">Shell pane</span><span class="swatch-tok">--pt-pigment-capiz</span></button>
-          <button type="button" class="swatch" data-copy="--pt-pigment-loko"><span class="swatch-chip" style="background:var(--pt-pigment-loko)"></span><span class="swatch-name">Loko</span><span class="swatch-note">Root-bark red</span><span class="swatch-tok">--pt-pigment-loko</span></button>
+          <button type="button" class="swatch" data-copy="--pt-pigment-sibukaw"><span class="swatch-chip" style="background:var(--pt-pigment-sibukaw)"></span><span class="swatch-name">Sibukaw</span><span class="swatch-note">Sappanwood (loko alias)</span><span class="swatch-tok">--pt-pigment-sibukaw</span></button>
           <button type="button" class="swatch" data-copy="--pt-pigment-tayum"><span class="swatch-chip" style="background:var(--pt-pigment-tayum)"></span><span class="swatch-name">Tayum</span><span class="swatch-note">Indigo dye</span><span class="swatch-tok">--pt-pigment-tayum</span></button>
           <button type="button" class="swatch" data-copy="--pt-pigment-anahaw"><span class="swatch-chip" style="background:var(--pt-pigment-anahaw)"></span><span class="swatch-name">Anahaw</span><span class="swatch-note">Palm leaf</span><span class="swatch-tok">--pt-pigment-anahaw</span></button>
-          <button type="button" class="swatch" data-copy="--pt-pigment-dulaw"><span class="swatch-chip" style="background:var(--pt-pigment-dulaw)"></span><span class="swatch-name">Dulaw</span><span class="swatch-note">Turmeric ochre</span><span class="swatch-tok">--pt-pigment-dulaw</span></button>
-          <button type="button" class="swatch" data-copy="--pt-pigment-narra"><span class="swatch-chip" style="background:var(--pt-pigment-narra)"></span><span class="swatch-name">Narra</span><span class="swatch-note">Aged timber</span><span class="swatch-tok">--pt-pigment-narra</span></button>
+          <button type="button" class="swatch" data-copy="--pt-pigment-dulaw"><span class="swatch-chip" style="background:var(--pt-pigment-dulaw)"></span><span class="swatch-name">Dulaw</span><span class="swatch-note">Turmeric (dark)</span><span class="swatch-tok">--pt-pigment-dulaw</span></button>
+          <button type="button" class="swatch" data-copy="--pt-pigment-narra"><span class="swatch-chip" style="background:var(--pt-pigment-narra)"></span><span class="swatch-name">Narra</span><span class="swatch-note">Dark-stained</span><span class="swatch-tok">--pt-pigment-narra</span></button>
           <button type="button" class="swatch" data-copy="--pt-pigment-kamagong"><span class="swatch-chip" style="background:var(--pt-pigment-kamagong)"></span><span class="swatch-name">Kamagong</span><span class="swatch-note">Ebony wood</span><span class="swatch-tok">--pt-pigment-kamagong</span></button>
         </div>
       </div>
@@ -301,15 +299,28 @@
             </tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Bahay Kubo</th><td>Raised stilt frame, steep roof, bamboo slat floor</td><td>Open whitespace, single-axis flow, flat Shadow DOM</td></tr>
-            <tr><th scope="row">Bahay na Bato</th><td><em>Adobe</em> foundation, <em>volada</em>, <em>ventanilla</em>, pierced <em>calado</em> transoms</td><td><code>bato</code>/<code>machuca</code>/<code>capiz</code> elevation, flush lintels, <code>&lt;pt-drawer&gt;</code></td></tr>
-            <tr><th scope="row">Kapis / Capiz</th><td>Square translucent <em>Placuna placenta</em> shell panes</td><td>Warm layered contrast &amp; CSS lattice on deferred <code>&lt;pt-media&gt;</code></td></tr>
-            <tr><th scope="row">Solihiya</th><td>Open <em>yantok</em> rattan weave (<em>celosía</em>) preventing mildew</td><td>Breathable disclosures via <code>&lt;pt-accordion&gt;</code></td></tr>
-            <tr><th scope="row">Machuca (1903)</th><td>Hand-pressed hydraulic cement <em>baldosas mosaicos</em>, Manila</td><td>Double-inset <code>variant="machuca"</code> &amp; stamped button press depth</td></tr>
-            <tr><th scope="row">Barong Calado</th><td>Drawn-thread openwork embroidery (“ornament by subtraction”)</td><td>Zero-blur, zero-font, low-byte minimalism</td></tr>
+            <tr><th scope="row">Bahay Kubo</th><td>Stilt posts (<em>haligi</em>) framing open <em>silong</em>, <em>nipa</em>/<em>cogon</em> roof, bamboo <em>sahig</em>, <em>tukod</em> awning props</td><td>Open whitespace, single-axis flow, flat Shadow DOM</td></tr>
+            <tr><th scope="row">Bahay na Bato</th><td><em>Adobe</em> (volcanic tuff) base, <em>volada</em>, low <em>ventanilla</em> shutters and balusters, pierced wood <em>calado</em> transoms</td><td><code>bato</code>/<code>machuca</code>/<code>capiz</code> elevation, flush lintels, <code>&lt;pt-drawer&gt;</code></td></tr>
+            <tr><th scope="row">Kapis / Capiz</th><td>Square translucent <em>Placuna placenta</em> shell panes (Panay/Capiz, Negros, Cavite, Bataan)</td><td>Warm layered contrast &amp; CSS lattice on deferred <code>&lt;pt-media&gt;</code></td></tr>
+            <tr><th scope="row">Solihiya</th><td>Six-strand hexagonal <em>yantok</em> rattan weave (<em>celosía</em>)</td><td>Breathable disclosures via <code>&lt;pt-accordion&gt;</code></td></tr>
+            <tr><th scope="row">Machuca (1903)</th><td>Hand-pressed cement <em>baldosas mosaicos</em>, San Miguel, Manila (Machuca Tile Inc., José Machuca y Romeo)</td><td>Double-inset <code>variant="machuca"</code> &amp; stamped button press depth</td></tr>
+            <tr><th scope="row">Barong Calado</th><td>Drawn-thread embroidery from Lumban, Laguna and Taal, Batangas on Aklan <em>piña</em> or <em>jusi</em></td><td>Zero-blur, zero-font, low-byte minimalism</td></tr>
+            <tr><th scope="row">Hardwoods</th><td><em>Kamagong</em> (<em>Diospyros blancoi</em>) ebony &amp; dark-stained <em>Narra</em> (<em>Pterocarpus indicus</em>)</td><td><code>gabi</code> canvas (<code>#161210</code>) &amp; warm ink (<code>#231A14</code>)</td></tr>
           </tbody>
         </table>
       </pt-table>
+
+      <pt-card variant="outlined" padding="md">
+        <h3 style="margin:0 0 var(--pt-space-2);font-family:var(--pt-font-display);font-size:var(--pt-text-lg);">Regional Craft Attribution &amp; Ethical Guardrail</h3>
+        <p class="comp-meta" style="margin:0;">
+          <strong>Luzon:</strong> Lowland Ilocano and Indigenous Itneg/Tingguian weavers of Abra craft <em>inabel</em> and apotropaic <em>binakol</em>; <em>tayum</em> indigo spans Luzon, Visayas, and parts of Mindanao; Cavite and Bataan craft <em>kapis</em>.
+          <strong>Visayas:</strong> Panay (especially Capiz) and Negros craft <em>kapis</em>; Basey, Samar <em>paraglaras</em> weavers craft <em>tikog</em> <em>banig</em> mats alongside <em>buri</em>/<em>pandan</em> traditions.
+          <strong>Mindanao:</strong> T'boli weavers in Lake Sebu use <em>loko</em> (<em>Morinda citrifolia</em>) and <em>k'nalum</em> in sacred <em>t'nalak</em>; Yakan weavers from Basilan (and Zamboanga City) craft <em>tennun</em>; Sama-Bajau artisans weave <em>tepo</em> mats (Sulu/Tawi-Tawi), and Maranao artisans weave <em>sesed</em> mats.
+        </p>
+        <p class="comp-meta" style="margin:var(--pt-space-2) 0 0;">
+          <strong>Guardrail:</strong> In <code>v1.x</code>, <code>--pt-pigment-loko</code> / <code>accent="loko"</code> remains supported for SemVer compatibility with explicit T'boli attribution; <code>--pt-pigment-sibukaw</code> / <code>accent="sibukaw"</code> (sappanwood red) is the recommended secular alias while <code>loko</code> is slated for <code>v2.0</code> review/deprecation. Divider repeats use abstract geometry, not sacred motifs.
+        </p>
+      </pt-card>
     </section>
 
     <pt-weave-divider pattern="inabel" label="Component Reference"></pt-weave-divider>
@@ -336,7 +347,7 @@
 
       <div class="ref-grid" id="ref-grid">
         <!-- 1. pt-button -->
-        <pt-card variant="capiz" accent="loko" data-cat="forms" data-tags="button cta tonal danger pressed loading link">
+        <pt-card variant="capiz" accent="sibukaw" data-cat="forms" data-tags="button cta tonal danger pressed loading link">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-button&gt;</h3><pt-badge compact tone="info">1.97 KB br</pt-badge></div>
           <p class="comp-meta">Variants: <code>primary</code>, <code>tonal</code>, <code>secondary</code>, <code>outline</code>, <code>ghost</code>, <code>danger</code>. Supports <code>icon-only</code>, <code>download</code>, <code>pressed</code>, <code>loading</code>.</p>
           <div class="preview pt-cluster">
@@ -395,7 +406,7 @@
         </pt-card>
 
         <!-- 5. pt-radio-group -->
-        <pt-card variant="capiz" accent="loko" data-cat="forms" data-tags="radio group choice diamond horizontal">
+        <pt-card variant="capiz" accent="sibukaw" data-cat="forms" data-tags="radio group choice diamond horizontal">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-radio-group&gt;</h3><pt-badge compact tone="info">2.06 KB br</pt-badge></div>
           <p class="comp-meta">Uses roving <code>tabindex</code> and arrow keys. Displays a diamond mark in vertical or horizontal rows.</p>
           <div class="preview">
@@ -420,12 +431,12 @@
         </pt-card>
 
         <!-- 6b. pt-chip -->
-        <pt-card variant="capiz" accent="loko" data-cat="forms" data-tags="chip tag filter pill toggle removable">
+        <pt-card variant="capiz" accent="sibukaw" data-cat="forms" data-tags="chip tag filter pill toggle removable">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-chip&gt;</h3><pt-badge compact tone="info">1.08 KB br</pt-badge></div>
           <p class="comp-meta">Toggleable or removable filter pill with 44px touch targets and Filipino remove labels.</p>
           <div class="preview pt-cluster">
             <pt-chip selected tone="tayum">Metro Manila</pt-chip>
-            <pt-chip tone="loko" removable>Weak 3G</pt-chip>
+            <pt-chip tone="sibukaw" removable>Weak 3G</pt-chip>
             <pt-chip tone="anahaw">Cleared</pt-chip>
           </div>
           <div class="code-box"><pre>&lt;pt-chip selected removable tone="tayum"&gt;NCR&lt;/pt-chip&gt;</pre></div>
@@ -467,7 +478,7 @@
         </pt-card>
 
         <!-- 6f. pt-file-input -->
-        <pt-card variant="capiz" accent="loko" data-cat="forms" data-tags="file upload dropzone tipid data compress image form">
+        <pt-card variant="capiz" accent="sibukaw" data-cat="forms" data-tags="file upload dropzone tipid data compress image form">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-file-input&gt;</h3><pt-badge compact tone="info">2.37 KB br</pt-badge></div>
           <p class="comp-meta">Low-bandwidth dropzone with Tipid Data size warnings and optional client-side image compression.</p>
           <div class="preview"><pt-file-input label="Barangay ID Photo" accept="image/*" warn-kb="500" compress></pt-file-input></div>
@@ -476,12 +487,12 @@
         </pt-card>
 
         <!-- 7. pt-card -->
-        <pt-card variant="machuca" accent="loko" data-cat="layout" data-tags="card surface capiz machuca bato lintel lazy">
+        <pt-card variant="machuca" accent="sibukaw" data-cat="layout" data-tags="card surface capiz machuca bato lintel lazy">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-card&gt;</h3><pt-badge compact tone="info">1.28 KB br</pt-badge></div>
-          <p class="comp-meta">Styles: <code>capiz</code>, <code>machuca</code>, <code>bato</code>, <code>outlined</code>. Accents: <code>loko</code>, <code>tayum</code>, <code>anahaw</code>, <code>dulaw</code>. Supports opt-in <code>lazy</code>.</p>
+          <p class="comp-meta">Styles: <code>capiz</code>, <code>machuca</code>, <code>bato</code>, <code>outlined</code>. Accents: <code>sibukaw</code> (<code>loko</code> alias), <code>tayum</code>, <code>anahaw</code>, <code>dulaw</code>. Supports opt-in <code>lazy</code>.</p>
           <div class="preview"><pt-card variant="bato" accent="anahaw" padding="sm"><strong>Bato Card</strong><span class="comp-meta">Grounded stone-base ledge</span></pt-card></div>
-          <div class="code-box"><pre>&lt;pt-card variant="machuca" accent="loko"&gt;...&lt;/pt-card&gt;</pre></div>
-          <div slot="footer" class="space-between"><span class="comp-meta">Slots: media, header, default, footer</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-card variant=&quot;machuca&quot; accent=&quot;loko&quot;&gt;&lt;/pt-card&gt;">Copy</pt-button></div>
+          <div class="code-box"><pre>&lt;pt-card variant="machuca" accent="sibukaw"&gt;...&lt;/pt-card&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">Slots: media, header, default, footer</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-card variant=&quot;machuca&quot; accent=&quot;sibukaw&quot;&gt;&lt;/pt-card&gt;">Copy</pt-button></div>
         </pt-card>
 
         <!-- 8. pt-badge -->
@@ -504,7 +515,7 @@
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-avatar&gt;</h3><pt-badge compact tone="info">1.16 KB br</pt-badge></div>
           <p class="comp-meta">Profile avatar with deterministic pigment initials. Skips photo fetches in Lite mode.</p>
           <div class="preview pt-cluster">
-            <pt-avatar name="Maria Santos" tone="loko" size="sm"></pt-avatar>
+            <pt-avatar name="Maria Santos" tone="sibukaw" size="sm"></pt-avatar>
             <pt-avatar name="Roberto Dizon" tone="tayum"></pt-avatar>
             <pt-avatar name="Clarissa Mendoza" tone="anahaw" size="lg"></pt-avatar>
           </div>
@@ -545,12 +556,12 @@
         </pt-card>
 
         <!-- 11. pt-weave-divider -->
-        <pt-card variant="capiz" accent="loko" data-cat="layout" data-tags="divider weave inabel banig capiz calado separator">
+        <pt-card variant="capiz" accent="sibukaw" data-cat="layout" data-tags="divider weave inabel banig capiz calado separator">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-weave-divider&gt;</h3><pt-badge compact tone="info">1.03 KB br</pt-badge></div>
           <p class="comp-meta">Patterns: <code>inabel</code>, <code>banig</code>, <code>capiz</code>, <code>calado</code>. Collapses to a <code>1px</code> line in Lite mode.</p>
           <div class="preview pt-stack" style="gap:4px">
             <pt-weave-divider pattern="calado" accent="tayum"></pt-weave-divider>
-            <pt-weave-divider pattern="inabel" accent="loko"></pt-weave-divider>
+            <pt-weave-divider pattern="inabel" accent="sibukaw"></pt-weave-divider>
             <pt-weave-divider pattern="banig"></pt-weave-divider>
           </div>
           <div class="code-box"><pre>&lt;pt-weave-divider pattern="calado" label="Section"&gt;&lt;/pt-weave-divider&gt;</pre></div>
@@ -610,7 +621,7 @@
         </pt-card>
 
         <!-- 15. pt-dialog & pt-drawer -->
-        <pt-card variant="capiz" accent="loko" data-cat="nav" data-tags="dialog modal bottom sheet drawer panel overlay">
+        <pt-card variant="capiz" accent="sibukaw" data-cat="nav" data-tags="dialog modal bottom sheet drawer panel overlay">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-dialog&gt; &amp; &lt;pt-drawer&gt;</h3><pt-badge compact tone="info">1.99 / 2.09 KB</pt-badge></div>
           <p class="comp-meta">Native <code>&lt;dialog&gt;</code> overlays with focus traps, <code>Escape</code> close, <code>100dvh</code> height, and mobile bottom sheets.</p>
           <div class="preview pt-cluster">
@@ -695,7 +706,7 @@
         </pt-card>
 
         <!-- 19. pt-toast -->
-        <pt-card variant="capiz" accent="loko" data-cat="feedback" data-tags="toast alert notification live region wcag">
+        <pt-card variant="capiz" accent="sibukaw" data-cat="feedback" data-tags="toast alert notification live region wcag">
           <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-toast&gt;</h3><pt-badge compact tone="info">1.99 KB br</pt-badge></div>
           <p class="comp-meta">Live-region alert with <code>placement="top"</code>, an <code>action</code> slot, and pause on hover or focus.</p>
           <div class="preview"><pt-button variant="primary" size="sm" id="doc-show-toast">Trigger Toast</pt-button></div>
@@ -813,15 +824,15 @@ export function App() {
           <div slot="footer" class="pt-bar"><span class="comp-meta">Stacks at &lt;= 860px</span><pt-button variant="tonal" size="sm" data-copy="&lt;div class=&quot;pt-split&quot;&gt;&lt;div class=&quot;pt-stack&quot;&gt;Primary&lt;/div&gt;&lt;aside class=&quot;pt-stack&quot;&gt;Summary&lt;/aside&gt;&lt;/div&gt;">Copy</pt-button></div>
         </pt-card>
 
-        <pt-card variant="capiz" accent="loko">
+        <pt-card variant="capiz" accent="sibukaw">
           <div slot="header" class="pt-bar"><h3 class="comp-title">.pt-auth-shell (Auth &amp; OTP)</h3><pt-badge compact tone="info">28rem Centered</pt-badge></div>
           <p class="comp-meta">Centered narrow card shell for sign-in, SMS OTP verification, and receipt screens.</p>
           <div class="code-box"><pre>&lt;main class="pt-auth-shell"&gt;
-  &lt;pt-card variant="bato" accent="loko" padding="lg"&gt;
+  &lt;pt-card variant="bato" accent="sibukaw" padding="lg"&gt;
     &lt;pt-otp-input label="SMS Code"&gt;&lt;/pt-otp-input&gt;
   &lt;/pt-card&gt;
 &lt;/main&gt;</pre></div>
-          <div slot="footer" class="pt-bar"><span class="comp-meta">Logical margin-inline</span><pt-button variant="tonal" size="sm" data-copy="&lt;main class=&quot;pt-auth-shell&quot;&gt;&lt;pt-card variant=&quot;bato&quot; accent=&quot;loko&quot; padding=&quot;lg&quot;&gt;...&lt;/pt-card&gt;&lt;/main&gt;">Copy</pt-button></div>
+          <div slot="footer" class="pt-bar"><span class="comp-meta">Logical margin-inline</span><pt-button variant="tonal" size="sm" data-copy="&lt;main class=&quot;pt-auth-shell&quot;&gt;&lt;pt-card variant=&quot;bato&quot; accent=&quot;sibukaw&quot; padding=&quot;lg&quot;&gt;...&lt;/pt-card&gt;&lt;/main&gt;">Copy</pt-button></div>
         </pt-card>
 
         <pt-card variant="capiz" accent="dulaw">
@@ -870,7 +881,7 @@ bun run perf        # Brotli budgets + bench
 bun run build:docs  # Build GitHub Pages site
 bun run e2e         # Chromium + axe-core + RTL</pre></div>
           <p class="comp-meta">Total full-kit payload (JS and CSS, Brotli-11): <strong>30.90 KB</strong>. Zero web fonts, zero <code>backdrop-filter</code>, and zero <code>:host-context()</code>.</p>
-          <p class="comp-meta">Deep docs: <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/API_STABILITY.md" target="_blank" rel="noopener">v1.0 API &amp; CDN ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/tokens.dtcg.json" target="_blank" rel="noopener">Figma DTCG Tokens ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/RESEARCH_AND_DESIGN.md" target="_blank" rel="noopener">Research &amp; Design ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/EYE_COMFORT_AND_TYPOGRAPHY.md" target="_blank" rel="noopener">Eye Comfort ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/AUDIT_AND_BENCHMARKS.md" target="_blank" rel="noopener">Audit &amp; Benchmarks ↗</a></p>
+          <p class="comp-meta">Deep docs: <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/API_STABILITY.md" target="_blank" rel="noopener">v1.2 API &amp; CDN ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/tokens.dtcg.json" target="_blank" rel="noopener">Figma DTCG Tokens ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/RESEARCH_AND_DESIGN.md" target="_blank" rel="noopener">Research &amp; Design ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/EYE_COMFORT_AND_TYPOGRAPHY.md" target="_blank" rel="noopener">Eye Comfort ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/AUDIT_AND_BENCHMARKS.md" target="_blank" rel="noopener">Audit &amp; Benchmarks ↗</a></p>
           <div slot="footer" class="space-between">
             <pt-badge tone="success" dot>CI Checked</pt-badge>
             <pt-button variant="primary" size="sm" href="./demo/">Explore Live Demo</pt-button>
@@ -892,7 +903,7 @@ bun run e2e         # Chromium + axe-core + RTL</pre></div>
     <div slot="footer"><pt-button variant="primary" id="doc-dlg-close">Got it</pt-button></div>
   </pt-dialog>
 
-  <pt-drawer id="doc-drw" placement="end" accent="loko" heading="Pinta Drawer">
+  <pt-drawer id="doc-drw" placement="end" accent="sibukaw" heading="Pinta Drawer">
     <p style="margin:0;">Here's a sliding panel with logical edges and <code>100dvh</code> height for mobile menus and filters.</p>
     <div slot="footer"><pt-button variant="primary" id="doc-drw-close">Close</pt-button></div>
   </pt-drawer>

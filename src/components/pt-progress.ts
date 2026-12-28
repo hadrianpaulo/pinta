@@ -73,7 +73,7 @@ export class PtProgress extends PintaElement {
     const filled = steps >= 2 && hasVal ? Math.round((val / max) * steps) : 0;
 
     const textLabel = this.getAttribute('label') ?? '';
-    const defaultAria = this.isFilipino() ? 'Progreso' : 'Progress';
+    const defaultAria = this.t('progress.label', 'Progress', 'Progress');
     lbl.textContent = textLabel;
     const showVal = this.getBool('show-value') && hasVal;
     valEl.hidden = !showVal;

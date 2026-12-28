@@ -2,6 +2,14 @@
 
 All notable changes to Pinta (`pinta-ui`) live here.
 
+## 1.2.0 (2026-12-28)
+
+- Completed a four-persona cultural, historical, linguistic, and visual design audit with unanimous Pass 3 approval.
+- Added `--pt-pigment-sibukaw` and `accent="sibukaw"` (`Biancaea sappan`, sappanwood red) as the recommended secular alias across tokens and components while retaining `loko` for `v1.x` SemVer compatibility with explicit T'boli attribution.
+- Re-tuned `gabi` dark mode (`#B84036` primary, `#3C69A0` secondary with `#FAF7F2` ink, `#A89B8E` strong borders), added `.pt-display-sans`, lowered `.pt-display` weight to `600`, inset `.card.machuca .lintel`, calmed `<pt-weave-divider>`, changed `<pt-badge dot>` to circles, and switched `<pt-chip selected>` to tonal styling.
+- Replaced textbook Filipino calques and Cebuano `ug`/Tagalog-leak errors across 16 components and expanded `registerLocale()` coverage to 26 keys.
+- Fixed `<pt-otp-input>` cell shrinking (`flex: 0 0 44px`), `<pt-date-input>` empty-required validation order, RA 11261 legal copy in the Barangay Portal, full-width Tindahan ledger layout, and regional/historical attribution docs.
+
 ## 1.1.4 (2026-12-28)
 
 - Migrated npm publishing to tokenless GitHub Actions OIDC Trusted Publishing with Node 24 and canonical `git+https` repository metadata.

@@ -7,16 +7,16 @@ interface NetCopy { msg: string; retry: string; saver: string; saverOff: string 
 
 const COPY: Record<'en' | 'fil', Record<NetStatus, NetCopy>> = {
   en: {
-    online: { msg: 'Connected. Ready to sync.', retry: 'Retry', saver: 'Tipid Data', saverOff: 'Full Mode' },
-    slow: { msg: 'Weak signal detected. Showing lightweight view.', retry: 'Retry', saver: 'Tipid Data', saverOff: 'Full Mode' },
-    offline: { msg: 'No connection. Showing saved items.', retry: 'Tap to retry', saver: 'Tipid Data', saverOff: 'Full Mode' },
-    saver: { msg: 'Tipid Data is on. Heavy media paused to save MB.', retry: 'Check signal', saver: 'Tipid Data On', saverOff: 'Switch to Full' },
+    online: { msg: 'Connected. Ready to sync.', retry: 'Retry', saver: 'Tipid Data', saverOff: 'Turn Off Tipid Data' },
+    slow: { msg: 'Weak signal detected. Showing lightweight view.', retry: 'Retry', saver: 'Tipid Data', saverOff: 'Turn Off Tipid Data' },
+    offline: { msg: 'No connection. Showing saved items.', retry: 'Tap to retry', saver: 'Tipid Data', saverOff: 'Turn Off Tipid Data' },
+    saver: { msg: 'Tipid Data is on. Heavy media paused to save MB.', retry: 'Check signal', saver: 'Tipid Data', saverOff: 'Turn Off Tipid Data' },
   },
   fil: {
-    online: { msg: 'Online na. Handa nang mag-sync.', retry: 'Subukan ulit', saver: 'Tipid Data', saverOff: 'Normal na View' },
-    slow: { msg: 'Mahina ang signal. Pinagaan muna ang view.', retry: 'Subukan ulit', saver: 'Tipid Data', saverOff: 'Normal na View' },
-    offline: { msg: 'Walang signal. Mga naka-save lang muna ang makikita.', retry: 'Subukan ulit', saver: 'Tipid Data', saverOff: 'Normal na View' },
-    saver: { msg: 'Naka-on ang Tipid Data. Hindi muna bubuksan ang mabibigat na larawan.', retry: 'I-check ang signal', saver: 'Tipid Data On', saverOff: 'I-off ang Tipid Data' },
+    online: { msg: 'Online na. Handa nang mag-sync.', retry: 'Subukan ulit', saver: 'Tipid Data', saverOff: 'I-off ang Tipid Data' },
+    slow: { msg: 'Mahina ang signal. Pinagaan muna ang view.', retry: 'Subukan ulit', saver: 'Tipid Data', saverOff: 'I-off ang Tipid Data' },
+    offline: { msg: 'Walang signal. Mga naka-save lang muna ang makikita.', retry: 'Subukan ulit', saver: 'Tipid Data', saverOff: 'I-off ang Tipid Data' },
+    saver: { msg: 'Naka-on ang Tipid Data. Naka-pause muna ang malalaking larawan para makatipid ng data.', retry: 'I-check ang signal', saver: 'Tipid Data', saverOff: 'I-off ang Tipid Data' },
   },
 };
 

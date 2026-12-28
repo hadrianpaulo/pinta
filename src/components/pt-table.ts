@@ -45,7 +45,7 @@ export class PtTable extends PintaElement {
   }
 
   private _sync(): void {
-    this._scroller.setAttribute('aria-label', this.getAttribute('label') ?? (this.isFilipino() ? 'Talahanayan ng datos' : 'Data table'));
+    this._scroller.setAttribute('aria-label', this.getAttribute('label') ?? this.t('table.label', 'Data table', 'Table ng data'));
   }
 }
 

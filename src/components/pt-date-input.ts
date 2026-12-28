@@ -129,10 +129,12 @@ export class PtDateInput extends PintaElement {
     const e = this.getAttribute('error') ?? '';
     if (e) {
       this._internals?.setValidity({ customError: true }, e, inp ?? undefined);
-    } else if (inp?.validity && !inp.validity.valid) {
-      this._internals?.setValidity(inp.validity, inp.validationMessage || this.t('date.invalid', 'Invalid date.', 'Hindi wastong petsa.'), inp);
     } else if (this.getBool('required') && !this._value) {
-      this._internals?.setValidity({ valueMissing: true }, this.t('date.required', 'Please choose a date.', 'Kinakailangan ang petsa.'), inp ?? undefined);
+      this._internals?.setValidity({ valueMissing: true }, this.t('date.required', 'Please choose a date.', 'Pumili ng petsa.'), inp ?? undefined);
+    } else if (inp?.validity && !inp.validity.valid) {
+      const msg = this.t('date.invalid', 'Invalid date.', 'Hindi tama ang petsa.');
+      const useCustom = this.isFilipino() || msg !== 'Invalid date.';
+      this._internals?.setValidity(inp.validity, useCustom ? msg : inp.validationMessage || msg, inp);
     } else {
       this._internals?.setValidity({});
     }

@@ -22,7 +22,7 @@ Added seven new modules (bringing the total to 20 modules):
 - **`<pt-radio-group>` / `<pt-radio>`:** Form-associated radio group with roving `tabindex` and diamond checked mark.
 - **`<pt-drawer>`:** Logical-inset sliding panel (`start | end | bottom`) with `100dvh`, focus trap, and `lang="fil"` support.
 - **`<pt-navbar>`:** Sticky top bar that collapses to a `60px` single-row menu toggle at `<= 720px`.
-- **`<pt-pagination>`:** Bilingual pagination (`Nauna`, `Susunod`, `Pahina X ng Y` in `fil`) with focus retention.
+- **`<pt-pagination>`:** Bilingual pagination (now `Nakaraan`, `Susunod`, `Pahina X ng Y` in `fil`; originally `Nauna`) with focus retention.
 - **`<pt-table>`:** Scrollable labelled region wrapping native `<table>` markup with tabular numbers and a scroll cue.
 
 ### Iteration 7: v0.2 Visual Review and Pass 2 Sign-Off

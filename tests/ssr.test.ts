@@ -27,11 +27,11 @@ describe('Pinta v1.0 SSR, Tree-Shaking & Localization Readiness', () => {
 
   test('registerLocale supports Philippine regional languages (Cebuano/Ilocano) with base-tag fallback', () => {
     registerLocale('ceb', {
-      'dialog.close': 'Isira ang dayalogo',
-      'combobox.empty': 'Walay kaparehas',
+      'dialog.close': 'Sirad-i ang dialog',
+      'combobox.empty': 'Walay nakita',
     });
-    expect(getLocaleString('dialog.close', 'Close dialog', 'ceb')).toBe('Isira ang dayalogo');
-    expect(getLocaleString('combobox.empty', 'No matches', 'ceb-PH')).toBe('Walay kaparehas');
+    expect(getLocaleString('dialog.close', 'Close dialog', 'ceb')).toBe('Sirad-i ang dialog');
+    expect(getLocaleString('combobox.empty', 'No matches', 'ceb-PH')).toBe('Walay nakita');
     expect(getLocaleString('missing.key', 'Fallback', 'ceb')).toBe('Fallback');
   });
 });

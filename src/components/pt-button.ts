@@ -129,7 +129,7 @@ export class PtButton extends PintaElement {
     const size = this.getAttribute('size') ?? 'md';
     const loading = this.loading;
     const disabled = this.disabled;
-    const loadingLabel = this.getAttribute('loading-label') ?? (this.isFilipino() ? 'Naglo-load…' : 'Loading…');
+    const loadingLabel = this.getAttribute('loading-label') ?? this.t('button.loading', 'Loading…', 'Sandali lang…');
 
     const tag = href ? 'a' : 'button';
     if (!this._el || this._el.tagName.toLowerCase() !== tag) {
