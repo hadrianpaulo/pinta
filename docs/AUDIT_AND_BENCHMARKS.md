@@ -65,8 +65,8 @@ Three specialist subagents reviewed the v0.2 code and rendered Chromium screensh
 | Artifact | Raw | Gzip-9 | Brotli-11 | Budget (Brotli) | Status |
 | :--- | ---: | ---: | ---: | ---: | :---: |
 | `dist/pinta.js` (full kit, 28 modules) | 132.16 KB | 29.04 KB | **22.64 KB** | 26.00 KB | PASS |
-| `dist/pinta.css` (3 themes + utilities + table) | 12.30 KB | 3.10 KB | **2.59 KB** | 4.50 KB | PASS |
-| `dist/tokens.css` (design tokens only) | 7.82 KB | 1.87 KB | **1.57 KB** | 1.80 KB | PASS |
+| `dist/pinta.css` (3 themes + utilities + table) | 12.87 KB | 3.23 KB | **2.70 KB** | 4.50 KB | PASS |
+| `dist/tokens.css` (design tokens only) | 7.93 KB | 1.91 KB | **1.60 KB** | 1.80 KB | PASS |
 | `dist/components/shared-*.js` (shared core) | 3.70 KB | 1.65 KB | **1.38 KB** | 1.80 KB | PASS |
 | `dist/components/pt-badge.js` | 1.58 KB | 0.74 KB | **0.59 KB** | 2.20 KB | PASS |
 | `dist/components/pt-table.js` | 1.74 KB | 0.81 KB | **0.66 KB** | 2.20 KB | PASS |
@@ -97,7 +97,7 @@ Three specialist subagents reviewed the v0.2 code and rendered Chromium screensh
 | `dist/components/pt-input.js` | 7.38 KB | 2.38 KB | **2.07 KB** | 2.20 KB | PASS |
 | `dist/components/pt-drawer.js` | 6.99 KB | 2.42 KB | **2.09 KB** | 2.20 KB | PASS |
 
-**Total full-kit page payload (JS + CSS, Brotli-11):** **`25.23 KB`**. This includes zero web fonts, zero runtime dependencies, zero `backdrop-filter`, and zero `:host-context()`.
+**Total full-kit page payload (JS + CSS, Brotli-11):** **`25.34 KB`**. This includes zero web fonts, zero runtime dependencies, zero `backdrop-filter`, and zero `:host-context()`.
 
 ---
 

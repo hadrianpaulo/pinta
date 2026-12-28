@@ -79,7 +79,7 @@
   --pt-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
   --pt-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Editorial Type Scale */
+  /* Editorial Type Scale & Eye-Comfort Reading Metrics */
   --pt-text-xs: 0.75rem;
   --pt-text-sm: 0.875rem;
   --pt-text-base: 1rem;
@@ -87,6 +87,9 @@
   --pt-text-xl: 1.375rem;
   --pt-text-2xl: clamp(1.5rem, 2.8vw, 2.25rem);
   --pt-text-3xl: clamp(2.15rem, 4.8vw, 3.4rem);
+  --pt-measure: 65ch;
+  --pt-leading-body: 1.6;
+  --pt-tracking-body: 0em;
 
   /* 4px Woven Spacing Scale */
   --pt-space-1: 0.25rem;
@@ -137,15 +140,16 @@
     --pt-surface-raised: #2B241F;
     --pt-surface-alt: #332B25;
 
-    --pt-ink: #F5EFE6;
-    --pt-ink-muted: #B8ABA0;
+    --pt-ink: #EBE3D7;
+    --pt-ink-muted: #C4B8AD;
+    --pt-tracking-body: 0.012em;
 
     --pt-border: #75685D;
     --pt-border-subtle: #473E37;
     --pt-border-strong: #F5EFE6;
 
-    --pt-primary: #E88B7D;
-    --pt-primary-hover: #F2A397;
+    --pt-primary: #F49E92;
+    --pt-primary-hover: #F7B4AA;
     --pt-on-primary: #161210;
 
     --pt-tonal-bg: #3B1E1A;
@@ -196,15 +200,16 @@
   --pt-surface-raised: #2B241F;
   --pt-surface-alt: #332B25;
 
-  --pt-ink: #F5EFE6;
-  --pt-ink-muted: #B8ABA0;
+  --pt-ink: #EBE3D7;
+  --pt-ink-muted: #C4B8AD;
+  --pt-tracking-body: 0.012em;
 
   --pt-border: #75685D;
   --pt-border-subtle: #473E37;
   --pt-border-strong: #F5EFE6;
 
-  --pt-primary: #E88B7D;
-  --pt-primary-hover: #F2A397;
+  --pt-primary: #F49E92;
+  --pt-primary-hover: #F7B4AA;
   --pt-on-primary: #161210;
 
   --pt-tonal-bg: #3B1E1A;

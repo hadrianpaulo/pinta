@@ -13,8 +13,14 @@
   color: var(--pt-ink);
   font-family: var(--pt-font-sans);
   font-size: var(--pt-text-base);
-  line-height: 1.55;
+  line-height: var(--pt-leading-body, 1.6);
+  letter-spacing: var(--pt-tracking-body, 0em);
   -webkit-font-smoothing: antialiased;
+}
+
+.pt-app ::selection {
+  background: var(--pt-tonal-bg);
+  color: var(--pt-tonal-fg);
 }
 
 .pt-app :focus-visible {
@@ -44,10 +50,30 @@
 .pt-lead {
   margin: 0;
   font-size: var(--pt-text-lg);
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--pt-ink-muted);
-  max-width: 62ch;
+  max-width: var(--pt-measure, 65ch);
   text-wrap: pretty;
+}
+
+.pt-prose {
+  max-width: var(--pt-measure, 65ch);
+  line-height: var(--pt-leading-body, 1.6);
+  letter-spacing: var(--pt-tracking-body, 0em);
+}
+
+.pt-prose > * + * {
+  margin-block-start: var(--pt-space-4);
+}
+
+.pt-prose p {
+  text-wrap: pretty;
+}
+
+.pt-prose :is(h1, h2, h3, h4) {
+  line-height: 1.2;
+  text-wrap: balance;
+  margin-block-start: var(--pt-space-6);
 }
 
 .pt-muted {

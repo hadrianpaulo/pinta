@@ -46,6 +46,24 @@ function contrast(a: string, b: string): number {
   return (l1 + 0.05) / (l2 + 0.05);
 }
 
+/** APCA-W3 (0.0.98G-4g) perceptual lightness contrast (Lc). Positive = dark on light, negative = light on dark. */
+function calcAPCA(txtHex: string, bgHex: string): number {
+  const toY = (hex: string): number => {
+    const [r, g, b] = hex.slice(1).match(/../g)!.map((h) => (Number.parseInt(h, 16) / 255) ** 2.4);
+    const y = 0.2126729 * r + 0.7151522 * g + 0.072175 * b;
+    return y > 0.022 ? y : y + (0.022 - y) ** 1.414;
+  };
+  const yTxt = toY(txtHex);
+  const yBg = toY(bgHex);
+  if (Math.abs(yBg - yTxt) < 0.0005) return 0;
+  if (yBg > yTxt) {
+    const sapc = (yBg ** 0.56 - yTxt ** 0.57) * 1.14;
+    return sapc < 0.1 ? 0 : (sapc - 0.027) * 100;
+  }
+  const sapc = (yBg ** 0.65 - yTxt ** 0.62) * 1.14;
+  return sapc > -0.1 ? 0 : (sapc + 0.027) * 100;
+}
+
 const css = readFileSync(TOKENS_PATH, 'utf8');
 const araw = parseThemeVars(css, '[data-theme="araw"]');
 const gabi = { ...araw, ...parseThemeVars(css, '[data-theme="gabi"]') };
@@ -84,6 +102,42 @@ describe('WCAG Contrast (parsed directly from src/tokens/tokens.css)', () => {
         const bg = resolveColor(t.vars, bgTok);
         const ratio = contrast(fg, bg);
         expect(ratio, `${t.name} ${label} (${fg} vs ${bg}) = ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(min);
+      }
+    });
+
+    test(`${t.name}: APCA-W3 perceptual contrast (Lc >= 75 body, >= 60 UI) and halation guard`, () => {
+      const bodyPairs: Array<[string, string, string]> = [
+        ['ink / bg', '--pt-ink', '--pt-bg'],
+        ['ink / surface', '--pt-ink', '--pt-surface'],
+        ['ink / surface-raised', '--pt-ink', '--pt-surface-raised'],
+      ];
+      for (const [label, fgTok, bgTok] of bodyPairs) {
+        const lc = Math.abs(calcAPCA(resolveColor(t.vars, fgTok), resolveColor(t.vars, bgTok)));
+        expect(lc, `${t.name} APCA ${label} = Lc ${lc.toFixed(1)}`).toBeGreaterThanOrEqual(75);
+      }
+
+      const uiPairs: Array<[string, string, string]> = [
+        ['muted / bg', '--pt-ink-muted', '--pt-bg'],
+        ['on-primary / primary', '--pt-on-primary', '--pt-primary'],
+        ['on-secondary / secondary', '--pt-on-secondary', '--pt-secondary'],
+        ['tonal-fg / tonal-bg', '--pt-tonal-fg', '--pt-tonal-bg'],
+        ['info-fg / info-bg', '--pt-info-fg', '--pt-info-bg'],
+        ['success-fg / success-bg', '--pt-success-fg', '--pt-success-bg'],
+        ['warning-fg / warning-bg', '--pt-warning-fg', '--pt-warning-bg'],
+        ['danger-fg / danger-bg', '--pt-danger-fg', '--pt-danger-bg'],
+      ];
+      for (const [label, fgTok, bgTok] of uiPairs) {
+        const lc = Math.abs(calcAPCA(resolveColor(t.vars, fgTok), resolveColor(t.vars, bgTok)));
+        expect(lc, `${t.name} APCA ${label} = Lc ${lc.toFixed(1)}`).toBeGreaterThanOrEqual(60);
+      }
+
+      if (t.name === 'araw' || t.name === 'gabi') {
+        const bg = resolveColor(t.vars, '--pt-bg').toUpperCase();
+        const ink = resolveColor(t.vars, '--pt-ink').toUpperCase();
+        expect(bg).not.toBe('#000000');
+        expect(bg).not.toBe('#FFFFFF');
+        expect(ink).not.toBe('#000000');
+        expect(ink).not.toBe('#FFFFFF');
       }
     });
   }

@@ -56,7 +56,7 @@ Accent bars use botanical pigment names: `loko`, `tayum`, `anahaw`, and `dulaw`.
 
 ### `gabi` (Dark Mode: *Kamagong*) and `tirik` (Outdoor Sunlight AAA)
 
-- **`gabi`:** `#161210` *Kamagong* canvas, `#F5EFE6` ink (`16.29:1`), `#E88B7D` coral-loko primary (`7.46:1`), and `#F0B94E` focus ring (`10.42:1`).
+- **`gabi`:** `#161210` *Kamagong* canvas, `#EBE3D7` softened off-white ink (`14.5:1` WCAG AAA, `Lc -89.7` APCA, `0.012em` tracking to reduce halation), `#F49E92` coral-loko primary (`Lc 62.9` APCA), and `#F0B94E` focus ring (`10.42:1`).
 - **`tirik`** (*tirik ang araw*, high-noon sun): `#FFFDF9` canvas, `#0F0A07` ink (`19.38:1`), `2px` `#3B3028` borders (`12.61:1`), and `3px` `#0F294A` focus ring.
 - **OS high-contrast:** Separate `@media (prefers-contrast: more)` blocks handle light and dark modes independently.
 

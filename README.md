@@ -62,7 +62,7 @@ Pinta ships 28 custom-element modules (33 tags, zero runtime dependencies, and a
 ## Accessibility and Performance
 
 - **Touch targets:** Interactive controls are at least `44px` tall, so they're easy to tap on phones.
-- **Small payload:** The full kit ships at `22.64 KB` JS and `2.59 KB` CSS with Brotli-11. Individual components run `0.59–2.09 KB`.
+- **Small payload:** The full kit ships at `22.64 KB` JS and `2.70 KB` CSS with Brotli-11. Individual components run `0.59–2.09 KB`.
 - **Zero external assets:** Pinta doesn't load web fonts, CDNs, or `backdrop-filter` rules.
 - **Slow-network friendly:** `<pt-media>` holds images behind a tap-to-load placeholder. Lite mode stops animations and flattens dividers.
 - **Cross-browser CSS:** Lite mode uses inherited CSS custom properties instead of `:host-context()`, so it works across Chrome, Safari, and Firefox.
@@ -85,6 +85,7 @@ bun run visual     # Capture desktop and mobile Chromium screenshots
 - [GitHub Pages docs](https://hadrianpaulo.github.io/pinta/)
 - [Live demo](https://hadrianpaulo.github.io/pinta/demo/) (local file: [demo/index.html](./demo/index.html))
 - [Cultural research and design system](./docs/RESEARCH_AND_DESIGN.md)
+- [Eye comfort and typography research](./docs/EYE_COMFORT_AND_TYPOGRAPHY.md)
 - [Audit log and benchmarks](./docs/AUDIT_AND_BENCHMARKS.md)
 
 ## License
