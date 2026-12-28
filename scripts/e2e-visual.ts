@@ -213,7 +213,7 @@ async function run(): Promise<void> {
     const axePath = join(ROOT, 'node_modules', 'axe-core', 'axe.min.js');
     if (existsSync(axePath)) {
       const axeSrc = readFileSync(axePath, 'utf8');
-      for (const relUrl of ['demo/', 'examples/barangay-portal/', 'theme-builder.html']) {
+      for (const relUrl of ['demo/', 'examples/barangay-portal/', 'examples/tindahan/', 'theme-builder.html']) {
         await page.goto(`${srv.url}${relUrl}`, { waitUntil: 'networkidle' });
         await page.addScriptTag({ content: axeSrc });
         const axeRes = await page.evaluate(async () => {

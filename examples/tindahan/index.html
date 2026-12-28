@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" data-theme="araw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tindahan · Micro-Merchant Ledger &amp; Padala (Pinta v1.1)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%238C2626' transform='rotate(45 16 16)'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23FAF7F2' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+  <meta name="description" content="Offline-ready Filipino micro-merchant ledger and remittance app built with Pinta v1.1 CSS layouts and Web Components.">
+  <link rel="stylesheet" href="../../dist/pinta.css">
+  <style>
+    .brand { display: inline-flex; align-items: center; gap: var(--pt-space-2); text-decoration: none; color: var(--pt-ink); font-family: var(--pt-font-display); font-size: var(--pt-text-lg); font-weight: 700; min-height: var(--pt-touch-min); }
+    .brand-mark { width: 16px; height: 16px; background: var(--pt-primary); transform: rotate(45deg); border: 2px solid var(--pt-border-strong); flex-shrink: 0; }
+    .nav-link { display: inline-flex; align-items: center; min-height: var(--pt-touch-min); padding: 0 var(--pt-space-2); color: var(--pt-ink-muted); text-decoration: none; font-weight: 600; font-size: var(--pt-text-sm); border-radius: var(--pt-radius-sm); }
+    .nav-link:hover { color: var(--pt-ink); background: var(--pt-surface); }
+    .kpi { font-family: var(--pt-font-display); font-size: var(--pt-text-2xl); font-weight: 700; line-height: 1.1; margin: 0; }
+    .side-nav { display: flex; flex-direction: column; gap: 4px; }
+    .side-link { display: flex; align-items: center; justify-content: space-between; min-height: var(--pt-touch-min); padding: 0 var(--pt-space-3); border-radius: var(--pt-radius-sm); text-decoration: none; color: var(--pt-ink); font-weight: 600; font-size: var(--pt-text-sm); }
+    .side-link:hover { background: var(--pt-surface); }
+    .side-link[aria-current="page"] { background: var(--pt-tonal-bg); color: var(--pt-tonal-fg); }
+    .footer-site { margin-top: var(--pt-space-8); padding-block: var(--pt-space-6); border-top: var(--pt-border-width) solid var(--pt-border); color: var(--pt-ink-muted); font-size: var(--pt-text-sm); }
+  </style>
+</head>
+<body class="pt-app">
+  <a class="pt-skip-link" href="#main">Skip to main content</a>
+
+  <pt-navbar sticky label="Tindahan navigation" menu-label="Toggle menu">
+    <a slot="brand" class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Tindahan Ledger</span>
+    </a>
+    <a class="nav-link" href="../../">Pinta Docs</a>
+    <a class="nav-link" href="../../theme-builder.html">Theme Builder</a>
+    <a class="nav-link" href="../barangay-portal/">Barangay Portal</a>
+    <div slot="actions" class="pt-cluster" style="gap:6px">
+      <pt-button variant="tonal" size="sm" id="btn-lang">EN / FIL / CEB</pt-button>
+      <pt-button variant="tonal" size="sm" id="btn-lite" pressed="false">Tipid Data</pt-button>
+      <pt-button variant="outline" size="sm" id="btn-theme">Gabi</pt-button>
+    </div>
+  </pt-navbar>
+
+  <main id="main" class="pt-container pt-shell" style="padding-block: var(--pt-space-5) var(--pt-space-8);">
+    <aside class="pt-shell-aside pt-stack" aria-label="Store sidebar">
+      <pt-card variant="capiz" accent="loko" padding="md">
+        <div slot="header" class="pt-bar">
+          <strong class="pt-eyebrow">Sari-Sari &amp; Padala</strong>
+          <pt-badge tone="success" dot compact>Offline Ready</pt-badge>
+        </div>
+        <nav class="side-nav" aria-label="Store sections">
+          <a class="side-link" href="#padala" aria-current="page"><span>New Padala / Order</span><span class="pt-mono">01</span></a>
+          <a class="side-link" href="#ledger"><span>Daily Ledger</span><span class="pt-mono" id="side-count">3</span></a>
+          <a class="side-link" href="#cashier-otp"><span>Cashier OTP Verify</span><span class="pt-mono">6d</span></a>
+        </nav>
+      </pt-card>
+
+      <pt-card variant="bato" accent="anahaw" padding="md">
+        <span class="pt-eyebrow">Today's Sales</span>
+        <p class="kpi pt-mono" id="kpi-total">₱4,850.00</p>
+        <p class="pt-muted" style="margin:0;font-size:var(--pt-text-xs);">Synced locally on device. Zero cloud lag on weak 3G.</p>
+      </pt-card>
+    </aside>
+
+    <div class="pt-stack pt-stack-lg">
+      <div class="pt-stack" style="gap: var(--pt-space-2);">
+        <pt-breadcrumbs>
+          <a href="../../">Pinta v1.1</a>
+          <span>Tindahan Ledger</span>
+        </pt-breadcrumbs>
+        <div class="pt-bar">
+          <h1 class="pt-display" style="margin:0;">Aling Nena Store · Daily Padala &amp; Ledger</h1>
+          <pt-badge tone="info" dot id="lang-badge">Locale: EN</pt-badge>
+        </div>
+        <p class="pt-lead">Built with Pinta v1.1 CSS layouts (<code>.pt-shell</code>, <code>.pt-split</code>, <code>.pt-bar</code>, <code>.pt-auth-shell</code>) and form-associated Web Components.</p>
+      </div>
+
+      <section id="padala" class="pt-split" aria-labelledby="padala-title">
+        <pt-card variant="capiz" accent="tayum" padding="md">
+          <div slot="header" class="pt-bar">
+            <h2 id="padala-title" style="margin:0;font-family:var(--pt-font-display);font-size:var(--pt-text-lg);">Record Padala or Supply Order</h2>
+            <pt-badge tone="neutral" compact>FormData Native</pt-badge>
+          </div>
+          <form id="order-form" class="pt-stack" novalidate>
+            <pt-input id="o-customer" name="customer" label="Customer / Suki Name" placeholder="e.g. Marisol Villanueva" required></pt-input>
+            <pt-input id="o-amount" name="amount" type="number" prefix="₱" suffix="PHP" label="Amount" min="1" step="0.01" placeholder="1250.00" required></pt-input>
+            <pt-combobox id="o-province" name="province" label="Destination Province" placeholder="Search province…" required>
+              <option value="cebu">Cebu</option>
+              <option value="iloilo">Iloilo</option>
+              <option value="davao-del-sur">Davao del Sur</option>
+              <option value="ilocos-norte">Ilocos Norte</option>
+              <option value="negros-occidental">Negros Occidental</option>
+              <option value="pampanga">Pampanga</option>
+              <option value="batangas">Batangas</option>
+              <option value="south-cotabato">South Cotabato</option>
+            </pt-combobox>
+            <pt-date-input id="o-date" name="claimDate" label="Claim / Delivery Date" value="2026-12-28" min="2026-01-01" required></pt-date-input>
+            <pt-file-input id="o-receipt" name="receipt" label="GCash / Maya Receipt Photo (Optional)" accept="image/*" warn-kb="500" compress></pt-file-input>
+            <div class="pt-bar">
+              <pt-button variant="outline" type="reset">Clear</pt-button>
+              <pt-button variant="primary" type="submit" id="btn-record">Save to Ledger</pt-button>
+            </div>
+          </form>
+        </pt-card>
+
+        <div class="pt-stack">
+          <pt-card id="ledger" variant="machuca" accent="dulaw" padding="md">
+            <div slot="header" class="pt-bar">
+              <h2 style="margin:0;font-family:var(--pt-font-display);font-size:var(--pt-text-lg);">Recent Entries</h2>
+              <pt-button variant="tonal" size="sm" id="btn-notify">Test Stacked Toasts</pt-button>
+            </div>
+            <pt-table variant="capiz" compact striped label="Recent store ledger entries" style="--pt-table-min-width: 22rem;">
+              <table>
+                <thead>
+                  <tr><th scope="col">Suki</th><th scope="col">Province</th><th scope="col" data-num>Amount</th></tr>
+                </thead>
+                <tbody id="ledger-body">
+                  <tr><th scope="row">Lorna Bautista</th><td>Cebu</td><td data-num>₱1,850.00</td></tr>
+                  <tr><th scope="row">Danilo Magbanua</th><td>Iloilo</td><td data-num>₱1,500.00</td></tr>
+                  <tr><th scope="row">Arturo Corpuz</th><td>Ilocos Norte</td><td data-num>₱1,500.00</td></tr>
+                </tbody>
+              </table>
+            </pt-table>
+          </pt-card>
+
+          <section id="cashier-otp" class="pt-auth-shell" style="padding-block: 0;" aria-labelledby="otp-title">
+            <pt-card variant="bato" accent="loko" padding="md">
+              <div slot="header" class="pt-bar">
+                <h2 id="otp-title" style="margin:0;font-family:var(--pt-font-display);font-size:var(--pt-text-lg);">Cashier Payout Approval</h2>
+                <pt-badge tone="warning" dot compact>SMS OTP</pt-badge>
+              </div>
+              <p class="pt-muted" style="margin:0;font-size:var(--pt-text-sm);">Enter the 6-digit SMS code sent to the store owner before releasing cash payouts over ₱5,000.</p>
+              <pt-otp-input id="cashier-code" length="6" label="Owner Verification Code" required></pt-otp-input>
+            </pt-card>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer-site">
+    <div class="pt-container pt-bar">
+      <span><strong>Tindahan Ledger</strong>: Dogfood sample app built with Pinta (@pinta/ui) v1.1.</span>
+      <span class="pt-mono">Zero dependencies · Offline-first · EN / FIL / CEB</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { PtToast, initPintaEnvironment, registerLocale, setLanguage, setPowerMode, setTheme } from '../../dist/pinta.js';
+
+    initPintaEnvironment();
+    registerLocale('ceb', {
+      'dialog.close': 'Sirad-i ang dialog',
+      'combobox.empty': 'Walay nakita',
+      'combobox.required': 'Pagpili ug probinsya.',
+      'date.required': 'Pagpili ug petsa.',
+      'otp.required': 'Kompletuha ang kodigo.',
+      'file.label': 'I-upload ang resibo',
+      'file.cta': 'Pilia o i-drop ang file',
+    });
+
+    const langs = ['en', 'fil', 'ceb'];
+    let langIdx = 0;
+    const langBadge = document.getElementById('lang-badge');
+    document.getElementById('btn-lang').addEventListener('click', () => {
+      langIdx = (langIdx + 1) % langs.length;
+      const code = langs[langIdx];
+      setLanguage(code);
+      langBadge.textContent = `Locale: ${code.toUpperCase()}`;
+      PtToast.notify(`Language switched to ${code.toUpperCase()}.`, { tone: 'info', duration: 2500 });
+    });
+
+    let lite = false;
+    const liteBtn = document.getElementById('btn-lite');
+    liteBtn.addEventListener('click', () => {
+      lite = !lite;
+      setPowerMode(lite ? 'lite' : 'standard');
+      liteBtn.setAttribute('pressed', String(lite));
+      PtToast.notify(lite ? 'Tipid Data mode enabled.' : 'Standard mode restored.', { tone: lite ? 'warning' : 'success', duration: 2500 });
+    });
+
+    const themeBtn = document.getElementById('btn-theme');
+    let theme = 'araw';
+    themeBtn.addEventListener('click', () => {
+      theme = theme === 'araw' ? 'gabi' : theme === 'gabi' ? 'tirik' : 'araw';
+      setTheme(theme);
+      themeBtn.textContent = theme === 'araw' ? 'Gabi' : theme === 'gabi' ? 'Tirik AAA' : 'Araw';
+    });
+
+    document.getElementById('btn-notify').addEventListener('click', () => {
+      PtToast.notify('Ledger synced locally.', { tone: 'success', duration: 4000 });
+      PtToast.notify('2 SMS receipts queued for weak 3G.', { tone: 'warning', duration: 4500 });
+    });
+
+    let total = 4850;
+    const kpi = document.getElementById('kpi-total');
+    const tbody = document.getElementById('ledger-body');
+    const sideCount = document.getElementById('side-count');
+    const form = document.getElementById('order-form');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cust = document.getElementById('o-customer');
+      const amt = document.getElementById('o-amount');
+      const prov = document.getElementById('o-province');
+      const dt = document.getElementById('o-date');
+      if (!cust.checkValidity() || !amt.checkValidity() || !prov.checkValidity() || !dt.checkValidity()) {
+        PtToast.notify('Please complete all required fields.', { tone: 'danger', duration: 3500 });
+        return;
+      }
+      const val = Number(amt.value) || 0;
+      total += val;
+      kpi.textContent = `₱${total.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      const tr = document.createElement('tr');
+      const th = document.createElement('th');
+      th.scope = 'row';
+      th.textContent = cust.value;
+      const tdP = document.createElement('td');
+      tdP.textContent = prov.value;
+      const tdA = document.createElement('td');
+      tdA.setAttribute('data-num', '');
+      tdA.textContent = `₱${val.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      tr.append(th, tdP, tdA);
+      tbody.prepend(tr);
+      sideCount.textContent = String(tbody.children.length);
+      PtToast.notify(`Saved ₱${val.toFixed(2)} for ${cust.value}.`, { tone: 'success', duration: 3500 });
+      form.reset();
+    });
+
+    document.getElementById('cashier-code').addEventListener('pt-complete', (e) => {
+      PtToast.notify(`Cashier OTP ${e.detail.value} verified.`, { tone: 'success', duration: 3500 });
+    });
+  </script>
+</body>
+</html>
