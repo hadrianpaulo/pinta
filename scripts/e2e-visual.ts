@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { createServer } from 'node:http';
-import { chromium } from 'playwright-core';
+import { chromium, firefox, webkit } from 'playwright-core';
 
 const ROOT = resolve(import.meta.dir, '..');
 const SITE = join(ROOT, 'site');
@@ -51,7 +51,10 @@ function assert(cond: unknown, msg: string): void {
 async function run(): Promise<void> {
   mkdirSync(OUT_DIR, { recursive: true });
   const srv = await startServer();
-  const browser = await chromium.launch(CHROME_PATH ? { executablePath: CHROME_PATH, headless: true } : { headless: true });
+  const browserName = (process.env.PINTA_BROWSER || 'chromium').toLowerCase();
+  const launcher = browserName === 'firefox' ? firefox : browserName === 'webkit' ? webkit : chromium;
+  const useCustomPath = browserName === 'chromium' && CHROME_PATH;
+  const browser = await launcher.launch(useCustomPath ? { executablePath: CHROME_PATH, headless: true } : { headless: true });
 
   try {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -188,16 +191,34 @@ async function run(): Promise<void> {
     assert(!brgyMobOverflow, 'Barangay portal mobile horizontal overflow');
     await page.screenshot({ path: join(OUT_DIR, '07-barangay-mobile.png') });
 
-    // 3. Interactive Demo v0.4 check
+    // 3. Interactive Demo check
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(`${srv.url}demo/`, { waitUntil: 'networkidle' });
     const demoOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     assert(!demoOverflow, 'Demo desktop horizontal overflow');
     await page.screenshot({ path: join(OUT_DIR, '08-demo-v04-desktop.png') });
 
+    // 4. Theme & APCA Builder check (desktop + Gabi preset + mobile)
+    await page.goto(`${srv.url}theme-builder.html`, { waitUntil: 'networkidle' });
+    const tbOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert(!tbOverflow, 'Theme builder desktop horizontal overflow');
+    await page.click('[data-preset="gabi"]');
+    const tbState = await page.evaluate(() => ({
+      css: document.getElementById('css-out')!.textContent ?? '',
+      rows: document.querySelectorAll('#audit-body tr').length,
+    }));
+    assert(tbState.css.includes('#EBE3D7') && tbState.rows === 5, `Theme builder state failed: ${JSON.stringify(tbState)}`);
+    await page.screenshot({ path: join(OUT_DIR, '09-theme-builder-desktop.png') });
+
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(`${srv.url}theme-builder.html`, { waitUntil: 'networkidle' });
+    const tbMobOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert(!tbMobOverflow, 'Theme builder mobile horizontal overflow');
+    await page.screenshot({ path: join(OUT_DIR, '10-theme-builder-mobile.png') });
+
     assert(errors.length === 0, `Console/page errors: ${errors.join('; ')}`);
     assert(failed.length === 0, `Failed requests: ${failed.join('; ')}`);
-    console.log(`Playwright E2E + 8 visual captures PASSED (0 errors, 0 failed requests, 0 overflow). Screenshots: ${OUT_DIR}`);
+    console.log(`Playwright E2E [${browserName}] + 10 visual captures PASSED (0 errors, 0 failed requests, 0 overflow). Screenshots: ${OUT_DIR}`);
   } finally {
     await browser.close();
     await srv.close();

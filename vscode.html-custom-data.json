@@ -221,6 +221,72 @@
       ]
     },
     {
+      "name": "pt-combobox",
+      "description": "Pinta PtCombobox custom element (<pt-combobox>).",
+      "attributes": [
+        {
+          "name": "label"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "placeholder"
+        },
+        {
+          "name": "error"
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "required"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-date-input",
+      "description": "Pinta PtDateInput custom element (<pt-date-input>).",
+      "attributes": [
+        {
+          "name": "label"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "min"
+        },
+        {
+          "name": "max"
+        },
+        {
+          "name": "hint"
+        },
+        {
+          "name": "error"
+        },
+        {
+          "name": "required"
+        },
+        {
+          "name": "readonly"
+        },
+        {
+          "name": "disabled"
+        }
+      ]
+    },
+    {
       "name": "pt-dialog",
       "description": "Pinta PtDialog custom element (<pt-dialog>).",
       "attributes": [
@@ -394,6 +460,39 @@
         },
         {
           "name": "show-online"
+        }
+      ]
+    },
+    {
+      "name": "pt-otp-input",
+      "description": "Pinta PtOtpInput custom element (<pt-otp-input>).",
+      "attributes": [
+        {
+          "name": "length"
+        },
+        {
+          "name": "label"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "hint"
+        },
+        {
+          "name": "error"
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "required"
+        },
+        {
+          "name": "lang"
         }
       ]
     },

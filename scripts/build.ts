@@ -79,9 +79,20 @@ async function run(): Promise<void> {
     process.exit(1);
   }
 
-  // 2.5 SSR-safe environment + framework entrypoints
+  // 2.5 SSR-safe environment + tiny framework wrappers (share ./pinta.js instead of duplicating 148 KB)
+  const envResult = await Bun.build({
+    entrypoints: [join(SRC, 'core', 'environment.ts')],
+    outdir: DIST,
+    naming: 'environment.js',
+    target: 'browser',
+    format: 'esm',
+    minify: true,
+  });
+  if (!envResult.success) {
+    console.error('Bundle failed (environment.js):', envResult.logs);
+    process.exit(1);
+  }
   for (const [entry, outName] of [
-    [join(SRC, 'core', 'environment.ts'), 'environment.js'],
     [join(SRC, 'frameworks', 'react.ts'), 'react.js'],
     [join(SRC, 'frameworks', 'vue.ts'), 'vue.js'],
   ] as const) {
@@ -92,12 +103,14 @@ async function run(): Promise<void> {
       target: 'browser',
       format: 'esm',
       minify: true,
-      plugins: [cssTemplatePlugin],
+      external: ['../index'],
     });
     if (!res.success) {
       console.error(`Bundle failed (${outName}):`, res.logs);
       process.exit(1);
     }
+    const outPath = join(DIST, outName);
+    writeFileSync(outPath, readFileSync(outPath, 'utf8').replaceAll('../index', './pinta.js'));
   }
 
   // 3. Per-component entrypoints: dist/components/pt-*.js
@@ -263,7 +276,7 @@ async function run(): Promise<void> {
   const jsxEntries = allDecls.map((d) => `  '${d.tagName}': ${attrPropLine(d, 'on')};`).join('\n');
   writeFileSync(
     join(fwTypesDir, 'jsx.d.ts'),
-    `// Auto-generated Pinta JSX intrinsic element declarations (React 19, Preact, global JSX)\nexport interface PintaIntrinsicElements {\n${jsxEntries}\n}\ndeclare global {\n  namespace JSX {\n    interface IntrinsicElements extends PintaIntrinsicElements {}\n  }\n}\n`,
+    `// Auto-generated Pinta JSX intrinsic element declarations (React 19, Preact, global JSX)\nexport interface PintaIntrinsicElements {\n${jsxEntries}\n}\ndeclare global {\n  namespace JSX {\n    interface IntrinsicElements extends PintaIntrinsicElements {}\n  }\n}\ndeclare module 'react' {\n  namespace JSX {\n    interface IntrinsicElements extends PintaIntrinsicElements {}\n  }\n}\n`,
   );
   const svelteEntries = allDecls.map((d) => `    '${d.tagName}': ${attrPropLine(d, 'on:')};`).join('\n');
   writeFileSync(
@@ -276,7 +289,87 @@ async function run(): Promise<void> {
     `// Auto-generated Pinta SolidJS JSX declarations\ndeclare module 'solid-js' {\n  namespace JSX {\n    interface IntrinsicElements {\n${solidEntries}\n    }\n  }\n}\nexport {};\n`,
   );
 
-  console.log(`Built Pinta dist/: pinta.js, environment.js, react.js, vue.js, pinta.css, tokens.css, ${compFiles.length} component modules, dist/types, custom-elements.json, vscode.html-custom-data.json, and web-types.json.`);
+  // 7. W3C Design Tokens Community Group (tokens.dtcg.json) for Figma / Tokens Studio
+  const rawTokensCss = readFileSync(join(SRC, 'tokens', 'tokens.css'), 'utf8');
+  const parseCssBlock = (sel: string): Record<string, string> => {
+    const idx = rawTokensCss.indexOf(sel);
+    if (idx < 0) return {};
+    const s = rawTokensCss.indexOf('{', idx);
+    const e = rawTokensCss.indexOf('}', s);
+    const out: Record<string, string> = {};
+    for (const m of rawTokensCss.slice(s + 1, e).matchAll(/(--pt-[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
+      out[m[1]] = m[2].trim();
+    }
+    return out;
+  };
+  const arawRaw = parseCssBlock('[data-theme="araw"]');
+  const gabiRaw = parseCssBlock('[data-theme="gabi"]');
+  const tirikRaw = parseCssBlock('[data-theme="tirik"]');
+  const resolveVal = (map: Record<string, string>, v: string): string => {
+    let cur = v;
+    for (let i = 0; i < 6 && cur.startsWith('var('); i += 1) {
+      const k = cur.slice(4, -1).split(',')[0].trim();
+      cur = map[k] ?? arawRaw[k] ?? cur;
+    }
+    return cur;
+  };
+  const rgbaToHex = (v: string): string => {
+    const m = v.match(/^rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)$/i);
+    if (!m) return v;
+    const hex = (n: number) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0').toUpperCase();
+    return `#${hex(Number(m[1]))}${hex(Number(m[2]))}${hex(Number(m[3]))}${hex(Number(m[4]) * 255)}`;
+  };
+  const toColorGroup = (map: Record<string, string>, mode: 'pigments' | 'semantic') => {
+    const g: Record<string, { $value: string; $type: string }> = {};
+    for (const [k, v] of Object.entries(map)) {
+      const isPig = k.startsWith('--pt-pigment-');
+      if (mode === 'pigments' && !isPig) continue;
+      if (mode === 'semantic' && isPig) continue;
+      const val = resolveVal(map, v);
+      if (val.startsWith('#') || val.startsWith('rgba(')) {
+        const key = mode === 'pigments' ? k.replace(/^--pt-pigment-/, '') : k.replace(/^--pt-/, '');
+        g[key] = { $value: rgbaToHex(val), $type: 'color' };
+      }
+    }
+    return g;
+  };
+  const toDimGroup = (prefix: string, type = 'dimension') => {
+    const g: Record<string, { $value: string; $type: string }> = {};
+    for (const [k, v] of Object.entries(arawRaw)) {
+      if (!k.startsWith(prefix)) continue;
+      const clean = v.startsWith('clamp(') ? (v.split(',').pop()?.replace(')', '').trim() ?? v) : v;
+      g[k.replace(prefix, '')] = { $value: clean, $type: type };
+    }
+    return g;
+  };
+  writeFileSync(
+    join(ROOT, 'tokens.dtcg.json'),
+    JSON.stringify(
+      {
+        $description: 'Pinta (@pinta/ui) W3C Design Tokens for Figma and Tokens Studio.',
+        pigment: toColorGroup(arawRaw, 'pigments'),
+        theme: {
+          araw: toColorGroup(arawRaw, 'semantic'),
+          gabi: toColorGroup(gabiRaw, 'semantic'),
+          tirik: toColorGroup(tirikRaw, 'semantic'),
+        },
+        space: toDimGroup('--pt-space-'),
+        radius: toDimGroup('--pt-radius-'),
+        typography: {
+          size: toDimGroup('--pt-text-'),
+          leadingBody: { $value: Number(arawRaw['--pt-leading-body'] ?? 1.6), $type: 'number' },
+          trackingLight: { $value: '0rem', $type: 'dimension' },
+          trackingDark: { $value: '0.012rem', $type: 'dimension' },
+          $extensions: { pinta: { measure: arawRaw['--pt-measure'] ?? '65ch' } },
+        },
+        motion: toDimGroup('--pt-dur-', 'duration'),
+      },
+      null,
+      2,
+    ) + '\n',
+  );
+
+  console.log(`Built Pinta dist/: pinta.js, environment.js, react.js, vue.js, pinta.css, tokens.css, ${compFiles.length} component modules, dist/types, custom-elements.json, vscode.html-custom-data.json, web-types.json, and tokens.dtcg.json.`);
 }
 
 run();

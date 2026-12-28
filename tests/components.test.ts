@@ -30,6 +30,9 @@ import type { PtAvatar } from '../src/components/pt-avatar';
 import type { PtTooltip } from '../src/components/pt-tooltip';
 import type { PtMenu, PtMenuItem } from '../src/components/pt-menu';
 import type { PtChip } from '../src/components/pt-chip';
+import type { PtOtpInput } from '../src/components/pt-otp-input';
+import type { PtCombobox } from '../src/components/pt-combobox';
+import type { PtDateInput } from '../src/components/pt-date-input';
 import { getEnvironmentState, setLanguage, setPowerMode, setTheme } from '../src/core/environment';
 import { bindPintaEvents, registerPintaForReact } from '../src/frameworks/react';
 import { isPintaCustomElement, pintaVueCompilerOptions, pintaVuePlugin } from '../src/frameworks/vue';
@@ -613,7 +616,10 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
       modules: Array<{ declarations: Array<{ tagName: string }> }>;
     };
     const tags = cem.modules.flatMap((m) => m.declarations.map((d) => d.tagName));
-    expect(tags.length).toBe(33);
+    expect(tags.length).toBe(36);
+    expect(tags).toContain('pt-otp-input');
+    expect(tags).toContain('pt-combobox');
+    expect(tags).toContain('pt-date-input');
     expect(tags).toContain('pt-alert');
     expect(tags).toContain('pt-textarea');
     expect(tags).toContain('pt-progress');
@@ -715,9 +721,46 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     const vscode = JSON.parse(readFileSync(join(root, 'vscode.html-custom-data.json'), 'utf8')) as { tags: Array<{ name: string }> };
     const webTypes = JSON.parse(readFileSync(join(root, 'web-types.json'), 'utf8')) as { contributions: { html: { elements: Array<{ name: string }> } } };
     expect(jsxDts).toContain("'pt-chip'");
+    expect(jsxDts).toContain("declare module 'react'");
     expect(svelteDts).toContain('svelteHTML');
     expect(solidDts).toContain("declare module 'solid-js'");
-    expect(vscode.tags.length).toBe(33);
-    expect(webTypes.contributions.html.elements.length).toBe(33);
+    expect(vscode.tags.length).toBe(36);
+    expect(webTypes.contributions.html.elements.length).toBe(36);
+
+    const dtcg = JSON.parse(readFileSync(join(root, 'tokens.dtcg.json'), 'utf8')) as {
+      pigment: Record<string, { $value: string }>;
+      theme: { araw: Record<string, unknown>; gabi: Record<string, unknown>; tirik: Record<string, unknown> };
+    };
+    expect(dtcg.pigment.loko.$value).toBe('#8C2626');
+    expect(Object.keys(dtcg.theme.gabi).length).toBeGreaterThan(10);
+  });
+
+  test('pt-otp-input, pt-combobox, and pt-date-input support values, filtering, and Filipino labels', () => {
+    const otp = document.createElement('pt-otp-input') as PtOtpInput;
+    otp.setAttribute('length', '6');
+    otp.setAttribute('value', '123456');
+    document.body.append(otp);
+    expect(otp.value).toBe('123456');
+    expect(otp.shadowRoot!.querySelectorAll('.cell').length).toBe(6);
+    setLanguage('fil');
+    expect(otp.shadowRoot!.querySelector('.lbl')!.textContent).toBe('Kodigo ng beripikasyon');
+
+    const cb = document.createElement('pt-combobox') as PtCombobox;
+    cb.setAttribute('label', 'Province');
+    cb.innerHTML = `<option value="cebu">Cebu</option><option value="iloilo">Iloilo</option>`;
+    document.body.append(cb);
+    const cbIn = cb.shadowRoot!.querySelector<HTMLInputElement>('input')!;
+    cbIn.value = 'zzzz';
+    cbIn.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(cb.shadowRoot!.querySelector('.empty')!.textContent).toBe('Walang tugma');
+    setLanguage('en');
+
+    const dt = document.createElement('pt-date-input') as PtDateInput;
+    dt.setAttribute('label', 'Appointment');
+    dt.setAttribute('value', '2026-12-28');
+    dt.setAttribute('min', '2026-01-01');
+    document.body.append(dt);
+    expect(dt.value).toBe('2026-12-28');
+    expect(dt.shadowRoot!.querySelector('input')!.getAttribute('min')).toBe('2026-01-01');
   });
 });

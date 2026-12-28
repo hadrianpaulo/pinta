@@ -1,0 +1,1 @@
+import '@pinta/ui/jsx';

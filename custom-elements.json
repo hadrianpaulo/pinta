@@ -587,6 +587,161 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/components/pt-combobox.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtCombobox",
+          "tagName": "pt-combobox",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "placeholder"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "required"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "field"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "control"
+            },
+            {
+              "name": "input"
+            },
+            {
+              "name": "listbox"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-combobox",
+          "declaration": {
+            "name": "PtCombobox"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-date-input.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtDateInput",
+          "tagName": "pt-date-input",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "min"
+            },
+            {
+              "name": "max"
+            },
+            {
+              "name": "hint"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "required"
+            },
+            {
+              "name": "readonly"
+            },
+            {
+              "name": "disabled"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-input",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "pt-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "field"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "control"
+            },
+            {
+              "name": "input"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-date-input",
+          "declaration": {
+            "name": "PtDateInput"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/components/pt-dialog.js",
       "declarations": [
         {
@@ -1140,6 +1295,85 @@
           "name": "pt-network-banner",
           "declaration": {
             "name": "PtNetworkBanner"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-otp-input.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtOtpInput",
+          "tagName": "pt-otp-input",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "length"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "hint"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "required"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-input",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "pt-complete",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "field"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "group"
+            },
+            {
+              "name": "cell"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-otp-input",
+          "declaration": {
+            "name": "PtOtpInput"
           }
         }
       ]

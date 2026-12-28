@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
   "name": "@pinta/ui",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "js-types-syntax": "typescript",
   "contributions": {
     "html": {
@@ -336,6 +336,91 @@
           ]
         },
         {
+          "name": "pt-combobox",
+          "description": "Pinta PtCombobox custom element.",
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "placeholder"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "required"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "pt-change"
+              }
+            ]
+          },
+          "slots": []
+        },
+        {
+          "name": "pt-date-input",
+          "description": "Pinta PtDateInput custom element.",
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "min"
+            },
+            {
+              "name": "max"
+            },
+            {
+              "name": "hint"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "required"
+            },
+            {
+              "name": "readonly"
+            },
+            {
+              "name": "disabled"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "pt-input"
+              },
+              {
+                "name": "pt-change"
+              }
+            ]
+          },
+          "slots": []
+        },
+        {
           "name": "pt-dialog",
           "description": "Pinta PtDialog custom element.",
           "attributes": [
@@ -614,6 +699,50 @@
               },
               {
                 "name": "pt-toggle-saver"
+              }
+            ]
+          },
+          "slots": []
+        },
+        {
+          "name": "pt-otp-input",
+          "description": "Pinta PtOtpInput custom element.",
+          "attributes": [
+            {
+              "name": "length"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "hint"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "required"
+            },
+            {
+              "name": "lang"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "pt-input"
+              },
+              {
+                "name": "pt-complete"
               }
             ]
           },

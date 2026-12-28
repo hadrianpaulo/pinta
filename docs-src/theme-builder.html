@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en" data-theme="araw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pinta Theme &amp; APCA Builder: @pinta/ui v0.7</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%238C2626' transform='rotate(45 16 16)'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23FAF7F2' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+  <meta name="description" content="Interactive Pinta theme customizer with live WCAG 2.2 and APCA-W3 contrast scores, halation guard, and CSS export.">
+  <link rel="stylesheet" href="./assets/pinta.css">
+  <style>
+    .brand { display: inline-flex; align-items: center; gap: var(--pt-space-2); text-decoration: none; color: var(--pt-ink); font-family: var(--pt-font-display); font-size: var(--pt-text-lg); font-weight: 700; min-height: var(--pt-touch-min); }
+    .brand-mark { width: 16px; height: 16px; background: var(--pt-primary); transform: rotate(45deg); border: 2px solid var(--pt-border-strong); flex-shrink: 0; }
+    .nav-link { display: inline-flex; align-items: center; min-height: var(--pt-touch-min); padding: 0 var(--pt-space-2); color: var(--pt-ink-muted); text-decoration: none; font-weight: 600; font-size: var(--pt-text-sm); border-radius: var(--pt-radius-sm); }
+    .nav-link:hover { color: var(--pt-ink); background: var(--pt-surface); }
+    .builder-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--pt-space-6); align-items: start; }
+    .builder-grid > *, .pt-stack > * { min-width: 0; }
+    @media (max-width: 900px) { .builder-grid { grid-template-columns: 1fr; } }
+    .tok-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--pt-space-2); padding: 6px 0; border-bottom: 1px solid var(--pt-border-subtle); }
+    .tok-row:last-child { border-bottom: 0; }
+    .tok-lbl { font-size: var(--pt-text-sm); font-weight: 600; color: var(--pt-ink); }
+    .tok-key { font-family: var(--pt-font-mono); font-size: var(--pt-text-xs); color: var(--pt-ink-muted); display: block; }
+    input[type="color"] { width: 44px; height: 44px; padding: 2px; border: 1px solid var(--pt-border); border-radius: var(--pt-radius-sm); background: var(--pt-surface-raised); cursor: pointer; }
+    .hex-in { width: 5.8rem; min-height: 44px; padding: 0 8px; border: 1px solid var(--pt-border); border-radius: var(--pt-radius-sm); background: var(--pt-surface-raised); color: var(--pt-ink); font-family: var(--pt-font-mono); font-size: var(--pt-text-xs); }
+    .range-row { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; }
+    .range-head { display: flex; justify-content: space-between; font-size: var(--pt-text-sm); font-weight: 600; }
+    input[type="range"] { width: 100%; min-height: var(--pt-touch-min, 44px); accent-color: var(--pt-primary); }
+    .sandbox { padding: var(--pt-space-5); border-radius: var(--pt-radius-lg); border: var(--pt-border-width) solid var(--pt-border); background: var(--pt-bg); color: var(--pt-ink); }
+    .code-box { max-width: 100%; background: var(--pt-surface-raised); border: 1px solid var(--pt-border-subtle); border-radius: var(--pt-radius-md); padding: var(--pt-space-3); overflow-x: auto; font: 400 var(--pt-text-xs)/1.55 var(--pt-font-mono); color: var(--pt-ink); }
+    .code-box pre { margin: 0; }
+    .space-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--pt-space-2); }
+    .footer-site { margin-top: var(--pt-space-8); padding-block: var(--pt-space-6); border-top: var(--pt-border-width) solid var(--pt-border); color: var(--pt-ink-muted); font-size: var(--pt-text-sm); }
+  </style>
+</head>
+<body class="pt-app">
+  <a class="pt-skip-link" href="#main">Skip to main content</a>
+
+  <pt-navbar id="tb-nav" sticky label="Theme builder navigation" menu-label="Toggle menu">
+    <a slot="brand" class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Pinta Builder</span>
+    </a>
+    <a class="nav-link" href="./">Docs</a>
+    <a class="nav-link" href="./demo/">Demo ↗</a>
+    <a class="nav-link" href="./examples/barangay-portal/">Barangay ↗</a>
+    <div slot="actions" class="pt-cluster" style="gap:6px" role="group" aria-label="Theme presets">
+      <pt-button variant="tonal" size="sm" data-preset="araw" pressed="true">Araw</pt-button>
+      <pt-button variant="tonal" size="sm" data-preset="gabi" pressed="false">Gabi</pt-button>
+      <pt-button variant="tonal" size="sm" data-preset="tirik" pressed="false">Tirik AAA</pt-button>
+    </div>
+  </pt-navbar>
+
+  <main id="main" class="pt-container pt-stack pt-stack-lg" style="padding-block: var(--pt-space-5) var(--pt-space-8);">
+    <div class="pt-stack" style="gap: var(--pt-space-2);">
+      <pt-breadcrumbs>
+        <a href="./">Pinta Docs</a>
+        <span>Theme &amp; APCA Builder</span>
+      </pt-breadcrumbs>
+      <h1 class="pt-display" style="margin:0;">Theme &amp; Eye-Comfort Builder</h1>
+      <p class="pt-lead" style="margin:0;">Tune Pinta pigment tokens, line measure, and dark-mode tracking. Every change checks WCAG 2.2 ratios, APCA-W3 perceptual contrast (Lc), and halation safety live.</p>
+    </div>
+
+    <div class="builder-grid">
+      <div class="pt-stack">
+        <pt-card variant="capiz" accent="tayum" padding="md">
+          <div slot="header" class="space-between">
+            <h2 style="margin:0;font-family:var(--pt-font-display);font-size:var(--pt-text-lg);">Pigment Tokens</h2>
+            <pt-badge id="halation-badge" tone="success" dot compact>Halation Safe</pt-badge>
+          </div>
+          <div id="color-controls"></div>
+        </pt-card>
+
+        <pt-card variant="capiz" accent="anahaw" padding="md">
+          <h2 slot="header" style="margin:0;font-family:var(--pt-font-display);font-size:var(--pt-text-lg);">Reading Ergonomics</h2>
+          <div class="range-row">
+            <div class="range-head"><label for="r-measure">Line measure (--pt-measure)</label><span class="pt-mono" id="v-measure">65ch</span></div>
+            <input id="r-measure" type="range" min="48" max="76" step="1" value="65">
+          </div>
+          <div class="range-row">
+            <div class="range-head"><label for="r-leading">Body line-height (--pt-leading-body)</label><span class="pt-mono" id="v-leading">1.60</span></div>
+            <input id="r-leading" type="range" min="1.4" max="1.8" step="0.05" value="1.6">
+          </div>
+          <div class="range-row">
+            <div class="range-head"><label for="r-tracking">Body tracking (--pt-tracking-body)</label><span class="pt-mono" id="v-tracking">0.000em</span></div>
+            <input id="r-tracking" type="range" min="0" max="0.025" step="0.002" value="0">
+          </div>
+          <div class="range-row">
+            <div class="range-head"><label for="r-radius">Card radius (--pt-radius-md)</label><span class="pt-mono" id="v-radius">8px</span></div>
+            <input id="r-radius" type="range" min="0" max="16" step="1" value="8">
+          </div>
+        </pt-card>
+      </div>
+
+      <div class="pt-stack">
+        <div class="sandbox pt-stack" id="sandbox">
+          <div class="space-between">
+            <h2 class="pt-eyebrow" style="margin:0;">Live Preview Sandbox</h2>
+            <pt-badge tone="info" dot compact>APCA + WCAG 2.2</pt-badge>
+          </div>
+          <pt-card variant="bato" accent="loko" padding="md">
+            <h3 slot="header" style="margin:0;font-family:var(--pt-font-display);">Sample Reading &amp; Form Surface</h3>
+            <div class="pt-prose">
+              <p style="margin:0;">Warm off-white surfaces, comfortable line length, and softened dark-mode ink reduce glare and keep text easy to read.</p>
+            </div>
+            <div class="pt-cluster">
+              <pt-button variant="primary" size="sm">Primary Action</pt-button>
+              <pt-button variant="secondary" size="sm">Secondary</pt-button>
+              <pt-chip selected tone="tayum">Selected Chip</pt-chip>
+            </div>
+            <pt-otp-input label="Sample 6-digit OTP" value="4821"></pt-otp-input>
+          </pt-card>
+        </div>
+
+        <pt-card variant="capiz" accent="dulaw" padding="md">
+          <h2 slot="header" style="margin:0;font-family:var(--pt-font-display);font-size:var(--pt-text-lg);">Live Contrast Audit (WCAG 2.2 + APCA-W3)</h2>
+          <pt-table variant="capiz" compact striped label="Live WCAG and APCA contrast audit" style="--pt-table-min-width: 20rem;">
+            <table>
+              <thead>
+                <tr><th scope="col">Pair</th><th scope="col" data-num>WCAG</th><th scope="col" data-num>APCA Lc</th><th scope="col">Status</th></tr>
+              </thead>
+              <tbody id="audit-body"></tbody>
+            </table>
+          </pt-table>
+        </pt-card>
+
+        <pt-card variant="machuca" accent="loko" padding="md">
+          <div slot="header" class="space-between">
+            <h2 style="margin:0;font-family:var(--pt-font-display);font-size:var(--pt-text-lg);">Export CSS Overrides</h2>
+            <div class="pt-cluster" style="gap:6px">
+              <pt-button variant="tonal" size="sm" id="copy-css">Copy CSS</pt-button>
+              <pt-button variant="outline" size="sm" id="dl-css">Download</pt-button>
+            </div>
+          </div>
+          <div class="code-box"><pre id="css-out"></pre></div>
+        </pt-card>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-site">
+    <div class="pt-container space-between">
+      <span><strong>Pinta (@pinta/ui) v0.7</strong>: Theme &amp; Eye-Comfort Builder.</span>
+      <span class="pt-mono">WCAG 2.2 · APCA-W3 · W3C DTCG tokens</span>
+    </div>
+  </footer>
+
+  <pt-toast id="tb-toast" tone="success" duration="3500"></pt-toast>
+
+  <script type="module">
+    import './assets/pinta.js';
+
+    const PRESETS = {
+      araw: {
+        '--pt-bg': '#FAF7F2', '--pt-surface': '#F2ECE1', '--pt-surface-raised': '#FFFDF9',
+        '--pt-ink': '#231A14', '--pt-ink-muted': '#57493E',
+        '--pt-primary': '#8C2626', '--pt-on-primary': '#FAF7F2',
+        '--pt-secondary': '#1D3B60', '--pt-on-secondary': '#FAF7F2',
+        measure: 65, leading: 1.6, tracking: 0, radius: 8,
+      },
+      gabi: {
+        '--pt-bg': '#161210', '--pt-surface': '#221C18', '--pt-surface-raised': '#2B241F',
+        '--pt-ink': '#EBE3D7', '--pt-ink-muted': '#C4B8AD',
+        '--pt-primary': '#F49E92', '--pt-on-primary': '#161210',
+        '--pt-secondary': '#8BB8E8', '--pt-on-secondary': '#161210',
+        measure: 65, leading: 1.6, tracking: 0.012, radius: 8,
+      },
+      tirik: {
+        '--pt-bg': '#FFFDF9', '--pt-surface': '#F7F2E8', '--pt-surface-raised': '#FFFFFF',
+        '--pt-ink': '#0F0A07', '--pt-ink-muted': '#2E241E',
+        '--pt-primary': '#6E1414', '--pt-on-primary': '#FFFDF9',
+        '--pt-secondary': '#0F294A', '--pt-on-secondary': '#FFFDF9',
+        measure: 65, leading: 1.6, tracking: 0, radius: 8,
+      },
+    };
+
+    const FIELDS = [
+      ['--pt-bg', 'Canvas'],
+      ['--pt-surface', 'Surface'],
+      ['--pt-surface-raised', 'Raised surface'],
+      ['--pt-ink', 'Body ink'],
+      ['--pt-ink-muted', 'Muted ink'],
+      ['--pt-primary', 'Primary'],
+      ['--pt-on-primary', 'Text on primary'],
+      ['--pt-secondary', 'Secondary'],
+      ['--pt-on-secondary', 'Text on secondary'],
+    ];
+
+    const state = { ...PRESETS.araw };
+    const controlsEl = document.getElementById('color-controls');
+    const sandbox = document.getElementById('sandbox');
+    const auditBody = document.getElementById('audit-body');
+    const cssOut = document.getElementById('css-out');
+    const halationBadge = document.getElementById('halation-badge');
+    const toast = document.getElementById('tb-toast');
+
+    const lum = (hex) => {
+      const [r, g, b] = hex.slice(1).match(/../g).map((h) => {
+        const v = parseInt(h, 16) / 255;
+        return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const wcag = (a, b) => {
+      const l1 = Math.max(lum(a), lum(b)), l2 = Math.min(lum(a), lum(b));
+      return (l1 + 0.05) / (l2 + 0.05);
+    };
+    const apca = (t, b) => {
+      const toY = (hex) => {
+        const [r, g, c] = hex.slice(1).match(/../g).map((h) => (parseInt(h, 16) / 255) ** 2.4);
+        const y = 0.2126729 * r + 0.7151522 * g + 0.072175 * c;
+        return y > 0.022 ? y : y + (0.022 - y) ** 1.414;
+      };
+      const yt = toY(t), yb = toY(b);
+      if (Math.abs(yb - yt) < 0.0005) return 0;
+      if (yb > yt) { const s = (yb ** 0.56 - yt ** 0.57) * 1.14; return s < 0.1 ? 0 : (s - 0.027) * 100; }
+      const s = (yb ** 0.65 - yt ** 0.62) * 1.14; return s > -0.1 ? 0 : (s + 0.027) * 100;
+    };
+
+    const inputs = {};
+    FIELDS.forEach(([key, label]) => {
+      const row = document.createElement('div');
+      row.className = 'tok-row';
+      const left = document.createElement('div');
+      left.innerHTML = `<span class="tok-lbl">${label}</span><span class="tok-key">${key}</span>`;
+      const hex = document.createElement('input');
+      hex.type = 'text';
+      hex.className = 'hex-in';
+      hex.setAttribute('aria-label', `${label} hex value`);
+      const pick = document.createElement('input');
+      pick.type = 'color';
+      pick.setAttribute('aria-label', `${label} color picker`);
+      pick.addEventListener('input', () => { activePreset = ''; state[key] = pick.value.toUpperCase(); hex.value = state[key]; render(); });
+      hex.addEventListener('change', () => {
+        if (/^#[0-9a-fA-F]{6}$/.test(hex.value.trim())) {
+          activePreset = '';
+          state[key] = hex.value.trim().toUpperCase();
+          pick.value = state[key];
+          render();
+        }
+      });
+      inputs[key] = { hex, pick };
+      row.append(left, hex, pick);
+      controlsEl.append(row);
+    });
+
+    const rMeasure = document.getElementById('r-measure');
+    const rLeading = document.getElementById('r-leading');
+    const rTracking = document.getElementById('r-tracking');
+    const rRadius = document.getElementById('r-radius');
+    const bindRange = (el, key) => el.addEventListener('input', () => { state[key] = Number(el.value); render(); });
+    bindRange(rMeasure, 'measure');
+    bindRange(rLeading, 'leading');
+    bindRange(rTracking, 'tracking');
+    bindRange(rRadius, 'radius');
+
+    let activePreset = 'araw';
+    const presetBtns = Array.from(document.querySelectorAll('[data-preset]'));
+
+    const render = () => {
+      sandbox.setAttribute('data-theme', activePreset || (lum(state['--pt-bg']) < 0.2 ? 'gabi' : 'araw'));
+      presetBtns.forEach((btn) => btn.setAttribute('pressed', String(btn.getAttribute('data-preset') === activePreset)));
+      FIELDS.forEach(([key]) => {
+        inputs[key].hex.value = state[key];
+        inputs[key].pick.value = state[key];
+        sandbox.style.setProperty(key, state[key]);
+      });
+      sandbox.style.setProperty('--pt-measure', `${state.measure}ch`);
+      sandbox.style.setProperty('--pt-leading-body', String(state.leading));
+      sandbox.style.setProperty('--pt-tracking-body', `${state.tracking}em`);
+      sandbox.style.setProperty('--pt-radius-md', `${state.radius}px`);
+      document.getElementById('v-measure').textContent = `${state.measure}ch`;
+      document.getElementById('v-leading').textContent = state.leading.toFixed(2);
+      document.getElementById('v-tracking').textContent = `${state.tracking.toFixed(3)}em`;
+      document.getElementById('v-radius').textContent = `${state.radius}px`;
+
+      const purePair =
+        (state['--pt-bg'] === '#000000' && state['--pt-ink'] === '#FFFFFF') ||
+        (state['--pt-bg'] === '#FFFFFF' && state['--pt-ink'] === '#000000');
+      halationBadge.setAttribute('tone', purePair ? 'warning' : 'success');
+      halationBadge.textContent = purePair ? 'High Halation Risk' : 'Halation Safe';
+
+      const pairs = [
+        ['Body ink / Canvas', state['--pt-ink'], state['--pt-bg'], 75],
+        ['Body ink / Surface', state['--pt-ink'], state['--pt-surface'], 75],
+        ['Muted / Canvas', state['--pt-ink-muted'], state['--pt-bg'], 60],
+        ['Primary button', state['--pt-on-primary'], state['--pt-primary'], 60],
+        ['Secondary button', state['--pt-on-secondary'], state['--pt-secondary'], 60],
+      ];
+      auditBody.replaceChildren(
+        ...pairs.map(([name, fg, bg, minLc]) => {
+          const r = wcag(fg, bg);
+          const lc = apca(fg, bg);
+          const pass = r >= 4.5 && Math.abs(lc) >= minLc;
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<th scope="row">${name}</th><td data-num>${r.toFixed(2)}:1</td><td data-num>Lc ${lc.toFixed(1)}</td><td><pt-badge tone="${pass ? 'success' : 'danger'}" compact dot>${pass ? 'Pass' : 'Low'}</pt-badge></td>`;
+          return tr;
+        }),
+      );
+
+      const lines = [
+        ':root {',
+        ...FIELDS.map(([k]) => `  ${k}: ${state[k]};`),
+        `  --pt-measure: ${state.measure}ch;`,
+        `  --pt-leading-body: ${state.leading};`,
+        `  --pt-tracking-body: ${state.tracking}em;`,
+        `  --pt-radius-md: ${state.radius}px;`,
+        '}',
+      ];
+      cssOut.textContent = lines.join('\n');
+    };
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePreset = btn.getAttribute('data-preset') || 'araw';
+        Object.assign(state, PRESETS[activePreset]);
+        rMeasure.value = String(state.measure);
+        rLeading.value = String(state.leading);
+        rTracking.value = String(state.tracking);
+        rRadius.value = String(state.radius);
+        render();
+      });
+    });
+
+    document.getElementById('copy-css').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(cssOut.textContent ?? '');
+        toast.setAttribute('tone', 'success');
+        toast.show('Theme CSS copied to clipboard.');
+      } catch {
+        toast.setAttribute('tone', 'warning');
+        toast.show('Select the CSS block and press Ctrl+C.');
+      }
+    });
+
+    document.getElementById('dl-css').addEventListener('click', () => {
+      const blob = new Blob([cssOut.textContent ?? ''], { type: 'text/css' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'pinta-theme.css';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    render();
+  </script>
+</body>
+</html>

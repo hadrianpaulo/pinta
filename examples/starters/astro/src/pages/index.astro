@@ -1,0 +1,25 @@
+---
+import '@pinta/ui/pinta.css';
+---
+<!doctype html>
+<html lang="en" data-theme="araw">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pinta + Astro Starter</title>
+  </head>
+  <body class="pt-app">
+    <main class="pt-container pt-stack" style="padding-block: 2rem;">
+      <pt-card variant="machuca" accent="anahaw" padding="lg">
+        <h1 slot="header" class="pt-display">Pinta + Astro Starter</h1>
+        <pt-date-input label="Appointment Date" min="2026-01-01" required></pt-date-input>
+        <pt-button variant="primary">Book Slot</pt-button>
+      </pt-card>
+    </main>
+    <script>
+      import '@pinta/ui';
+      import { initPintaEnvironment } from '@pinta/ui/environment';
+      initPintaEnvironment();
+    </script>
+  </body>
+</html>

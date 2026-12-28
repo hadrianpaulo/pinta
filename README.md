@@ -5,6 +5,7 @@
 Pinta is a zero-dependency Web Components UI kit built around Modern Filipino warmth and clarity. It pulls colors and textures from *kapis* shell panes, *machuca* tiles, and *bahay na bato* spaces. Everything runs on native browser APIs, so it stays light on low-end phones and slow connections.
 
 - **Docs:** https://hadrianpaulo.github.io/pinta/
+- **Theme & APCA Builder:** https://hadrianpaulo.github.io/pinta/theme-builder.html
 - **Live demo:** https://hadrianpaulo.github.io/pinta/demo/
 - **Sample app (Barangay Portal):** https://hadrianpaulo.github.io/pinta/examples/barangay-portal/
 
@@ -52,17 +53,17 @@ Pinta runs natively in any framework and ships typed entrypoints plus `custom-el
 
 ## Components
 
-Pinta ships 28 custom-element modules (33 tags, zero runtime dependencies, and a `custom-elements.json` manifest):
+Pinta ships 31 custom-element modules (36 tags, zero runtime dependencies, `custom-elements.json`, and `tokens.dtcg.json` for Figma):
 
 - **Layout and navigation:** `<pt-breadcrumbs>`, `<pt-card>`, `<pt-menu>` with `<pt-menu-item>`, `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>`, and `<pt-weave-divider>`.
-- **Forms:** `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-input>`, `<pt-radio-group>` with `<pt-radio>`, `<pt-select>`, `<pt-switch>`, and `<pt-textarea>`.
+- **Forms:** `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` with `<pt-radio>`, `<pt-select>`, `<pt-switch>`, and `<pt-textarea>`.
 - **Feedback and overlays:** `<pt-alert>`, `<pt-dialog>`, `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>`, and `<pt-tooltip>`.
 - **Data and media:** `<pt-accordion>`, `<pt-avatar>`, `<pt-badge>`, `<pt-media>`, and `<pt-table>`.
 
 ## Accessibility and Performance
 
 - **Touch targets:** Interactive controls are at least `44px` tall, so they're easy to tap on phones.
-- **Small payload:** The full kit ships at `22.64 KB` JS and `2.70 KB` CSS with Brotli-11. Individual components run `0.59–2.09 KB`.
+- **Small payload:** The full kit ships at `25.06 KB` JS and `2.74 KB` CSS with Brotli-11. Individual components run `0.59–2.19 KB`.
 - **Zero external assets:** Pinta doesn't load web fonts, CDNs, or `backdrop-filter` rules.
 - **Slow-network friendly:** `<pt-media>` holds images behind a tap-to-load placeholder. Lite mode stops animations and flattens dividers.
 - **Cross-browser CSS:** Lite mode uses inherited CSS custom properties instead of `:host-context()`, so it works across Chrome, Safari, and Firefox.
@@ -87,6 +88,8 @@ bun run visual     # Capture desktop and mobile Chromium screenshots
 - [Cultural research and design system](./docs/RESEARCH_AND_DESIGN.md)
 - [Eye comfort and typography research](./docs/EYE_COMFORT_AND_TYPOGRAPHY.md)
 - [Audit log and benchmarks](./docs/AUDIT_AND_BENCHMARKS.md)
+- [Changelog](./CHANGELOG.md)
+- [Framework starter templates](./examples/starters/)
 
 ## License
 

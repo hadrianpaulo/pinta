@@ -19,6 +19,7 @@ export interface PintaEventMap {
   onPtRetry?: PintaEventHandler<{ status: string }>;
   onPtToggleSaver?: PintaEventHandler<{ lite: boolean }>;
   onPtLoad?: PintaEventHandler<{ src: string }>;
+  onPtComplete?: PintaEventHandler<{ value: string; name?: string }>;
 }
 
 const PROP_TO_EVENT: Record<keyof PintaEventMap, string> = {
@@ -38,6 +39,7 @@ const PROP_TO_EVENT: Record<keyof PintaEventMap, string> = {
   onPtRetry: 'pt-retry',
   onPtToggleSaver: 'pt-toggle-saver',
   onPtLoad: 'pt-load',
+  onPtComplete: 'pt-complete',
 };
 
 /**

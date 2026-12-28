@@ -1,0 +1,13 @@
+{
+  "name": "pinta-astro-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@pinta/ui": "^0.7.0",
+    "astro": "^5.0.0"
+  }
+}

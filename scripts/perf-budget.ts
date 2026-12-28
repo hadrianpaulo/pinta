@@ -89,7 +89,7 @@ async function run(): Promise<void> {
   const failures: string[] = [];
 
   const rows: Row[] = [
-    measure('dist/pinta.js', join(DIST, 'pinta.js'), 26 * 1024),
+    measure('dist/pinta.js', join(DIST, 'pinta.js'), 30 * 1024),
     measure('dist/pinta.css', join(DIST, 'pinta.css'), 4.5 * 1024),
     measure('dist/tokens.css', join(DIST, 'tokens.css'), 1.8 * 1024),
   ];

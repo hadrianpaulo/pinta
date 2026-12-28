@@ -227,21 +227,22 @@
   <main id="main" class="pt-container pt-stack pt-stack-lg">
     <section id="start" class="hero" aria-labelledby="hero-title">
       <div class="pt-stack">
-        <p class="pt-eyebrow">Official Documentation · @pinta/ui v0.6</p>
+        <p class="pt-eyebrow">Official Documentation · @pinta/ui v0.7</p>
         <h1 id="hero-title" class="pt-display">Modern Filipino UI Kit &amp; Web Components.</h1>
         <p class="pt-lead">
           Pinta gives you zero-dependency Web Components shaped by Philippine pigments and calm architectural spacing.
           It's built for strong WCAG 2.2 AA/AAA contrast and fast loads on spotty connections.
         </p>
         <div class="pt-cluster">
-          <pt-badge tone="info" dot>28 Modules</pt-badge>
-          <pt-badge tone="success" dot>22.64 KB Brotli</pt-badge>
+          <pt-badge tone="info" dot>31 Modules</pt-badge>
+          <pt-badge tone="success" dot>25.06 KB Brotli</pt-badge>
           <pt-badge tone="warning" dot>0 Runtime Deps</pt-badge>
           <pt-badge tone="neutral" dot>WCAG AA/AAA</pt-badge>
         </div>
         <div class="pt-cluster">
           <pt-button variant="primary" href="#components">Browse Components</pt-button>
           <pt-button variant="tonal" href="./demo/">Open Full Demo</pt-button>
+          <pt-button variant="outline" href="./theme-builder.html">Theme &amp; APCA Builder</pt-button>
           <pt-button variant="outline" href="./examples/barangay-portal/">Barangay Portal App</pt-button>
           <pt-button variant="outline" href="https://github.com/hadrianpaulo/pinta" target="_blank">GitHub Repo ↗</pt-button>
         </div>
@@ -315,7 +316,7 @@
 
     <section id="components" class="section" aria-labelledby="comp-title">
       <div class="section-head">
-        <p class="pt-eyebrow">28 Component Modules · Standards-Based Web Components</p>
+        <p class="pt-eyebrow">31 Component Modules · Standards-Based Web Components</p>
         <h2 id="comp-title" class="pt-display">Component Catalog</h2>
         <p class="pt-lead">Each card below runs a live Pinta element. Search by name, pick a category, or copy the markup right into your app.</p>
       </div>
@@ -323,14 +324,14 @@
       <div class="ref-toolbar">
         <pt-input id="comp-search" type="search" label="Filter components (press /)" placeholder="Search e.g. button, drawer, alert, textarea…"></pt-input>
         <pt-tabs id="comp-cat" variant="capiz" label="Component categories">
-          <pt-tab selected>All (27)</pt-tab>
-          <pt-tab>Forms (8)</pt-tab>
+          <pt-tab selected>All (30)</pt-tab>
+          <pt-tab>Forms (11)</pt-tab>
           <pt-tab>Layout &amp; Data (6)</pt-tab>
           <pt-tab>Nav &amp; Overlays (6)</pt-tab>
           <pt-tab>Feedback &amp; Lite (7)</pt-tab>
         </pt-tabs>
       </div>
-      <p id="comp-count" class="comp-meta" role="status" aria-live="polite" style="margin:0 0 var(--pt-space-3)">Showing 27 component cards (28 modules).</p>
+      <p id="comp-count" class="comp-meta" role="status" aria-live="polite" style="margin:0 0 var(--pt-space-3)">Showing 30 component cards (31 modules).</p>
       <pt-alert id="comp-empty" tone="info" heading="No matching components" hidden>Try another keyword or clear the search box with Escape.</pt-alert>
 
       <div class="ref-grid" id="ref-grid">
@@ -431,9 +432,43 @@
           <div slot="footer" class="space-between"><span class="comp-meta">Events: pt-toggle, pt-remove</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-chip selected removable tone=&quot;tayum&quot;&gt;NCR&lt;/pt-chip&gt;">Copy</pt-button></div>
         </pt-card>
 
+        <!-- 6c. pt-otp-input -->
+        <pt-card variant="capiz" accent="tayum" data-cat="forms" data-tags="otp sms pin verification code numeric form">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-otp-input&gt;</h3><pt-badge compact tone="info">1.96 KB br</pt-badge></div>
+          <p class="comp-meta">6-digit SMS verification input with auto-advance, paste support, and Filipino labels.</p>
+          <div class="preview"><pt-otp-input label="SMS Code" value="4821"></pt-otp-input></div>
+          <div class="code-box"><pre>&lt;pt-otp-input length="6" label="Verification code"&gt;&lt;/pt-otp-input&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">Events: pt-input, pt-complete</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-otp-input length=&quot;6&quot; label=&quot;Verification code&quot;&gt;&lt;/pt-otp-input&gt;">Copy</pt-button></div>
+        </pt-card>
+
+        <!-- 6d. pt-combobox -->
+        <pt-card variant="capiz" accent="anahaw" data-cat="forms" data-tags="combobox autocomplete search select province city form">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-combobox&gt;</h3><pt-badge compact tone="info">2.19 KB br</pt-badge></div>
+          <p class="comp-meta">Searchable select with keyboard navigation and Filipino empty state.</p>
+          <div class="preview">
+            <pt-combobox label="Province" placeholder="Type to search…">
+              <option value="ilocos-norte">Ilocos Norte</option>
+              <option value="iloilo">Iloilo</option>
+              <option value="cebu">Cebu</option>
+              <option value="south-cotabato">South Cotabato</option>
+            </pt-combobox>
+          </div>
+          <div class="code-box"><pre>&lt;pt-combobox label="Province"&gt;&lt;option value="cebu"&gt;Cebu&lt;/option&gt;&lt;/pt-combobox&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">Form-associated · Event: pt-change</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-combobox label=&quot;Province&quot;&gt;&lt;option value=&quot;cebu&quot;&gt;Cebu&lt;/option&gt;&lt;/pt-combobox&gt;">Copy</pt-button></div>
+        </pt-card>
+
+        <!-- 6e. pt-date-input -->
+        <pt-card variant="capiz" accent="dulaw" data-cat="forms" data-tags="date input calendar birthdate appointment form">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-date-input&gt;</h3><pt-badge compact tone="info">1.39 KB br</pt-badge></div>
+          <p class="comp-meta">Native date picker with <code>min</code>/<code>max</code> bounds, error alerts, and form reset.</p>
+          <div class="preview"><pt-date-input label="Claim Date" value="2026-12-28" min="2026-01-01"></pt-date-input></div>
+          <div class="code-box"><pre>&lt;pt-date-input label="Claim Date" min="2026-01-01"&gt;&lt;/pt-date-input&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">Events: pt-input, pt-change</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-date-input label=&quot;Claim Date&quot;&gt;&lt;/pt-date-input&gt;">Copy</pt-button></div>
+        </pt-card>
+
         <!-- 7. pt-card -->
         <pt-card variant="machuca" accent="loko" data-cat="layout" data-tags="card surface capiz machuca bato lintel lazy">
-          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-card&gt;</h3><pt-badge compact tone="info">1.26 KB br</pt-badge></div>
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-card&gt;</h3><pt-badge compact tone="info">1.28 KB br</pt-badge></div>
           <p class="comp-meta">Styles: <code>capiz</code>, <code>machuca</code>, <code>bato</code>, <code>outlined</code>. Accents: <code>loko</code>, <code>tayum</code>, <code>anahaw</code>, <code>dulaw</code>. Supports opt-in <code>lazy</code>.</p>
           <div class="preview"><pt-card variant="bato" accent="anahaw" padding="sm"><strong>Bato Card</strong><span class="comp-meta">Grounded stone-base ledge</span></pt-card></div>
           <div class="code-box"><pre>&lt;pt-card variant="machuca" accent="loko"&gt;...&lt;/pt-card&gt;</pre></div>
@@ -745,7 +780,7 @@ export function App() {
       <div class="section-head">
         <p class="pt-eyebrow">Tested in CI and Headless Chromium</p>
         <h2 id="bench-title" class="pt-display">A11y &amp; Low-Connectivity Budgets</h2>
-        <p class="pt-lead">CI runs 40 tests, checks contrast straight from <code>tokens.css</code>, enforces Brotli budgets, and blocks external URLs.</p>
+        <p class="pt-lead">CI runs 57 tests, checks contrast straight from <code>tokens.css</code>, enforces Brotli budgets, and blocks external URLs.</p>
       </div>
 
       <div class="two-col">
@@ -755,11 +790,11 @@ export function App() {
             <table style="min-width:0">
               <thead><tr><th scope="col">Artifact</th><th scope="col" data-num>Brotli</th><th scope="col" data-num>Budget</th></tr></thead>
               <tbody>
-                <tr><th scope="row">dist/pinta.js (28 modules)</th><td data-num>22.64 KB</td><td data-num>26.00 KB</td></tr>
-                <tr><th scope="row">dist/pinta.css (3 themes)</th><td data-num>2.70 KB</td><td data-num>4.50 KB</td></tr>
+                <tr><th scope="row">dist/pinta.js (31 modules)</th><td data-num>25.06 KB</td><td data-num>30.00 KB</td></tr>
+                <tr><th scope="row">dist/pinta.css (3 themes)</th><td data-num>2.74 KB</td><td data-num>4.50 KB</td></tr>
                 <tr><th scope="row">dist/tokens.css</th><td data-num>1.60 KB</td><td data-num>1.80 KB</td></tr>
                 <tr><th scope="row">shared core chunk</th><td data-num>1.38 KB</td><td data-num>1.80 KB</td></tr>
-                <tr><th scope="row">Single component</th><td data-num>0.59–2.09 KB</td><td data-num>2.20 KB</td></tr>
+                <tr><th scope="row">Single component</th><td data-num>0.59–2.19 KB</td><td data-num>2.20 KB</td></tr>
               </tbody>
             </table>
           </pt-table>
@@ -768,11 +803,11 @@ export function App() {
         <pt-card variant="machuca" accent="anahaw">
           <h3 slot="header" style="margin:0;font-family:var(--pt-font-display)">CLI Scripts &amp; Local Build</h3>
           <div class="code-box"><pre>bun run build       # Bundle JS/CSS + .d.ts
-bun test            # 56 pass, 0 fail
+bun test            # 57 pass, 0 fail
 bun run perf        # Brotli budgets + bench
 bun run build:docs  # Build GitHub Pages site
 bun run visual      # Headless Chromium audit</pre></div>
-          <p class="comp-meta">Total full-kit payload (JS and CSS, Brotli-11): <strong>25.34 KB</strong>. Zero web fonts, zero <code>backdrop-filter</code>, and zero <code>:host-context()</code>.</p>
+          <p class="comp-meta">Total full-kit payload (JS and CSS, Brotli-11): <strong>27.80 KB</strong>. Zero web fonts, zero <code>backdrop-filter</code>, and zero <code>:host-context()</code>.</p>
           <p class="comp-meta">Deep docs: <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/RESEARCH_AND_DESIGN.md" target="_blank" rel="noopener">Research &amp; Design ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/EYE_COMFORT_AND_TYPOGRAPHY.md" target="_blank" rel="noopener">Eye Comfort ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/AUDIT_AND_BENCHMARKS.md" target="_blank" rel="noopener">Audit &amp; Benchmarks ↗</a></p>
           <div slot="footer" class="space-between">
             <pt-badge tone="success" dot>CI Checked</pt-badge>
@@ -882,7 +917,7 @@ bun run visual      # Headless Chromium audit</pre></div>
         c.hidden = !show;
         if (show) visible += 1;
       });
-      countEl.textContent = `Showing ${visible} of ${cards.length} component cards (28 modules).`;
+      countEl.textContent = `Showing ${visible} of ${cards.length} component cards (31 modules).`;
       emptyEl.hidden = visible > 0;
     };
     document.getElementById('comp-cat').addEventListener('pt-tab-change', (e) => {

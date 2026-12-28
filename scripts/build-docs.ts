@@ -27,8 +27,9 @@ async function run(): Promise<void> {
     cpSync(join(DIST, 'components'), join(SITE, 'assets', 'components'), { recursive: true });
   }
 
-  // Copy docs landing page
+  // Copy docs landing page + Theme & APCA Builder
   cpSync(join(ROOT, 'docs-src', 'index.html'), join(SITE, 'index.html'));
+  cpSync(join(ROOT, 'docs-src', 'theme-builder.html'), join(SITE, 'theme-builder.html'));
 
   // Copy interactive demo and rewrite asset paths from ../dist/ to ../assets/
   const demoHtml = readFileSync(join(ROOT, 'demo', 'index.html'), 'utf8').replaceAll('../dist/', '../assets/');

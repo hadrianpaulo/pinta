@@ -1,6 +1,6 @@
 # Pinta (`@pinta/ui`): Audit Log and Benchmarks
 
-Here's the log of automated checks, review fixes, Chromium screenshot audits, and size budgets for Pinta v0.5 (28 component modules).
+Here's the log of automated checks, review fixes, Chromium screenshot audits, and size budgets for Pinta v0.7.0 (31 component modules, 36 custom elements).
 
 ---
 
@@ -60,12 +60,12 @@ Three specialist subagents reviewed the v0.2 code and rendered Chromium screensh
 
 ---
 
-## 2. Bundle Sizes (v0.5, Checked with `bun run perf`)
+## 2. Bundle Sizes (v0.7.0, Checked with `bun run perf`)
 
 | Artifact | Raw | Gzip-9 | Brotli-11 | Budget (Brotli) | Status |
 | :--- | ---: | ---: | ---: | ---: | :---: |
-| `dist/pinta.js` (full kit, 28 modules) | 132.16 KB | 29.04 KB | **22.64 KB** | 26.00 KB | PASS |
-| `dist/pinta.css` (3 themes + utilities + table) | 12.87 KB | 3.23 KB | **2.70 KB** | 4.50 KB | PASS |
+| `dist/pinta.js` (full kit, 31 modules) | 149.58 KB | 32.47 KB | **25.06 KB** | 30.00 KB | PASS |
+| `dist/pinta.css` (3 themes + utilities + table) | 12.95 KB | 3.25 KB | **2.74 KB** | 4.50 KB | PASS |
 | `dist/tokens.css` (design tokens only) | 7.93 KB | 1.91 KB | **1.60 KB** | 1.80 KB | PASS |
 | `dist/components/shared-*.js` (shared core) | 3.70 KB | 1.65 KB | **1.38 KB** | 1.80 KB | PASS |
 | `dist/components/pt-badge.js` | 1.58 KB | 0.74 KB | **0.59 KB** | 2.20 KB | PASS |
@@ -78,11 +78,12 @@ Three specialist subagents reviewed the v0.2 code and rendered Chromium screensh
 | `dist/components/pt-chip.js` | 3.38 KB | 1.31 KB | **1.08 KB** | 2.20 KB | PASS |
 | `dist/components/pt-navbar.js` | 3.52 KB | 1.33 KB | **1.09 KB** | 2.20 KB | PASS |
 | `dist/components/pt-avatar.js` | 3.17 KB | 1.40 KB | **1.16 KB** | 2.20 KB | PASS |
-| `dist/components/pt-card.js` | 4.11 KB | 1.50 KB | **1.26 KB** | 2.20 KB | PASS |
+| `dist/components/pt-card.js` | 4.21 KB | 1.51 KB | **1.28 KB** | 2.20 KB | PASS |
 | `dist/components/pt-switch.js` | 4.53 KB | 1.59 KB | **1.32 KB** | 2.20 KB | PASS |
 | `dist/components/pt-media.js` | 4.12 KB | 1.60 KB | **1.35 KB** | 2.20 KB | PASS |
 | `dist/components/pt-menu.js` | 4.22 KB | 1.66 KB | **1.36 KB** | 2.20 KB | PASS |
 | `dist/components/pt-accordion.js` | 4.22 KB | 1.66 KB | **1.37 KB** | 2.20 KB | PASS |
+| `dist/components/pt-date-input.js` | 4.34 KB | 1.67 KB | **1.39 KB** | 2.20 KB | PASS |
 | `dist/components/pt-progress.js` | 3.75 KB | 1.65 KB | **1.40 KB** | 2.20 KB | PASS |
 | `dist/components/pt-pagination.js` | 4.29 KB | 1.70 KB | **1.45 KB** | 2.20 KB | PASS |
 | `dist/components/pt-toast.js` | 4.85 KB | 1.76 KB | **1.51 KB** | 2.20 KB | PASS |
@@ -90,18 +91,20 @@ Three specialist subagents reviewed the v0.2 code and rendered Chromium screensh
 | `dist/components/pt-checkbox.js` | 5.69 KB | 1.93 KB | **1.60 KB** | 2.20 KB | PASS |
 | `dist/components/pt-textarea.js` | 6.19 KB | 2.12 KB | **1.79 KB** | 2.20 KB | PASS |
 | `dist/components/pt-button.js` | 7.01 KB | 2.26 KB | **1.91 KB** | 2.20 KB | PASS |
+| `dist/components/pt-otp-input.js` | 6.08 KB | 2.29 KB | **1.96 KB** | 2.20 KB | PASS |
 | `dist/components/pt-dialog.js` | 6.57 KB | 2.30 KB | **1.99 KB** | 2.20 KB | PASS |
 | `dist/components/pt-tabs.js` | 7.02 KB | 2.29 KB | **1.99 KB** | 2.20 KB | PASS |
 | `dist/components/pt-select.js` | 6.87 KB | 2.37 KB | **2.01 KB** | 2.20 KB | PASS |
 | `dist/components/pt-radio.js` | 7.45 KB | 2.40 KB | **2.06 KB** | 2.20 KB | PASS |
 | `dist/components/pt-input.js` | 7.38 KB | 2.38 KB | **2.07 KB** | 2.20 KB | PASS |
 | `dist/components/pt-drawer.js` | 6.99 KB | 2.42 KB | **2.09 KB** | 2.20 KB | PASS |
+| `dist/components/pt-combobox.js` | 7.02 KB | 2.59 KB | **2.19 KB** | 2.20 KB | PASS |
 
-**Total full-kit page payload (JS + CSS, Brotli-11):** **`25.34 KB`**. This includes zero web fonts, zero runtime dependencies, zero `backdrop-filter`, and zero `:host-context()`.
+**Total full-kit page payload (JS + CSS, Brotli-11):** **`27.80 KB`**. This includes zero web fonts, zero runtime dependencies, zero `backdrop-filter`, and zero `:host-context()`.
 
 ---
 
 ## 3. Runtime Benchmark and Tests
 
 - **HappyDOM benchmark** (500 `<pt-card>` + 500 `<pt-button>`): `555.2 ms` to `1008.3 ms` depending on host load. Two component sheets parsed plus one shared `BASE_CSS` sheet. Shadow DOM nodes: `card=7`, `button=9`.
-- **Tests:** **`40 pass`, `0 fail`** across [contrast.test.ts](../tests/contrast.test.ts), [components.test.ts](../tests/components.test.ts), [a11y.test.ts](../tests/a11y.test.ts), and [perf.test.ts](../tests/perf.test.ts).
+- **Tests:** **`57 pass`, `0 fail`** (`491` assertions) across [contrast.test.ts](../tests/contrast.test.ts), [components.test.ts](../tests/components.test.ts), [a11y.test.ts](../tests/a11y.test.ts), and [perf.test.ts](../tests/perf.test.ts).
