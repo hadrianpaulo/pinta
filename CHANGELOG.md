@@ -2,6 +2,11 @@
 
 All notable changes to Pinta (`@pinta/ui`) live here.
 
+## 1.1.1 (2026-12-28)
+
+- Fixed `<pt-button>` click synthesis in Firefox (Gecko) by adding `pointer-events: none` to its inner label and spinner spans.
+- Added the Tindahan micro-merchant dogfood app (`examples/tindahan/index.html`) showcasing v1.1 layouts, `registerLocale('ceb')`, and native FormData controls.
+
 ## 1.1.0 (2026-12-28)
 
 - Added four CSS-only layout primitives inside `@layer pinta` ([src/tokens/pinta.css](./src/tokens/pinta.css)): `.pt-shell` (with sticky `.pt-shell-aside`), `.pt-split`, `.pt-bar`, and `.pt-auth-shell`.
