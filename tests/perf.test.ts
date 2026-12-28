@@ -88,5 +88,6 @@ describe('Pinta Low-Power, Cross-Browser & Build Hygiene', () => {
     expect(base).toContain('[hidden],:host([hidden]){display:none!important}');
     expect(btn).toContain('.btn[aria-pressed="true"]:hover:not(:disabled):not([aria-disabled="true"])');
     expect(card).toContain(':host([lazy]){content-visibility:auto');
+    expect(card).toContain('overflow:clip');
   });
 });

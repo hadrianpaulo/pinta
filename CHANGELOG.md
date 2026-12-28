@@ -2,6 +2,11 @@
 
 All notable changes to Pinta (`@pinta/ui`) live here.
 
+## 1.1.2 (2026-12-28)
+
+- Fixed `<pt-card>` accent lintel and top media clipping at large `--pt-radius-md` values by restoring `overflow: clip` (with `overflow: hidden` fallback) on `.card` and removing the broken lintel `border-radius` calculation.
+- Added a `16px` radius Theme Builder E2E assertion in `scripts/e2e-visual.ts` and an `overflow:clip` assertion in `tests/perf.test.ts`.
+
 ## 1.1.1 (2026-12-28)
 
 - Fixed `<pt-button>` click synthesis in Firefox (Gecko) by adding `pointer-events: none` to its inner label and spinner spans.

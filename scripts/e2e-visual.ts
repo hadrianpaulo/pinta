@@ -233,17 +233,26 @@ async function run(): Promise<void> {
     });
     assert(!rtlOverflow, 'Demo desktop horizontal overflow in dir="rtl"');
 
-    // 4. Theme & APCA Builder check (desktop + Gabi preset + mobile)
+    // 4. Theme & APCA Builder check (desktop + Gabi preset + 16px max radius + mobile)
     await page.goto(`${srv.url}theme-builder.html`, { waitUntil: 'networkidle' });
     const tbOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     assert(!tbOverflow, 'Theme builder desktop horizontal overflow');
     await page.click('[data-preset="gabi"]');
+    await page.evaluate(() => {
+      const r = document.getElementById('r-radius') as HTMLInputElement;
+      r.value = '16';
+      r.dispatchEvent(new Event('input', { bubbles: true }));
+    });
     await page.waitForTimeout(160);
     const tbState = await page.evaluate(() => ({
       css: document.getElementById('css-out')!.textContent ?? '',
       rows: document.querySelectorAll('#audit-body tr').length,
+      cardOverflow: getComputedStyle(document.querySelector('#sandbox pt-card')!.shadowRoot!.querySelector('.card')!).overflow,
     }));
-    assert(tbState.css.includes('#EBE3D7') && tbState.rows === 5, `Theme builder state failed: ${JSON.stringify(tbState)}`);
+    assert(
+      tbState.css.includes('#EBE3D7') && tbState.css.includes('--pt-radius-md: 16px') && tbState.rows === 5 && (tbState.cardOverflow === 'clip' || tbState.cardOverflow === 'hidden'),
+      `Theme builder state failed: ${JSON.stringify(tbState)}`,
+    );
     await page.screenshot({ path: join(OUT_DIR, '09-theme-builder-desktop.png') });
 
     await page.setViewportSize({ width: 375, height: 812 });
