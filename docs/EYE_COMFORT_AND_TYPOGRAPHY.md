@@ -1,6 +1,6 @@
 # Eye Comfort and Typography Research
 
-I built Pinta's color and typography defaults around peer-reviewed visual ergonomics and UX research, not just aesthetic taste. Here's what the studies show and how Pinta applies them in [tokens.css](../src/tokens/tokens.css) and [pinta.css](../src/tokens/pinta.css).
+I built Pinta's color and typography defaults around peer-reviewed visual ergonomics and UX research. Here's what the studies show and how Pinta applies them in [tokens.css](../src/tokens/tokens.css) and [pinta.css](../src/tokens/pinta.css).
 
 ## 1. Positive Polarity and Warm Off-White (`araw`)
 
@@ -15,7 +15,7 @@ That advantage grows stronger at small font sizes and for readers with astigmati
 In dim rooms, dark mode cuts overall glare, yet pure `#FFFFFF` text on `#000000` triggers **halation**. Bright pixels bleed outward into the dark canvas, making letters look fuzzy or doubled for people with astigmatism.
 
 - **Lifted background:** `gabi` uses `#161210` (*Kamagong* dark timber) instead of `#000000`.
-- **Softened foreground:** `gabi` uses `#EBE3D7` warm off-white instead of pure white, keeping strong APCA perceptual contrast (`Lc -89`) while cutting glare.
+- **Softened foreground:** `gabi` uses `#EBE3D7` warm off-white instead of pure white, keeping strong APCA perceptual contrast (`Lc -89.7`) while cutting glare.
 - **Optical tracking:** Light strokes bloom slightly outward on dark backgrounds. `gabi` sets `--pt-tracking-body: 0.012em` to keep characters crisp and prevent crowding.
 
 ## 3. APCA Perceptual Contrast + WCAG 2.2
@@ -27,7 +27,7 @@ WCAG 2.x treats dark-on-light and light-on-dark symmetrically, so a dark-mode pa
 
 ## 4. Measure, Leading, and Scanning (`.pt-prose`)
 
-Baymard Institute UX studies show that lines past 80 characters raise content skipping by 41%. Wide lines make the eye lose its place on the return sweep. Nielsen Norman Group eye-tracking research also shows that roughly 79% of readers scan pages before reading word for word.
+Baymard Institute UX studies show that lines past 80 characters raise content skipping by 41%. Wide lines make the eye lose its place on the return sweep. Nielsen Norman Group usability research also shows that 79% of readers scan pages instead of reading word for word.
 
 - **Optimal line length:** `--pt-measure: 65ch` keeps paragraphs inside the 50–75 character target range.
 - **Comfortable line height:** `--pt-leading-body: 1.6` sits right in the WCAG AAA / Baymard range (1.5–1.6) so lines never bleed together.

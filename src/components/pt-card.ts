@@ -4,7 +4,7 @@ const CSS = /*css*/ `
 :host{display:block}
 :host([lazy]){content-visibility:auto;contain-intrinsic-size:220px;contain-intrinsic-size:auto 220px}
 .card{
-  display:flex;flex-direction:column;height:100%;overflow:hidden;
+  display:flex;flex-direction:column;height:100%;
   border-radius:var(--pt-radius-md,8px);
   border:var(--pt-border-width,1px) solid var(--pt-border-subtle);
   background:var(--pt-surface);color:var(--pt-ink);
@@ -19,7 +19,7 @@ const CSS = /*css*/ `
 }
 .card.bato{background:var(--pt-surface-raised);border-color:var(--pt-border-strong);box-shadow:0 2px 0 var(--pt-border-strong)}
 .card.outlined{background:transparent;border-color:var(--pt-border);box-shadow:none}
-.lintel{height:4px;flex-shrink:0}
+.lintel{height:4px;flex-shrink:0;border-radius:calc(var(--pt-radius-md,8px) - var(--pt-border-width,1px)) calc(var(--pt-radius-md,8px) - var(--pt-border-width,1px)) 0 0}
 .lintel.loko{background:var(--pt-primary)}
 .lintel.tayum{background:var(--pt-secondary)}
 .lintel.anahaw{background:var(--pt-accent-anahaw)}

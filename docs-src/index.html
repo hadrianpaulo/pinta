@@ -768,7 +768,7 @@ export function App() {
         <pt-card variant="machuca" accent="anahaw">
           <h3 slot="header" style="margin:0;font-family:var(--pt-font-display)">CLI Scripts &amp; Local Build</h3>
           <div class="code-box"><pre>bun run build       # Bundle JS/CSS + .d.ts
-bun test            # 40 pass, 0 fail
+bun test            # 56 pass, 0 fail
 bun run perf        # Brotli budgets + bench
 bun run build:docs  # Build GitHub Pages site
 bun run visual      # Headless Chromium audit</pre></div>
@@ -778,18 +778,6 @@ bun run visual      # Headless Chromium audit</pre></div>
             <pt-badge tone="success" dot>CI Checked</pt-badge>
             <pt-button variant="primary" size="sm" href="./demo/">Explore Live Demo</pt-button>
           </div>
-        </pt-card>
-        <!-- 19b. pt-tooltip -->
-        <pt-card variant="capiz" accent="dulaw" data-cat="feedback" data-tags="tooltip hint hover focus escape popover">
-          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-tooltip&gt;</h3><pt-badge compact tone="info">0.86 KB br</pt-badge></div>
-          <p class="comp-meta">Hover and focus tooltip wired with <code>aria-describedby</code> and <code>Escape</code> dismiss.</p>
-          <div class="preview pt-cluster">
-            <pt-tooltip text="Instant transfers over ₱1,000 include a ₱15 fee." placement="top">
-              <pt-button variant="outline" size="sm">Hover or focus for fee info</pt-button>
-            </pt-tooltip>
-          </div>
-          <div class="code-box"><pre>&lt;pt-tooltip text="Copy code"&gt;&lt;pt-button icon-only aria-label="Copy"&gt;⧉&lt;/pt-button&gt;&lt;/pt-tooltip&gt;</pre></div>
-          <div slot="footer" class="space-between"><span class="comp-meta">Placements: top, bottom, start, end</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-tooltip text=&quot;Copy code&quot;&gt;&lt;pt-button variant=&quot;outline&quot;&gt;Hover me&lt;/pt-button&gt;&lt;/pt-tooltip&gt;">Copy</pt-button></div>
         </pt-card>
       </div>
     </section>

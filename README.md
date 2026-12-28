@@ -76,7 +76,7 @@ bun test           # Run contrast, component, a11y, and perf tests
 bun run perf       # Check Brotli size budgets and run the mount benchmark
 bun run check      # Run build, test, and perf together
 bun run build:docs # Build the GitHub Pages site into site/
-bun run e2e        # Run real Chromium E2E checks and capture v0.4 screenshots
+bun run e2e        # Run real Chromium E2E checks and capture screenshots
 bun run visual     # Capture desktop and mobile Chromium screenshots
 ```
 
