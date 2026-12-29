@@ -5866,6 +5866,9 @@
               "name": "--pt-text-sm"
             },
             {
+              "name": "--pt-toast-bottom"
+            },
+            {
               "name": "--pt-touch-min"
             },
             {
@@ -6067,6 +6070,9 @@
             },
             {
               "name": "--pt-text-sm"
+            },
+            {
+              "name": "--pt-toast-bottom"
             },
             {
               "name": "--pt-touch-min"

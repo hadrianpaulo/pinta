@@ -2,6 +2,12 @@
 
 All notable changes to Pinta (`pinta-ui`) live here.
 
+## 1.4.1 (2026-12-29)
+
+- Added mobile `max-width: 860px` single-column stacking and `min-width: 0` child protection to `.pt-footer-grid`.
+- Fixed narrow-viewport (`320px`) guards across `<pt-dialog size="full">`, `<pt-theme-toggle>`, `<pt-tooltip>`, `<pt-menu>`, `<pt-combobox>`, `<pt-file-input>`, `.pt-btn`, and `.pt-pill`.
+- Added `--pt-toast-bottom` offset when `.pt-has-bottom-nav` is active so mobile toasts float above `.pt-bottom-nav`.
+
 ## 1.4.0 (2026-12-29)
 
 - Added synchronous zero-FOUC theme initialization via `pinta-ui/theme-init.js` and `THEME_INIT_SNIPPET`, plus `announce()` live-region helper in `pinta-ui/environment`.

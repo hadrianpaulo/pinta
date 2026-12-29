@@ -4,7 +4,7 @@ type ThemeChoice = PintaTheme | 'auto';
 
 const CSS = /*css*/ `
 :host{display:inline-flex;vertical-align:middle}
-.g{display:inline-flex;align-items:center;gap:4px}
+.g{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:100%}
 button{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   min-height:var(--pt-touch-min,44px);padding:0 12px;

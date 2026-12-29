@@ -13,6 +13,7 @@ const CSS = /*css*/ `
 .m{margin:0;font-weight:600;color:var(--pt-warning-fg)}
 .m.err{color:var(--pt-danger-fg)}
 .it{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:4px;padding-inline:10px 4px;border-radius:var(--pt-radius-sm,4px);border:1px solid var(--pt-border-subtle);background:var(--pt-surface-raised)}
+.it span{min-width:0;overflow-wrap:anywhere}
 .rm{min-width:var(--pt-touch-min,44px);min-height:var(--pt-touch-min,44px);border:0;background:none;color:inherit;border-radius:var(--pt-radius-sm,4px);cursor:pointer}
 .rm:focus-visible{outline:var(--pt-focus-width,2px) solid var(--pt-focus);outline-offset:-2px}
 @media (forced-colors:active){.z,.it{border:2px solid FieldText}}

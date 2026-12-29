@@ -86,8 +86,18 @@ describe('Pinta v1.4.0 editorial & SSR-first additions', () => {
 
   test('dist/pinta.css includes zero-JS controls, rich prose, footer, and print styles', () => {
     const css = readFileSync(resolve(ROOT, 'dist', 'pinta.css'), 'utf8');
-    for (const tok of ['.pt-btn-primary', '.pt-pill', '.pt-prose blockquote', '.pt-brand-mark', '.pt-footer', '@media print']) {
+    for (const tok of ['.pt-btn-primary', '.pt-pill', '.pt-prose blockquote', '.pt-brand-mark', '.pt-footer', '.pt-footer-grid>*{min-width:0}', '.pt-shell,.pt-split,.pt-footer-grid{grid-template-columns:minmax(0,1fr)}', '--pt-toast-bottom', '@media print']) {
       expect(css).toContain(tok);
     }
+  });
+
+  test('narrow-viewport responsive guards exist in component dist outputs', () => {
+    expect(readFileSync(resolve(ROOT, 'dist', 'components', 'pt-dialog.js'), 'utf8')).toContain('dialog,dialog.sm,dialog.lg,dialog.full');
+    expect(readFileSync(resolve(ROOT, 'dist', 'components', 'pt-theme-toggle.js'), 'utf8')).toContain('flex-wrap:wrap');
+    expect(readFileSync(resolve(ROOT, 'dist', 'components', 'pt-tooltip.js'), 'utf8')).toContain('calc(100vw - 1.5rem)');
+    expect(readFileSync(resolve(ROOT, 'dist', 'components', 'pt-menu.js'), 'utf8')).toContain('calc(100vw - 1rem)');
+    expect(readFileSync(resolve(ROOT, 'dist', 'components', 'pt-combobox.js'), 'utf8')).toContain('calc(100vw - 1rem)');
+    expect(readFileSync(resolve(ROOT, 'dist', 'components', 'pt-toast.js'), 'utf8')).toContain('--pt-toast-bottom');
+    expect(readFileSync(resolve(ROOT, 'dist', 'components', 'pt-file-input.js'), 'utf8')).toContain('overflow-wrap:anywhere');
   });
 });

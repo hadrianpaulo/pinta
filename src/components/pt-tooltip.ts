@@ -2,7 +2,7 @@ import { PintaElement, defineComponent } from '../core/base';
 
 const CSS = /*css*/ `
 :host{display:inline-flex;position:relative;vertical-align:middle;font-family:var(--pt-font-sans)}
-.tip{position:fixed;inset:auto;margin:0;width:max-content;max-width:18rem;padding:6px 10px;border-radius:var(--pt-radius-sm,4px);border:var(--pt-border-width,1px) solid var(--pt-border-strong);background:var(--pt-ink);color:var(--pt-bg);font:500 var(--pt-text-xs,.75rem)/1.35 var(--pt-font-sans);box-shadow:var(--pt-shadow-sm,none);pointer-events:none;z-index:800}
+.tip{position:fixed;inset:auto;margin:0;width:max-content;max-width:min(18rem,calc(100vw - 1.5rem));padding:6px 10px;border-radius:var(--pt-radius-sm,4px);border:var(--pt-border-width,1px) solid var(--pt-border-strong);background:var(--pt-ink);color:var(--pt-bg);font:500 var(--pt-text-xs,.75rem)/1.35 var(--pt-font-sans);box-shadow:var(--pt-shadow-sm,none);pointer-events:none;z-index:800}
 [hidden]{display:none!important}
 @media (forced-colors:active){.tip{background:Canvas;color:CanvasText;border:2px solid CanvasText}}
 `;

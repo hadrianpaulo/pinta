@@ -1,7 +1,7 @@
 import { PintaElement, defineComponent } from '../core/base';
 
 const CSS = /*css*/ `
-:host{display:block;position:fixed;inset-block-end:calc(var(--pt-space-4,16px) + var(--pt-safe-bottom,0px));inset-inline:var(--pt-space-4,16px);z-index:900;pointer-events:none}
+:host{display:block;position:fixed;inset-block-end:var(--pt-toast-bottom,calc(var(--pt-space-4,16px) + var(--pt-safe-bottom,0px)));inset-inline:var(--pt-space-4,16px);z-index:900;pointer-events:none}
 :host([placement="top"]){inset-block-start:var(--pt-space-4,16px);inset-block-end:auto}
 :host([stacked]){position:static;inset:auto;z-index:auto;width:100%}
 .wrap{display:flex;justify-content:center}
@@ -32,7 +32,7 @@ const CSS = /*css*/ `
 
 const GROUP_CSS = /*css*/ `
 :host{display:contents}
-.stack{position:fixed;inset:auto var(--pt-space-4,16px) calc(var(--pt-space-4,16px) + var(--pt-safe-bottom,0px));margin:0;padding:0;border:0;background:transparent;width:auto;max-width:none;overflow:visible;z-index:900;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:var(--pt-space-2,8px)}
+.stack{position:fixed;inset:auto var(--pt-space-4,16px) var(--pt-toast-bottom,calc(var(--pt-space-4,16px) + var(--pt-safe-bottom,0px)));margin:0;padding:0;border:0;background:transparent;width:auto;max-width:none;overflow:visible;z-index:900;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:var(--pt-space-2,8px)}
 :host([placement="top"]) .stack{inset-block-start:var(--pt-space-4,16px);inset-block-end:auto}
 `;
 

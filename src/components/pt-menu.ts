@@ -58,7 +58,7 @@ export class PtMenuItem extends PintaElement {
 
 const MENU_CSS = /*css*/ `
 :host{display:inline-block;position:relative;font-family:var(--pt-font-sans)}
-.pop{position:fixed;inset:auto;margin:0;z-index:700;min-width:12rem;padding:4px;border-radius:var(--pt-radius-md,8px);border:var(--pt-border-width,1px) solid var(--pt-border-strong);background:var(--pt-surface-raised);box-shadow:var(--pt-capiz-sheen,none),var(--pt-shadow-md,none)}
+.pop{position:fixed;inset:auto;margin:0;z-index:700;min-width:12rem;max-width:calc(100vw - 1rem);max-height:min(22rem,calc(100dvh - 2rem));overflow:auto;padding:4px;border-radius:var(--pt-radius-md,8px);border:var(--pt-border-width,1px) solid var(--pt-border-strong);background:var(--pt-surface-raised);box-shadow:var(--pt-capiz-sheen,none),var(--pt-shadow-md,none)}
 [hidden]{display:none!important}
 @media (forced-colors:active){.pop{border:2px solid CanvasText}}
 `;
