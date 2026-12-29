@@ -19,6 +19,22 @@
   -webkit-font-smoothing: antialiased;
 }
 
+html:has(pt-navbar[sticky]) {
+  scroll-padding-top: calc(60px + var(--pt-space-4));
+}
+
+@media (max-width: 720px) {
+  html:has(pt-navbar[sticky]) {
+    scroll-padding-top: var(--pt-space-4);
+  }
+}
+
+@media (max-width: 860px) {
+  html:has(.pt-bottom-nav) {
+    scroll-padding-bottom: calc(var(--pt-touch-min) + var(--pt-space-4) + var(--pt-safe-bottom));
+  }
+}
+
 .pt-app ::selection {
   background: var(--pt-tonal-bg);
   color: var(--pt-tonal-fg);
@@ -435,12 +451,21 @@
   cursor: pointer;
 }
 
-.pt-bottom-nav :is(a, button)[aria-current="page"] {
+.pt-bottom-nav :is(a, button):hover:not([aria-current="page"]):not([aria-current="true"]) {
+  color: var(--pt-ink);
+  background: var(--pt-surface);
+}
+
+.pt-bottom-nav :is(a, button):focus-visible {
+  outline-offset: -2px;
+}
+
+.pt-bottom-nav :is(a, button):is([aria-current="page"], [aria-current="true"]) {
   color: var(--pt-tonal-fg);
   background: var(--pt-tonal-bg);
 }
 
-.pt-bottom-nav :is(a, button)[aria-current="page"]::before {
+.pt-bottom-nav :is(a, button):is([aria-current="page"], [aria-current="true"])::before {
   content: "";
   position: absolute;
   inset-block-start: 0;

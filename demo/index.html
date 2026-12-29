@@ -21,6 +21,10 @@
     .nav-link:hover {
       background: var(--pt-surface);
     }
+    .nav-link[aria-current="page"] {
+      background: var(--pt-tonal-bg);
+      color: var(--pt-tonal-fg);
+    }
     @media (max-width: 720px) {
       .nav-link {
         padding-inline: var(--pt-space-1);
@@ -595,7 +599,7 @@
   <script type="module">
     import { initPintaEnvironment, setLanguage, setTheme, setPowerMode } from '../dist/pinta.js';
 
-    initPintaEnvironment();
+    initPintaEnvironment(document.documentElement, { persist: true });
 
     const root = document.documentElement;
     const nav = document.getElementById('site-nav');
@@ -606,16 +610,36 @@
     const dialogSaveBtn = document.getElementById('dialog-save-btn');
     const liteToggle = document.getElementById('toggle-lite');
 
+    const navHashLinks = Array.from(document.querySelectorAll('#site-nav a.nav-link[href^="#"]'));
+    const syncDemoNav = (hash) => {
+      const target = hash && navHashLinks.some((a) => a.getAttribute('href') === hash) ? hash : '';
+      navHashLinks.forEach((a) => {
+        if (target && a.getAttribute('href') === target) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+    };
     document.querySelectorAll('#site-nav a.nav-link').forEach((a) => {
-      a.addEventListener('click', () => { nav.open = false; });
-    });
-
-    document.querySelectorAll('[data-set-theme]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        setTheme(btn.getAttribute('data-set-theme'));
-        document.querySelectorAll('[data-set-theme]').forEach((b) => b.setAttribute('pressed', String(b === btn)));
+      a.addEventListener('click', () => {
+        nav.open = false;
+        const href = a.getAttribute('href');
+        if (href?.startsWith('#')) syncDemoNav(href);
       });
     });
+    window.addEventListener('hashchange', () => syncDemoNav(location.hash));
+    syncDemoNav(location.hash);
+
+    const themeBtns = Array.from(document.querySelectorAll('[data-set-theme]'));
+    const syncThemeBtns = () => {
+      const cur = root.dataset.theme || 'araw';
+      themeBtns.forEach((b) => b.setAttribute('pressed', String(b.getAttribute('data-set-theme') === cur)));
+    };
+    themeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setTheme(btn.getAttribute('data-set-theme'));
+        syncThemeBtns();
+      });
+    });
+    syncThemeBtns();
 
     const syncLiteBtn = (on) => {
       liteToggle.setAttribute('pressed', String(on));
@@ -636,15 +660,21 @@
       });
     });
 
-    document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+    const langBtns = Array.from(document.querySelectorAll('[data-set-lang]'));
+    const syncLangBtns = () => {
+      const cur = (root.lang || 'en').toLowerCase();
+      langBtns.forEach((b) => b.setAttribute('pressed', String(b.getAttribute('data-set-lang') === cur)));
+    };
+    langBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const lang = btn.getAttribute('data-set-lang');
         setLanguage(lang);
         banner.setAttribute('lang', lang);
         ledgerPager.setAttribute('lang', lang);
-        document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('pressed', String(b === btn)));
+        syncLangBtns();
       });
     });
+    syncLangBtns();
 
     banner.addEventListener('pt-retry', () => {
       toast.setAttribute('tone', 'info');

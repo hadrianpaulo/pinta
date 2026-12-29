@@ -13,6 +13,7 @@
     .brand-mark::after { content: ""; width: 7px; height: 7px; background: var(--pt-on-primary); }
     .nav-link { display: inline-flex; align-items: center; min-height: var(--pt-touch-min); padding: 0 var(--pt-space-2); color: var(--pt-ink-muted); text-decoration: none; font-weight: 600; font-size: var(--pt-text-sm); border-radius: var(--pt-radius-sm); }
     .nav-link:hover { color: var(--pt-ink); background: var(--pt-surface); }
+    .nav-link[aria-current="page"] { color: var(--pt-tonal-fg); background: var(--pt-tonal-bg); }
     .page-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: var(--pt-space-6); align-items: start; }
     .page-grid > *, .pt-stack > * { min-width: 0; }
     @media (max-width: 860px) { .page-grid { grid-template-columns: 1fr; } }
@@ -177,7 +178,7 @@
 
   <footer class="footer-site">
     <div class="pt-container space-between">
-      <span><strong>Barangay San Isidro e-Serbisyo</strong>: Sample app built with Pinta (pinta-ui) v1.2.</span>
+      <span><strong>Barangay San Isidro e-Serbisyo</strong>: Sample app built with Pinta (pinta-ui) v1.4.</span>
       <span class="pt-mono">Zero external requests · Offline-ready</span>
     </div>
   </footer>
@@ -194,7 +195,7 @@
   <script type="module">
     import { initPintaEnvironment, setLanguage, setPowerMode, setTheme } from '../../dist/pinta.js';
 
-    initPintaEnvironment();
+    initPintaEnvironment(document.documentElement, { persist: true });
     const root = document.documentElement;
     const nav = document.getElementById('portal-nav');
     const toast = document.getElementById('portal-toast');
@@ -214,16 +215,36 @@
     syncLite();
     syncLang();
 
+    const navHashLinks = Array.from(document.querySelectorAll('#portal-nav a.nav-link[href^="#"]'));
+    const syncPortalNav = (hash) => {
+      const target = hash && navHashLinks.some((a) => a.getAttribute('href') === hash) ? hash : '#apply';
+      navHashLinks.forEach((a) => {
+        if (a.getAttribute('href') === target) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+    };
     document.querySelectorAll('#portal-nav a.nav-link').forEach((a) => {
-      a.addEventListener('click', () => { nav.open = false; });
-    });
-
-    document.querySelectorAll('[data-set-theme]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        setTheme(btn.getAttribute('data-set-theme'));
-        document.querySelectorAll('[data-set-theme]').forEach((b) => b.setAttribute('pressed', String(b === btn)));
+      a.addEventListener('click', () => {
+        nav.open = false;
+        const href = a.getAttribute('href');
+        if (href?.startsWith('#')) syncPortalNav(href);
       });
     });
+    window.addEventListener('hashchange', () => syncPortalNav(location.hash));
+    syncPortalNav(location.hash);
+
+    const themeBtns = Array.from(document.querySelectorAll('[data-set-theme]'));
+    const syncThemeBtns = () => {
+      const cur = document.documentElement.dataset.theme || 'araw';
+      themeBtns.forEach((b) => b.setAttribute('pressed', String(b.getAttribute('data-set-theme') === cur)));
+    };
+    themeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setTheme(btn.getAttribute('data-set-theme'));
+        syncThemeBtns();
+      });
+    });
+    syncThemeBtns();
 
     langBtn.addEventListener('click', () => {
       const next = root.lang === 'fil' ? 'en' : 'fil';

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Tindahan · Micro-Merchant Ledger &amp; Padala (Pinta v1.2)</title>
+  <title>Tindahan · Micro-Merchant Ledger &amp; Padala (Pinta v1.4)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%238C2626' transform='rotate(45 16 16)'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23FAF7F2' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
   <meta name="description" content="Offline-ready Filipino micro-merchant ledger and remittance app built with Pinta Web Components.">
   <link rel="stylesheet" href="../../dist/pinta.css">
@@ -18,13 +18,14 @@
     .side-link { display: flex; align-items: center; justify-content: space-between; min-height: var(--pt-touch-min); padding: 0 var(--pt-space-3); border-radius: var(--pt-radius-sm); text-decoration: none; color: var(--pt-ink); font-weight: 600; font-size: var(--pt-text-sm); }
     .side-link:hover { background: var(--pt-surface); }
     .side-link[aria-current="page"] { background: var(--pt-tonal-bg); color: var(--pt-tonal-fg); }
+    #ledger pt-table tbody th { white-space: normal; }
     .footer-site { margin-top: var(--pt-space-8); padding-block: var(--pt-space-6); border-top: var(--pt-border-width) solid var(--pt-border); color: var(--pt-ink-muted); font-size: var(--pt-text-sm); }
   </style>
 </head>
 <body class="pt-app pt-has-bottom-nav">
   <a class="pt-skip-link" href="#main">Skip to main content</a>
 
-  <pt-navbar sticky label="Tindahan navigation" menu-label="Toggle menu">
+  <pt-navbar id="tindahan-nav" sticky label="Tindahan navigation" menu-label="Toggle menu">
     <a slot="brand" class="brand" href="./">
       <span class="brand-mark" aria-hidden="true"></span>
       <span>Tindahan Ledger</span>
@@ -75,9 +76,9 @@
         <p class="pt-lead">Record cash-in, remittance orders, and owner payout approvals offline, then sync once signal returns.</p>
       </div>
 
-      <section id="padala" class="pt-stack pt-stack-lg" aria-labelledby="padala-title">
+      <div class="pt-stack pt-stack-lg">
         <div class="pt-split">
-          <pt-card variant="capiz" accent="tayum" padding="md">
+          <pt-card id="padala" variant="capiz" accent="tayum" padding="md">
             <div slot="header" class="pt-bar">
               <h2 id="padala-title" style="margin:0;font-family:var(--pt-font-sans);font-size:var(--pt-text-lg);font-weight:700;">New Padala / Order</h2>
               <pt-badge tone="neutral" compact>Saved Offline</pt-badge>
@@ -121,7 +122,7 @@
             <h2 style="margin:0;font-family:var(--pt-font-sans);font-size:var(--pt-text-lg);font-weight:700;">Recent Entries</h2>
             <pt-button variant="tonal" size="sm" id="btn-notify">Sync Status</pt-button>
           </div>
-          <pt-table variant="capiz" compact striped label="Recent store ledger entries" style="--pt-table-min-width: 22rem;">
+          <pt-table variant="capiz" compact striped label="Recent store ledger entries" style="--pt-table-min-width: 0;">
             <table>
               <thead>
                 <tr><th scope="col">Suki</th><th scope="col">Province</th><th scope="col" data-num>Amount</th></tr>
@@ -134,13 +135,13 @@
             </table>
           </pt-table>
         </pt-card>
-      </section>
+      </div>
     </div>
   </main>
 
   <footer class="footer-site">
     <div class="pt-container pt-bar">
-      <span><strong>Tindahan Ledger</strong>: Sample app built with Pinta (pinta-ui) v1.3.</span>
+      <span><strong>Tindahan Ledger</strong>: Sample app built with Pinta (pinta-ui) v1.4.</span>
       <span class="pt-mono">Zero dependencies · Offline-first · EN / FIL / CEB</span>
     </div>
   </footer>
@@ -155,8 +156,49 @@
     import { PtToast, initPintaEnvironment, setLanguage, setPowerMode, setTheme } from '../../dist/pinta.js';
     import { registerCebuanoLocale } from '../../dist/locales/ceb.js';
 
-    initPintaEnvironment();
     registerCebuanoLocale();
+    initPintaEnvironment(document.documentElement, { persist: true });
+
+    const nav = document.getElementById('tindahan-nav');
+    document.querySelectorAll('#tindahan-nav a.nav-link').forEach((a) => {
+      a.addEventListener('click', () => { nav.open = false; });
+    });
+
+    const sectionIds = ['#padala', '#ledger', '#cashier-otp'];
+    const sectionLinks = Array.from(document.querySelectorAll('.pt-bottom-nav a[href^="#"], .side-nav a[href^="#"]'));
+    let spyLockedUntil = 0;
+    const setActiveSection = (hash) => {
+      const active = sectionIds.includes(hash) ? hash : '#padala';
+      sectionLinks.forEach((a) => {
+        if (a.getAttribute('href') === active) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    sectionLinks.forEach((a) => {
+      a.addEventListener('click', () => {
+        spyLockedUntil = Date.now() + 700;
+        setActiveSection(a.getAttribute('href'));
+      });
+    });
+    window.addEventListener('hashchange', () => setActiveSection(location.hash));
+    setActiveSection(location.hash);
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (Date.now() < spyLockedUntil) return;
+          const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible[0]?.target?.id) {
+            setActiveSection(`#${visible[0].target.id}`);
+          }
+        },
+        { rootMargin: '-20% 0px -55% 0px', threshold: [0.1, 0.4, 0.7] },
+      );
+      sectionIds.forEach((id) => {
+        const el = document.querySelector(id);
+        if (el) observer.observe(el);
+      });
+    }
 
     const langs = ['en', 'fil', 'ceb'];
     const LANG_TOAST = {
@@ -164,8 +206,10 @@
       fil: 'Naka-Filipino na ang mga label ng component (FIL).',
       ceb: 'Naka-Cebuano na ang mga label sa component (CEB).',
     };
-    let langIdx = 0;
     const langBadge = document.getElementById('lang-badge');
+    const savedLangIdx = langs.indexOf((document.documentElement.lang || 'en').toLowerCase());
+    let langIdx = savedLangIdx >= 0 ? savedLangIdx : 0;
+    langBadge.textContent = `Locale: ${langs[langIdx].toUpperCase()}`;
     document.getElementById('btn-lang').addEventListener('click', () => {
       langIdx = (langIdx + 1) % langs.length;
       const code = langs[langIdx];
@@ -174,8 +218,14 @@
       PtToast.notify(LANG_TOAST[code], { tone: 'info', duration: 2500 });
     });
 
-    let lite = false;
     const liteBtn = document.getElementById('btn-lite');
+    let lite = document.documentElement.dataset.power === 'lite';
+    const syncLiteBtn = () => {
+      lite = document.documentElement.dataset.power === 'lite';
+      liteBtn.setAttribute('pressed', String(lite));
+    };
+    syncLiteBtn();
+    document.documentElement.addEventListener('pt-power-change', syncLiteBtn);
     liteBtn.addEventListener('click', () => {
       lite = !lite;
       setPowerMode(lite ? 'lite' : 'standard');
@@ -225,7 +275,7 @@
       const th = document.createElement('th');
       th.scope = 'row';
       th.textContent = cust.value;
-      const provOpt = prov.querySelector(`option[value="${prov.value}"]`);
+      const provOpt = prov.querySelector(`option[value="${CSS.escape(prov.value)}"]`);
       const tdP = document.createElement('td');
       tdP.textContent = provOpt ? provOpt.textContent.trim() : prov.value;
       const tdA = document.createElement('td');

@@ -48,6 +48,10 @@
     .nav-link:hover {
       background: var(--pt-surface);
     }
+    .nav-link[aria-current="page"] {
+      background: var(--pt-tonal-bg);
+      color: var(--pt-tonal-fg);
+    }
     .nav-actions {
       flex-wrap: nowrap;
       gap: var(--pt-space-1);
@@ -973,16 +977,36 @@ bun run e2e         # Chromium + axe-core + RTL</pre></div>
     syncLite();
     syncLang();
 
+    const navHashLinks = Array.from(document.querySelectorAll('#site-nav a.nav-link[href^="#"]'));
+    const syncSiteNav = (hash) => {
+      const target = hash && navHashLinks.some((a) => a.getAttribute('href') === hash) ? hash : '';
+      navHashLinks.forEach((a) => {
+        if (target && a.getAttribute('href') === target) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+    };
     document.querySelectorAll('#site-nav a.nav-link').forEach((a) => {
-      a.addEventListener('click', () => { nav.open = false; });
-    });
-
-    document.querySelectorAll('[data-set-theme]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        setTheme(btn.getAttribute('data-set-theme'));
-        document.querySelectorAll('[data-set-theme]').forEach((b) => b.setAttribute('pressed', String(b === btn)));
+      a.addEventListener('click', () => {
+        nav.open = false;
+        const href = a.getAttribute('href');
+        if (href?.startsWith('#')) syncSiteNav(href);
       });
     });
+    window.addEventListener('hashchange', () => syncSiteNav(location.hash));
+    syncSiteNav(location.hash);
+
+    const themeBtns = Array.from(document.querySelectorAll('[data-set-theme]'));
+    const syncThemeBtns = () => {
+      const cur = root.dataset.theme || 'araw';
+      themeBtns.forEach((b) => b.setAttribute('pressed', String(b.getAttribute('data-set-theme') === cur)));
+    };
+    themeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setTheme(btn.getAttribute('data-set-theme'));
+        syncThemeBtns();
+      });
+    });
+    syncThemeBtns();
 
     langBtn.addEventListener('click', () => {
       const next = root.lang === 'fil' ? 'en' : 'fil';

@@ -86,7 +86,21 @@ describe('Pinta v1.4.0 editorial & SSR-first additions', () => {
 
   test('dist/pinta.css includes zero-JS controls, rich prose, footer, and print styles', () => {
     const css = readFileSync(resolve(ROOT, 'dist', 'pinta.css'), 'utf8');
-    for (const tok of ['.pt-btn-primary', '.pt-pill', '.pt-prose blockquote', '.pt-brand-mark', '.pt-footer', '.pt-footer-grid>*{min-width:0}', '.pt-shell,.pt-split,.pt-footer-grid{grid-template-columns:minmax(0,1fr)}', '--pt-toast-bottom', '@media print']) {
+    for (const tok of [
+      '.pt-btn-primary',
+      '.pt-pill',
+      '.pt-prose blockquote',
+      '.pt-brand-mark',
+      '.pt-footer',
+      '.pt-footer-grid>*{min-width:0}',
+      '.pt-shell,.pt-split,.pt-footer-grid{grid-template-columns:minmax(0,1fr)}',
+      '--pt-toast-bottom',
+      'html:has(pt-navbar[sticky]){scroll-padding-top:calc(60px + var(--pt-space-4))}',
+      'html:has(.pt-bottom-nav){scroll-padding-bottom:',
+      '.pt-bottom-nav :is(a,button):focus-visible{outline-offset:-2px}',
+      '[aria-current="true"]',
+      '@media print',
+    ]) {
       expect(css).toContain(tok);
     }
   });
