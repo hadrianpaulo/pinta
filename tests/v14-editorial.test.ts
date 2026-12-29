@@ -54,14 +54,26 @@ describe('Pinta v1.4.0 editorial & SSR-first additions', () => {
     expect(btns.find((b) => b.textContent === 'Araw')!.getAttribute('aria-pressed')).toBe('true');
   });
 
-  test('pt-code-block exposes accessible region and lang label', () => {
+  test('pt-code-block supports WCAG-safe language attribute, lang fallback, and accessible labels', () => {
     const cb = document.createElement('pt-code-block');
-    cb.setAttribute('lang', 'ts');
-    cb.innerHTML = '<pre>const x = 1;</pre>';
+    cb.setAttribute('language', 'sql');
+    cb.setAttribute('label', 'SQL query 1');
+    cb.innerHTML = '<pre>SELECT 1;</pre>';
     document.body.append(cb);
-    expect(cb.shadowRoot!.querySelector('.lg')!.textContent).toBe('ts');
+    expect(cb.hasAttribute('lang')).toBe(false);
+    expect(cb.shadowRoot!.querySelector('.lg')!.textContent).toBe('sql');
     expect(cb.shadowRoot!.querySelector('.body')!.getAttribute('role')).toBe('region');
-    expect(cb.shadowRoot!.querySelector('.cp')!.textContent).toBe('Copy');
+    expect(cb.shadowRoot!.querySelector('.body')!.getAttribute('aria-label')).toBe('SQL query 1');
+    const copyBtn = cb.shadowRoot!.querySelector('.cp')!;
+    expect(copyBtn.textContent).toBe('Copy');
+    expect(copyBtn.getAttribute('aria-label')).toBe('Copy SQL query 1');
+
+    // Backward-compatible fallback for v1.x consumers passing lang
+    const legacy = document.createElement('pt-code-block');
+    legacy.setAttribute('lang', 'ts');
+    legacy.innerHTML = '<pre>const x = 1;</pre>';
+    document.body.append(legacy);
+    expect(legacy.shadowRoot!.querySelector('.lg')!.textContent).toBe('ts');
   });
 
   test('pt-badge primary/tonal, pt-chip href, and pt-dialog full size work cleanly', () => {

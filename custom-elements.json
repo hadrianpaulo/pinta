@@ -1588,8 +1588,14 @@
           "name": "PtCodeBlock",
           "tagName": "pt-code-block",
           "customElement": true,
-          "description": "Accessible code snippet container (`<pt-code-block>`) with copy button and SR announcement.",
+          "description": "Accessible code snippet container (`<pt-code-block>`) with copy button and SR announcement. Prefer `language=\"ts\"` over `lang=\"ts\"` so HTML's global BCP-47 `lang` attribute stays valid.",
           "attributes": [
+            {
+              "name": "language",
+              "type": {
+                "text": "string"
+              }
+            },
             {
               "name": "lang",
               "type": {

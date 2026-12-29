@@ -29,9 +29,10 @@ const CSS = /*css*/ `
 
 /**
  * Accessible code snippet container (`<pt-code-block>`) with copy button and SR announcement.
+ * Prefer `language="ts"` over `lang="ts"` so HTML's global BCP-47 `lang` attribute stays valid.
  */
 export class PtCodeBlock extends PintaElement {
-  static observedAttributes = ['lang', 'label', 'copy-label', 'copied-label'];
+  static observedAttributes = ['language', 'lang', 'label', 'copy-label', 'copied-label'];
   private _timer?: ReturnType<typeof setTimeout>;
   private _langEl!: HTMLSpanElement;
   private _btn!: HTMLButtonElement;
@@ -65,10 +66,13 @@ export class PtCodeBlock extends PintaElement {
   }
 
   private _sync(): void {
-    const lg = this.getAttribute('lang') ?? 'text';
+    const lg = this.getAttribute('language') ?? this.getAttribute('lang') ?? 'text';
+    const regionLabel = this.getAttribute('label') ?? `${lg} code`;
+    const copyLabel = this.getAttribute('copy-label') ?? this.t('code.copy', 'Copy', 'Kopyahin');
     this._langEl.textContent = lg;
-    this._body.setAttribute('aria-label', this.getAttribute('label') ?? `${lg} code`);
-    this._btn.textContent = this.getAttribute('copy-label') ?? this.t('code.copy', 'Copy', 'Kopyahin');
+    this._body.setAttribute('aria-label', regionLabel);
+    this._btn.textContent = copyLabel;
+    this._btn.setAttribute('aria-label', `${copyLabel} ${regionLabel}`);
   }
 
   private _copy = async (): Promise<void> => {

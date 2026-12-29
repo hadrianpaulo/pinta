@@ -2,6 +2,12 @@
 
 All notable changes to Pinta (`pinta-ui`) live here.
 
+## 1.4.2 (2026-12-29)
+
+- Added `language` attribute on `<pt-code-block>` as the WCAG-compliant alternative to global HTML `lang` (fixes `axe-core` `valid-lang` when displaying programming languages such as `sql`, `yaml`, or `text`). Retained `lang` fallback for `v1.x` compatibility.
+- Added descriptive `aria-label` on `<pt-code-block>`'s copy button (`Copy <regionLabel>`) for clearer screen-reader context.
+- Bundled earlier `main` fixes for `.pt-bottom-nav` active/focus state, sticky-navbar `scroll-padding-top`, mobile table wrapping, and persisted control state sync.
+
 ## 1.4.1 (2026-12-29)
 
 - Added mobile `max-width: 860px` single-column stacking and `min-width: 0` child protection to `.pt-footer-grid`.
