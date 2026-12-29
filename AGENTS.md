@@ -14,7 +14,8 @@ Use this guide when you generate apps with `pinta-ui` or change this repository.
 | `pinta-ui/pinta.css` | Tokens plus `@layer pinta` utilities, layouts, and table styles. |
 | `pinta-ui/tokens.css` | Design tokens only (`araw`, `gabi`, `tirik`, Lite mode). |
 | `pinta-ui/elements` | Pure element classes with no top-level registration side effects. |
-| `pinta-ui/environment` | SSR-safe helpers: `initPintaEnvironment`, `setTheme`, `setPowerMode`, `setLanguage`, `registerLocale`, `getLocaleString`. |
+| `pinta-ui/environment` | SSR-safe helpers: `initPintaEnvironment`, `setTheme`, `setPowerMode`, `setLanguage`, `registerLocale`, `getLocaleString`, `announce`, `THEME_INIT_SNIPPET`. |
+| `pinta-ui/theme-init.js` | Synchronous `<head>` script to apply saved theme before first paint (zero FOUC). |
 | `pinta-ui/ph` | Philippine helpers: `formatPHP`, `normalizePHMobile`, `isValidPHMobile`, `PH_REGIONS` (18 regions), `getProvincesByRegion`, `getCitiesByProvince`. |
 | `pinta-ui/locales/*` | Regional locale packs for Cebuano (`ceb`), Ilocano (`ilo`), Hiligaynon (`hil`), and Waray (`war`). |
 | `pinta-ui/components/<tag>` | Single-component import that registers one module (for example `pinta-ui/components/pt-button`). |
@@ -41,21 +42,21 @@ Load `pinta-ui/pinta.css`, add `class="pt-app"` to `<body>`, and call `initPinta
 
 - **Themes:** `araw` (warm daylight default), `gabi` (*Kamagong* dark mode), `tirik` (outdoor sunlight `19.38:1` AAA), and `auto` (OS preference).
 - **Power mode:** `lite` (*Tipid Data*) sets motion to `0ms`, removes decorative shadows/masks, and defers `<pt-media>` and `<pt-avatar>` image fetches.
-- **Regional locales:** Register languages like Cebuano (`ceb`) with `registerLocale(tag, map)` or `pinta-ui/locales/{ceb,ilo,hil,war}` before calling `setLanguage(tag)`. All 32 override keys live in [docs/API_STABILITY.md](./docs/API_STABILITY.md).
+- **Regional locales:** Register languages like Cebuano (`ceb`) with `registerLocale(tag, map)` or `pinta-ui/locales/{ceb,ilo,hil,war}` before calling `setLanguage(tag)`. All 35 override keys live in [docs/API_STABILITY.md](./docs/API_STABILITY.md).
 
 ## 3. Components and CSS Layout Primitives
 
-Pinta ships **32 modules (38 custom elements)**:
+Pinta ships **34 modules (40 custom elements)**:
 
 - **Layout and navigation:** `<pt-breadcrumbs>`, `<pt-card>` (`variant="capiz|machuca|bato|outlined"`, `accent="sibukaw|tayum|anahaw|dulaw"`, opt-in `lazy`), `<pt-menu>` + `<pt-menu-item>`, `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>` + `<pt-tab>` + `<pt-tab-panel>`, `<pt-weave-divider>` (`pattern="inabel|banig|capiz|calado"`).
 - **Forms (Form-Associated Custom Elements):** `<pt-button>` (`variant="primary|secondary|tonal|outline|ghost|danger"`), `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-file-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` + `<pt-radio>`, `<pt-select>`, `<pt-switch>`, `<pt-textarea>`.
-- **Feedback and overlays:** `<pt-alert>`, `<pt-dialog>`, `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>` + `<pt-toast-group>` (`PtToast.notify()`), `<pt-tooltip>`.
-- **Data and media:** `<pt-accordion>` + `<pt-accordion-item>`, `<pt-avatar>`, `<pt-badge>`, `<pt-media>`, `<pt-table>`.
+- **Feedback and overlays:** `<pt-alert>`, `<pt-dialog>` (with `size="full"`), `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>` + `<pt-toast-group>` (`PtToast.notify()`), `<pt-tooltip>`.
+- **Data, editorial, and media:** `<pt-accordion>` + `<pt-accordion-item>`, `<pt-avatar>`, `<pt-badge>` (supports `primary` and `tonal`), `<pt-code-block>`, `<pt-media>`, `<pt-table>`, `<pt-theme-toggle>`.
 
 Use these `@layer pinta` classes from `pinta-ui/pinta.css`:
 
-- **App and text:** `.pt-app`, `.pt-display` (serif editorial headings), `.pt-display-sans` (bold sans product headings), `.pt-eyebrow`, `.pt-lead`, `.pt-prose` (`65ch` measure, `1.6` leading), `.pt-muted`, `.pt-mono`, `.pt-skip-link`, `.pt-sr-only`.
-- **Layout:** `.pt-container`, `.pt-stack`, `.pt-stack-lg`, `.pt-cluster`, `.pt-capiz-grid`, `.pt-shell` + `.pt-shell-aside`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, `.pt-bottom-nav` (+ `.pt-has-bottom-nav`).
+- **App, controls, and text:** `.pt-app`, `.pt-btn` (`.pt-btn-primary|secondary|tonal|outline`), `.pt-pill`, `.pt-brand-mark`, `.pt-display`, `.pt-display-sans`, `.pt-eyebrow`, `.pt-lead`, rich `.pt-prose`, `.pt-muted`, `.pt-mono`, `.pt-skip-link`, `.pt-sr-only`, `.pt-no-print`.
+- **Layout:** `.pt-container`, `.pt-stack`, `.pt-stack-lg`, `.pt-cluster`, `.pt-capiz-grid`, `.pt-shell` + `.pt-shell-aside`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, `.pt-bottom-nav` (+ `.pt-has-bottom-nav`), `.pt-footer` (+ `.pt-footer-grid`, `.pt-footer-bottom`).
 
 ## 4. Framework Integration Patterns
 

@@ -7,6 +7,8 @@ export const ILOCANO_LOCALE: Record<string, string> = {
   'breadcrumbs.label': 'Breadcrumb',
   'button.loading': 'Aguray bassit…',
   'checkbox.required': 'I-check pay daytoy a box.',
+  'code.copied': 'Nakopiaen',
+  'code.copy': 'Kopiaen',
   'combobox.empty': 'Awan ti nasarakan',
   'combobox.required': 'Pangngaasi ta agpilika iti maysa.',
   'date.invalid': 'Saan nga umiso ti petsa.',
@@ -33,6 +35,7 @@ export const ILOCANO_LOCALE: Record<string, string> = {
   'skeleton.loading': 'Madama nga ag-load iti content…',
   'table.label': 'Table ti data',
   'textarea.invalid': 'Saan nga umiso ti naikabil.',
+  'theme.toggle': 'Sukatan ti tema',
   'toast.close': 'Iserra ti notification',
 };
 

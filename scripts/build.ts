@@ -103,9 +103,10 @@ const BOOL_ATTRS = new Set([
 ]);
 
 const ATTR_UNIONS: Record<string, string[]> = {
-  tone: ['neutral', 'info', 'success', 'warning', 'danger'],
+  tone: ['neutral', 'primary', 'tonal', 'info', 'success', 'warning', 'danger'],
   accent: ['loko', 'sibukaw', 'tayum', 'anahaw', 'dulaw'],
-  size: ['sm', 'md', 'lg'],
+  size: ['sm', 'md', 'lg', 'full'],
+  mode: ['cycle', 'segmented'],
   placement: ['top', 'bottom', 'start', 'end'],
   pattern: ['calado', 'banig', 'capiz', 'inabel'],
   lang: ['en', 'fil'],
@@ -341,6 +342,18 @@ async function run(): Promise<void> {
   });
   if (!phResult.success) {
     console.error('Bundle failed (ph.js):', phResult.logs);
+    process.exit(1);
+  }
+  const initResult = await Bun.build({
+    entrypoints: [join(SRC, 'core', 'theme-init.ts')],
+    outdir: DIST,
+    naming: 'theme-init.js',
+    target: 'browser',
+    format: 'iife',
+    minify: true,
+  });
+  if (!initResult.success) {
+    console.error('Bundle failed (theme-init.js):', initResult.logs);
     process.exit(1);
   }
   mkdirSync(join(DIST, 'locales'), { recursive: true });

@@ -7,6 +7,8 @@ export const WARAY_LOCALE: Record<string, string> = {
   'breadcrumbs.label': 'Breadcrumb',
   'button.loading': 'Hulat la…',
   'checkbox.required': 'I-check anay ini nga box.',
+  'code.copied': 'Nakopya na',
+  'code.copy': 'Kopyaha',
   'combobox.empty': 'Waray nakit-an',
   'combobox.required': 'Alayon pagpili hin usa.',
   'date.invalid': 'Diri sakto an petsa.',
@@ -33,6 +35,7 @@ export const WARAY_LOCALE: Record<string, string> = {
   'skeleton.loading': 'Naglo-load hin content…',
   'table.label': 'Table han data',
   'textarea.invalid': 'Diri sakto an iginsurat.',
+  'theme.toggle': 'Baliwa an tema',
   'toast.close': 'Sadhi an notification',
 };
 

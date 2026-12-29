@@ -7,6 +7,8 @@ export const CEBUANO_LOCALE: Record<string, string> = {
   'breadcrumbs.label': 'Breadcrumb',
   'button.loading': 'Hulat usa…',
   'checkbox.required': 'I-check una kini nga box.',
+  'code.copied': 'Nakopya na',
+  'code.copy': 'Kopyaha',
   'combobox.empty': 'Walay nakita',
   'combobox.required': 'Palihog pagpili og usa.',
   'date.invalid': 'Dili sakto ang petsa.',
@@ -33,6 +35,7 @@ export const CEBUANO_LOCALE: Record<string, string> = {
   'skeleton.loading': 'Nag-load og content…',
   'table.label': 'Table sa data',
   'textarea.invalid': 'Dili sakto ang gisulat.',
+  'theme.toggle': 'Ilisi ang tema',
   'toast.close': 'Sirad-i ang notification',
 };
 

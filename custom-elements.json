@@ -245,7 +245,7 @@
             {
               "name": "tone",
               "type": {
-                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+                "text": "'neutral' | 'primary' | 'tonal' | 'info' | 'success' | 'warning' | 'danger'"
               }
             },
             {
@@ -413,13 +413,13 @@
             {
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'sm' | 'md' | 'lg' | 'full'"
               }
             },
             {
               "name": "tone",
               "type": {
-                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+                "text": "'neutral' | 'primary' | 'tonal' | 'info' | 'success' | 'warning' | 'danger'"
               }
             },
             {
@@ -528,7 +528,7 @@
             {
               "name": "tone",
               "type": {
-                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+                "text": "'neutral' | 'primary' | 'tonal' | 'info' | 'success' | 'warning' | 'danger'"
               }
             },
             {
@@ -585,6 +585,12 @@
               "name": "--pt-ink"
             },
             {
+              "name": "--pt-on-primary"
+            },
+            {
+              "name": "--pt-primary"
+            },
+            {
               "name": "--pt-radius-pill"
             },
             {
@@ -601,6 +607,12 @@
             },
             {
               "name": "--pt-text-xs"
+            },
+            {
+              "name": "--pt-tonal-bg"
+            },
+            {
+              "name": "--pt-tonal-fg"
             },
             {
               "name": "--pt-warning-bg"
@@ -736,7 +748,7 @@
             {
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'sm' | 'md' | 'lg' | 'full'"
               }
             },
             {
@@ -1407,11 +1419,29 @@
             {
               "name": "tone",
               "type": {
-                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+                "text": "'neutral' | 'primary' | 'tonal' | 'info' | 'success' | 'warning' | 'danger'"
               }
             },
             {
               "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "rel",
               "type": {
                 "text": "string"
               }
@@ -1441,15 +1471,15 @@
           ],
           "events": [
             {
-              "name": "pt-toggle",
-              "type": {
-                "text": "CustomEvent<{ selected: boolean; value: string }>"
-              }
-            },
-            {
               "name": "pt-remove",
               "type": {
                 "text": "CustomEvent<{ value: string }>"
+              }
+            },
+            {
+              "name": "pt-toggle",
+              "type": {
+                "text": "CustomEvent<{ selected: boolean; value: string }>"
               }
             }
           ],
@@ -1463,10 +1493,10 @@
               "name": "chip"
             },
             {
-              "name": "button"
+              "name": "remove"
             },
             {
-              "name": "remove"
+              "name": "button"
             }
           ],
           "cssProperties": [
@@ -1545,6 +1575,125 @@
           "name": "pt-chip",
           "declaration": {
             "name": "PtChip"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-code-block.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtCodeBlock",
+          "tagName": "pt-code-block",
+          "customElement": true,
+          "description": "Accessible code snippet container (`<pt-code-block>`) with copy button and SR announcement.",
+          "attributes": [
+            {
+              "name": "lang",
+              "type": {
+                "text": "'en' | 'fil'"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "copy-label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "copied-label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "box"
+            },
+            {
+              "name": "header"
+            },
+            {
+              "name": "copy"
+            },
+            {
+              "name": "body"
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--pt-border"
+            },
+            {
+              "name": "--pt-border-subtle"
+            },
+            {
+              "name": "--pt-border-width"
+            },
+            {
+              "name": "--pt-focus"
+            },
+            {
+              "name": "--pt-focus-width"
+            },
+            {
+              "name": "--pt-font-mono"
+            },
+            {
+              "name": "--pt-font-sans"
+            },
+            {
+              "name": "--pt-ink"
+            },
+            {
+              "name": "--pt-ink-muted"
+            },
+            {
+              "name": "--pt-radius-md"
+            },
+            {
+              "name": "--pt-radius-sm"
+            },
+            {
+              "name": "--pt-surface"
+            },
+            {
+              "name": "--pt-surface-alt"
+            },
+            {
+              "name": "--pt-surface-raised"
+            },
+            {
+              "name": "--pt-text-xs"
+            },
+            {
+              "name": "--pt-touch-min"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-code-block",
+          "declaration": {
+            "name": "PtCodeBlock"
           }
         }
       ]
@@ -1996,7 +2145,7 @@
             {
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'sm' | 'md' | 'lg' | 'full'"
               }
             },
             {
@@ -3073,7 +3222,7 @@
             {
               "name": "tone",
               "type": {
-                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+                "text": "'neutral' | 'primary' | 'tonal' | 'info' | 'success' | 'warning' | 'danger'"
               }
             }
           ],
@@ -3945,7 +4094,7 @@
             {
               "name": "tone",
               "type": {
-                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+                "text": "'neutral' | 'primary' | 'tonal' | 'info' | 'success' | 'warning' | 'danger'"
               }
             },
             {
@@ -5533,6 +5682,100 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/components/pt-theme-toggle.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtThemeToggle",
+          "tagName": "pt-theme-toggle",
+          "customElement": true,
+          "description": "Accessible theme switcher (`<pt-theme-toggle>`) supporting `cycle` and `segmented` modes. Syncs automatically across instances via `pt-theme-change` and announces changes to screen readers.",
+          "attributes": [
+            {
+              "name": "mode",
+              "type": {
+                "text": "'cycle' | 'segmented'"
+              }
+            },
+            {
+              "name": "include-auto",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "'en' | 'fil'"
+              }
+            }
+          ],
+          "members": [],
+          "events": [],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "button"
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--pt-border"
+            },
+            {
+              "name": "--pt-border-width"
+            },
+            {
+              "name": "--pt-focus"
+            },
+            {
+              "name": "--pt-focus-offset"
+            },
+            {
+              "name": "--pt-focus-width"
+            },
+            {
+              "name": "--pt-font-sans"
+            },
+            {
+              "name": "--pt-ink"
+            },
+            {
+              "name": "--pt-on-secondary"
+            },
+            {
+              "name": "--pt-radius-md"
+            },
+            {
+              "name": "--pt-secondary"
+            },
+            {
+              "name": "--pt-surface"
+            },
+            {
+              "name": "--pt-surface-raised"
+            },
+            {
+              "name": "--pt-text-sm"
+            },
+            {
+              "name": "--pt-touch-min"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-theme-toggle",
+          "declaration": {
+            "name": "PtThemeToggle"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/components/pt-toast.js",
       "declarations": [
         {
@@ -5652,7 +5895,7 @@
             {
               "name": "tone",
               "type": {
-                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+                "text": "'neutral' | 'primary' | 'tonal' | 'info' | 'success' | 'warning' | 'danger'"
               }
             },
             {

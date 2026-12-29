@@ -11,6 +11,8 @@ const CSS = /*css*/ `
   white-space:nowrap;
 }
 .compact{padding:2px 8px}
+.primary{background:var(--pt-primary);color:var(--pt-on-primary);border-color:var(--pt-primary)}
+.tonal{background:var(--pt-tonal-bg);color:var(--pt-tonal-fg);border-color:var(--pt-primary)}
 .info{background:var(--pt-info-bg);color:var(--pt-info-fg);border-color:var(--pt-info-border)}
 .success{background:var(--pt-success-bg);color:var(--pt-success-fg);border-color:var(--pt-success-border)}
 .warning{background:var(--pt-warning-bg);color:var(--pt-warning-fg);border-color:var(--pt-warning-border)}

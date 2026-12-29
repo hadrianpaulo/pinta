@@ -7,6 +7,8 @@ export const HILIGAYNON_LOCALE: Record<string, string> = {
   'breadcrumbs.label': 'Breadcrumb',
   'button.loading': 'Hulat anay…',
   'checkbox.required': 'I-check anay ini nga box.',
+  'code.copied': 'Nakopya na',
+  'code.copy': 'Kopyaha',
   'combobox.empty': 'Wala sang nakita',
   'combobox.required': 'Palihog magpili sang isa.',
   'date.invalid': 'Indi husto ang petsa.',
@@ -33,6 +35,7 @@ export const HILIGAYNON_LOCALE: Record<string, string> = {
   'skeleton.loading': 'Naga-load sang content…',
   'table.label': 'Table sang data',
   'textarea.invalid': 'Indi husto ang ginsulat.',
+  'theme.toggle': 'Ilisi ang tema',
   'toast.close': 'Isira ang notification',
 };
 

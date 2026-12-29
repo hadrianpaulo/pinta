@@ -213,3 +213,25 @@ export function initPintaEnvironment(root?: HTMLElement, options?: PintaEnvironm
     }
   };
 }
+
+/**
+ * Announces a transient status message via a shared visually hidden live region.
+ * SSR-safe: no-op when `document` is unavailable.
+ */
+export function announce(message: string, politeness: 'polite' | 'assertive' = 'polite'): void {
+  if (typeof document === 'undefined' || !document.body) return;
+  let el = document.querySelector<HTMLElement>('[data-pt-announcer]');
+  if (!el) {
+    el = document.createElement('div');
+    el.setAttribute('data-pt-announcer', '');
+    el.setAttribute('aria-atomic', 'true');
+    el.style.cssText = 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0';
+    document.body.append(el);
+  }
+  el.setAttribute('aria-live', politeness);
+  el.textContent = '';
+  setTimeout(() => { if (el) el.textContent = message; }, 20);
+}
+
+/** Compact inline `<head>` script string to apply saved theme before first paint (zero FOUC). */
+export const THEME_INIT_SNIPPET = `(function(){try{var p=localStorage.getItem('pinta-prefs'),t=p?JSON.parse(p).theme:localStorage.getItem('theme');if(t==='light')t='araw';if(t==='dark')t='gabi';if(t==='araw'||t==='gabi'||t==='tirik')document.documentElement.dataset.theme=t;}catch(e){}})();`;

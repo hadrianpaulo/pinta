@@ -36,6 +36,12 @@
               "name": "neutral"
             },
             {
+              "name": "primary"
+            },
+            {
+              "name": "tonal"
+            },
+            {
               "name": "info"
             },
             {
@@ -92,6 +98,9 @@
             },
             {
               "name": "lg"
+            },
+            {
+              "name": "full"
             }
           ]
         },
@@ -100,6 +109,12 @@
           "values": [
             {
               "name": "neutral"
+            },
+            {
+              "name": "primary"
+            },
+            {
+              "name": "tonal"
             },
             {
               "name": "info"
@@ -129,6 +144,12 @@
           "values": [
             {
               "name": "neutral"
+            },
+            {
+              "name": "primary"
+            },
+            {
+              "name": "tonal"
             },
             {
               "name": "info"
@@ -213,6 +234,9 @@
             },
             {
               "name": "lg"
+            },
+            {
+              "name": "full"
             }
           ]
         },
@@ -370,6 +394,12 @@
               "name": "neutral"
             },
             {
+              "name": "primary"
+            },
+            {
+              "name": "tonal"
+            },
+            {
               "name": "info"
             },
             {
@@ -387,6 +417,15 @@
           "name": "value"
         },
         {
+          "name": "href"
+        },
+        {
+          "name": "target"
+        },
+        {
+          "name": "rel"
+        },
+        {
           "name": "lang",
           "values": [
             {
@@ -396,6 +435,32 @@
               "name": "fil"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "pt-code-block",
+      "description": "Accessible code snippet container (`<pt-code-block>`) with copy button and SR announcement.",
+      "attributes": [
+        {
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
+        },
+        {
+          "name": "label"
+        },
+        {
+          "name": "copy-label"
+        },
+        {
+          "name": "copied-label"
         }
       ]
     },
@@ -511,6 +576,9 @@
             },
             {
               "name": "lg"
+            },
+            {
+              "name": "full"
             }
           ]
         },
@@ -754,6 +822,12 @@
               "name": "neutral"
             },
             {
+              "name": "primary"
+            },
+            {
+              "name": "tonal"
+            },
+            {
               "name": "info"
             },
             {
@@ -932,6 +1006,12 @@
           "values": [
             {
               "name": "neutral"
+            },
+            {
+              "name": "primary"
+            },
+            {
+              "name": "tonal"
             },
             {
               "name": "info"
@@ -1207,6 +1287,37 @@
       ]
     },
     {
+      "name": "pt-theme-toggle",
+      "description": "Accessible theme switcher (`<pt-theme-toggle>`) supporting `cycle` and `segmented` modes. Syncs automatically across instances via `pt-theme-change` and announces changes to screen readers.",
+      "attributes": [
+        {
+          "name": "mode",
+          "values": [
+            {
+              "name": "cycle"
+            },
+            {
+              "name": "segmented"
+            }
+          ]
+        },
+        {
+          "name": "include-auto"
+        },
+        {
+          "name": "lang",
+          "values": [
+            {
+              "name": "en"
+            },
+            {
+              "name": "fil"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "pt-toast-group",
       "description": "Top-layer stacking container for concurrent `<pt-toast>` notifications (`<pt-toast-group>`). Uses Popover API (`popover=\"manual\"`) when supported so toasts float above dialogs and overflow containers.",
       "attributes": [
@@ -1241,6 +1352,12 @@
           "values": [
             {
               "name": "neutral"
+            },
+            {
+              "name": "primary"
+            },
+            {
+              "name": "tonal"
             },
             {
               "name": "info"

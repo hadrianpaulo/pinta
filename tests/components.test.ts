@@ -609,7 +609,7 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     setPowerMode('standard');
   });
 
-  test('packaging outputs node16 .js specifiers in dist/types and lists all 38 tags with rich CEM metadata', () => {
+  test('packaging outputs node16 .js specifiers in dist/types and lists all 40 tags with rich CEM metadata', () => {
     const root = join(import.meta.dir, '..');
     const dts = readFileSync(join(root, 'dist', 'types', 'index.d.ts'), 'utf8');
     expect(dts).toContain("from './components/pt-avatar.js'");
@@ -618,7 +618,7 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     };
     const decls = cem.modules.flatMap((m) => m.declarations);
     const tags = decls.map((d) => d.tagName);
-    expect(tags.length).toBe(38);
+    expect(tags.length).toBe(40);
     expect(tags).toContain('pt-file-input');
     expect(tags).toContain('pt-toast-group');
     expect(tags).toContain('pt-otp-input');
@@ -731,8 +731,8 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     expect(jsxDts).toContain('CustomEvent<{');
     expect(svelteDts).toContain('svelteHTML');
     expect(solidDts).toContain("declare module 'solid-js'");
-    expect(vscode.tags.length).toBe(38);
-    expect(webTypes.contributions.html.elements.length).toBe(38);
+    expect(vscode.tags.length).toBe(40);
+    expect(webTypes.contributions.html.elements.length).toBe(40);
 
     const dtcg = JSON.parse(readFileSync(join(root, 'tokens.dtcg.json'), 'utf8')) as {
       pigment: Record<string, { $value: string }>;

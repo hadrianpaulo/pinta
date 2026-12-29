@@ -65,14 +65,15 @@ Pinta runs natively in any framework and ships typed entrypoints plus `custom-el
 
 ## Components
 
-Pinta ships 32 custom-element modules (38 tags, zero runtime dependencies, `pinta-ui/elements` tree-shakeable exports, `custom-elements.json`, and `tokens.dtcg.json` for Figma):
+Pinta ships 34 custom-element modules (40 tags, zero runtime dependencies, `pinta-ui/elements` tree-shakeable exports, `custom-elements.json`, and `tokens.dtcg.json` for Figma):
 
 - **Layout and navigation:** `<pt-breadcrumbs>`, `<pt-card>`, `<pt-menu>` with `<pt-menu-item>`, `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>`, and `<pt-weave-divider>`.
 - **Forms:** `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-file-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` with `<pt-radio>`, `<pt-select>`, `<pt-switch>`, and `<pt-textarea>`.
-- **Feedback and overlays:** `<pt-alert>`, `<pt-dialog>`, `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>` with `<pt-toast-group>`, and `<pt-tooltip>`.
-- **Data and media:** `<pt-accordion>`, `<pt-avatar>`, `<pt-badge>`, `<pt-media>`, and `<pt-table>`.
-- **CSS layout and typography primitives (`@layer pinta`):** `.pt-container`, `.pt-stack`, `.pt-cluster`, `.pt-capiz-grid`, `.pt-prose`, `.pt-display-sans`, `.pt-shell`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, and `.pt-bottom-nav`.
-- **Philippine helpers and regional locale packs:** `pinta-ui/ph` (`formatPHP`, `normalizePHMobile`, `isValidPHMobile`, 18 `PH_REGIONS` including NIR and BARMM) and `pinta-ui/locales/{ceb,ilo,hil,war}` covering all 32 built-in UI keys.
+- **Feedback and overlays:** `<pt-alert>`, `<pt-dialog>` (with `size="full"`), `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>` with `<pt-toast-group>`, and `<pt-tooltip>`.
+- **Data, editorial, and media:** `<pt-accordion>`, `<pt-avatar>`, `<pt-badge>` (with `primary` and `tonal` tones), `<pt-code-block>`, `<pt-media>`, `<pt-table>`, and `<pt-theme-toggle>`.
+- **CSS layout, SSR controls, and print primitives (`@layer pinta`):** `.pt-btn`, `.pt-pill`, `.pt-brand-mark`, `.pt-footer`, `.pt-container`, `.pt-stack`, `.pt-cluster`, `.pt-capiz-grid`, rich `.pt-prose`, `.pt-display-sans`, `.pt-shell`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, `.pt-bottom-nav`, and `@media print`.
+- **Zero-FOUC theme init and live announcer:** `pinta-ui/theme-init.js` (plus `THEME_INIT_SNIPPET` and `announce()` in `pinta-ui/environment`).
+- **Philippine helpers and regional locale packs:** `pinta-ui/ph` (`formatPHP`, `normalizePHMobile`, `isValidPHMobile`, 18 `PH_REGIONS` including NIR and BARMM) and `pinta-ui/locales/{ceb,ilo,hil,war}` covering all 35 built-in UI keys.
 
 ## Accessibility and Performance
 

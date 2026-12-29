@@ -2,6 +2,14 @@
 
 All notable changes to Pinta (`pinta-ui`) live here.
 
+## 1.4.0 (2026-12-29)
+
+- Added synchronous zero-FOUC theme initialization via `pinta-ui/theme-init.js` and `THEME_INIT_SNIPPET`, plus `announce()` live-region helper in `pinta-ui/environment`.
+- Added `<pt-theme-toggle>` (`mode="cycle|segmented"`, `include-auto`) and `<pt-code-block>` (accessible scroll region, copy feedback, and SR announcement), bringing Pinta to 34 modules (40 custom elements).
+- Added `<pt-badge tone="primary|tonal">`, `<pt-chip href>` linkable topic pills, and `<pt-dialog size="full">` for media and diagram lightboxes.
+- Added zero-JS `.pt-btn`, `.pt-pill`, `.pt-brand-mark`, `.pt-footer`, rich `.pt-prose` article typography, richer `:not(:defined)` pre-hydration styles, and `@media print` paper rules inside `@layer pinta`.
+- Expanded all four regional locale packs (`ceb`, `ilo`, `hil`, `war`) to 35 keys (`code.copy`, `code.copied`, `theme.toggle`).
+
 ## 1.3.0 (2026-12-28)
 
 - Added `.pt-bottom-nav` (with `.pt-has-bottom-nav`) mobile thumb-zone bar in `@layer pinta` and wired it into `examples/tindahan/index.html`.

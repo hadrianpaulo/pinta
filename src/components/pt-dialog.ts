@@ -14,6 +14,7 @@ dialog{
 }
 dialog.sm{width:min(calc(100% - 2rem),24rem)}
 dialog.lg{width:min(calc(100% - 2rem),46rem)}
+dialog.full{width:min(calc(100vw - 2rem),76rem);max-height:92vh;max-height:92dvh}
 dialog::backdrop{background:var(--pt-backdrop)}
 dialog:not([open]){display:none}
 .lintel{height:4px;flex-shrink:0}

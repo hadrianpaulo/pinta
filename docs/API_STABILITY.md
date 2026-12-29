@@ -10,7 +10,7 @@ Breaking changes to these interfaces require a major version bump (`2.0.0`):
 - **Attributes, properties, and methods:** Documented attributes, getters/setters, `checkValidity()`, `reportValidity()`, and Form-Associated Custom Element callbacks.
 - **Custom events:** All `pt-*` events and their `detail` payload shapes.
 - **CSS tokens, parts, and layout classes:** Public `--pt-*` custom properties in [tokens.css](../src/tokens/tokens.css) (including secular alias `--pt-pigment-sibukaw` and `accent="sibukaw"` added in `v1.2.0`), `part="..."` shadow parts, and `@layer pinta` layout primitives (`.pt-container`, `.pt-stack`, `.pt-cluster`, `.pt-capiz-grid`, `.pt-prose`, `.pt-shell`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, `.pt-display-sans`).
-- **Package exports:** `.`, `./elements`, `./environment`, `./ph`, `./locales`, `./locales/*`, `./react`, `./vue`, `./jsx`, `./svelte`, `./solid`, `./tokens.css`, `./pinta.css`, `./components/*`, `./custom-elements.json`, `./web-types.json`, `./vscode.html-custom-data.json`, `./tokens.dtcg.json`, `./AGENTS.md`, and `./package.json`.
+- **Package exports:** `.`, `./elements`, `./environment`, `./theme-init.js`, `./ph`, `./locales`, `./locales/*`, `./react`, `./vue`, `./jsx`, `./svelte`, `./solid`, `./tokens.css`, `./pinta.css`, `./components/*`, `./custom-elements.json`, `./web-types.json`, `./vscode.html-custom-data.json`, `./tokens.dtcg.json`, `./AGENTS.md`, and `./package.json`.
 
 ## 2. Deprecation Policy
 
@@ -31,7 +31,7 @@ registerLocale('ceb', {
 setLanguage('ceb');
 ```
 
-Built-in override keys (32) include `alert.close`, `avatar.label`, `breadcrumbs.label`, `button.loading`, `checkbox.required`, `combobox.empty`, `combobox.required`, `date.invalid`, `date.required`, `dialog.close`, `dialog.label`, `drawer.close`, `drawer.label`, `file.cta`, `file.label`, `file.required`, `input.required`, `navbar.label`, `navbar.toggle`, `otp.label`, `otp.required`, `pagination.next`, `pagination.nextPage`, `pagination.prev`, `pagination.prevPage`, `progress.label`, `radio.required`, `select.required`, `skeleton.loading`, `table.label`, `textarea.invalid`, and `toast.close`.
+Built-in override keys (35) include `alert.close`, `avatar.label`, `breadcrumbs.label`, `button.loading`, `checkbox.required`, `code.copied`, `code.copy`, `combobox.empty`, `combobox.required`, `date.invalid`, `date.required`, `dialog.close`, `dialog.label`, `drawer.close`, `drawer.label`, `file.cta`, `file.label`, `file.required`, `input.required`, `navbar.label`, `navbar.toggle`, `otp.label`, `otp.required`, `pagination.next`, `pagination.nextPage`, `pagination.prev`, `pagination.prevPage`, `progress.label`, `radio.required`, `select.required`, `skeleton.loading`, `table.label`, `textarea.invalid`, `theme.toggle`, and `toast.close`.
 
 Ready-to-import locale packs are available at `pinta-ui/locales/ceb`, `pinta-ui/locales/ilo`, `pinta-ui/locales/hil`, and `pinta-ui/locales/war` (or all at once from `pinta-ui/locales`).
 

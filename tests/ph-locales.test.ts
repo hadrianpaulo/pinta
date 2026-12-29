@@ -65,9 +65,9 @@ describe('pinta-ui/locales regional packs', () => {
     ['war', WARAY_LOCALE, registerWarayLocale],
   ] as const;
 
-  test('all 4 regional packs share the exact same 32 keys', () => {
+  test('all 4 regional packs share the exact same 35 keys', () => {
     const baseKeys = Object.keys(CEBUANO_LOCALE).sort();
-    expect(baseKeys.length).toBe(32);
+    expect(baseKeys.length).toBe(35);
     for (const [code, dict] of packs) {
       expect(Object.keys(dict).sort(), `${code} keys mismatch`).toEqual(baseKeys);
     }

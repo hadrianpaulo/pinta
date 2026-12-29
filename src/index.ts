@@ -1,5 +1,7 @@
 export { PintaElement, adoptStyles, deepActiveElement, defineComponent, getCachedSheet, getCachedSheetCount, nextUid } from './core/base';
 export {
+  THEME_INIT_SNIPPET,
+  announce,
   detectLowPowerEnvironment,
   getEnvironmentState,
   getLocaleString,
@@ -47,6 +49,8 @@ export { PtDrawer } from './components/pt-drawer';
 export { PtNavbar } from './components/pt-navbar';
 export { PtPagination } from './components/pt-pagination';
 export { PtTable } from './components/pt-table';
+export { PtThemeToggle } from './components/pt-theme-toggle';
+export { PtCodeBlock } from './components/pt-code-block';
 
 import { defineComponent } from './core/base';
 import { PtButton } from './components/pt-button';
@@ -81,6 +85,8 @@ import { PtDrawer } from './components/pt-drawer';
 import { PtNavbar } from './components/pt-navbar';
 import { PtPagination } from './components/pt-pagination';
 import { PtTable } from './components/pt-table';
+import { PtThemeToggle } from './components/pt-theme-toggle';
+import { PtCodeBlock } from './components/pt-code-block';
 
 const REGISTRY: Array<[string, CustomElementConstructor]> = [
   ['pt-button', PtButton],
@@ -121,6 +127,8 @@ const REGISTRY: Array<[string, CustomElementConstructor]> = [
   ['pt-navbar', PtNavbar],
   ['pt-pagination', PtPagination],
   ['pt-table', PtTable],
+  ['pt-theme-toggle', PtThemeToggle],
+  ['pt-code-block', PtCodeBlock],
 ];
 
 /** Idempotently registers all Pinta custom elements. */
@@ -168,5 +176,7 @@ declare global {
     'pt-navbar': PtNavbar;
     'pt-pagination': PtPagination;
     'pt-table': PtTable;
+    'pt-theme-toggle': PtThemeToggle;
+    'pt-code-block': PtCodeBlock;
   }
 }

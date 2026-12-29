@@ -7,7 +7,7 @@ const CSS = /*css*/ `
 .chip.loko.sel,.chip.sibukaw.sel{--cg:var(--pt-tonal-bg);--cf:var(--pt-tonal-fg);--cb:var(--pt-primary)}
 .chip.anahaw.sel{--cg:var(--pt-success-bg);--cf:var(--pt-success-fg);--cb:var(--pt-success-border)}
 .chip.dulaw.sel{--cg:var(--pt-warning-bg);--cf:var(--pt-warning-fg);--cb:var(--pt-warning-border)}
-.main{display:inline-flex;align-items:center;gap:6px;min-height:var(--pt-touch-min,44px);padding:0 14px;border:0;background:transparent;color:inherit;font:600 var(--pt-text-sm,.875rem)/1 var(--pt-font-sans);cursor:pointer}
+.main{display:inline-flex;align-items:center;gap:6px;min-height:var(--pt-touch-min,44px);padding:0 14px;border:0;background:transparent;color:inherit;font:600 var(--pt-text-sm,.875rem)/1 var(--pt-font-sans);cursor:pointer;text-decoration:none}
 .main:focus-visible,.rm:focus-visible{outline:var(--pt-focus-width,2px) solid var(--pt-focus);outline-offset:-2px}
 .rm{display:inline-flex;align-items:center;justify-content:center;min-width:var(--pt-touch-min,44px);min-height:var(--pt-touch-min,44px);margin-inline-start:-6px;border:0;background:transparent;color:inherit;font:700 1.1rem/1 var(--pt-font-sans);cursor:pointer}
 .rm:hover{background:rgba(128,128,128,.16)}
@@ -24,7 +24,7 @@ const TONES = new Set(['neutral', 'loko', 'sibukaw', 'tayum', 'anahaw', 'dulaw']
  * Keeps 44px touch targets for both the label button and optional remove button.
  */
 export class PtChip extends PintaElement {
-  static observedAttributes = ['selected', 'removable', 'disabled', 'tone', 'value', 'lang'];
+  static observedAttributes = ['selected', 'removable', 'disabled', 'tone', 'value', 'href', 'target', 'rel', 'lang'];
   private _onLang = () => this._sync();
 
   get selected(): boolean {
@@ -46,14 +46,9 @@ export class PtChip extends PintaElement {
     if (!this._rendered) {
       this._rendered = true;
       this.initTemplate(
-        `<span class="chip" part="chip"><button type="button" class="main" part="button"><slot></slot></button><button type="button" class="rm" part="remove" hidden>×</button></span>`,
+        `<span class="chip" part="chip"><button type="button" class="rm" part="remove" hidden>×</button></span>`,
         '.chip',
       );
-      this._shadow.querySelector('.main')?.addEventListener('click', () => {
-        if (this.disabled) return;
-        this.selected = !this.selected;
-        this.emit('pt-toggle', { selected: this.selected, value: this.getAttribute('value') ?? this.textContent?.trim() ?? '' });
-      });
       this._shadow.querySelector('.rm')?.addEventListener('click', () => {
         if (this.disabled) return;
         this.emit('pt-remove', { value: this.getAttribute('value') ?? this.textContent?.trim() ?? '' });
@@ -73,14 +68,43 @@ export class PtChip extends PintaElement {
 
   private _sync(): void {
     const chip = this._shadow.querySelector('.chip');
-    const main = this._shadow.querySelector<HTMLButtonElement>('.main');
     const rm = this._shadow.querySelector<HTMLButtonElement>('.rm');
-    if (!chip || !main || !rm) return;
+    if (!chip || !rm) return;
+    const href = this.getAttribute('href');
+    const wantTag = href && !this.disabled ? 'a' : 'button';
+    let main = this._shadow.querySelector<HTMLElement>('.main');
+    if (!main || main.tagName.toLowerCase() !== wantTag) {
+      const next = document.createElement(wantTag);
+      next.className = 'main';
+      next.setAttribute('part', 'button');
+      next.innerHTML = '<slot></slot>';
+      if (wantTag === 'button') {
+        (next as HTMLButtonElement).type = 'button';
+        next.addEventListener('click', () => {
+          if (this.disabled) return;
+          this.selected = !this.selected;
+          this.emit('pt-toggle', { selected: this.selected, value: this.getAttribute('value') ?? this.textContent?.trim() ?? '' });
+        });
+      }
+      if (main) main.replaceWith(next);
+      else chip.prepend(next);
+      main = next;
+    }
     const rawTone = this.getAttribute('tone') ?? 'tayum';
     const tone = TONES.has(rawTone) ? rawTone : 'tayum';
     chip.className = `chip ${tone}${this.selected ? ' sel' : ''}${this.disabled ? ' dis' : ''}`;
-    main.disabled = this.disabled;
-    main.setAttribute('aria-pressed', String(this.selected));
+    if (wantTag === 'a') {
+      const a = main as HTMLAnchorElement;
+      a.href = href!;
+      for (const k of ['target', 'rel'] as const) {
+        const v = this.getAttribute(k);
+        if (v) a.setAttribute(k, v); else a.removeAttribute(k);
+      }
+      a.removeAttribute('aria-pressed');
+    } else {
+      (main as HTMLButtonElement).disabled = this.disabled;
+      main.setAttribute('aria-pressed', String(this.selected));
+    }
     rm.hidden = !this.getBool('removable');
     rm.disabled = this.disabled;
     const label = this.textContent?.trim() || 'item';

@@ -2,6 +2,8 @@
 // Register only the elements you use with defineComponent('pt-button', PtButton).
 import { PintaElement, adoptStyles, deepActiveElement, defineComponent, getCachedSheet, getCachedSheetCount, nextUid } from './core/base';
 import {
+  THEME_INIT_SNIPPET,
+  announce,
   detectLowPowerEnvironment,
   getEnvironmentState,
   getLocaleString,
@@ -49,6 +51,8 @@ import { PtDrawer } from './components/pt-drawer';
 import { PtNavbar } from './components/pt-navbar';
 import { PtPagination } from './components/pt-pagination';
 import { PtTable } from './components/pt-table';
+import { PtThemeToggle } from './components/pt-theme-toggle';
+import { PtCodeBlock } from './components/pt-code-block';
 
 /** Pure map of all Pinta element classes (no automatic registration). */
 export const PINTA_ELEMENTS = {
@@ -90,6 +94,8 @@ export const PINTA_ELEMENTS = {
   PtNavbar,
   PtPagination,
   PtTable,
+  PtThemeToggle,
+  PtCodeBlock,
 } as const;
 
 export {
@@ -100,6 +106,8 @@ export {
   getCachedSheet,
   getCachedSheetCount,
   nextUid,
+  THEME_INIT_SNIPPET,
+  announce,
   detectLowPowerEnvironment,
   getEnvironmentState,
   getLocaleString,
@@ -146,6 +154,8 @@ export {
   PtNavbar,
   PtPagination,
   PtTable,
+  PtThemeToggle,
+  PtCodeBlock,
 };
 
 export type { EnvironmentState, LowPowerSnapshot, PintaEnvironmentOptions, PintaPowerMode, PintaTheme };

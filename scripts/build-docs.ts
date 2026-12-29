@@ -23,7 +23,7 @@ async function run(): Promise<void> {
   mkdirSync(join(SITE, 'examples', 'tindahan'), { recursive: true });
 
   // Copy built assets into site/assets/
-  for (const file of ['pinta.css', 'tokens.css', 'pinta.js', 'ph.js']) {
+  for (const file of ['pinta.css', 'tokens.css', 'pinta.js', 'ph.js', 'theme-init.js']) {
     cpSync(join(DIST, file), join(SITE, 'assets', file));
   }
   if (existsSync(join(DIST, 'components'))) {
@@ -67,10 +67,15 @@ async function run(): Promise<void> {
 - \`pinta-ui/pinta.css\`: Tokens + \`@layer pinta\` layout and typography primitives (including \`.pt-bottom-nav\`, \`.pt-shell\`, \`.pt-split\`, \`.pt-bar\`, \`.pt-auth-shell\`, \`.pt-display-sans\`)
 - \`pinta-ui/tokens.css\`: Design tokens only (\`araw\`, \`gabi\`, \`tirik\`, Lite mode)
 - \`pinta-ui/elements\`: Side-effect-free element classes for tree-shaking
-- \`pinta-ui/environment\`: SSR-safe \`initPintaEnvironment\`, \`setTheme\`, \`setPowerMode\`, \`setLanguage\`, \`registerLocale\`
+- \`pinta-ui/environment\`: SSR-safe \`initPintaEnvironment\`, \`setTheme\`, \`setPowerMode\`, \`setLanguage\`, \`registerLocale\`, \`announce\`, \`THEME_INIT_SNIPPET\`
+- \`pinta-ui/theme-init.js\`: Zero-FOUC synchronous \`<head>\` initializer for SSR/SSG sites
 - \`pinta-ui/ph\`: \`formatPHP\`, \`normalizePHMobile\`, \`isValidPHMobile\`, \`PH_REGIONS\`, \`getProvincesByRegion\`, \`getCitiesByProvince\`
 - \`pinta-ui/locales/{ceb,ilo,hil,war}\`: Ready-to-import Philippine regional locale packs
 - \`pinta-ui/react\`, \`pinta-ui/vue\`, \`pinta-ui/jsx\`, \`pinta-ui/svelte\`, \`pinta-ui/solid\`: Framework adapters and types
+
+## Highlights
+- 34 component modules (40 custom elements), including \`<pt-theme-toggle>\` and \`<pt-code-block>\`.
+- Zero-JS SSR classes: \`.pt-btn\`, \`.pt-pill\`, rich \`.pt-prose\`, \`.pt-brand-mark\`, \`.pt-footer\`, and \`@media print\`.
 
 ## Key Rules
 - Use \`accent="sibukaw"\` (secular sappanwood red) in new code; \`loko\` is retained for v1.x compatibility only.
