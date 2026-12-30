@@ -56,7 +56,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
       - name: Build and pack pinta-ui
@@ -66,8 +66,14 @@ jobs:
           npm pack --pack-destination /tmp
       - name: Build React, Vue, and Astro starters
         run: |
-          TARBALL=$(ls /tmp/pinta-ui-*.tgz | head -n 1)
+          export TARBALL=$(ls /tmp/pinta-ui-*.tgz | head -n 1)
           for dir in examples/starters/react-vite examples/starters/vue-vite examples/starters/astro; do
             echo "=== Building $dir ==="
-            (cd "$dir" && npm install --no-audit --no-fund && npm install --no-audit --no-fund "$TARBALL" && ([ "$dir" != "examples/starters/react-vite" ] || npx tsc --noEmit) && npm run build)
+            (
+              cd "$dir"
+              node -e "const fs=require('fs'),p=JSON.parse(fs.readFileSync('package.json','utf8'));p.dependencies['pinta-ui']='file:'+process.env.TARBALL;fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');"
+              npm install --no-audit --no-fund
+              if [ "$dir" = "examples/starters/react-vite" ]; then npx tsc --noEmit; fi
+              npm run build
+            )
           done
