@@ -30,7 +30,7 @@ input:checked + .box .mark{display:block;width:11px;height:6px;border-left:2.5px
 input:indeterminate + .box .mark{display:block;width:11px;height:2.5px;background:currentColor;border:0;transform:none}
 .txt{display:flex;flex-direction:column;gap:2px}
 .lbl{font:600 var(--pt-text-sm,.875rem)/1.35 var(--pt-font-sans);color:var(--pt-ink)}
-.req{color:var(--pt-danger-fg);margin-inline-start:2px}
+.req{color:var(--pt-req,var(--pt-danger-fg));margin-inline-start:2px}
 .desc{font:400 var(--pt-text-xs,.75rem)/1.35 var(--pt-font-sans);color:var(--pt-ink-muted)}
 .err{display:flex;align-items:flex-start;gap:6px;margin:0;font-size:var(--pt-text-xs,.75rem);font-weight:600;color:var(--pt-danger-fg)}
 .err:empty{height:0;overflow:hidden}
@@ -50,6 +50,7 @@ export class PtCheckbox extends PintaElement {
   private _desc: HTMLSpanElement;
   private _err: HTMLParagraphElement;
   private _initialChecked = false;
+  private _formDisabled = false;
 
   constructor() {
     super({ delegatesFocus: true });
@@ -112,7 +113,7 @@ export class PtCheckbox extends PintaElement {
   }
 
   get disabled(): boolean {
-    return this.getBool('disabled');
+    return this.getBool('disabled') || this._formDisabled;
   }
   set disabled(v: boolean) {
     this.setBool('disabled', v);
@@ -137,7 +138,8 @@ export class PtCheckbox extends PintaElement {
   }
 
   formDisabledCallback(disabled: boolean): void {
-    this.disabled = disabled;
+    this._formDisabled = disabled;
+    if (this._rendered) this._sync();
   }
 
   formStateRestoreCallback(state: string | File | FormData | null): void {
@@ -145,11 +147,17 @@ export class PtCheckbox extends PintaElement {
   }
 
   checkValidity(): boolean {
-    return (!this.getBool('required') || this.checked) && !this.getAttribute('error');
+    return this.disabled || ((!this.getBool('required') || this.checked) && !this.getAttribute('error'));
   }
 
   reportValidity(): boolean {
-    return this.checkValidity() && this._input.reportValidity();
+    if (this.disabled) return true;
+    if (this.getAttribute('error')) {
+      this._internals?.reportValidity?.();
+      this._input.focus();
+      return false;
+    }
+    return this._input.reportValidity();
   }
 
   private _sync(): void {
@@ -188,7 +196,8 @@ export class PtCheckbox extends PintaElement {
     const val = !this.disabled && this.checked ? (this.getAttribute('value') ?? 'on') : null;
     this._internals?.setFormValue(val);
     if (this.isConnected) {
-      if (err) this._internals?.setValidity({ customError: true }, err, this._input);
+      if (this.disabled) this._internals?.setValidity({});
+      else if (err) this._internals?.setValidity({ customError: true }, err, this._input);
       else if (this._input.required && !this.checked) this._internals?.setValidity({ valueMissing: true }, this.t('checkbox.required', 'Please check this box.', 'I-check muna ang box na ito.'), this._input);
       else this._internals?.setValidity({});
     }

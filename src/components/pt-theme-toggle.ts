@@ -19,15 +19,19 @@ button:focus-visible{outline:var(--pt-focus-width,2px) solid var(--pt-focus);out
 @media (forced-colors:active){button{border:2px solid ButtonText}button[aria-pressed="true"]{background:Highlight;color:HighlightText}}
 `;
 
-const LABELS: Record<ThemeChoice, string> = { auto: 'Auto', araw: 'Araw', gabi: 'Gabi', tirik: 'Tirik' };
+const LABELS: Record<ThemeChoice, string> = { auto: 'Auto', araw: 'Araw', gabi: 'Gabi', tirik: 'Tirik', lunas: 'Lunas', bantay: 'Bantay', linaw: 'Linaw' };
+const DEFAULT_SET: ThemeChoice[] = ['araw', 'gabi', 'tirik'];
+const MEDICAL_SET: ThemeChoice[] = ['lunas', 'bantay', 'linaw'];
 
 /**
  * Accessible theme switcher (`<pt-theme-toggle>`) supporting `cycle` and `segmented` modes.
  * Syncs automatically across instances via `pt-theme-change` and announces changes to screen readers.
  */
 export class PtThemeToggle extends PintaElement {
-  static observedAttributes = ['mode', 'include-auto', 'lang'];
+  static observedAttributes = ['mode', 'family', 'include-auto', 'lang'];
   private _onSync = () => this._render();
+
+  constructor() { super({ delegatesFocus: true }); }
 
   connectedCallback(): void {
     this.applyStyles('pt-theme-toggle', CSS);
@@ -45,13 +49,22 @@ export class PtThemeToggle extends PintaElement {
     if (this.isConnected) this._render();
   }
 
-  private _cur(): ThemeChoice {
-    const t = document.documentElement.dataset.theme;
-    return t === 'araw' || t === 'gabi' || t === 'tirik' ? t : 'auto';
+  private _isMed(): boolean {
+    const f = this.getAttribute('family');
+    return f ? f === 'medical' : document.documentElement.dataset.family === 'medical';
   }
 
   private _order(): ThemeChoice[] {
-    return this.getBool('include-auto') ? ['auto', 'araw', 'gabi', 'tirik'] : ['araw', 'gabi', 'tirik'];
+    const set = this._isMed() ? MEDICAL_SET : DEFAULT_SET;
+    return this.getBool('include-auto') ? ['auto', ...set] : set;
+  }
+
+  private _cur(): ThemeChoice | '' {
+    const t = document.documentElement.dataset.theme as ThemeChoice | undefined;
+    const set = this._isMed() ? MEDICAL_SET : DEFAULT_SET;
+    if (t && set.includes(t)) return t;
+    if (t) return '';
+    return this.getBool('include-auto') ? 'auto' : set[0];
   }
 
   private _apply(next: ThemeChoice): void {
@@ -67,31 +80,48 @@ export class PtThemeToggle extends PintaElement {
     const label = this.t('theme.toggle', 'Switch theme', 'Palitan ang tema');
 
     if (mode === 'segmented') {
-      const grp = document.createElement('div');
-      grp.className = 'g';
-      grp.setAttribute('role', 'group');
+      let grp = this._shadow.querySelector<HTMLDivElement>('.g');
+      const existing = grp ? Array.from(grp.querySelectorAll('button')) : [];
+      if (!grp || existing.length !== order.length) {
+        grp = document.createElement('div');
+        grp.className = 'g';
+        grp.setAttribute('role', 'group');
+        order.forEach((th) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.th = th;
+          b.addEventListener('click', () => this._apply(b.dataset.th as ThemeChoice));
+          grp!.append(b);
+        });
+        this._shadow.replaceChildren(grp);
+      }
       grp.setAttribute('aria-label', label);
-      for (const th of order) {
-        const b = document.createElement('button');
-        b.type = 'button';
+      Array.from(grp.querySelectorAll('button')).forEach((b, i) => {
+        const th = order[i];
+        b.dataset.th = th;
         b.textContent = LABELS[th];
         b.setAttribute('aria-pressed', String(th === cur));
-        b.addEventListener('click', () => this._apply(th));
-        grp.append(b);
-      }
-      this._shadow.replaceChildren(grp);
+      });
       return;
     }
 
-    const idx = Math.max(0, order.indexOf(cur));
+    const active = (cur || order[0]) as ThemeChoice;
+    const idx = Math.max(0, order.indexOf(active));
     const next = order[(idx + 1) % order.length];
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.setAttribute('part', 'button');
-    btn.textContent = LABELS[cur];
-    btn.setAttribute('aria-label', `${label}: ${LABELS[cur]} (${LABELS[next]})`);
-    btn.addEventListener('click', () => this._apply(next));
-    this._shadow.replaceChildren(btn);
+    let btn = this._shadow.querySelector<HTMLButtonElement>('button[part="button"]');
+    if (!btn || this._shadow.querySelector('.g')) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('part', 'button');
+      btn.addEventListener('click', () => {
+        const ord = this._order();
+        const c = (this._cur() || ord[0]) as ThemeChoice;
+        this._apply(ord[(Math.max(0, ord.indexOf(c)) + 1) % ord.length]);
+      });
+      this._shadow.replaceChildren(btn);
+    }
+    btn.textContent = LABELS[active];
+    btn.setAttribute('aria-label', `${label}: ${LABELS[active]} (${LABELS[next]})`);
   }
 }
 

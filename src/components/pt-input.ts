@@ -5,39 +5,20 @@ const INPUT_ATTRS = ['name', 'type', 'placeholder', 'inputmode', 'autocomplete',
 const CSS = /*css*/ `
 :host{display:block}
 .field{display:flex;flex-direction:column;gap:var(--pt-space-1,4px)}
-.top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--pt-space-2,8px)}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 label{font:600 var(--pt-text-sm,.875rem)/1.3 var(--pt-font-sans);color:var(--pt-ink)}
-.req{color:var(--pt-danger-fg);margin-inline-start:2px}
+.req{color:var(--pt-req,var(--pt-danger-fg));margin-inline-start:2px}
 .count{font:500 var(--pt-text-xs,.75rem)/1 var(--pt-font-mono);font-variant-numeric:tabular-nums;color:var(--pt-ink-muted)}
-.wrap{
-  display:flex;align-items:stretch;overflow:hidden;
-  min-height:var(--pt-touch-min,44px);
-  background:var(--pt-surface-raised);
-  border:var(--pt-border-width,1px) solid var(--pt-border);
-  border-radius:var(--pt-radius-md,8px);
-  transition-property:border-color,background-color,box-shadow;
-  transition-duration:var(--pt-dur-fast,120ms);
-  transition-timing-function:var(--pt-ease);
-}
+.wrap{display:flex;align-items:stretch;overflow:hidden;min-height:var(--pt-touch-min,44px);background:var(--pt-surface-raised);border:var(--pt-border-width,1px) solid var(--pt-border);border-radius:var(--pt-radius-md,8px);transition:border-color var(--pt-dur-fast,120ms) var(--pt-ease),background-color var(--pt-dur-fast,120ms) var(--pt-ease)}
 .wrap:hover:not(.dis){border-color:var(--pt-border-strong)}
 .wrap:focus-within{outline:var(--pt-focus-width,2px) solid var(--pt-focus);outline-offset:var(--pt-focus-offset,2px);border-color:var(--pt-focus)}
 .wrap.inv{border-color:var(--pt-danger-border);background:var(--pt-danger-bg);box-shadow:inset 0 0 0 1px var(--pt-danger-border)}
 .wrap.dis{opacity:.6;cursor:not-allowed;background:var(--pt-surface-alt)}
-.affix{
-  display:inline-flex;align-items:center;padding:0 var(--pt-space-3,12px);
-  background:var(--pt-surface);color:var(--pt-ink-muted);
-  font:600 var(--pt-text-sm,.875rem)/1 var(--pt-font-mono);font-variant-numeric:tabular-nums;
-  white-space:nowrap;user-select:none;
-}
+.affix{display:inline-flex;align-items:center;padding:0 var(--pt-space-3,12px);background:var(--pt-surface);color:var(--pt-ink-muted);font:600 var(--pt-text-sm,.875rem)/1 var(--pt-font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;user-select:none}
 .wrap:focus-within .affix{color:var(--pt-ink);background:var(--pt-surface-alt)}
 .pre{border-inline-end:1px solid var(--pt-border-subtle)}
 .suf{border-inline-start:1px solid var(--pt-border-subtle)}
-input{
-  flex:1;min-width:0;width:100%;min-height:calc(var(--pt-touch-min,44px) - 2px);
-  padding:var(--pt-space-2,8px) var(--pt-space-3,12px);
-  font:400 var(--pt-text-base,1rem)/1.4 var(--pt-font-sans);
-  color:var(--pt-ink);background:transparent;border:0;outline:none;
-}
+input{flex:1;min-width:0;width:100%;min-height:42px;padding:var(--pt-space-2,8px) var(--pt-space-3,12px);font:400 var(--pt-text-base,1rem)/1.4 var(--pt-font-sans);color:var(--pt-ink);background:transparent;border:0;outline:none}
 input::placeholder{color:var(--pt-ink-muted);font-style:italic;opacity:1}
 input:disabled{cursor:not-allowed}
 .hint{margin:0;font-size:var(--pt-text-xs,.75rem);color:var(--pt-ink-muted)}
@@ -64,6 +45,7 @@ export class PtInput extends PintaElement {
   private _hint: HTMLParagraphElement;
   private _err: HTMLParagraphElement;
   private _dirty = false;
+  private _formDisabled = false;
 
   constructor() {
     super({ delegatesFocus: true });
@@ -131,7 +113,7 @@ export class PtInput extends PintaElement {
   }
 
   get disabled(): boolean {
-    return this.getBool('disabled');
+    return this.getBool('disabled') || this._formDisabled;
   }
   set disabled(v: boolean) {
     this.setBool('disabled', v);
@@ -161,7 +143,8 @@ export class PtInput extends PintaElement {
   }
 
   formDisabledCallback(disabled: boolean): void {
-    this.disabled = disabled;
+    this._formDisabled = disabled;
+    if (this._rendered) this._sync();
   }
 
   formStateRestoreCallback(state: string | File | FormData | null): void {
@@ -169,11 +152,17 @@ export class PtInput extends PintaElement {
   }
 
   checkValidity(): boolean {
-    return this._input.checkValidity() && !this.getAttribute('error');
+    return this.disabled || (this._input.checkValidity() && !this.getAttribute('error'));
   }
 
   reportValidity(): boolean {
-    return this.checkValidity() && this._input.reportValidity();
+    if (this.disabled) return true;
+    if (this.getAttribute('error')) {
+      this._internals?.reportValidity?.();
+      this._input.focus();
+      return false;
+    }
+    return this._input.reportValidity();
   }
 
   private _updateCount(): void {
@@ -199,6 +188,10 @@ export class PtInput extends PintaElement {
   private _syncValidity(): void {
     this._internals?.setFormValue(this.disabled ? null : this._input.value);
     if (!this.isConnected) return;
+    if (this.disabled) {
+      this._internals?.setValidity({});
+      return;
+    }
     const customErr = this.getAttribute('error');
     if (customErr) {
       this._internals?.setValidity({ customError: true }, customErr, this._input);

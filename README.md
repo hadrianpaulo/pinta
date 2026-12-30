@@ -9,6 +9,7 @@ Pinta is a zero-dependency Web Components UI kit built around Modern Filipino wa
 - **Live demo:** https://hadrianpaulo.github.io/pinta/demo/
 - **Sample app (Barangay Portal):** https://hadrianpaulo.github.io/pinta/examples/barangay-portal/
 - **Sample app (Tindahan Ledger):** https://hadrianpaulo.github.io/pinta/examples/tindahan/
+- **Sample app (Botika & Klinika e-Reseta):** https://hadrianpaulo.github.io/pinta/examples/botika-klinika/
 
 ## Quick Start
 
@@ -25,7 +26,7 @@ Or use Pinta with zero build step via CDN:
 <script type="module">
   import { initPintaEnvironment, setTheme } from 'https://cdn.jsdelivr.net/npm/pinta-ui@1/dist/pinta.js';
   initPintaEnvironment();
-  setTheme('araw'); // 'araw' | 'gabi' | 'tirik'
+  setTheme('araw'); // 'araw' | 'gabi' | 'tirik' | 'lunas' | 'bantay' | 'linaw'
 </script>
 
 <pt-card variant="bato" accent="sibukaw" padding="lg">
@@ -43,7 +44,7 @@ Don't need the whole kit? Import a single component like `pinta-ui/components/pt
 Pinta ships W3C Design Tokens in [tokens.dtcg.json](./tokens.dtcg.json) (`pinta-ui/tokens.dtcg.json`):
 
 1. Open **Tokens Studio for Figma** (or Figma Variables JSON import) and import `tokens.dtcg.json`.
-2. Bind `pigment` as your Primitive collection and map `theme.araw`, `theme.gabi`, and `theme.tirik` as three semantic Modes (all 35 keys match across modes).
+2. Bind `pigment` as your Primitive collection and map `theme.araw`, `theme.gabi`, `theme.tirik`, `theme.lunas`, `theme.bantay`, and `theme.linaw` as six semantic Modes (all keys match across modes).
 3. Use the [Theme & APCA Builder](https://hadrianpaulo.github.io/pinta/theme-builder.html) to tune colors, check WCAG/APCA scores live, and download a custom `.dtcg.json` or scoped CSS file.
 
 Use `setTheme('auto')` to follow OS light, dark, and high-contrast preferences. Use `setLanguage('fil')` to switch built-in component labels to Filipino, or `registerLocale()` for regional languages like Cebuano (`ceb`).
@@ -59,9 +60,9 @@ Pinta runs natively in any framework and ships typed entrypoints plus `custom-el
 
 ## Themes and Design
 
-- **Three themes:** `araw` (warm daylight), `gabi` (dark mode), and `tirik` (high-contrast outdoor mode at `19.38:1` AAA).
-- **Card styles:** `capiz`, `machuca`, `bato`, and `outlined`, with optional top accent bars (`sibukaw` / `loko`, `tayum`, `anahaw`, `dulaw`).
-- **Pigment tokens:** `apog`, `capiz`, `sibukaw` (secular alias for T'boli `loko`, retained for v1.x compatibility), `tayum`, `anahaw`, `dulaw`, `narra`, and `kamagong`.
+- **Six themes:** `araw` (warm daylight), `gabi` (dark mode), and `tirik` (outdoor `19.38:1` AAA). Optional medical suite (`pinta-ui/medical.css`): `lunas` (daylight), `bantay` (night shift), and `linaw` (AAA).
+- **Card styles:** `capiz`, `machuca`, `bato`, and `outlined`, with optional top accent bars (`sibukaw` / `loko`, `tayum`, `anahaw`, `dulaw`, `sambong`, `lagundi`).
+- **Pigment tokens:** `apog`, `capiz`, `sibukaw` (secular alias for T'boli `loko`, retained for v1.x compatibility), `tayum`, `anahaw`, `dulaw`, `sambong`, `lagundi`, `narra`, and `kamagong`.
 
 ## Components
 
@@ -71,14 +72,14 @@ Pinta ships 34 custom-element modules (40 tags, zero runtime dependencies, `pint
 - **Forms:** `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-file-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` with `<pt-radio>`, `<pt-select>`, `<pt-switch>`, and `<pt-textarea>`.
 - **Feedback and overlays:** `<pt-alert>`, `<pt-dialog>` (with `size="full"`), `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>` with `<pt-toast-group>`, and `<pt-tooltip>`.
 - **Data, editorial, and media:** `<pt-accordion>`, `<pt-avatar>`, `<pt-badge>` (with `primary` and `tonal` tones), `<pt-code-block>`, `<pt-media>`, `<pt-table>`, and `<pt-theme-toggle>`.
-- **CSS layout, SSR controls, and print primitives (`@layer pinta`):** `.pt-btn`, `.pt-pill`, `.pt-brand-mark`, `.pt-footer`, `.pt-container`, `.pt-stack`, `.pt-cluster`, `.pt-capiz-grid`, rich `.pt-prose`, `.pt-display-sans`, `.pt-shell`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, `.pt-bottom-nav`, and `@media print`.
+- **CSS layout, SSR controls, clinical text, and print primitives (`@layer pinta`):** `.pt-btn`, `.pt-pill`, `.pt-brand-mark`, `.pt-footer`, `.pt-container`, `.pt-stack`, `.pt-cluster`, `.pt-capiz-grid`, rich `.pt-prose`, `.pt-display-sans`, `.pt-dosage`, `.pt-tallman`, `.pt-shell`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, `.pt-bottom-nav`, and `@media print`.
 - **Zero-FOUC theme init and live announcer:** `pinta-ui/theme-init.js` (plus `THEME_INIT_SNIPPET` and `announce()` in `pinta-ui/environment`).
-- **Philippine helpers and regional locale packs:** `pinta-ui/ph` (`formatPHP`, `normalizePHMobile`, `isValidPHMobile`, 18 `PH_REGIONS` including NIR and BARMM) and `pinta-ui/locales/{ceb,ilo,hil,war}` covering all 35 built-in UI keys.
+- **Philippine helpers and regional locale packs:** `pinta-ui/ph` (`formatPHP`, `normalizePHMobile`, `isValidPHMobile`, 18 `PH_REGIONS` including NIR and BARMM) and `pinta-ui/locales/{ceb,ilo,hil,war}` covering all 42 built-in UI keys.
 
 ## Accessibility and Performance
 
 - **Touch targets:** Interactive controls are at least `44px` tall, so they're easy to tap on phones.
-- **Small payload:** The full kit ships at `28.19 KB` JS and `3.13 KB` CSS (`@layer pinta`) with Brotli-11. Individual components run `0.60–2.59 KB`.
+- **Small payload:** Full kit ships at `30.91 KB` JS and `5.04 KB` CSS (`@layer pinta`) with Brotli-11. Single components run `0.64–2.83 KB`.
 - **Zero external assets:** Pinta doesn't load web fonts, CDNs, or `backdrop-filter` rules.
 - **Slow-network friendly:** `<pt-media>` holds images behind a tap-to-load placeholder. Lite mode stops animations and flattens dividers.
 - **Cross-browser CSS:** Lite mode uses inherited CSS custom properties instead of `:host-context()`, so it works across Chrome, Safari, and Firefox.

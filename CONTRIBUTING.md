@@ -17,7 +17,8 @@ bun run e2e        # Run real Chromium E2E, RTL, and axe-core WCAG checks
 - **Zero external requests:** Do not load remote web fonts, icon CDNs, or remote stylesheets.
 - **No `backdrop-filter` or `:host-context(`:** Both hurt low-power GPUs or break Safari and Firefox Lite mode.
 - **Touch targets and contrast:** Keep interactive controls at `44px` minimum height and pass WCAG 2.2 AA/AAA plus APCA-W3 checks in `tests/contrast.test.ts`.
-- **Brotli budgets:** Keep `dist/pinta.js <= 30 KB`, `dist/pinta.css <= 4.5 KB`, standard components `<= 2.2 KB`, and complex widgets `<= 2.65 KB`.
+- **Brotli budgets:** Keep `dist/pinta.js <= 31.0 KB`, `dist/pinta.css <= 5.2 KB`, standard components `<= 2.25 KB`, and complex widgets `<= 2.90 KB`.
+- **Browser tests:** Set `PINTA_BROWSER=firefox bun run e2e` if Chromium is not installed.
 - **Prose style:** Write short, direct sentences without em-dashes.
 
 ## Pull Request Checklist

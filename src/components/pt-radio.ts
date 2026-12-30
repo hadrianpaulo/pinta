@@ -4,7 +4,7 @@ const GROUP_CSS = /*css*/ `
 :host{display:block}
 .group{display:flex;flex-direction:column;gap:var(--pt-space-1,4px)}
 .lbl{font:600 var(--pt-text-sm,.875rem)/1.3 var(--pt-font-sans);color:var(--pt-ink)}
-.req{color:var(--pt-danger-fg);margin-inline-start:2px}
+.req{color:var(--pt-req,var(--pt-danger-fg));margin-inline-start:2px}
 .items{display:flex;flex-direction:column;gap:2px}
 :host([orientation="horizontal"]) .items{flex-direction:row;flex-wrap:wrap;gap:var(--pt-space-1,4px) var(--pt-space-6,24px)}
 .err{display:flex;align-items:flex-start;gap:6px;margin:0;font-size:var(--pt-text-xs,.75rem);font-weight:600;color:var(--pt-danger-fg)}
@@ -31,8 +31,8 @@ const RADIO_CSS = /*css*/ `
   border:2px solid var(--pt-border-strong);background:var(--pt-surface-raised);
   transition:border-color var(--pt-dur-fast,120ms) var(--pt-ease);
 }
-:host([aria-checked="true"]) .dot{border-color:var(--pt-primary)}
-.mark{display:none;width:8px;height:8px;background:var(--pt-primary);transform:rotate(45deg)}
+:host([aria-checked="true"]) .dot{border-color:var(--pt-tonal-fg)}
+.mark{display:none;width:8px;height:8px;background:var(--pt-tonal-fg);transform:rotate(45deg)}
 :host([aria-checked="true"]) .mark{display:block}
 .txt{display:flex;flex-direction:column;gap:2px}
 .lbl{font:600 var(--pt-text-sm,.875rem)/1.3 var(--pt-font-sans);color:var(--pt-ink)}
@@ -113,6 +113,7 @@ export class PtRadioGroup extends PintaElement {
   private _err: HTMLParagraphElement;
   private _initialValue = '';
   private _hydrated = false;
+  private _formDisabled = false;
 
   constructor() {
     super();
@@ -169,7 +170,7 @@ export class PtRadioGroup extends PintaElement {
   }
 
   get disabled(): boolean {
-    return this.getBool('disabled');
+    return this.getBool('disabled') || this._formDisabled;
   }
 
   formResetCallback(): void {
@@ -178,7 +179,8 @@ export class PtRadioGroup extends PintaElement {
   }
 
   formDisabledCallback(disabled: boolean): void {
-    this.setBool('disabled', disabled);
+    this._formDisabled = disabled;
+    if (this._rendered) this._sync();
   }
 
   formStateRestoreCallback(state: string | File | FormData | null): void {
@@ -186,7 +188,16 @@ export class PtRadioGroup extends PintaElement {
   }
 
   checkValidity(): boolean {
-    return (!this.getBool('required') || this.value !== '') && !this.getAttribute('error');
+    return this.disabled || ((!this.getBool('required') || this.value !== '') && !this.getAttribute('error'));
+  }
+
+  reportValidity(): boolean {
+    const ok = this.checkValidity();
+    if (!ok) {
+      this._internals?.reportValidity?.();
+      (this._radios().find((r) => !r.disabled) ?? this._group).focus();
+    }
+    return ok;
   }
 
   private _radios(): PtRadio[] {
@@ -272,7 +283,8 @@ export class PtRadioGroup extends PintaElement {
     }
     this._internals?.setFormValue(this.disabled ? null : this.value || null);
     if (this.isConnected) {
-      if (err) this._internals?.setValidity({ customError: true }, err, this._group);
+      if (this.disabled) this._internals?.setValidity({});
+      else if (err) this._internals?.setValidity({ customError: true }, err, this._group);
       else if (req && !this.value) this._internals?.setValidity({ valueMissing: true }, this.t('radio.required', 'Please choose an option.', 'Pumili muna ng isa.'), this._group);
       else this._internals?.setValidity({});
     }

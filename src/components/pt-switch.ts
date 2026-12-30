@@ -55,6 +55,7 @@ export class PtSwitch extends PintaElement {
   private _fb: HTMLSpanElement;
   private _desc: HTMLSpanElement;
   private _initialChecked = false;
+  private _formDisabled = false;
 
   constructor() {
     super({ delegatesFocus: true });
@@ -109,7 +110,7 @@ export class PtSwitch extends PintaElement {
   }
 
   get disabled(): boolean {
-    return this.getBool('disabled');
+    return this.getBool('disabled') || this._formDisabled;
   }
   set disabled(v: boolean) {
     this.setBool('disabled', v);
@@ -124,7 +125,8 @@ export class PtSwitch extends PintaElement {
   }
 
   formDisabledCallback(disabled: boolean): void {
-    this.disabled = disabled;
+    this._formDisabled = disabled;
+    if (this._rendered) this._sync();
   }
 
   formStateRestoreCallback(state: string | File | FormData | null): void {

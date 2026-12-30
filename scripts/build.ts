@@ -60,27 +60,47 @@ const pureElementsPlugin = {
   },
 };
 
+function grabCssBlock(css: string, sel: string): string {
+  const idx = css.indexOf(sel);
+  if (idx < 0) return '';
+  const s = css.indexOf('{', idx);
+  const e = css.indexOf('}', s);
+  return s >= 0 && e > s ? css.slice(s + 1, e).trim() : '';
+}
+
 function expandThemeMedia(css: string): string {
-  const grab = (sel: string): string => {
-    const idx = css.indexOf(sel);
-    if (idx < 0) return '';
-    const s = css.indexOf('{', idx);
-    const e = css.indexOf('}', s);
-    return s >= 0 && e > s ? css.slice(s + 1, e).trim() : '';
-  };
   let out = css;
-  const gabi = grab('[data-theme="gabi"]');
+  const gabi = grabCssBlock(css, '[data-theme="gabi"]');
   if (gabi) {
     out = out.replace(
       '[data-theme="gabi"]',
-      `@media (prefers-color-scheme: dark) { :root:not([data-theme]) { ${gabi} } }\n[data-theme="gabi"]`,
+      `@media (prefers-color-scheme: dark) { :root:not([data-theme]):not([data-family="medical"]) { ${gabi} } }\n[data-theme="gabi"]`,
     );
   }
-  const tirik = grab('[data-theme="tirik"]');
+  const tirik = grabCssBlock(css, '[data-theme="tirik"]');
   if (tirik) {
     out = out.replace(
       '[data-theme="tirik"]',
-      `@media (prefers-contrast: more) and (prefers-color-scheme: light) { :root:not([data-theme]) { ${tirik} } }\n[data-theme="tirik"]`,
+      `@media (prefers-contrast: more) and (prefers-color-scheme: light) { :root:not([data-theme]):not([data-family="medical"]) { ${tirik} } }\n[data-theme="tirik"]`,
+    );
+  }
+  return out;
+}
+
+function expandMedicalMedia(css: string): string {
+  let out = css;
+  const bantay = grabCssBlock(css, '[data-theme="bantay"]');
+  if (bantay) {
+    out = out.replace(
+      '[data-theme="bantay"]',
+      `@media (prefers-color-scheme: dark) { :root[data-family="medical"]:not([data-theme]) { ${bantay} } }\n[data-theme="bantay"]`,
+    );
+  }
+  const linaw = grabCssBlock(css, '[data-theme="linaw"]');
+  if (linaw) {
+    out = out.replace(
+      '[data-theme="linaw"]',
+      `@media (prefers-contrast: more) and (prefers-color-scheme: light) { :root[data-family="medical"]:not([data-theme]) { ${linaw} } }\n[data-theme="linaw"]`,
     );
   }
   return out;
@@ -91,25 +111,56 @@ function inlineCssImports(filePath: string): string {
   return raw.replace(/@import\s+["']([^"']+)["'];/g, (_, target: string) => {
     const resolved = resolve(filePath, '..', target);
     const body = inlineCssImports(resolved);
-    return target.endsWith('tokens.css') ? expandThemeMedia(body) : body;
+    if (target.endsWith('tokens.css')) return expandThemeMedia(body);
+    if (target.endsWith('medical.css')) return expandMedicalMedia(body);
+    return body;
   });
+}
+
+/** Bun plugin that externalizes relative imports to built sibling bundles. */
+function externalizePlugin(map: Record<string, string>) {
+  return {
+    name: 'pinta-externalize',
+    setup(build: { onResolve: (opts: { filter: RegExp }, cb: (args: { path: string }) => { path: string; external: true } | undefined) => void }) {
+      build.onResolve({ filter: /^\.\.\// }, (args) => {
+        const target = map[args.path];
+        return target ? { path: target, external: true } : undefined;
+      });
+    },
+  };
 }
 
 // Well-known literal union & boolean types for Pinta attributes
 const BOOL_ATTRS = new Set([
   'disabled', 'loading', 'open', 'checked', 'indeterminate', 'required', 'readonly', 'compact', 'dot',
-  'striped', 'sticky', 'dismissible', 'multiple', 'compress', 'pressed', 'selected', 'removable',
-  'lazy', 'full-width', 'icon-only', 'stacked', 'interactive', 'active', 'eager', 'clearable', 'invalid',
+  'striped', 'sticky', 'multiple', 'compress', 'selected', 'removable', 'include-auto', 'auto-grow',
+  'single', 'show-value', 'show-online',
+  'lazy', 'full-width', 'icon-only', 'stacked', 'interactive', 'active', 'eager', 'clearable', 'invalid', 'flush',
 ]);
 
+const TRI_STATE_BOOL_ATTRS = new Set(['dismissible', 'pressed']);
+
 const ATTR_UNIONS: Record<string, string[]> = {
-  tone: ['neutral', 'primary', 'tonal', 'info', 'success', 'warning', 'danger'],
-  accent: ['loko', 'sibukaw', 'tayum', 'anahaw', 'dulaw'],
-  size: ['sm', 'md', 'lg', 'full'],
+  accent: ['loko', 'sibukaw', 'tayum', 'anahaw', 'dulaw', 'sambong', 'lagundi'],
+  family: ['default', 'medical'],
   mode: ['cycle', 'segmented'],
-  placement: ['top', 'bottom', 'start', 'end'],
-  pattern: ['calado', 'banig', 'capiz', 'inabel'],
-  lang: ['en', 'fil'],
+};
+
+const TAG_ATTR_UNIONS: Record<string, Record<string, string[]>> = {
+  'pt-avatar': { tone: ['auto', 'loko', 'sibukaw', 'tayum', 'anahaw', 'dulaw', 'sambong', 'lagundi'], size: ['sm', 'md', 'lg'] },
+  'pt-chip': { tone: ['neutral', 'loko', 'sibukaw', 'tayum', 'anahaw', 'dulaw', 'sambong', 'lagundi'] },
+  'pt-badge': { tone: ['neutral', 'primary', 'tonal', 'info', 'success', 'warning', 'danger'] },
+  'pt-alert': { tone: ['info', 'success', 'warning', 'danger'] },
+  'pt-toast': { tone: ['info', 'success', 'warning', 'danger'], placement: ['top', 'bottom'] },
+  'pt-toast-group': { placement: ['top', 'bottom'] },
+  'pt-progress': { tone: ['primary', 'secondary', 'success', 'warning', 'danger'] },
+  'pt-menu-item': { tone: ['neutral', 'danger'] },
+  'pt-menu': { placement: ['start', 'end'] },
+  'pt-tooltip': { placement: ['top', 'bottom', 'start', 'end'] },
+  'pt-dialog': { size: ['sm', 'md', 'lg', 'full'] },
+  'pt-button': { size: ['sm', 'md', 'lg'] },
+  'pt-drawer': { placement: ['start', 'end', 'bottom'] },
+  'pt-weave-divider': { pattern: ['calado', 'banig', 'capiz', 'inabel'] },
 };
 
 const TAG_VARIANT_UNIONS: Record<string, string[]> = {
@@ -122,15 +173,45 @@ const TAG_VARIANT_UNIONS: Record<string, string[]> = {
 
 function attrTypeInfo(tagName: string, attr: string): { tsType: string; values?: string[] } {
   if (BOOL_ATTRS.has(attr)) return { tsType: 'boolean' };
-  if (attr === 'variant' && TAG_VARIANT_UNIONS[tagName]) {
-    const vals = TAG_VARIANT_UNIONS[tagName];
-    return { tsType: vals.map((v) => `'${v}'`).join(' | '), values: vals };
-  }
+  if (TRI_STATE_BOOL_ATTRS.has(attr)) return { tsType: "boolean | 'true' | 'false'", values: ['true', 'false'] };
+  const scoped = attr === 'variant' ? TAG_VARIANT_UNIONS[tagName] : TAG_ATTR_UNIONS[tagName]?.[attr];
+  if (scoped) return { tsType: scoped.map((v) => `'${v}'`).join(' | '), values: scoped };
   if (ATTR_UNIONS[attr]) {
     const vals = ATTR_UNIONS[attr];
     return { tsType: vals.map((v) => `'${v}'`).join(' | '), values: vals };
   }
   return { tsType: 'string' };
+}
+
+function splitTopLevelCommas(body: string): string[] {
+  const parts: string[] = [];
+  let cur = '';
+  let depth = 0;
+  let quote: string | null = null;
+  for (let i = 0; i < body.length; i++) {
+    const ch = body[i];
+    if (quote) {
+      cur += ch;
+      if (ch === '\\' && i + 1 < body.length) cur += body[++i];
+      else if (ch === quote) quote = null;
+    } else if (ch === "'" || ch === '"' || ch === '`') {
+      quote = ch;
+      cur += ch;
+    } else if (ch === '(' || ch === '{' || ch === '[') {
+      depth++;
+      cur += ch;
+    } else if (ch === ')' || ch === '}' || ch === ']') {
+      depth = Math.max(0, depth - 1);
+      cur += ch;
+    } else if (ch === ',' && depth === 0) {
+      if (cur.trim()) parts.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur.trim()) parts.push(cur.trim());
+  return parts;
 }
 
 function extractJsDocBefore(src: string, index: number): string {
@@ -147,6 +228,7 @@ function extractJsDocBefore(src: string, index: number): string {
 
 function inferPropType(key: string, valExpr: string): string {
   const v = valExpr.trim();
+  if (/(\|\||\?\?)\s*null$/.test(v)) return 'string | null';
   if (/^['"`]/.test(v)) return 'string';
   if (/^\d/.test(v)) return 'number';
   if (v === 'true' || v === 'false' || /^(Boolean|!)/.test(v) || /^(open|checked|selected|lite|disabled)$/.test(key)) return 'boolean';
@@ -220,10 +302,24 @@ function analyzeComponentFile(filePath: string): { file: string; decls: CemDecl[
       }
     }
 
+    const localArrays = new Map<string, string[]>();
+    for (const am of src.matchAll(/\b(?:const|let)\s+([A-Za-z0-9_]+)\s*=\s*\[([\s\S]*?)\]/g)) {
+      localArrays.set(am[1], Array.from(am[2].matchAll(/['"]([a-z0-9-]+)['"]/g)).map((a) => a[1]));
+    }
     const attrs = Array.from(
       new Set(
-        Array.from(scope.matchAll(/observedAttributes\s*=\s*\[([\s\S]*?)\]/g))
-          .flatMap((m) => Array.from(m[1].matchAll(/['"]([a-z0-9-]+)['"]/g)).map((a) => a[1])),
+        Array.from(scope.matchAll(/observedAttributes\s*=\s*\[([\s\S]*?)\]/g)).flatMap((m) => {
+          const out: string[] = [];
+          for (const tok of splitTopLevelCommas(m[1])) {
+            const spread = tok.match(/^\.\.\.([A-Za-z0-9_]+)$/);
+            if (spread && localArrays.has(spread[1])) out.push(...localArrays.get(spread[1])!);
+            else {
+              const lit = tok.match(/^['"]([a-z0-9-]+)['"]$/);
+              if (lit) out.push(lit[1]);
+            }
+          }
+          return out;
+        }),
       ),
     );
 
@@ -233,10 +329,7 @@ function analyzeComponentFile(filePath: string): { file: string; decls: CemDecl[
       const [, evtName, objBody] = m;
       let detailType = 'Record<string, never>';
       if (objBody !== undefined) {
-        const entries = objBody
-          .split(',')
-          .map((p) => p.trim())
-          .filter(Boolean)
+        const entries = splitTopLevelCommas(objBody)
           .map((p) => {
             const colon = p.indexOf(':');
             if (colon < 0) return `${p}: ${inferPropType(p, p)}`;
@@ -285,6 +378,9 @@ async function run(): Promise<void> {
   // 1. Minify CSS outputs (expand deduplicated theme media rules & inline @import)
   const tokensMin = minifyCss(expandThemeMedia(readFileSync(join(SRC, 'tokens', 'tokens.css'), 'utf8')));
   writeFileSync(join(DIST, 'tokens.css'), tokensMin);
+
+  const medicalMin = minifyCss(expandMedicalMedia(readFileSync(join(SRC, 'tokens', 'medical.css'), 'utf8')));
+  writeFileSync(join(DIST, 'medical.css'), medicalMin);
 
   const pintaCssMin = minifyCss(inlineCssImports(join(SRC, 'tokens', 'pinta.css')));
   writeFileSync(join(DIST, 'pinta.css'), pintaCssMin);
@@ -357,6 +453,7 @@ async function run(): Promise<void> {
     process.exit(1);
   }
   mkdirSync(join(DIST, 'locales'), { recursive: true });
+  const localeExt = externalizePlugin({ '../core/environment': '../environment.js' });
   for (const loc of ['index', 'ceb', 'ilo', 'hil', 'war'] as const) {
     const res = await Bun.build({
       entrypoints: [join(SRC, 'locales', `${loc}.ts`)],
@@ -365,7 +462,7 @@ async function run(): Promise<void> {
       target: 'browser',
       format: 'esm',
       minify: true,
-      external: ['../core/environment'],
+      plugins: [localeExt],
     });
     if (!res.success) {
       console.error(`Bundle failed (${loc}.js):`, res.logs);
@@ -374,6 +471,7 @@ async function run(): Promise<void> {
     const locOut = join(DIST, 'locales', `${loc}.js`);
     writeFileSync(locOut, readFileSync(locOut, 'utf8').replaceAll('../core/environment', '../environment.js'));
   }
+  const fwExt = externalizePlugin({ '../index': './pinta.js' });
   for (const [entry, outName] of [
     [join(SRC, 'frameworks', 'react.ts'), 'react.js'],
     [join(SRC, 'frameworks', 'vue.ts'), 'vue.js'],
@@ -385,7 +483,7 @@ async function run(): Promise<void> {
       target: 'browser',
       format: 'esm',
       minify: true,
-      external: ['../index'],
+      plugins: [fwExt],
     });
     if (!res.success) {
       console.error(`Bundle failed (${outName}):`, res.logs);
@@ -528,7 +626,10 @@ async function run(): Promise<void> {
   const fwTypesDir = join(DIST, 'types', 'frameworks');
   mkdirSync(fwTypesDir, { recursive: true });
   const attrPropLine = (d: CemDecl, evtPrefix: string) => {
-    const attrs = d.attributes.map((a) => `'${a.name}'?: ${a.type.text}`).join('; ');
+    const attrs = d.attributes
+      .filter((a) => a.name !== 'lang')
+      .map((a) => `'${a.name}'?: ${a.type.text}`)
+      .join('; ');
     const evts = d.events.map((e) => `'${evtPrefix}${e.name}'?: (e: ${e.type.text}) => void`).join('; ');
     const base = `children?: unknown; class?: string; className?: string; id?: string; slot?: string; style?: unknown; hidden?: boolean; lang?: string; ref?: unknown`;
     return `{ ${[base, attrs, evts].filter(Boolean).join('; ')} }`;
@@ -551,20 +652,24 @@ async function run(): Promise<void> {
 
   // 7. W3C Design Tokens Community Group (tokens.dtcg.json) for Figma / Tokens Studio
   const rawTokensCss = readFileSync(join(SRC, 'tokens', 'tokens.css'), 'utf8');
-  const parseCssBlock = (sel: string): Record<string, string> => {
-    const idx = rawTokensCss.indexOf(sel);
+  const rawMedicalCss = readFileSync(join(SRC, 'tokens', 'medical.css'), 'utf8');
+  const parseCssBlock = (css: string, sel: string): Record<string, string> => {
+    const idx = css.indexOf(sel);
     if (idx < 0) return {};
-    const s = rawTokensCss.indexOf('{', idx);
-    const e = rawTokensCss.indexOf('}', s);
+    const s = css.indexOf('{', idx);
+    const e = css.indexOf('}', s);
     const out: Record<string, string> = {};
-    for (const m of rawTokensCss.slice(s + 1, e).matchAll(/(--pt-[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
+    for (const m of css.slice(s + 1, e).matchAll(/(--pt-[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
       out[m[1]] = m[2].trim();
     }
     return out;
   };
-  const arawRaw = parseCssBlock('[data-theme="araw"]');
-  const gabiRaw = parseCssBlock('[data-theme="gabi"]');
-  const tirikRaw = parseCssBlock('[data-theme="tirik"]');
+  const arawRaw = parseCssBlock(rawTokensCss, '[data-theme="araw"]');
+  const gabiRaw = parseCssBlock(rawTokensCss, '[data-theme="gabi"]');
+  const tirikRaw = parseCssBlock(rawTokensCss, '[data-theme="tirik"]');
+  const lunasRaw = parseCssBlock(rawMedicalCss, '[data-theme="lunas"]');
+  const bantayRaw = parseCssBlock(rawMedicalCss, '[data-theme="bantay"]');
+  const linawRaw = parseCssBlock(rawMedicalCss, '[data-theme="linaw"]');
   const rgbaToHex8 = (v: string): string => {
     const m = v.match(/^rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)$/i);
     if (!m) return v;
@@ -612,6 +717,9 @@ async function run(): Promise<void> {
       araw: colorGroup(arawRaw, arawRaw, true),
       gabi: colorGroup(gabiRaw, arawRaw, false),
       tirik: colorGroup(tirikRaw, arawRaw, false),
+      lunas: colorGroup(lunasRaw, arawRaw, false),
+      bantay: colorGroup(bantayRaw, arawRaw, false),
+      linaw: colorGroup(linawRaw, arawRaw, false),
     },
     typography: {
       fontFamily: {
@@ -647,7 +755,7 @@ async function run(): Promise<void> {
   writeFileSync(join(ROOT, 'tokens.dtcg.json'), JSON.stringify(dtcg, null, 2) + '\n');
 
   console.log(
-    `Built Pinta dist/: pinta.js, elements.js, environment.js, ph.js, locales/*, react.js, vue.js, pinta.css, tokens.css, ${compFiles.length} component modules, dist/types, custom-elements.json, vscode.html-custom-data.json, web-types.json, and tokens.dtcg.json.`,
+    `Built Pinta dist/: pinta.js, elements.js, environment.js, ph.js, locales/*, react.js, vue.js, pinta.css, tokens.css, medical.css, ${compFiles.length} component modules, dist/types, custom-elements.json, vscode.html-custom-data.json, web-types.json, and tokens.dtcg.json.`,
   );
 }
 

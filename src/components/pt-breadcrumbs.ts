@@ -8,7 +8,7 @@ nav{display:block}
 ::slotted(a:hover){color:var(--pt-ink);text-decoration:underline;background:var(--pt-surface)}
 ::slotted(a:focus-visible){outline:var(--pt-focus-width,2px) solid var(--pt-focus);outline-offset:1px}
 ::slotted([aria-current="page"]){color:var(--pt-ink);font-weight:700;pointer-events:none}
-::slotted(*:not(:last-child))::after{content:var(--pt-bc-sep,"/") / "";display:inline-block;margin-inline-start:10px;color:var(--pt-border);font-weight:400;text-decoration:none}
+::slotted(*:not(:first-child))::before{content:var(--pt-bc-sep,"/") / "";display:inline-block;margin-inline-end:10px;color:var(--pt-border);font-weight:400;text-decoration:none}
 @media (forced-colors:active){::slotted([aria-current="page"]){color:CanvasText;text-decoration:underline}}
 `;
 

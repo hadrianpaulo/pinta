@@ -29,6 +29,14 @@ jobs:
         run: bun run check
       - name: Build docs site
         run: bun run build:docs
+      - name: Verify tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          PKG_VER="v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$PKG_VER" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $PKG_VER"
+            exit 1
+          fi
       - name: Verify package tarball
         run: npm pack --dry-run
       - name: Publish to npm

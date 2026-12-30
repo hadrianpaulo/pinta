@@ -145,6 +145,7 @@ export class PtMenu extends PintaElement {
     }
     if (e.key === 'Escape') {
       e.preventDefault();
+      e.stopPropagation();
       this.open = false;
       this._trigger()?.focus();
       return;

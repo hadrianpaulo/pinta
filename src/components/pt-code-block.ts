@@ -39,6 +39,8 @@ export class PtCodeBlock extends PintaElement {
   private _body!: HTMLDivElement;
   private _onLang = () => this._sync();
 
+  constructor() { super({ delegatesFocus: true }); }
+
   connectedCallback(): void {
     this.applyStyles('pt-code-block', CSS);
     if (!this._rendered) {

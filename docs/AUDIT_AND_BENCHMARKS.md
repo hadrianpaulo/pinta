@@ -1,5 +1,7 @@
 # Pinta (`pinta-ui`): Audit Log and Benchmarks
 
+> **Historical snapshot:** Sections 1 to 3 archive the `v1.1.0` benchmark log. Current `v1.5.0` budgets (34 modules, 40 elements, 6 themes) are enforced by `bun run perf`.
+
 Here's the log of automated checks, review fixes, Chromium screenshot audits, and size budgets for Pinta v1.1.0 (32 component modules, 38 custom elements).
 
 ---

@@ -4,7 +4,7 @@ const CSS = /*css*/ `
 :host{display:block}
 .field{display:flex;flex-direction:column;gap:var(--pt-space-1,4px)}
 label{font:600 var(--pt-text-sm,.875rem)/1.3 var(--pt-font-sans);color:var(--pt-ink)}
-.req{color:var(--pt-danger-fg);margin-inline-start:2px}
+.req{color:var(--pt-req,var(--pt-danger-fg));margin-inline-start:2px}
 .wrap{
   position:relative;display:flex;align-items:center;
   min-height:var(--pt-touch-min,44px);
@@ -22,7 +22,8 @@ label{font:600 var(--pt-text-sm,.875rem)/1.3 var(--pt-font-sans);color:var(--pt-
 select{
   appearance:none;-webkit-appearance:none;width:100%;
   min-height:calc(var(--pt-touch-min,44px) - 2px);
-  padding:var(--pt-space-2,8px) var(--pt-space-8,32px) var(--pt-space-2,8px) var(--pt-space-3,12px);
+  padding-block:var(--pt-space-2,8px);
+  padding-inline:var(--pt-space-3,12px) var(--pt-space-8,32px);
   font:400 var(--pt-text-base,1rem)/1.4 var(--pt-font-sans);
   color:var(--pt-ink);background:transparent;border:0;outline:none;cursor:pointer;
 }
@@ -54,6 +55,7 @@ export class PtSelect extends PintaElement {
   private _hint: HTMLParagraphElement;
   private _err: HTMLParagraphElement;
   private _dirty = false;
+  private _formDisabled = false;
   private _observer: MutationObserver | null = null;
 
   constructor() {
@@ -128,7 +130,7 @@ export class PtSelect extends PintaElement {
   }
 
   get disabled(): boolean {
-    return this.getBool('disabled');
+    return this.getBool('disabled') || this._formDisabled;
   }
   set disabled(v: boolean) {
     this.setBool('disabled', v);
@@ -162,7 +164,8 @@ export class PtSelect extends PintaElement {
   }
 
   formDisabledCallback(disabled: boolean): void {
-    this.disabled = disabled;
+    this._formDisabled = disabled;
+    if (this._rendered) this._sync();
   }
 
   formStateRestoreCallback(state: string | File | FormData | null): void {
@@ -170,11 +173,17 @@ export class PtSelect extends PintaElement {
   }
 
   checkValidity(): boolean {
-    return this._select.checkValidity() && !this.getAttribute('error');
+    return this.disabled || (this._select.checkValidity() && !this.getAttribute('error'));
   }
 
   reportValidity(): boolean {
-    return this.checkValidity() && this._select.reportValidity();
+    if (this.disabled) return true;
+    if (this.getAttribute('error')) {
+      this._internals?.reportValidity?.();
+      this._select.focus();
+      return false;
+    }
+    return this._select.reportValidity();
   }
 
   private _syncOptions(): void {
@@ -207,6 +216,10 @@ export class PtSelect extends PintaElement {
   private _syncValidity(): void {
     this._internals?.setFormValue(this.disabled ? null : this._select.value);
     if (!this.isConnected) return;
+    if (this.disabled) {
+      this._internals?.setValidity({});
+      return;
+    }
     const customErr = this.getAttribute('error');
     if (customErr) {
       this._internals?.setValidity({ customError: true }, customErr, this._select);

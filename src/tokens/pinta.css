@@ -1,5 +1,6 @@
 /* Pinta (pinta-ui): Tokens + Editorial Craft + Progressive Enhancement + Layouts */
 @import "./tokens.css";
+@import "./medical.css";
 
 @layer pinta {
 *,
@@ -108,7 +109,8 @@ html:has(pt-navbar[sticky]) {
 }
 
 .pt-prose a:hover {
-  color: var(--pt-primary);
+  color: var(--pt-ink);
+  text-decoration-thickness: 2px;
 }
 
 .pt-prose blockquote {
@@ -213,7 +215,7 @@ html:has(pt-navbar[sticky]) {
 
 .pt-btn-tonal:hover {
   background: var(--pt-tonal-bg-hover);
-  border-color: var(--pt-primary);
+  border-color: var(--pt-tonal-fg);
 }
 
 .pt-btn-outline {
@@ -240,7 +242,7 @@ html:has(pt-navbar[sticky]) {
 .pt-pill:hover {
   background: var(--pt-tonal-bg);
   color: var(--pt-tonal-fg);
-  border-color: var(--pt-primary);
+  border-color: var(--pt-tonal-fg);
 }
 
 /* Brand Mark and Multi-Column Footer Primitives */
@@ -297,6 +299,22 @@ html:has(pt-navbar[sticky]) {
 .pt-mono {
   font-family: var(--pt-font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+.pt-dosage {
+  font-family: var(--pt-font-mono);
+  font-variant-numeric: tabular-nums slashed-zero lining-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pt-tallman {
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  text-decoration: underline;
+  text-decoration-color: var(--pt-accent-sambong, var(--pt-primary));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
 }
 
 .pt-capiz-frame {
@@ -471,7 +489,7 @@ html:has(pt-navbar[sticky]) {
   inset-block-start: 0;
   inset-inline: 20%;
   height: 2px;
-  background: var(--pt-primary);
+  background: var(--pt-tonal-fg);
 }
 
 .pt-has-bottom-nav {
@@ -549,7 +567,12 @@ pt-tabs:not(:defined),
 pt-accordion:not(:defined),
 pt-media:not(:defined),
 pt-skeleton:not(:defined),
-pt-weave-divider:not(:defined) {
+pt-weave-divider:not(:defined),
+pt-code-block:not(:defined),
+pt-theme-toggle:not(:defined),
+pt-accordion-item:not(:defined),
+pt-menu-item:not(:defined),
+pt-tab-panel:not(:defined) {
   display: block;
 }
 
@@ -599,10 +622,7 @@ pt-table tbody th {
   padding: var(--pt-space-3) var(--pt-space-4);
   border-bottom: 1px solid var(--pt-border-subtle);
   vertical-align: middle;
-}
-
-pt-table tbody th {
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 pt-table tbody tr:last-child td,
@@ -620,11 +640,21 @@ pt-table[compact] tbody th {
   padding: var(--pt-space-2) var(--pt-space-3);
 }
 
-pt-table [data-num] {
+pt-table th[data-num] {
+  text-align: end;
+  white-space: nowrap;
+}
+
+pt-table td[data-num] {
   text-align: end;
   font-family: var(--pt-font-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+pt-table td[data-num].pt-dosage {
+  font-family: var(--pt-font-mono);
+  font-variant-numeric: tabular-nums slashed-zero lining-nums;
 }
 
 pt-table tbody tr:hover,
@@ -643,19 +673,74 @@ pt-table[striped] tbody tr:hover {
 }
 
 @media print {
+  :root,
+  [data-theme],
   .pt-app {
+    color-scheme: light !important;
+    --pt-bg: #FFFFFF !important;
+    --pt-surface: #FFFFFF !important;
+    --pt-surface-raised: #FFFFFF !important;
+    --pt-surface-alt: #F4F4F4 !important;
+    --pt-ink: #000000 !important;
+    --pt-ink-muted: #333333 !important;
+    --pt-border: #444444 !important;
+    --pt-border-subtle: #CCCCCC !important;
+    --pt-border-strong: #000000 !important;
+    --pt-primary: #063F45 !important;
+    --pt-on-primary: #FFFFFF !important;
+    --pt-secondary: #142B54 !important;
+    --pt-on-secondary: #FFFFFF !important;
+    --pt-accent-sambong: #063F45 !important;
+    --pt-accent-lagundi: #142B54 !important;
+    --pt-accent-anahaw: #083B1E !important;
+    --pt-accent-dulaw: #4D2E00 !important;
+    --pt-tonal-bg: #F0F4F5 !important;
+    --pt-tonal-fg: #072F35 !important;
+    --pt-info-bg: #F0F5FF !important;
+    --pt-info-fg: #0A2540 !important;
+    --pt-info-border: #0A2540 !important;
+    --pt-success-bg: #F0FDF4 !important;
+    --pt-success-fg: #083B1E !important;
+    --pt-success-border: #083B1E !important;
+    --pt-warning-bg: #FFFBEB !important;
+    --pt-warning-fg: #4D2E00 !important;
+    --pt-warning-border: #663D00 !important;
+    --pt-danger-bg: #FFF5F5 !important;
+    --pt-danger-fg: #660000 !important;
+    --pt-danger-border: #660000 !important;
+    --pt-net-offline-bg: #FFFBEB !important;
+    --pt-net-offline-fg: #4D2E00 !important;
+    --pt-net-offline-border: #663D00 !important;
+    --pt-shadow-sm: none !important;
+    --pt-shadow-md: none !important;
+    --pt-capiz-sheen: none !important;
+    --pt-press-shadow: none !important;
     background: #FFFFFF !important;
-    color: #111111 !important;
+    color: #000000 !important;
   }
+  pt-navbar,
+  pt-network-banner,
+  pt-toast,
+  pt-toast-group,
   .pt-bottom-nav,
   .pt-skip-link,
   .pt-no-print,
   pt-theme-toggle {
     display: none !important;
   }
-  pt-card,
+  pt-table table {
+    min-width: 0 !important;
+  }
+  pt-table thead th,
+  pt-table tbody th,
+  pt-table tbody td {
+    padding: 6px 8px !important;
+    font-size: 0.78rem !important;
+    white-space: normal !important;
+  }
   .pt-prose blockquote,
-  .pt-prose pre {
+  .pt-prose pre,
+  pt-alert {
     break-inside: avoid;
   }
 }

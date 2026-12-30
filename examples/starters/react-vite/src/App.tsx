@@ -23,7 +23,7 @@ export function App() {
 
   return (
     <main className="pt-app pt-container pt-stack" style={{ paddingBlock: '2rem' }}>
-      <pt-card variant="bato" accent="loko" padding="lg">
+      <pt-card variant="bato" accent="sibukaw" padding="lg">
         <h1 slot="header" className="pt-display">Pinta + React Starter</h1>
         <pt-otp-input ref={otpRef} label="Enter 6-digit SMS code"></pt-otp-input>
         <p className="pt-muted">Current value: {otp || 'empty'}</p>

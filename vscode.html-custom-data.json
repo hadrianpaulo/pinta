@@ -33,15 +33,6 @@
           "name": "tone",
           "values": [
             {
-              "name": "neutral"
-            },
-            {
-              "name": "primary"
-            },
-            {
-              "name": "tonal"
-            },
-            {
               "name": "info"
             },
             {
@@ -59,18 +50,18 @@
           "name": "heading"
         },
         {
-          "name": "dismissible"
-        },
-        {
-          "name": "lang",
+          "name": "dismissible",
           "values": [
             {
-              "name": "en"
+              "name": "true"
             },
             {
-              "name": "fil"
+              "name": "false"
             }
           ]
+        },
+        {
+          "name": "lang"
         }
       ]
     },
@@ -98,9 +89,6 @@
             },
             {
               "name": "lg"
-            },
-            {
-              "name": "full"
             }
           ]
         },
@@ -108,25 +96,28 @@
           "name": "tone",
           "values": [
             {
-              "name": "neutral"
+              "name": "auto"
             },
             {
-              "name": "primary"
+              "name": "loko"
             },
             {
-              "name": "tonal"
+              "name": "sibukaw"
             },
             {
-              "name": "info"
+              "name": "tayum"
             },
             {
-              "name": "success"
+              "name": "anahaw"
             },
             {
-              "name": "warning"
+              "name": "dulaw"
             },
             {
-              "name": "danger"
+              "name": "sambong"
+            },
+            {
+              "name": "lagundi"
             }
           ]
         },
@@ -184,15 +175,7 @@
           "name": "separator"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         }
       ]
     },
@@ -234,9 +217,6 @@
             },
             {
               "name": "lg"
-            },
-            {
-              "name": "full"
             }
           ]
         },
@@ -265,10 +245,21 @@
           "name": "full-width"
         },
         {
-          "name": "pressed"
+          "name": "pressed",
+          "values": [
+            {
+              "name": "true"
+            },
+            {
+              "name": "false"
+            }
+          ]
         },
         {
           "name": "aria-label"
+        },
+        {
+          "name": "aria-description"
         },
         {
           "name": "aria-haspopup"
@@ -280,15 +271,7 @@
           "name": "icon-only"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         }
       ]
     },
@@ -330,6 +313,12 @@
             },
             {
               "name": "dulaw"
+            },
+            {
+              "name": "sambong"
+            },
+            {
+              "name": "lagundi"
             }
           ]
         },
@@ -394,22 +383,25 @@
               "name": "neutral"
             },
             {
-              "name": "primary"
+              "name": "loko"
             },
             {
-              "name": "tonal"
+              "name": "sibukaw"
             },
             {
-              "name": "info"
+              "name": "tayum"
             },
             {
-              "name": "success"
+              "name": "anahaw"
             },
             {
-              "name": "warning"
+              "name": "dulaw"
             },
             {
-              "name": "danger"
+              "name": "sambong"
+            },
+            {
+              "name": "lagundi"
             }
           ]
         },
@@ -426,15 +418,7 @@
           "name": "rel"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         }
       ]
     },
@@ -446,15 +430,7 @@
           "name": "language"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         },
         {
           "name": "label"
@@ -496,15 +472,7 @@
           "name": "max-results"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         }
       ]
     },
@@ -543,15 +511,7 @@
           "name": "disabled"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         }
       ]
     },
@@ -566,7 +526,15 @@
           "name": "heading"
         },
         {
-          "name": "dismissible"
+          "name": "dismissible",
+          "values": [
+            {
+              "name": "true"
+            },
+            {
+              "name": "false"
+            }
+          ]
         },
         {
           "name": "size",
@@ -602,6 +570,12 @@
             },
             {
               "name": "dulaw"
+            },
+            {
+              "name": "sambong"
+            },
+            {
+              "name": "lagundi"
             }
           ]
         },
@@ -609,15 +583,10 @@
           "name": "close-label"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "aria-label"
+        },
+        {
+          "name": "lang"
         }
       ]
     },
@@ -635,16 +604,13 @@
           "name": "placement",
           "values": [
             {
-              "name": "top"
-            },
-            {
-              "name": "bottom"
-            },
-            {
               "name": "start"
             },
             {
               "name": "end"
+            },
+            {
+              "name": "bottom"
             }
           ]
         },
@@ -665,25 +631,34 @@
             },
             {
               "name": "dulaw"
+            },
+            {
+              "name": "sambong"
+            },
+            {
+              "name": "lagundi"
             }
           ]
         },
         {
-          "name": "dismissible"
+          "name": "dismissible",
+          "values": [
+            {
+              "name": "true"
+            },
+            {
+              "name": "false"
+            }
+          ]
         },
         {
           "name": "close-label"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "aria-label"
+        },
+        {
+          "name": "lang"
         }
       ]
     },
@@ -728,15 +703,7 @@
           "name": "quality"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         }
       ]
     },
@@ -770,6 +737,42 @@
         },
         {
           "name": "readonly"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "type"
+        },
+        {
+          "name": "placeholder"
+        },
+        {
+          "name": "inputmode"
+        },
+        {
+          "name": "autocomplete"
+        },
+        {
+          "name": "maxlength"
+        },
+        {
+          "name": "minlength"
+        },
+        {
+          "name": "min"
+        },
+        {
+          "name": "max"
+        },
+        {
+          "name": "step"
+        },
+        {
+          "name": "enterkeyhint"
+        },
+        {
+          "name": "pattern"
         }
       ]
     },
@@ -796,15 +799,7 @@
           "name": "load-label"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         }
       ]
     },
@@ -825,21 +820,6 @@
               "name": "neutral"
             },
             {
-              "name": "primary"
-            },
-            {
-              "name": "tonal"
-            },
-            {
-              "name": "info"
-            },
-            {
-              "name": "success"
-            },
-            {
-              "name": "warning"
-            },
-            {
               "name": "danger"
             }
           ]
@@ -856,12 +836,6 @@
         {
           "name": "placement",
           "values": [
-            {
-              "name": "top"
-            },
-            {
-              "name": "bottom"
-            },
             {
               "name": "start"
             },
@@ -889,15 +863,7 @@
           "name": "open"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         }
       ]
     },
@@ -909,15 +875,7 @@
           "name": "status"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         },
         {
           "name": "show-online"
@@ -953,15 +911,7 @@
           "name": "required"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         }
       ]
     },
@@ -979,15 +929,7 @@
           "name": "siblings"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         }
       ]
     },
@@ -1008,16 +950,10 @@
           "name": "tone",
           "values": [
             {
-              "name": "neutral"
-            },
-            {
               "name": "primary"
             },
             {
-              "name": "tonal"
-            },
-            {
-              "name": "info"
+              "name": "secondary"
             },
             {
               "name": "success"
@@ -1037,15 +973,7 @@
           "name": "show-value"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         }
       ]
     },
@@ -1158,15 +1086,7 @@
           "name": "label"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         }
       ]
     },
@@ -1219,15 +1139,10 @@
           "name": "compact"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "flush"
+        },
+        {
+          "name": "lang"
         }
       ]
     },
@@ -1286,6 +1201,30 @@
         },
         {
           "name": "auto-grow"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "placeholder"
+        },
+        {
+          "name": "rows"
+        },
+        {
+          "name": "minlength"
+        },
+        {
+          "name": "maxlength"
+        },
+        {
+          "name": "required"
+        },
+        {
+          "name": "readonly"
+        },
+        {
+          "name": "disabled"
         }
       ]
     },
@@ -1305,18 +1244,21 @@
           ]
         },
         {
+          "name": "family",
+          "values": [
+            {
+              "name": "default"
+            },
+            {
+              "name": "medical"
+            }
+          ]
+        },
+        {
           "name": "include-auto"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         }
       ]
     },
@@ -1332,12 +1274,6 @@
             },
             {
               "name": "bottom"
-            },
-            {
-              "name": "start"
-            },
-            {
-              "name": "end"
             }
           ]
         }
@@ -1353,15 +1289,6 @@
         {
           "name": "tone",
           "values": [
-            {
-              "name": "neutral"
-            },
-            {
-              "name": "primary"
-            },
-            {
-              "name": "tonal"
-            },
             {
               "name": "info"
             },
@@ -1380,7 +1307,15 @@
           "name": "duration"
         },
         {
-          "name": "dismissible"
+          "name": "dismissible",
+          "values": [
+            {
+              "name": "true"
+            },
+            {
+              "name": "false"
+            }
+          ]
         },
         {
           "name": "close-label"
@@ -1393,12 +1328,6 @@
             },
             {
               "name": "bottom"
-            },
-            {
-              "name": "start"
-            },
-            {
-              "name": "end"
             }
           ]
         },
@@ -1406,15 +1335,7 @@
           "name": "stacked"
         },
         {
-          "name": "lang",
-          "values": [
-            {
-              "name": "en"
-            },
-            {
-              "name": "fil"
-            }
-          ]
+          "name": "lang"
         }
       ]
     },
@@ -1488,6 +1409,12 @@
             },
             {
               "name": "dulaw"
+            },
+            {
+              "name": "sambong"
+            },
+            {
+              "name": "lagundi"
             }
           ]
         }

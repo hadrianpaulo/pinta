@@ -1,0 +1,260 @@
+/* Pinta (pinta-ui): Medical & Pharmaceutical Theme Suite
+ * Grounded in RA 8423 (TAMA of 1997) DOH/PITAHC medicinal plants (Sambong, Lagundi)
+ * and clinical EHR color ergonomics: chromatically neutral daylight surround,
+ * calm slate dark mode for night shifts, and red strictly reserved for safety stops.
+ * Zero external fonts, zero blur effects, WCAG 2.2 AA/AAA + APCA-W3 verified.
+ */
+
+/* Theme: Lunas (daylight clinical, pharmacy, and EHR default for data-family="medical") */
+:root[data-family="medical"]:not([data-theme]),
+[data-theme="lunas"] {
+  color-scheme: light;
+
+  /* Neutral porcelain surfaces (no sepia/yellow tint distortion on pill photos) */
+  --pt-bg: #F4F7F8;
+  --pt-surface: #EBF0F2;
+  --pt-surface-raised: #FCFDFE;
+  --pt-surface-alt: #DFE7EA;
+
+  /* Deep slate ink (avoids pure black glare) */
+  --pt-ink: #122026;
+  --pt-ink-muted: #405159;
+
+  /* Crisp clinical borders */
+  --pt-border: #5E7078;
+  --pt-border-subtle: #C2CFD4;
+  --pt-border-strong: var(--pt-ink);
+
+  /* Primary: Sambong (Blumea balsamifera) clinical teal */
+  --pt-primary: #0B5D66;
+  --pt-primary-hover: #08474E;
+  --pt-on-primary: #F4F7F8;
+
+  /* Diluted Sambong tonal wash */
+  --pt-tonal-bg: #D9ECEE;
+  --pt-tonal-bg-hover: #C5E2E6;
+  --pt-tonal-fg: #08454C;
+
+  /* Secondary: Lagundi (Vitex negundo) clinical slate-blue */
+  --pt-secondary: #28467A;
+  --pt-secondary-hover: #1D355E;
+  --pt-on-secondary: var(--pt-on-primary);
+
+  --pt-accent-sambong: var(--pt-primary);
+  --pt-accent-lagundi: var(--pt-secondary);
+
+  /* Semantic status pairs (red strictly reserved for danger/allergy alerts) */
+  --pt-info-bg: #E3ECF7;
+  --pt-info-fg: #183459;
+  --pt-info-border: var(--pt-secondary);
+
+  --pt-success-bg: #DFF2E9;
+  --pt-success-fg: #124B32;
+  --pt-success-border: #196342;
+
+  --pt-warning-bg: #FCF0D2;
+  --pt-warning-fg: #593800;
+  --pt-warning-border: #784C00;
+
+  --pt-danger-bg: #FDE7E5;
+  --pt-danger-fg: #7A1414;
+  --pt-danger-border: #9E1C1C;
+
+  --pt-net-offline-bg: var(--pt-warning-bg);
+  --pt-net-offline-fg: var(--pt-warning-fg);
+  --pt-net-offline-border: var(--pt-warning-border);
+  --pt-req: var(--pt-ink-muted);
+
+  --pt-focus: var(--pt-primary);
+
+  --pt-capiz-sheen: inset 0 1px 0 rgba(252, 253, 254, 0.9);
+  --pt-capiz-grid-bg: none;
+  --pt-backdrop: rgba(18, 32, 38, 0.56);
+}
+
+/* Theme: Bantay (night-shift calm slate dark mode for hospital and pharmacy rounds)
+ * Build script expands this block into prefers-color-scheme: dark for data-family="medical".
+ */
+[data-theme="bantay"] {
+  color-scheme: dark;
+
+  --pt-bg: #0F161A;
+  --pt-surface: #161F25;
+  --pt-surface-raised: #1C262D;
+  --pt-surface-alt: #28363F;
+
+  --pt-ink: #E6EDF0;
+  --pt-ink-muted: #CEDCE2;
+  --pt-tracking-body: 0.012em;
+
+  --pt-border: #7B929E;
+  --pt-border-subtle: #33434C;
+  --pt-border-strong: #9BB0BA;
+
+  --pt-primary: #1A7C86;
+  --pt-primary-hover: #14636B;
+  --pt-on-primary: #F4F7F8;
+
+  --pt-tonal-bg: #153438;
+  --pt-tonal-bg-hover: #1B4247;
+  --pt-tonal-fg: #9DE6EC;
+
+  --pt-secondary: #3E6EC2;
+  --pt-secondary-hover: #325BA3;
+  --pt-on-secondary: var(--pt-on-primary);
+
+  --pt-accent-sambong: #5CD6E0;
+  --pt-accent-lagundi: #8CB8F2;
+  --pt-accent-anahaw: #7CD4A0;
+  --pt-accent-dulaw: #F0B94E;
+
+  --pt-info-bg: #16263A;
+  --pt-info-fg: #C5DCF7;
+  --pt-info-border: var(--pt-accent-lagundi);
+
+  --pt-success-bg: #132C22;
+  --pt-success-fg: #A3E6C6;
+  --pt-success-border: #6DD1A4;
+
+  --pt-warning-bg: #33250B;
+  --pt-warning-fg: #F7D483;
+  --pt-warning-border: #F0B94E;
+
+  --pt-danger-bg: #3D1717;
+  --pt-danger-fg: #F7B7B2;
+  --pt-danger-border: #EB887F;
+
+  --pt-net-offline-bg: var(--pt-warning-bg);
+  --pt-net-offline-fg: var(--pt-warning-fg);
+  --pt-net-offline-border: var(--pt-warning-border);
+  --pt-req: var(--pt-ink-muted);
+
+  --pt-focus: var(--pt-accent-sambong);
+
+  --pt-capiz-sheen: inset 0 1px 0 rgba(230, 237, 240, 0.07);
+  --pt-capiz-grid-bg: none;
+  --pt-press-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 0 rgba(0, 0, 0, 0.45);
+  --pt-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.36);
+  --pt-shadow-md: 0 8px 22px rgba(0, 0, 0, 0.5);
+  --pt-scroll-shadow: rgba(0, 0, 0, 0.55);
+  --pt-backdrop: rgba(8, 12, 15, 0.74);
+}
+
+/* OS Dark High-Contrast Preference for medical theme family */
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root[data-family="medical"]:not([data-theme]) {
+    color-scheme: dark;
+    --pt-bg: #090E11;
+    --pt-surface: #131C22;
+    --pt-surface-raised: #1B2730;
+    --pt-surface-alt: #24333E;
+    --pt-ink: #F8FAFB;
+    --pt-ink-muted: #D2E0E6;
+    --pt-border: #A8BDC7;
+    --pt-border-subtle: var(--pt-border);
+    --pt-border-strong: var(--pt-ink);
+    --pt-border-width: 2px;
+    --pt-primary: #6CE3ED;
+    --pt-primary-hover: #9BECEF;
+    --pt-on-primary: var(--pt-bg);
+    --pt-tonal-bg: #14363A;
+    --pt-tonal-bg-hover: #1C4A50;
+    --pt-tonal-fg: #CCF6F9;
+    --pt-secondary: #A1C7FA;
+    --pt-secondary-hover: #C2DCFC;
+    --pt-on-secondary: var(--pt-bg);
+    --pt-accent-sambong: var(--pt-primary);
+    --pt-accent-lagundi: var(--pt-secondary);
+    --pt-accent-anahaw: #8AE6B8;
+    --pt-accent-dulaw: #F7D483;
+    --pt-info-bg: #102540;
+    --pt-info-fg: #E0EEFF;
+    --pt-info-border: var(--pt-secondary);
+    --pt-success-bg: #0E2F21;
+    --pt-success-fg: #C9F7E0;
+    --pt-success-border: var(--pt-accent-anahaw);
+    --pt-warning-bg: #362506;
+    --pt-warning-fg: #FDE7AC;
+    --pt-warning-border: var(--pt-accent-dulaw);
+    --pt-danger-bg: #3F1212;
+    --pt-danger-fg: #FFD0CC;
+    --pt-danger-border: #F59D96;
+    --pt-net-offline-bg: var(--pt-warning-bg);
+    --pt-net-offline-fg: var(--pt-warning-fg);
+    --pt-net-offline-border: var(--pt-warning-border);
+    --pt-req: var(--pt-ink-muted);
+    --pt-focus: var(--pt-primary);
+    --pt-focus-width: 3px;
+    --pt-capiz-sheen: none;
+    --pt-capiz-grid-bg: none;
+    --pt-press-shadow: none;
+    --pt-shadow-sm: none;
+    --pt-shadow-md: none;
+  }
+}
+
+/* Theme: Linaw (high-contrast AAA clinical clarity for low-vision and sunlit triage) */
+[data-theme="linaw"] {
+  color-scheme: light;
+
+  --pt-bg: #FCFDFE;
+  --pt-surface: #EFF4F6;
+  --pt-surface-raised: #FFFFFF;
+  --pt-surface-alt: #DFE8EC;
+
+  --pt-ink: #071216;
+  --pt-ink-muted: #1E323A;
+
+  --pt-border: #263B44;
+  --pt-border-subtle: var(--pt-border);
+  --pt-border-strong: var(--pt-ink);
+  --pt-border-width: 2px;
+
+  --pt-primary: #063F45;
+  --pt-primary-hover: #042C30;
+  --pt-on-primary: #FCFDFE;
+
+  --pt-tonal-bg: #D5E9EB;
+  --pt-tonal-bg-hover: #BFDDE0;
+  --pt-tonal-fg: #042D32;
+
+  --pt-secondary: #142B54;
+  --pt-secondary-hover: #0C1B38;
+  --pt-on-secondary: var(--pt-on-primary);
+
+  --pt-accent-sambong: var(--pt-primary);
+  --pt-accent-lagundi: var(--pt-secondary);
+  --pt-accent-anahaw: #0F4026;
+  --pt-accent-dulaw: #523200;
+
+  --pt-info-bg: #E0EBF8;
+  --pt-info-fg: #0C2142;
+  --pt-info-border: var(--pt-secondary);
+
+  --pt-success-bg: #DCF0E6;
+  --pt-success-fg: #083823;
+  --pt-success-border: #0B4A2F;
+
+  --pt-warning-bg: #FCF0D2;
+  --pt-warning-fg: #402600;
+  --pt-warning-border: #523200;
+
+  --pt-danger-bg: #FDE7E5;
+  --pt-danger-fg: #5C0E0E;
+  --pt-danger-border: #781212;
+
+  --pt-net-offline-bg: var(--pt-warning-bg);
+  --pt-net-offline-fg: var(--pt-warning-fg);
+  --pt-net-offline-border: var(--pt-warning-border);
+  --pt-req: var(--pt-ink-muted);
+
+  --pt-focus: var(--pt-primary);
+  --pt-focus-width: 3px;
+
+  --pt-capiz-sheen: none;
+  --pt-capiz-grid-bg: none;
+  --pt-press-shadow: none;
+  --pt-shadow-sm: none;
+  --pt-shadow-md: none;
+  --pt-backdrop: rgba(7, 18, 22, 0.65);
+}

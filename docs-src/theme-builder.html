@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Pinta Theme &amp; APCA Builder: pinta-ui v1.4</title>
+  <title>Pinta Theme &amp; APCA Builder: pinta-ui v1.5</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%238C2626' transform='rotate(45 16 16)'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23FAF7F2' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
   <meta name="description" content="Interactive Pinta theme customizer with live WCAG 2.2 and APCA-W3 contrast scores, halation guard, and CSS export.">
   <link rel="stylesheet" href="./assets/pinta.css">
@@ -29,6 +29,12 @@
     .code-box { max-width: 100%; background: var(--pt-surface-raised); border: 1px solid var(--pt-border-subtle); border-radius: var(--pt-radius-md); padding: var(--pt-space-3); overflow-x: auto; font: 400 var(--pt-text-xs)/1.55 var(--pt-font-mono); color: var(--pt-ink); }
     .code-box pre { margin: 0; }
     .space-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--pt-space-2); }
+    .preset-bar { padding:var(--pt-space-3) var(--pt-space-4);border:var(--pt-border-width) solid var(--pt-border-subtle);border-radius:var(--pt-radius-md);background:var(--pt-surface);gap:var(--pt-space-3); }
+    .preset-sep { width:1px;height:24px;background:var(--pt-border-subtle); }
+    @media (max-width: 680px) {
+      .preset-bar { flex-direction: column; align-items: stretch; gap: var(--pt-space-2); }
+      .preset-sep { width: 100%; height: 1px; }
+    }
     .footer-site { margin-top: var(--pt-space-8); padding-block: var(--pt-space-6); border-top: var(--pt-border-width) solid var(--pt-border); color: var(--pt-ink-muted); font-size: var(--pt-text-sm); }
   </style>
 </head>
@@ -43,12 +49,7 @@
     <a class="nav-link" href="./">Docs</a>
     <a class="nav-link" href="./demo/">Demo ↗</a>
     <a class="nav-link" href="./examples/barangay-portal/">Barangay ↗</a>
-    <div slot="actions" class="pt-cluster" style="gap:6px" role="group" aria-label="Sandbox theme presets">
-      <span class="pt-muted" style="font-size:var(--pt-text-xs);font-weight:600;margin-inline-end:2px">Sandbox:</span>
-      <pt-button variant="ghost" size="sm" data-preset="araw" pressed="true">Araw</pt-button>
-      <pt-button variant="ghost" size="sm" data-preset="gabi" pressed="false">Gabi</pt-button>
-      <pt-button variant="ghost" size="sm" data-preset="tirik" pressed="false">Tirik AAA</pt-button>
-    </div>
+    <a class="nav-link" href="./examples/botika-klinika/">Botika ↗</a>
   </pt-navbar>
 
   <main id="main" class="pt-container pt-stack pt-stack-lg" style="padding-block: var(--pt-space-5) var(--pt-space-8);">
@@ -59,6 +60,22 @@
       </pt-breadcrumbs>
       <h1 class="pt-display" style="margin:0;">Theme &amp; Eye-Comfort Builder</h1>
       <p class="pt-lead" style="margin:0;">Tune Pinta pigment tokens, line measure, and dark-mode tracking. Every change checks WCAG 2.2 ratios, APCA-W3 perceptual contrast (Lc), and halation safety live.</p>
+    </div>
+
+    <div class="pt-cluster preset-bar" role="group" aria-label="Sandbox theme presets">
+      <div class="pt-cluster" style="gap:6px;">
+        <span class="pt-muted" style="font-size:var(--pt-text-xs);font-weight:700;">Heritage:</span>
+        <pt-button variant="ghost" size="sm" data-preset="araw" pressed="true">Araw</pt-button>
+        <pt-button variant="ghost" size="sm" data-preset="gabi" pressed="false">Gabi</pt-button>
+        <pt-button variant="ghost" size="sm" data-preset="tirik" pressed="false">Tirik AAA</pt-button>
+      </div>
+      <span class="preset-sep" aria-hidden="true"></span>
+      <div class="pt-cluster" style="gap:6px;">
+        <span class="pt-muted" style="font-size:var(--pt-text-xs);font-weight:700;">Medical:</span>
+        <pt-button variant="ghost" size="sm" data-preset="lunas" pressed="false">Lunas</pt-button>
+        <pt-button variant="ghost" size="sm" data-preset="bantay" pressed="false">Bantay</pt-button>
+        <pt-button variant="ghost" size="sm" data-preset="linaw" pressed="false">Linaw AAA</pt-button>
+      </div>
     </div>
 
     <div class="builder-grid">
@@ -98,15 +115,15 @@
             <h2 class="pt-eyebrow" style="margin:0;">Live Preview Sandbox</h2>
             <pt-badge tone="info" dot compact>APCA + WCAG 2.2</pt-badge>
           </div>
-          <pt-card variant="bato" accent="sibukaw" padding="md">
+          <pt-card id="sb-card" variant="bato" accent="sibukaw" padding="md">
             <h3 slot="header" style="margin:0;font-family:var(--pt-font-display);">Sample Reading &amp; Form Surface</h3>
             <div class="pt-prose">
-              <p style="margin:0;">Warm off-white surfaces, comfortable line length, and softened dark-mode ink reduce glare and keep text easy to read.</p>
+              <p id="sb-copy" style="margin:0;">Warm off-white surfaces, comfortable line length, and softened dark-mode ink reduce glare and keep text easy to read.</p>
             </div>
             <div class="pt-cluster">
               <pt-button variant="primary" size="sm">Primary Action</pt-button>
               <pt-button variant="secondary" size="sm">Secondary</pt-button>
-              <pt-chip selected tone="tayum">Selected Chip</pt-chip>
+              <pt-chip id="sb-chip" selected tone="tayum">Selected Chip</pt-chip>
             </div>
             <pt-otp-input label="Sample 6-digit OTP" value="4821"></pt-otp-input>
           </pt-card>
@@ -117,7 +134,7 @@
           <pt-table variant="capiz" compact striped label="Live WCAG and APCA contrast audit" style="--pt-table-min-width: 0;">
             <table>
               <thead>
-                <tr><th scope="col">Pair</th><th scope="col" data-num>WCAG</th><th scope="col" data-num>APCA Lc</th><th scope="col">Status</th></tr>
+                <tr><th scope="col">Pair</th><th scope="col" data-num>WCAG</th><th scope="col" data-num style="text-transform:none">APCA Lc</th><th scope="col">Status</th></tr>
               </thead>
               <tbody id="audit-body"></tbody>
             </table>
@@ -141,7 +158,7 @@
 
   <footer class="footer-site">
     <div class="pt-container space-between">
-      <span><strong>Pinta (pinta-ui) v1.4</strong>: Theme &amp; Eye-Comfort Builder.</span>
+      <span><strong>Pinta (pinta-ui) v1.5</strong>: Theme &amp; Eye-Comfort Builder.</span>
       <span class="pt-mono">WCAG 2.2 · APCA-W3 · W3C DTCG tokens</span>
     </div>
   </footer>
@@ -161,9 +178,9 @@
       },
       gabi: {
         '--pt-bg': '#161210', '--pt-surface': '#221C18', '--pt-surface-raised': '#2B241F',
-        '--pt-ink': '#EBE3D7', '--pt-ink-muted': '#C4B8AD',
-        '--pt-primary': '#B84036', '--pt-on-primary': '#FAF7F2',
-        '--pt-secondary': '#3C69A0', '--pt-on-secondary': '#FAF7F2',
+        '--pt-ink': '#EBE3D7', '--pt-ink-muted': '#DDD3C8',
+        '--pt-primary': '#C2463C', '--pt-on-primary': '#FAF7F2',
+        '--pt-secondary': '#4573AB', '--pt-on-secondary': '#FAF7F2',
         measure: 65, leading: 1.6, tracking: 0.012, radius: 8,
       },
       tirik: {
@@ -171,6 +188,27 @@
         '--pt-ink': '#0F0A07', '--pt-ink-muted': '#2E241E',
         '--pt-primary': '#6E1414', '--pt-on-primary': '#FFFDF9',
         '--pt-secondary': '#0F294A', '--pt-on-secondary': '#FFFDF9',
+        measure: 65, leading: 1.6, tracking: 0, radius: 8,
+      },
+      lunas: {
+        '--pt-bg': '#F4F7F8', '--pt-surface': '#EBF0F2', '--pt-surface-raised': '#FCFDFE',
+        '--pt-ink': '#122026', '--pt-ink-muted': '#405159',
+        '--pt-primary': '#0B5D66', '--pt-on-primary': '#F4F7F8',
+        '--pt-secondary': '#28467A', '--pt-on-secondary': '#F4F7F8',
+        measure: 65, leading: 1.6, tracking: 0, radius: 8,
+      },
+      bantay: {
+        '--pt-bg': '#0F161A', '--pt-surface': '#161F25', '--pt-surface-raised': '#1C262D',
+        '--pt-ink': '#E6EDF0', '--pt-ink-muted': '#CEDCE2',
+        '--pt-primary': '#1A7C86', '--pt-on-primary': '#F4F7F8',
+        '--pt-secondary': '#3E6EC2', '--pt-on-secondary': '#F4F7F8',
+        measure: 65, leading: 1.6, tracking: 0.012, radius: 8,
+      },
+      linaw: {
+        '--pt-bg': '#FCFDFE', '--pt-surface': '#EFF4F6', '--pt-surface-raised': '#FFFFFF',
+        '--pt-ink': '#071216', '--pt-ink-muted': '#1E323A',
+        '--pt-primary': '#063F45', '--pt-on-primary': '#FCFDFE',
+        '--pt-secondary': '#142B54', '--pt-on-secondary': '#FCFDFE',
         measure: 65, leading: 1.6, tracking: 0, radius: 8,
       },
     };
@@ -259,7 +297,15 @@
     const presetBtns = Array.from(document.querySelectorAll('[data-preset]'));
 
     const render = () => {
+      const isMed = activePreset === 'lunas' || activePreset === 'bantay' || activePreset === 'linaw';
       sandbox.setAttribute('data-theme', activePreset || (lum(state['--pt-bg']) < 0.2 ? 'gabi' : 'araw'));
+      if (isMed) sandbox.setAttribute('data-family', 'medical');
+      else sandbox.removeAttribute('data-family');
+      document.getElementById('sb-card').setAttribute('accent', isMed ? 'sambong' : 'sibukaw');
+      document.getElementById('sb-chip').setAttribute('tone', isMed ? 'sambong' : 'tayum');
+      document.getElementById('sb-copy').textContent = isMed
+        ? 'Neutral clinical porcelain and calm night-shift slate preserve pill and label color while reserving red for safety stops.'
+        : 'Warm off-white surfaces, comfortable line length, and softened dark-mode ink reduce glare and keep text easy to read.';
       presetBtns.forEach((btn) => btn.setAttribute('pressed', String(btn.getAttribute('data-preset') === activePreset)));
       FIELDS.forEach(([key]) => {
         inputs[key].hex.value = state[key];
@@ -299,11 +345,9 @@
         }),
       );
 
-      const scopeSel = activePreset === 'gabi' || (!activePreset && lum(state['--pt-bg']) < 0.2)
-        ? '[data-theme="gabi"]'
-        : activePreset === 'tirik'
-          ? '[data-theme="tirik"]'
-          : ':root';
+      const scopeSel = activePreset && activePreset !== 'araw'
+        ? `[data-theme="${activePreset}"]`
+        : (!activePreset && lum(state['--pt-bg']) < 0.2 ? '[data-theme="gabi"]' : ':root');
       const lines = [
         `${scopeSel} {`,
         ...FIELDS.map(([k]) => `  ${k}: ${state[k]};`),

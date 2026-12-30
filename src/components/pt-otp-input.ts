@@ -4,8 +4,8 @@ const CSS = /*css*/ `
 :host{display:block;font-family:var(--pt-font-sans)}
 .field{display:flex;flex-direction:column;gap:6px}
 .lbl{font:600 var(--pt-text-sm,.875rem)/1.3 var(--pt-font-sans);color:var(--pt-ink)}
-.row{display:flex;flex-wrap:wrap;gap:var(--pt-space-2,8px)}
-.cell{flex:0 0 44px;width:44px;height:48px;text-align:center;border:var(--pt-border-width,1px) solid var(--pt-border);border-radius:var(--pt-radius-md,8px);background:var(--pt-surface-raised);color:var(--pt-ink);font:700 var(--pt-text-lg,1.125rem)/1 var(--pt-font-mono);font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:clamp(4px,1.5vw,8px)}
+.cell{flex:1 1 0;max-width:44px;min-width:38px;width:44px;height:48px;text-align:center;border:var(--pt-border-width,1px) solid var(--pt-border);border-radius:var(--pt-radius-md,8px);background:var(--pt-surface-raised);color:var(--pt-ink);font:700 var(--pt-text-lg,1.125rem)/1 var(--pt-font-mono);font-variant-numeric:tabular-nums}
 .cell:focus-visible{outline:var(--pt-focus-width,2px) solid var(--pt-focus);outline-offset:1px;border-color:var(--pt-focus)}
 .row.inv .cell{border-color:var(--pt-danger-border);background:var(--pt-danger-bg)}
 .cell:disabled{opacity:.56;cursor:not-allowed}
@@ -57,12 +57,15 @@ export class PtOtpInput extends PintaElement {
   }
 
   checkValidity(): boolean {
-    return (!this.getBool('required') || this.value.length === this.length) && !this.error;
+    return this.getBool('disabled') || this._formDisabled || ((!this.getBool('required') || this.value.length === this.length) && !this.error);
   }
 
   reportValidity(): boolean {
     const ok = this.checkValidity();
-    if (!ok) this._cells()[0]?.focus();
+    if (!ok) {
+      this._internals?.reportValidity?.();
+      this._cells()[0]?.focus();
+    }
     return ok;
   }
 
@@ -199,6 +202,10 @@ export class PtOtpInput extends PintaElement {
   }
 
   private _syncValidity(): void {
+    if (this.getBool('disabled') || this._formDisabled) {
+      this._internals?.setValidity({});
+      return;
+    }
     const err = this.getAttribute('error') ?? '';
     const first = this._cells()[0];
     if (err) {

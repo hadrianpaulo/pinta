@@ -15,6 +15,8 @@
   --pt-pigment-tayum: #1D3B60;    /* Tayum (Indigofera tinctoria) indigo dye */
   --pt-pigment-anahaw: #1B5E3A;   /* Anahaw (Saribus rotundifolius) palm leaf green */
   --pt-pigment-dulaw: #7A4B00;    /* Dulaw / luyang dilaw (Curcuma longa), WCAG-darkened turmeric ochre */
+  --pt-pigment-sambong: #0B5D66;  /* Sambong (Blumea balsamifera) botanical clinical teal (RA 8423 / PITAHC) */
+  --pt-pigment-lagundi: #28467A;  /* Lagundi (Vitex negundo) botanical clinical slate-blue (RA 8423 / PITAHC) */
   --pt-pigment-narra: #231A14;    /* Dark-stained Narra (Pterocarpus indicus) timber ink */
   --pt-pigment-kamagong: #161210; /* Kamagong (Diospyros blancoi) ebony timber */
 
@@ -52,6 +54,8 @@
   /* Accent pigments for top lintels / decorative cues */
   --pt-accent-anahaw: var(--pt-pigment-anahaw);
   --pt-accent-dulaw: var(--pt-pigment-dulaw);
+  --pt-accent-sambong: var(--pt-pigment-sambong);
+  --pt-accent-lagundi: var(--pt-pigment-lagundi);
 
   /* Semantic Status Pairs */
   --pt-info-bg: #E4EEF8;
@@ -69,6 +73,11 @@
   --pt-danger-bg: #FCE8E6;
   --pt-danger-fg: #701A1A;
   --pt-danger-border: #8C2626;
+
+  --pt-net-offline-bg: var(--pt-danger-bg);
+  --pt-net-offline-fg: var(--pt-danger-fg);
+  --pt-net-offline-border: var(--pt-danger-border);
+  --pt-req: var(--pt-danger-fg);
 
   /* Focus Ring */
   --pt-focus: #1D3B60;
@@ -119,6 +128,7 @@
   --pt-press-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 0 rgba(35, 26, 20, 0.22);
   --pt-shadow-sm: 0 1px 2px rgba(35, 26, 20, 0.08);
   --pt-shadow-md: 0 6px 18px rgba(35, 26, 20, 0.14);
+  --pt-scroll-shadow: rgba(18, 32, 38, 0.2);
 
   /* Motion */
   --pt-dur-fast: 120ms;
@@ -143,27 +153,29 @@
   --pt-surface-alt: #332B25;
 
   --pt-ink: #EBE3D7;
-  --pt-ink-muted: #C4B8AD;
+  --pt-ink-muted: #DDD3C8;
   --pt-tracking-body: 0.012em;
 
-  --pt-border: #75685D;
+  --pt-border: #918275;
   --pt-border-subtle: #473E37;
   --pt-border-strong: #A89B8E;
 
-  --pt-primary: #B84036;
-  --pt-primary-hover: #A1352C;
+  --pt-primary: #C2463C;
+  --pt-primary-hover: #A8382F;
   --pt-on-primary: #FAF7F2;
 
   --pt-tonal-bg: #3B1E1A;
   --pt-tonal-bg-hover: #4A2722;
   --pt-tonal-fg: #F5C4BC;
 
-  --pt-secondary: #3C69A0;
-  --pt-secondary-hover: #315887;
+  --pt-secondary: #4573AB;
+  --pt-secondary-hover: #376091;
   --pt-on-secondary: #FAF7F2;
 
   --pt-accent-anahaw: #7CD4A0;
   --pt-accent-dulaw: #F0B94E;
+  --pt-accent-sambong: #5CD6E0;
+  --pt-accent-lagundi: #8CB8F2;
 
   --pt-info-bg: #18283B;
   --pt-info-fg: #C5DDF7;
@@ -190,16 +202,18 @@
   --pt-press-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 0 rgba(0, 0, 0, 0.46);
   --pt-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.36);
   --pt-shadow-md: 0 8px 22px rgba(0, 0, 0, 0.5);
+  --pt-scroll-shadow: rgba(0, 0, 0, 0.55);
   --pt-backdrop: rgba(10, 8, 6, 0.72);
 }
 
 /* OS Dark High-Contrast Preference (Light High-Contrast is expanded from the tirik theme at build time) */
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
+  :root:not([data-theme]):not([data-family="medical"]) {
     color-scheme: dark;
     --pt-bg: #0D0A09;
     --pt-surface: #1A1512;
     --pt-surface-raised: #241E1A;
+    --pt-surface-alt: #2E2722;
     --pt-ink: #FFFDF9;
     --pt-ink-muted: #DDD3C9;
     --pt-border: #C9BCAE;
@@ -215,6 +229,22 @@
     --pt-secondary: #A6CBF5;
     --pt-secondary-hover: #C2DCFA;
     --pt-on-secondary: #0D0A09;
+    --pt-accent-anahaw: #8AE6B8;
+    --pt-accent-dulaw: #F7D382;
+    --pt-accent-sambong: #6CE3ED;
+    --pt-accent-lagundi: #A6CBF5;
+    --pt-info-bg: #13253A;
+    --pt-info-fg: #E0EEFF;
+    --pt-info-border: #A6CBF5;
+    --pt-success-bg: #102F20;
+    --pt-success-fg: #C8F7DF;
+    --pt-success-border: #8AE6B8;
+    --pt-warning-bg: #362506;
+    --pt-warning-fg: #FDE7AC;
+    --pt-warning-border: #F7D382;
+    --pt-danger-bg: #3F1513;
+    --pt-danger-fg: #FFD0CC;
+    --pt-danger-border: #F5ABA0;
     --pt-focus: #F7D382;
     --pt-focus-width: 3px;
     --pt-capiz-sheen: none;
@@ -253,6 +283,8 @@
 
   --pt-accent-anahaw: #0F4026;
   --pt-accent-dulaw: #523200;
+  --pt-accent-sambong: #063F45;
+  --pt-accent-lagundi: #142B54;
 
   --pt-info-bg: #E4EEF8;
   --pt-info-fg: #0A2240;

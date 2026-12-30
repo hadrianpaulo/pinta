@@ -24,7 +24,7 @@ img{width:100%;height:100%;object-fit:cover;display:block}
   box-shadow:var(--pt-capiz-sheen,none);
   font:600 var(--pt-text-sm,.875rem)/1 var(--pt-font-sans);cursor:pointer;
 }
-.load:hover{background:var(--pt-tonal-bg);color:var(--pt-tonal-fg);border-color:var(--pt-primary)}
+.load:hover{background:var(--pt-tonal-bg);color:var(--pt-tonal-fg);border-color:var(--pt-tonal-fg)}
 @media (forced-colors:active){.frame{border:2px solid CanvasText;background-image:none}.load{border:2px solid ButtonText}}
 `;
 

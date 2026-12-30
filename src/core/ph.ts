@@ -26,11 +26,12 @@ export function formatPHP(amount: number, opts?: { decimals?: number; symbol?: b
   const decimals = opts?.decimals ?? 2;
   const symbol = opts?.symbol ?? true;
   const safe = Number.isFinite(amount) ? amount : 0;
-  const formatted = safe.toLocaleString('en-PH', {
+  const formatted = Math.abs(safe).toLocaleString('en-PH', {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });
-  return symbol ? `₱${formatted}` : formatted;
+  const sign = safe < 0 ? '-' : '';
+  return symbol ? `${sign}₱${formatted}` : `${sign}${formatted}`;
 }
 
 export interface PHMobileResult {
@@ -86,7 +87,11 @@ export const PH_REGIONS: readonly PHRegion[] = [
   { code: '19', name: 'Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)', shortName: 'BARMM' },
 ];
 
-/** Curated starter provinces mapped to PSGC region codes (replace with full PSGC API if needed). */
+/**
+ * Curated starter provinces mapped to PSGC region codes (replace with full PSGC API if needed).
+ * Note: NCR districts collapse under `'1339'` (`Metro Manila`) for simple cascading selects.
+ * Isabela City (Basilan) belongs to Region IX, whereas Lamitan City is in BARMM (`'19'`).
+ */
 export const PH_PROVINCES: readonly PHProvince[] = [
   { code: '1339', regionCode: '13', name: 'Metro Manila' },
   { code: '1411', regionCode: '14', name: 'Benguet' },
@@ -133,8 +138,8 @@ export const PH_CITIES: readonly PHCity[] = [
   { code: '030803', provinceCode: '0308', name: 'Balanga City' },
   { code: '035401', provinceCode: '0354', name: 'Angeles City' },
   { code: '041029', provinceCode: '0410', name: 'Taal' },
-  { code: '042105', provinceCode: '0421', name: 'Bacoor City' },
-  { code: '043411', provinceCode: '0434', name: 'Lumban' },
+  { code: '042103', provinceCode: '0421', name: 'Bacoor City' },
+  { code: '043413', provinceCode: '0434', name: 'Lumban' },
   { code: '175316', provinceCode: '1753', name: 'Puerto Princesa City' },
   { code: '050506', provinceCode: '0505', name: 'Legazpi City' },
   { code: '061914', provinceCode: '0619', name: 'Roxas City' },
@@ -145,12 +150,12 @@ export const PH_CITIES: readonly PHCity[] = [
   { code: '072217', provinceCode: '0722', name: 'Cebu City' },
   { code: '071242', provinceCode: '0712', name: 'Tagbilaran City' },
   { code: '083747', provinceCode: '0837', name: 'Tacloban City' },
-  { code: '086003', provinceCode: '0860', name: 'Basey' },
+  { code: '086002', provinceCode: '0860', name: 'Basey' },
   { code: '097332', provinceCode: '0973', name: 'Zamboanga City' },
   { code: '104305', provinceCode: '1043', name: 'Cagayan de Oro City' },
   { code: '112402', provinceCode: '1124', name: 'Davao City' },
   { code: '126306', provinceCode: '1263', name: 'Koronadal City' },
-  { code: '126307', provinceCode: '1263', name: 'Lake Sebu' },
+  { code: '126319', provinceCode: '1263', name: 'Lake Sebu' },
   { code: '160202', provinceCode: '1602', name: 'Butuan City' },
   { code: '193617', provinceCode: '1936', name: 'Marawi City' },
   { code: '190702', provinceCode: '1907', name: 'Lamitan City' },

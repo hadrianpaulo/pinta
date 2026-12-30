@@ -10,11 +10,12 @@ Use this guide when you generate apps with `pinta-ui` or change this repository.
 
 | Import Path | Purpose |
 | :--- | :--- |
-| `pinta-ui` | Full bundle. Registers all 38 custom elements and exports helpers. |
-| `pinta-ui/pinta.css` | Tokens plus `@layer pinta` utilities, layouts, and table styles. |
+| `pinta-ui` | Full bundle. Registers all 40 custom elements and exports helpers. |
+| `pinta-ui/pinta.css` | Tokens, medical themes, plus `@layer pinta` utilities, layouts, and table styles. |
 | `pinta-ui/tokens.css` | Design tokens only (`araw`, `gabi`, `tirik`, Lite mode). |
+| `pinta-ui/medical.css` | Medical and pharmaceutical theme tokens (`lunas`, `bantay`, `linaw`). |
 | `pinta-ui/elements` | Pure element classes with no top-level registration side effects. |
-| `pinta-ui/environment` | SSR-safe helpers: `initPintaEnvironment`, `setTheme`, `setPowerMode`, `setLanguage`, `registerLocale`, `getLocaleString`, `announce`, `THEME_INIT_SNIPPET`. |
+| `pinta-ui/environment` | SSR-safe helpers: `initPintaEnvironment`, `setTheme`, `setThemeFamily`, `setPowerMode`, `setLanguage`, `registerLocale`, `getLocaleString`, `announce`, `THEME_INIT_SNIPPET`. |
 | `pinta-ui/theme-init.js` | Synchronous `<head>` script to apply saved theme before first paint (zero FOUC). |
 | `pinta-ui/ph` | Philippine helpers: `formatPHP`, `normalizePHMobile`, `isValidPHMobile`, `PH_REGIONS` (18 regions), `getProvincesByRegion`, `getCitiesByProvince`. |
 | `pinta-ui/locales/*` | Regional locale packs for Cebuano (`ceb`), Ilocano (`ilo`), Hiligaynon (`hil`), and Waray (`war`). |
@@ -40,22 +41,22 @@ Load `pinta-ui/pinta.css`, add `class="pt-app"` to `<body>`, and call `initPinta
 </script>
 ```
 
-- **Themes:** `araw` (warm daylight default), `gabi` (*Kamagong* dark mode), `tirik` (outdoor sunlight `19.38:1` AAA), and `auto` (OS preference).
+- **Themes:** `araw` (warm daylight default), `gabi` (*Kamagong* dark mode), `tirik` (outdoor sunlight `19.38:1` AAA), `lunas` (medical daylight neutral), `bantay` (medical night-shift slate), `linaw` (medical AAA clarity), and `auto` (OS preference). Use `setThemeFamily('medical')` or `data-family="medical"` on `<html>` to scope OS dark and high-contrast media queries to `bantay` and `linaw`.
 - **Power mode:** `lite` (*Tipid Data*) sets motion to `0ms`, removes decorative shadows/masks, and defers `<pt-media>` and `<pt-avatar>` image fetches.
-- **Regional locales:** Register languages like Cebuano (`ceb`) with `registerLocale(tag, map)` or `pinta-ui/locales/{ceb,ilo,hil,war}` before calling `setLanguage(tag)`. All 35 override keys live in [docs/API_STABILITY.md](./docs/API_STABILITY.md).
+- **Regional locales:** Register languages like Cebuano (`ceb`) with `registerLocale(tag, map)` or `pinta-ui/locales/{ceb,ilo,hil,war}` before calling `setLanguage(tag)`. All 42 override keys live in [docs/API_STABILITY.md](./docs/API_STABILITY.md).
 
 ## 3. Components and CSS Layout Primitives
 
 Pinta ships **34 modules (40 custom elements)**:
 
-- **Layout and navigation:** `<pt-breadcrumbs>`, `<pt-card>` (`variant="capiz|machuca|bato|outlined"`, `accent="sibukaw|tayum|anahaw|dulaw"`, opt-in `lazy`), `<pt-menu>` + `<pt-menu-item>`, `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>` + `<pt-tab>` + `<pt-tab-panel>`, `<pt-weave-divider>` (`pattern="inabel|banig|capiz|calado"`).
+- **Layout and navigation:** `<pt-breadcrumbs>`, `<pt-card>` (`variant="capiz|machuca|bato|outlined"`, `accent="sibukaw|tayum|anahaw|dulaw|sambong|lagundi"`, opt-in `lazy`), `<pt-menu>` + `<pt-menu-item>`, `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>` + `<pt-tab>` + `<pt-tab-panel>`, `<pt-weave-divider>` (`pattern="inabel|banig|capiz|calado"`).
 - **Forms (Form-Associated Custom Elements):** `<pt-button>` (`variant="primary|secondary|tonal|outline|ghost|danger"`), `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-file-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` + `<pt-radio>`, `<pt-select>`, `<pt-switch>`, `<pt-textarea>`.
 - **Feedback and overlays:** `<pt-alert>`, `<pt-dialog>` (with `size="full"`), `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>` + `<pt-toast-group>` (`PtToast.notify()`), `<pt-tooltip>`.
 - **Data, editorial, and media:** `<pt-accordion>` + `<pt-accordion-item>`, `<pt-avatar>`, `<pt-badge>` (supports `primary` and `tonal`), `<pt-code-block>`, `<pt-media>`, `<pt-table>`, `<pt-theme-toggle>`.
 
 Use these `@layer pinta` classes from `pinta-ui/pinta.css`:
 
-- **App, controls, and text:** `.pt-app`, `.pt-btn` (`.pt-btn-primary|secondary|tonal|outline`), `.pt-pill`, `.pt-brand-mark`, `.pt-display`, `.pt-display-sans`, `.pt-eyebrow`, `.pt-lead`, rich `.pt-prose`, `.pt-muted`, `.pt-mono`, `.pt-skip-link`, `.pt-sr-only`, `.pt-no-print`.
+- **App, controls, and text:** `.pt-app`, `.pt-btn` (`.pt-btn-primary|secondary|tonal|outline`), `.pt-pill`, `.pt-brand-mark`, `.pt-display`, `.pt-display-sans`, `.pt-dosage`, `.pt-tallman`, `.pt-eyebrow`, `.pt-lead`, rich `.pt-prose`, `.pt-muted`, `.pt-mono`, `.pt-skip-link`, `.pt-sr-only`, `.pt-no-print`.
 - **Layout:** `.pt-container`, `.pt-stack`, `.pt-stack-lg`, `.pt-cluster`, `.pt-capiz-grid`, `.pt-shell` + `.pt-shell-aside`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, `.pt-bottom-nav` (+ `.pt-has-bottom-nav`), `.pt-footer` (+ `.pt-footer-grid`, `.pt-footer-bottom`).
 
 ## 4. Framework Integration Patterns
@@ -83,7 +84,7 @@ Key directories:
 
 - `src/core/`: Base element, `deepActiveElement()`, SSR-safe environment helpers.
 - `src/tokens/`: Source `tokens.css` and `@layer pinta` `pinta.css`.
-- `src/components/`: 32 Web Component modules.
+- `src/components/`: 34 Web Component modules.
 - `src/frameworks/`: React and Vue runtime adapters.
 - `scripts/`: Build, docs site builder, perf budgets, and Playwright E2E checks.
 - `tests/`: Unit, contrast, accessibility, SSR, and performance tests.
@@ -93,9 +94,10 @@ Hard invariants (do not break):
 
 - **Zero runtime dependencies:** `dependencies` in `package.json` must stay `{}`.
 - **Cross-browser CSS:** Never use `:host-context(` or `backdrop-filter`.
-- **Tokens CSS comment trap:** Never put literal `[data-theme="..."]` strings inside CSS comments in `src/tokens/tokens.css` (build and test parsers match the first occurrence).
+- **Reserve red in medical apps:** In `data-family="medical"` apps, keep primary buttons in *Sambong* teal (`--pt-primary`) and reserve red (`tone="danger"`, `--pt-danger-*`) for drug allergies, contraindications, and safety stops.
+- **Tokens CSS comment trap:** Never put literal `[data-theme="..."]` strings inside CSS comments in `src/tokens/tokens.css` or `src/tokens/medical.css` (build and test parsers match the first occurrence).
 - **Accessibility and contrast:** Pass `tests/contrast.test.ts` (WCAG 2.2 AA/AAA plus APCA-W3 `|Lc| >= 75` body, `>= 60` UI) and `axe-core` WCAG 2.2 AA scans.
-- **Performance budgets (Brotli-11):** `dist/pinta.js <= 30 KB`, `dist/pinta.css <= 4.5 KB`, `dist/tokens.css <= 1.8 KB`, standard components `<= 2.2 KB`, complex widgets (`pt-combobox`, `pt-file-input`) `<= 2.65 KB`.
+- **Performance budgets (Brotli-11):** `dist/pinta.js <= 31.0 KB`, `dist/pinta.css <= 5.2 KB`, `dist/tokens.css <= 1.85 KB`, `dist/medical.css <= 1.2 KB`, shared chunk `<= 1.95 KB`, standard components `<= 2.25 KB`, complex widgets (`pt-combobox`, `pt-file-input`) `<= 2.90 KB`.
 - **Writing style:** Zero em-dashes (`U+2014` or HTML entity) across code and docs. Pass STE100 strict checks on all Markdown files.
 - **SemVer freeze:** Do not remove or break `1.x` tags, attributes, events, tokens, or exports documented in [docs/API_STABILITY.md](./docs/API_STABILITY.md).
 

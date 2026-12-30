@@ -61,7 +61,7 @@ Divider patterns (`inabel`, `banig`, `capiz`, `calado`) use abstract geometric r
 
 ### `gabi` (Dark Mode: *Kamagong*) and `tirik` (Outdoor Sunlight AAA)
 
-- **`gabi`:** Uses `#161210` *Kamagong* canvas and `#EBE3D7` softened ink (`14.5:1` WCAG AAA, `Lc -89.7` APCA, `0.012em` tracking). Strong borders use muted stone (`#A89B8E`). Primary `#B84036` (*Sibukaw*) pairs with `#FAF7F2` (`5.14:1` WCAG, `Lc 76.7` APCA). Secondary `#3C69A0` (*Tayum*) pairs with `#FAF7F2` (`5.28:1` WCAG, `Lc 78.2` APCA). Focus ring uses `#F0B94E` (`10.42:1`).
+- **`gabi`:** Uses `#161210` *Kamagong* canvas and `#EBE3D7` ink (`14.63:1` WCAG AAA, `Lc -89.7` APCA, `0.012em` tracking). Muted text `#DDD3C8` keeps `12.61:1` (`Lc -80.1`). Borders use `#918275` (`5.01:1`). Primary `#C2463C` (*Sibukaw*) pairs with `#FAF7F2` (`4.64:1`, `Lc -73.8`). Secondary `#4573AB` (*Tayum*) pairs with `#FAF7F2` (`4.58:1`, `Lc -74.1`). Focus ring uses `#F0B94E`.
 - **`tirik`** (*tirik ang araw*, high-noon sun): `#FFFDF9` canvas, `#0F0A07` ink (`19.38:1`), `2px` `#3B3028` borders (`12.61:1`), and `3px` `#0F294A` focus ring.
 - **OS high-contrast:** Separate `@media (prefers-contrast: more)` blocks handle light and dark modes independently.
 
@@ -72,8 +72,31 @@ Divider patterns (`inabel`, `banig`, `capiz`, `calado`) use abstract geometric r
 - **System fonts only:** Pinta uses `--pt-font-display`, `--pt-font-sans`, and `--pt-font-mono` with zero font downloads.
 - **Cross-browser Lite mode (*Tipid Data*):** Inherited CSS custom properties on `[data-power="lite"]` and `[data-power="standard"]` avoid `:host-context()` for Chrome, Safari, and Firefox support.
 - **Separate motion and data controls:** `prefers-reduced-motion: reduce` stops animation without blocking images on fast connections.
-- **Component inventory (32 modules, 38 tags):**
+- **Component inventory (34 modules, 40 tags):**
   - Layout and navigation: `<pt-breadcrumbs>`, `<pt-card>` (opt-in `lazy`), `<pt-menu>` (`<pt-menu-item>`), `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>` (`<pt-tab>`, `<pt-tab-panel>`), and `<pt-weave-divider>`.
   - Forms: `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-file-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` (`<pt-radio>`), `<pt-select>`, `<pt-switch>`, and `<pt-textarea>`.
   - Feedback and overlays: `<pt-alert>`, `<pt-dialog>`, `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>` (`<pt-toast-group>`), and `<pt-tooltip>`.
-  - Data and media: `<pt-accordion>` (`<pt-accordion-item>`), `<pt-avatar>`, `<pt-badge>`, `<pt-media>`, and `<pt-table>`.
+  - Data and media: `<pt-accordion>` (`<pt-accordion-item>`), `<pt-avatar>`, `<pt-badge>`, `<pt-code-block>`, `<pt-media>`, `<pt-table>`, and `<pt-theme-toggle>`.
+
+---
+
+## 5. Medical and Pharmaceutical Theme Suite (`medical.css`)
+
+Pinta ships an opt-in clinical theme suite in [medical.css](../src/tokens/medical.css) (`pinta-ui/medical.css`, also imported by `pinta.css`) for clinics, pharmacies, and health apps. Set `data-family="medical"` on `<html>` or call `setThemeFamily('medical')` to opt in.
+
+### Cultural Grounding (RA 8423)
+
+NIRPROMP (founded 1974) validated and standardized *Lagundi* and *Sambong* prior to Republic Act 8423 (TAMA of 1997). DOH and PITAHC endorse ten studied plants. UP Manila NIH-IHM (established 2007) continues that work.
+
+- **`--pt-pigment-sambong` (`#0B5D66`):** Clinical teal inspired by *Sambong* (*Blumea balsamifera*).
+- **`--pt-pigment-lagundi` (`#28467A`):** Clinical slate-blue inspired by *Lagundi* (*Vitex negundo*).
+
+### Theme Names and Regional Language Notes
+
+- **`lunas`** (default medical daylight): Tagalog and Hiligaynon for remedy or cure (also *Lunasia amara*). `lunas` also means smooth bamboo (Cebuano) or boat keel (Cebuano and Waray). *Tambal* means medicine; Ilocano uses *agas*. Uses neutral porcelain (`#F4F7F8`) so pill and lesion photos do not shift color.
+- **`bantay`** (night-shift slate dark): Watch, guard, or hospital caregiver in Tagalog, Cebuano, Hiligaynon, and Waray. It means "mountain" in Ilocano, and "Watch out!" when used alone as an exclamation.
+- **`linaw`** (AAA clinical clarity): Clarity in Tagalog. In Cebuano, Hiligaynon, and Waray, it means calm water or lagoon (*tin-aw* means clear). Ilocano uses *nalawag* or *talna*. Uses `2px` borders, `3px` focus rings, and zero shadows.
+
+### Clinical Safety Guardrail
+
+Red causes alarm fatigue when used on routine buttons. In `lunas`, `bantay`, and `linaw`, primary controls use *Sambong* teal (`G > R && B > R`, enforced in `tests/contrast.test.ts`), and red (`--pt-danger-*`) is strictly reserved for severe drug allergies, contraindications, and safety stops.

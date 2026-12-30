@@ -26,6 +26,8 @@ const ROOT = resolve(import.meta.dir, '..');
 describe('pinta-ui/ph helpers', () => {
   test('formatPHP formats positive, zero, negative, and custom decimal values', () => {
     expect(formatPHP(1500)).toBe('₱1,500.00');
+    expect(formatPHP(-1500)).toBe('-₱1,500.00');
+    expect(formatPHP(-1500, { symbol: false })).toBe('-1,500.00');
     expect(formatPHP(0)).toBe('₱0.00');
     expect(formatPHP(1234.5, { decimals: 0 })).toBe('₱1,235');
     expect(formatPHP(99.5, { symbol: false })).toBe('99.50');
@@ -54,6 +56,10 @@ describe('pinta-ui/ph helpers', () => {
     expect(getProvincesByRegion('18').some((p) => p.name === 'Negros Occidental')).toBe(true);
     expect(getCitiesByProvince('1263').map((c) => c.name)).toContain('Koronadal City');
     expect(getCitiesByProvince('0860').map((c) => c.name)).toContain('Basey');
+    expect(getCitiesByProvince('0421').find((c) => c.name === 'Bacoor City')?.code).toBe('042103');
+    expect(getCitiesByProvince('0434').find((c) => c.name === 'Lumban')?.code).toBe('043413');
+    expect(getCitiesByProvince('0860').find((c) => c.name === 'Basey')?.code).toBe('086002');
+    expect(getCitiesByProvince('1263').find((c) => c.name === 'Lake Sebu')?.code).toBe('126319');
   });
 });
 
@@ -65,9 +71,9 @@ describe('pinta-ui/locales regional packs', () => {
     ['war', WARAY_LOCALE, registerWarayLocale],
   ] as const;
 
-  test('all 4 regional packs share the exact same 35 keys', () => {
+  test('all 4 regional packs share the exact same 42 keys', () => {
     const baseKeys = Object.keys(CEBUANO_LOCALE).sort();
-    expect(baseKeys.length).toBe(35);
+    expect(baseKeys.length).toBe(42);
     for (const [code, dict] of packs) {
       expect(Object.keys(dict).sort(), `${code} keys mismatch`).toEqual(baseKeys);
     }

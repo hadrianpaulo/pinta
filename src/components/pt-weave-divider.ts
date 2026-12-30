@@ -1,4 +1,4 @@
-import { PintaElement, defineComponent } from '../core/base';
+import { PintaElement, defineComponent, isPintaAccent } from '../core/base';
 
 const CSS = /*css*/ `
 :host{display:block;margin-block:var(--pt-space-4,16px)}
@@ -7,6 +7,8 @@ const CSS = /*css*/ `
 .sep.tayum{color:var(--pt-secondary)}
 .sep.anahaw{color:var(--pt-accent-anahaw)}
 .sep.dulaw{color:var(--pt-accent-dulaw)}
+.sep.sambong{color:var(--pt-accent-sambong)}
+.sep.lagundi{color:var(--pt-accent-lagundi)}
 .line{
   flex:1;height:var(--pt-weave-height,8px);background-color:currentColor;opacity:.72;
   -webkit-mask:var(--pt-weave-mask,var(--m)) center/auto 100% repeat-x;
@@ -62,7 +64,7 @@ export class PtWeaveDivider extends PintaElement {
     const raw = this.getAttribute('pattern');
     const pattern = raw === 'banig' || raw === 'capiz' || raw === 'calado' ? raw : 'inabel';
     const acc = this.getAttribute('accent');
-    const validAcc = acc === 'loko' || acc === 'sibukaw' || acc === 'tayum' || acc === 'anahaw' || acc === 'dulaw';
+    const validAcc = isPintaAccent(acc);
     this._sep.className = validAcc ? `sep ${acc}` : 'sep';
     this._left.className = `line ${pattern}`;
     this._right.className = `line ${pattern}`;

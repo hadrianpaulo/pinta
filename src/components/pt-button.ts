@@ -21,8 +21,8 @@ const CSS = /*css*/ `
 .btn.lg{font-size:var(--pt-text-lg,1.125rem);padding:var(--pt-space-3,12px) var(--pt-space-6,24px);min-height:52px}
 .primary{background:var(--pt-primary);color:var(--pt-on-primary);border-color:var(--pt-primary);box-shadow:var(--pt-press-shadow,none)}
 .primary:hover:not(:disabled):not([aria-disabled="true"]){background:var(--pt-primary-hover);border-color:var(--pt-primary-hover)}
-.tonal{background:var(--pt-tonal-bg);color:var(--pt-tonal-fg);border-color:var(--pt-border-subtle)}
-.tonal:hover:not(:disabled):not([aria-disabled="true"]){background:var(--pt-tonal-bg-hover);border-color:var(--pt-primary)}
+.tonal{background:var(--pt-tonal-bg);color:var(--pt-tonal-fg);border-color:var(--pt-border)}
+.tonal:hover:not(:disabled):not([aria-disabled="true"]){background:var(--pt-tonal-bg-hover);border-color:var(--pt-tonal-fg)}
 .secondary{background:var(--pt-secondary);color:var(--pt-on-secondary);border-color:var(--pt-secondary);box-shadow:var(--pt-press-shadow,none)}
 .secondary:hover:not(:disabled):not([aria-disabled="true"]){background:var(--pt-secondary-hover);border-color:var(--pt-secondary-hover)}
 .outline{background:transparent;color:var(--pt-ink);border-color:var(--pt-border)}
@@ -30,7 +30,7 @@ const CSS = /*css*/ `
 .ghost{background:transparent;color:var(--pt-ink);border-color:transparent}
 .ghost:hover:not(:disabled):not([aria-disabled="true"]){background:var(--pt-surface)}
 .danger{background:var(--pt-danger-bg);color:var(--pt-danger-fg);border-color:var(--pt-danger-border)}
-.danger:hover:not(:disabled):not([aria-disabled="true"]){background:var(--pt-danger-fg);color:var(--pt-on-primary);border-color:var(--pt-danger-fg)}
+.danger:hover:not(:disabled):not([aria-disabled="true"]){background:var(--pt-danger-fg);color:var(--pt-bg);border-color:var(--pt-danger-fg)}
 .btn[aria-pressed="true"]{background:var(--pt-secondary);color:var(--pt-on-secondary);border-color:var(--pt-secondary);box-shadow:none}
 .btn[aria-pressed="true"]:hover:not(:disabled):not([aria-disabled="true"]){background:var(--pt-secondary-hover);border-color:var(--pt-secondary-hover);color:var(--pt-on-secondary)}
 .btn:active:not(:disabled):not([aria-disabled="true"]){transform:var(--pt-transform-override,translateY(1px));box-shadow:none}
@@ -56,9 +56,10 @@ const INNER_HTML =
 
 export class PtButton extends PintaElement {
   static formAssociated = true;
-  static observedAttributes = ['variant', 'size', 'disabled', 'loading', 'loading-label', 'href', 'target', 'download', 'type', 'full-width', 'pressed', 'aria-label', 'aria-haspopup', 'aria-expanded', 'icon-only', 'lang'];
+  static observedAttributes = ['variant', 'size', 'disabled', 'loading', 'loading-label', 'href', 'target', 'download', 'type', 'full-width', 'pressed', 'aria-label', 'aria-description', 'aria-haspopup', 'aria-expanded', 'icon-only', 'lang'];
   private _el: HTMLButtonElement | HTMLAnchorElement | null = null;
   private _wasLoading = false;
+  private _formDisabled = false;
   private _onLang = () => { if (this._rendered) this._render(); };
 
   constructor() {
@@ -82,7 +83,7 @@ export class PtButton extends PintaElement {
   }
 
   get disabled(): boolean {
-    return this.getBool('disabled');
+    return this.getBool('disabled') || this._formDisabled;
   }
   set disabled(v: boolean) {
     this.setBool('disabled', v);
@@ -100,7 +101,8 @@ export class PtButton extends PintaElement {
   }
 
   formDisabledCallback(disabled: boolean): void {
-    this.disabled = disabled;
+    this._formDisabled = disabled;
+    if (this._rendered) this._render();
   }
 
   private _onClick = (e: Event): void => {
@@ -147,7 +149,7 @@ export class PtButton extends PintaElement {
     const el = this._el;
     el.className = `btn ${variant} ${size === 'md' ? '' : size}`.trim();
 
-    for (const attr of ['aria-label', 'aria-haspopup', 'aria-expanded'] as const) {
+    for (const attr of ['aria-label', 'aria-description', 'aria-haspopup', 'aria-expanded'] as const) {
       const val = this.getAttribute(attr);
       if (val !== null) el.setAttribute(attr, val);
       else el.removeAttribute(attr);
@@ -156,10 +158,12 @@ export class PtButton extends PintaElement {
     if (href && el instanceof HTMLAnchorElement) {
       if (disabled || loading) {
         el.removeAttribute('href');
+        el.setAttribute('role', 'link');
         el.setAttribute('aria-disabled', 'true');
         el.tabIndex = -1;
       } else {
         el.setAttribute('href', href);
+        el.removeAttribute('role');
         el.removeAttribute('aria-disabled');
         el.removeAttribute('tabindex');
       }

@@ -7,7 +7,7 @@ const CSS = /*css*/ `
 .c{color:var(--pt-tonal-fg)}
 .z{display:grid;place-items:center;gap:4px;width:100%;min-height:5rem;padding:16px;border-radius:var(--pt-radius-md,8px);border:1.5px dashed var(--pt-border);background:var(--pt-surface);color:var(--pt-ink-muted);font:inherit;cursor:pointer}
 .z:focus-visible{outline:var(--pt-focus-width,2px) solid var(--pt-focus);outline-offset:2px}
-.z.dr{border-color:var(--pt-primary);background:var(--pt-tonal-bg)}
+.z.dr{border-color:var(--pt-tonal-fg);background:var(--pt-tonal-bg)}
 .z.inv{border-color:var(--pt-danger-border);background:var(--pt-danger-bg)}
 .z:disabled{opacity:.56;cursor:not-allowed}
 .m{margin:0;font-weight:600;color:var(--pt-warning-fg)}
@@ -43,15 +43,18 @@ export class PtFileInput extends PintaElement {
   private _id = nextUid('pt-file');
   private _files: File[] = [];
   private _szErr = '';
+  private _formDisabled = false;
   private _in!: HTMLInputElement;
   private _z!: HTMLButtonElement;
   private _ls!: HTMLUListElement;
   private _onLang = () => { if (this._rendered) this._sync(); };
 
+  constructor() { super({ delegatesFocus: true }); }
+
   get name(): string { return this.getAttribute('name') ?? ''; }
   set name(v: string) { v ? this.setAttribute('name', v) : this.removeAttribute('name'); }
   get files(): File[] { return [...this._files]; }
-  get disabled(): boolean { return this.getBool('disabled'); }
+  get disabled(): boolean { return this.getBool('disabled') || this._formDisabled; }
   set disabled(v: boolean) { this.setBool('disabled', v); }
   get error(): string { return this.getAttribute('error') ?? this._szErr; }
   set error(v: string) { v ? this.setAttribute('error', v) : this.removeAttribute('error'); }
@@ -61,7 +64,7 @@ export class PtFileInput extends PintaElement {
     if (!this._rendered) {
       this._rendered = true;
       this.initTemplate(
-        `<div class="f" part="field"><span class="l" id="${this._id}-l" part="label"></span><button type="button" class="z" part="dropzone" aria-labelledby="${this._id}-l"><span class="c"></span><span class="h"></span></button><input type="file" hidden><ul class="ls" part="list" hidden></ul><p class="m" id="${this._id}-m" hidden></p></div>`,
+        `<div class="f" part="field"><span class="l" id="${this._id}-l" part="label"></span><button type="button" class="z" part="dropzone" aria-describedby="${this._id}-l"><span class="c"></span><span class="h"></span></button><input type="file" hidden><ul class="ls" part="list" hidden></ul><p class="m" id="${this._id}-m" hidden></p></div>`,
         '.f',
       );
       this._in = this._shadow.querySelector('input')!;
@@ -91,9 +94,10 @@ export class PtFileInput extends PintaElement {
   disconnectedCallback(): void { document.removeEventListener('pt-lang-change', this._onLang); }
   attributeChangedCallback(): void { if (this._rendered) this._sync(); }
   formResetCallback(): void { this._files = []; this._szErr = ''; this._in.value = ''; this.removeAttribute('error'); this._sync(); }
-  formDisabledCallback(d: boolean): void { this.disabled = d; }
+  formDisabledCallback(d: boolean): void { this._formDisabled = d; if (this._rendered) this._sync(); }
   formStateRestoreCallback(s: string | File | FormData | null): void { if (s instanceof File) { this._files = [s]; this._sync(); } }
-  checkValidity(): boolean { return (!this.getBool('required') || this._files.length > 0) && !this.error; }
+  checkValidity(): boolean { return this.disabled || ((!this.getBool('required') || this._files.length > 0) && !this.error); }
+  reportValidity(): boolean { const ok = this.checkValidity(); if (!ok) { this._internals?.reportValidity?.(); this._z?.focus(); } return ok; }
 
   private _emit(): void {
     this.emit('pt-change', { files: this.files, name: this.name, totalBytes: this._files.reduce((s, f) => s + f.size, 0) });
@@ -146,7 +150,13 @@ export class PtFileInput extends PintaElement {
       li.firstElementChild!.textContent = `${f.name} (${fmt(f.size)})`;
       const btn = li.lastElementChild as HTMLElement;
       btn.setAttribute('aria-label', `${fil ? 'Alisin ang' : 'Remove'} ${f.name}`);
-      btn.onclick = () => { this._files.splice(i, 1); this._sync(); this._emit(); };
+      btn.onclick = () => {
+        this._files.splice(i, 1);
+        this._sync();
+        this._emit();
+        const rms = this._ls.querySelectorAll<HTMLButtonElement>('.rm');
+        (rms[Math.min(i, rms.length - 1)] ?? this._z)?.focus();
+      };
       return li;
     }));
 
@@ -159,13 +169,16 @@ export class PtFileInput extends PintaElement {
     mEl.textContent = err || (warn ? (fil ? `Malaking file (${fmt(bytes)}): malakas sa data` : `Large file (${fmt(bytes)}): high data use`) : '');
     mEl.hidden = !mEl.textContent;
     this._z.classList.toggle('inv', !!err);
-    mEl.hidden ? this._z.removeAttribute('aria-describedby') : this._z.setAttribute('aria-describedby', mEl.id);
+    this._z.setAttribute('aria-invalid', String(!!err));
+    const req = this.getBool('required');
+    req ? this._z.setAttribute('aria-required', 'true') : this._z.removeAttribute('aria-required');
+    this._z.setAttribute('aria-describedby', mEl.hidden ? `${this._id}-l` : `${this._id}-l ${mEl.id}`);
 
     if (this._internals) {
       const f = this._files;
       this._internals.setFormValue(this.disabled || !f.length ? null : f.length < 2 ? f[0] : f.reduce((d, x) => (d.append(this.name || 'f', x), d), new FormData()));
       this._internals.setValidity(
-        err ? { customError: true } : this.getBool('required') && !f.length ? { valueMissing: true } : {},
+        this.disabled ? {} : err ? { customError: true } : req && !f.length ? { valueMissing: true } : {},
         err || this.t('file.required', 'File required.', 'Kailangan ng file.'),
         this._z,
       );

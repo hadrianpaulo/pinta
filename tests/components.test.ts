@@ -866,7 +866,8 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     const cbIn = cb.shadowRoot!.querySelector('input')!;
     cbIn.value = 'unmatched text';
     cbIn.dispatchEvent(new Event('blur'));
-    expect(cbIn.value).toBe('Cebu');
+    expect(cbIn.value).toBe('');
+    expect(cb.value).toBe('');
 
     const otp = document.createElement('pt-otp-input') as PtOtpInput;
     otp.setAttribute('length', '4');

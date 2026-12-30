@@ -216,7 +216,7 @@ async function run(): Promise<void> {
     const axePath = join(ROOT, 'node_modules', 'axe-core', 'axe.min.js');
     if (existsSync(axePath)) {
       const axeSrc = readFileSync(axePath, 'utf8');
-      for (const relUrl of ['demo/', 'examples/barangay-portal/', 'examples/tindahan/', 'theme-builder.html']) {
+      for (const relUrl of ['demo/', 'examples/barangay-portal/', 'examples/tindahan/', 'examples/botika-klinika/', 'theme-builder.html']) {
         await page.goto(`${srv.url}${relUrl}`, { waitUntil: 'networkidle' });
         await page.addScriptTag({ content: axeSrc });
         const axeRes = await page.evaluate(async () => {
@@ -264,9 +264,60 @@ async function run(): Promise<void> {
     assert(!tbMobOverflow, 'Theme builder mobile horizontal overflow');
     await page.screenshot({ path: join(OUT_DIR, '10-theme-builder-mobile.png') });
 
+    // 5. Botika & Klinika sample app (Lunas, Bantay, Linaw, and 375px mobile)
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${srv.url}examples/botika-klinika/`, { waitUntil: 'networkidle' });
+    const medFamilyCheck = await page.evaluate(() => ({
+      family: document.documentElement.dataset.family,
+      theme: document.documentElement.dataset.theme,
+      primary: getComputedStyle(document.documentElement).getPropertyValue('--pt-primary').trim().toUpperCase(),
+      bg: getComputedStyle(document.documentElement).getPropertyValue('--pt-bg').trim().toUpperCase(),
+    }));
+    assert(
+      medFamilyCheck.family === 'medical' && (!medFamilyCheck.theme || medFamilyCheck.theme === 'lunas') && medFamilyCheck.primary === '#0B5D66' && medFamilyCheck.bg === '#F4F7F8',
+      `Cross-family theme leak on Botika & Klinika: ${JSON.stringify(medFamilyCheck)}`,
+    );
+    const medOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert(!medOverflow, 'Botika & Klinika desktop horizontal overflow');
+    await page.screenshot({ path: join(OUT_DIR, '11-botika-lunas-desktop.png'), fullPage: true });
+    await page.evaluate(() => {
+      document.documentElement.dataset.theme = 'bantay';
+      document.documentElement.dispatchEvent(new CustomEvent('pt-theme-change', { detail: { theme: 'bantay' }, bubbles: true }));
+    });
+    await page.waitForTimeout(100);
+    await page.screenshot({ path: join(OUT_DIR, '12-botika-bantay-desktop.png'), fullPage: true });
+    await page.evaluate(() => {
+      document.documentElement.dataset.theme = 'linaw';
+      document.documentElement.dispatchEvent(new CustomEvent('pt-theme-change', { detail: { theme: 'linaw' }, bubbles: true }));
+    });
+    await page.waitForTimeout(100);
+    await page.screenshot({ path: join(OUT_DIR, '13-botika-linaw-desktop.png'), fullPage: true });
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(`${srv.url}examples/botika-klinika/`, { waitUntil: 'networkidle' });
+    const medMobCheck = await page.evaluate(() => ({
+      primary: getComputedStyle(document.documentElement).getPropertyValue('--pt-primary').trim().toUpperCase(),
+      bg: getComputedStyle(document.documentElement).getPropertyValue('--pt-bg').trim().toUpperCase(),
+    }));
+    assert(medMobCheck.primary === '#0B5D66' && medMobCheck.bg === '#F4F7F8', `Cross-family theme leak on mobile Botika & Klinika: ${JSON.stringify(medMobCheck)}`);
+    const medMobOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert(!medMobOverflow, 'Botika & Klinika mobile horizontal overflow');
+    await page.screenshot({ path: join(OUT_DIR, '14-botika-lunas-mobile.png'), fullPage: true });
+
+    // 6. Tindahan Ledger sample app (desktop and 375px mobile)
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${srv.url}examples/tindahan/`, { waitUntil: 'networkidle' });
+    const tinOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert(!tinOverflow, 'Tindahan desktop horizontal overflow');
+    await page.screenshot({ path: join(OUT_DIR, '15-tindahan-desktop.png'), fullPage: true });
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(`${srv.url}examples/tindahan/`, { waitUntil: 'networkidle' });
+    const tinMobOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert(!tinMobOverflow, 'Tindahan mobile horizontal overflow');
+    await page.screenshot({ path: join(OUT_DIR, '16-tindahan-mobile.png'), fullPage: true });
+
     assert(errors.length === 0, `Console/page errors: ${errors.join('; ')}`);
     assert(failed.length === 0, `Failed requests: ${failed.join('; ')}`);
-    console.log(`Playwright E2E [${browserName}] + 10 visual captures PASSED (0 errors, 0 failed requests, 0 overflow). Screenshots: ${OUT_DIR}`);
+    console.log(`Playwright E2E [${browserName}] + 16 visual captures PASSED (0 errors, 0 failed requests, 0 overflow). Screenshots: ${OUT_DIR}`);
   } finally {
     await browser.close();
     await srv.close();

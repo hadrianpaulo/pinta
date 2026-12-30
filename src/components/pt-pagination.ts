@@ -78,9 +78,20 @@ export class PtPagination extends PintaElement {
     this.setAttribute('page', String(clamped));
     this.emit('pt-page-change', { page: clamped, total: this.total });
     if (focusKey) {
+      const vis = (el: HTMLButtonElement | null): el is HTMLButtonElement => {
+        if (!el) return false;
+        if (typeof getComputedStyle === 'function') {
+          if (getComputedStyle(el).display === 'none') return false;
+          if (el.parentElement && getComputedStyle(el.parentElement).display === 'none') return false;
+        }
+        return true;
+      };
+      const prev = this._list.querySelector<HTMLButtonElement>(`button[data-k="${focusKey}"]:not(:disabled)`);
+      const cur = this._list.querySelector<HTMLButtonElement>('button[aria-current="page"]');
       const target =
-        this._list.querySelector<HTMLButtonElement>(`button[data-k="${focusKey}"]:not(:disabled)`) ??
-        this._list.querySelector<HTMLButtonElement>('button[aria-current="page"]');
+        (vis(prev) ? prev : null) ??
+        (vis(cur) ? cur : null) ??
+        this._list.querySelector<HTMLButtonElement>('button:not(:disabled)');
       target?.focus();
     }
   }

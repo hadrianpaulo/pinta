@@ -1,7 +1,7 @@
-import { PintaElement, deepActiveElement, defineComponent, nextUid } from '../core/base';
+import { PintaElement, deepActiveElement, defineComponent, isPintaAccent, nextUid } from '../core/base';
 
 const FOCUSABLE_SEL =
-  'button,a[href],input,select,textarea,pt-button,pt-input,pt-select,pt-checkbox,pt-radio,pt-textarea,pt-switch,pt-tab,[tabindex="0"]';
+  'button,a[href],input,select,textarea,pt-button,pt-input,pt-select,pt-checkbox,pt-radio,pt-textarea,pt-switch,pt-tab,pt-combobox,pt-date-input,pt-file-input,pt-otp-input,pt-chip,pt-theme-toggle,pt-code-block,summary,[contenteditable],[tabindex]:not([tabindex="-1"])';
 
 const CSS = /*css*/ `
 :host{display:contents}
@@ -22,6 +22,8 @@ dialog:not([open]){display:none}
 .lintel.tayum{background:var(--pt-secondary)}
 .lintel.anahaw{background:var(--pt-accent-anahaw)}
 .lintel.dulaw{background:var(--pt-accent-dulaw)}
+.lintel.sambong{background:var(--pt-accent-sambong)}
+.lintel.lagundi{background:var(--pt-accent-lagundi)}
 .head{
   display:flex;align-items:center;justify-content:space-between;gap:var(--pt-space-3,12px);
   padding:var(--pt-space-4,16px) var(--pt-space-5,20px);
@@ -50,7 +52,7 @@ h2{margin:0;font:700 var(--pt-text-lg,1.125rem)/1.25 var(--pt-font-display)}
 `;
 
 export class PtDialog extends PintaElement {
-  static observedAttributes = ['open', 'heading', 'dismissible', 'size', 'accent', 'close-label', 'lang'];
+  static observedAttributes = ['open', 'heading', 'dismissible', 'size', 'accent', 'close-label', 'aria-label', 'lang'];
   private _onLang = () => this._sync();
 
   private _dialog: HTMLDialogElement;
@@ -157,7 +159,8 @@ export class PtDialog extends PintaElement {
         this._dialog.setAttribute('open', '');
       }
       this._dialog.setAttribute('aria-modal', 'true');
-      const target = this.querySelector<HTMLElement>('[autofocus]') ?? this._focusables()[0];
+      const all = this._focusables();
+      const target = this.querySelector<HTMLElement>('[autofocus]') ?? all.find((el) => el !== this._closeBtn) ?? all[0];
       if (target) {
         target.focus();
       } else {
@@ -219,7 +222,7 @@ export class PtDialog extends PintaElement {
     this._dialog.className = size === 'md' ? '' : size;
 
     const accent = this.getAttribute('accent') ?? 'none';
-    const validAccent = accent === 'loko' || accent === 'sibukaw' || accent === 'tayum' || accent === 'anahaw' || accent === 'dulaw';
+    const validAccent = isPintaAccent(accent);
     this._lintel.hidden = !validAccent;
     this._lintel.className = validAccent ? `lintel ${accent}` : 'lintel';
 

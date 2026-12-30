@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Tindahan · Micro-Merchant Ledger &amp; Padala (Pinta v1.4)</title>
+  <title>Tindahan · Micro-Merchant Ledger &amp; Padala (Pinta v1.5)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%238C2626' transform='rotate(45 16 16)'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23FAF7F2' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
   <meta name="description" content="Offline-ready Filipino micro-merchant ledger and remittance app built with Pinta Web Components.">
   <link rel="stylesheet" href="../../dist/pinta.css">
@@ -19,6 +19,7 @@
     .side-link:hover { background: var(--pt-surface); }
     .side-link[aria-current="page"] { background: var(--pt-tonal-bg); color: var(--pt-tonal-fg); }
     #ledger pt-table tbody th { white-space: normal; }
+    @media (max-width: 860px) { .pt-shell > aside { order: 2; } }
     .footer-site { margin-top: var(--pt-space-8); padding-block: var(--pt-space-6); border-top: var(--pt-border-width) solid var(--pt-border); color: var(--pt-ink-muted); font-size: var(--pt-text-sm); }
   </style>
 </head>
@@ -36,7 +37,7 @@
     <div slot="actions" class="pt-cluster" style="gap:4px" role="group" aria-label="Theme and data mode">
       <pt-button variant="ghost" size="sm" data-set-theme="araw" pressed="true">Araw</pt-button>
       <pt-button variant="ghost" size="sm" data-set-theme="gabi" pressed="false">Gabi</pt-button>
-      <pt-button variant="ghost" size="sm" data-set-theme="tirik" pressed="false">Tirik</pt-button>
+      <pt-button variant="ghost" size="sm" data-set-theme="tirik" pressed="false">Tirik AAA</pt-button>
       <pt-button variant="outline" size="sm" id="btn-lang">EN / FIL / CEB</pt-button>
       <pt-button variant="outline" size="sm" id="btn-lite" pressed="false">Tipid Data</pt-button>
     </div>
@@ -52,7 +53,7 @@
         <nav class="side-nav" aria-label="Store sections">
           <a class="side-link" href="#padala" aria-current="page"><span>New Padala / Order</span><span class="pt-mono">01</span></a>
           <a class="side-link" href="#ledger"><span>Daily Ledger</span><span class="pt-mono" id="side-count">3</span></a>
-          <a class="side-link" href="#cashier-otp"><span>Cashier OTP Verify</span><span class="pt-mono">6d</span></a>
+          <a class="side-link" href="#cashier-otp"><span>Cashier OTP Verify</span><span class="pt-mono">OTP</span></a>
         </nav>
       </pt-card>
 
@@ -96,7 +97,7 @@
                 <option value="batangas">Batangas</option>
                 <option value="south-cotabato">South Cotabato</option>
               </pt-combobox>
-              <pt-date-input id="o-date" name="claimDate" label="Claim / Delivery Date" value="2026-12-28" min="2026-01-01" required></pt-date-input>
+              <pt-date-input id="o-date" name="claimDate" label="Claim / Delivery Date" value="2026-12-30" min="2026-01-01" required></pt-date-input>
               <pt-file-input id="o-receipt" name="receipt" label="GCash / Maya Receipt Photo (Optional)" accept="image/*" warn-kb="500" compress></pt-file-input>
               <div class="pt-bar">
                 <pt-button variant="outline" type="reset">Clear</pt-button>
@@ -141,7 +142,7 @@
 
   <footer class="footer-site">
     <div class="pt-container pt-bar">
-      <span><strong>Tindahan Ledger</strong>: Sample app built with Pinta (pinta-ui) v1.4.</span>
+      <span><strong>Tindahan Ledger</strong>: Sample app built with Pinta (pinta-ui) v1.5.</span>
       <span class="pt-mono">Zero dependencies · Offline-first · EN / FIL / CEB</span>
     </div>
   </footer>

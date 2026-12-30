@@ -1,5 +1,11 @@
-export type PintaTheme = 'araw' | 'gabi' | 'tirik';
+export type PintaTheme = 'araw' | 'gabi' | 'tirik' | 'lunas' | 'bantay' | 'linaw';
+export type PintaThemeFamily = 'default' | 'medical';
 export type PintaPowerMode = 'standard' | 'lite' | 'auto';
+
+const DEFAULT_THEMES = new Set<string>(['araw', 'gabi', 'tirik']);
+const MEDICAL_THEMES = new Set<string>(['lunas', 'bantay', 'linaw']);
+const isPintaTheme = (v: string | undefined | null): v is PintaTheme => Boolean(v && (DEFAULT_THEMES.has(v) || MEDICAL_THEMES.has(v)));
+const rootEl = (r?: HTMLElement) => r ?? (typeof document !== 'undefined' ? document.documentElement : undefined);
 
 interface NetworkInformationLike {
   saveData?: boolean;
@@ -47,13 +53,31 @@ export function detectLowPowerEnvironment(): LowPowerSnapshot {
   };
 }
 
-/** Sets active theme on the target root element (`araw`, `gabi`, `tirik`, or `auto`). */
+/** Sets active theme on the target root element (`araw`, `gabi`, `tirik`, `lunas`, `bantay`, `linaw`, or `auto`). */
 export function setTheme(theme: PintaTheme | 'auto', root?: HTMLElement): void {
-  const el = root ?? (typeof document !== 'undefined' ? document.documentElement : undefined);
+  const el = rootEl(root);
   if (!el) return;
   if (theme === 'auto') delete el.dataset.theme;
-  else el.dataset.theme = theme;
-  el.dispatchEvent(new CustomEvent('pt-theme-change', { detail: { theme }, bubbles: true }));
+  else {
+    el.dataset.theme = theme;
+    if (MEDICAL_THEMES.has(theme)) el.dataset.family = 'medical';
+    else if (el.dataset.family === 'medical') delete el.dataset.family;
+  }
+  el.dispatchEvent(new CustomEvent('pt-theme-change', { detail: { theme, family: el.dataset.family === 'medical' ? 'medical' : 'default' }, bubbles: true }));
+}
+
+/** Switches theme family (`default` or `medical`) and clears an incompatible explicit theme if set. */
+export function setThemeFamily(family: PintaThemeFamily, root?: HTMLElement): void {
+  const el = rootEl(root);
+  if (!el) return;
+  if (family === 'medical') {
+    el.dataset.family = 'medical';
+    if (el.dataset.theme && DEFAULT_THEMES.has(el.dataset.theme)) delete el.dataset.theme;
+  } else {
+    delete el.dataset.family;
+    if (el.dataset.theme && MEDICAL_THEMES.has(el.dataset.theme)) delete el.dataset.theme;
+  }
+  el.dispatchEvent(new CustomEvent('pt-theme-change', { detail: { theme: el.dataset.theme ?? 'auto', family }, bubbles: true }));
 }
 
 const LOCALE_KEY = Symbol.for('pinta.locales');
@@ -82,7 +106,7 @@ export function getLocaleString(key: string, fallback: string, lang?: string): s
 
 /** Sets document or subtree language and notifies Pinta components. */
 export function setLanguage(lang: string, root?: HTMLElement): void {
-  const el = root ?? (typeof document !== 'undefined' ? document.documentElement : undefined);
+  const el = rootEl(root);
   if (!el) return;
   el.lang = lang;
   el.dispatchEvent(new CustomEvent('pt-lang-change', { detail: { lang }, bubbles: true }));
@@ -90,15 +114,11 @@ export function setLanguage(lang: string, root?: HTMLElement): void {
 
 /** Sets power mode on root (`lite`, `standard`, or `auto`). */
 export function setPowerMode(mode: PintaPowerMode, root?: HTMLElement): void {
-  const el = root ?? (typeof document !== 'undefined' ? document.documentElement : undefined);
+  const el = rootEl(root);
   if (!el) return;
   if (mode === 'auto') {
-    const snap = detectLowPowerEnvironment();
-    if (snap.recommendedLite) {
-      el.dataset.power = 'lite';
-    } else {
-      delete el.dataset.power;
-    }
+    if (detectLowPowerEnvironment().recommendedLite) el.dataset.power = 'lite';
+    else delete el.dataset.power;
     el.dataset.powerAuto = 'true';
   } else {
     el.dataset.power = mode;
@@ -109,6 +129,7 @@ export function setPowerMode(mode: PintaPowerMode, root?: HTMLElement): void {
 
 export interface EnvironmentState {
   theme: PintaTheme | null;
+  family: PintaThemeFamily;
   power: 'lite' | 'standard';
   lang: string;
   online: boolean;
@@ -125,8 +146,8 @@ export function getEnvironmentState(root?: HTMLElement): EnvironmentState {
   const el = root ?? (typeof document !== 'undefined' ? document.documentElement : undefined);
   const snapshot = detectLowPowerEnvironment();
   const rawTheme = el?.dataset.theme;
-  const theme: PintaTheme | null =
-    rawTheme === 'araw' || rawTheme === 'gabi' || rawTheme === 'tirik' ? rawTheme : null;
+  const theme: PintaTheme | null = isPintaTheme(rawTheme) ? rawTheme : null;
+  const family: PintaThemeFamily = el?.dataset.family === 'medical' ? 'medical' : 'default';
   const power: 'lite' | 'standard' =
     el?.dataset.power === 'lite'
       ? 'lite'
@@ -137,7 +158,7 @@ export function getEnvironmentState(root?: HTMLElement): EnvironmentState {
           : 'standard';
   const lang = el?.lang || 'en';
   const online = typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
-  return { theme, power, lang, online, snapshot };
+  return { theme, family, power, lang, online, snapshot };
 }
 
 /**
@@ -147,7 +168,7 @@ export function getEnvironmentState(root?: HTMLElement): EnvironmentState {
  * Returns a cleanup function that removes event listeners.
  */
 export function initPintaEnvironment(root?: HTMLElement, options?: PintaEnvironmentOptions): () => void {
-  const el = root ?? (typeof document !== 'undefined' ? document.documentElement : undefined);
+  const el = rootEl(root);
   if (!el) return () => {};
 
   const key = options?.storageKey ?? 'pinta-prefs';
@@ -156,36 +177,28 @@ export function initPintaEnvironment(root?: HTMLElement, options?: PintaEnvironm
   const savePrefs = () => {
     if (!persist) return;
     try {
-      const data = {
+      localStorage.setItem(key, JSON.stringify({
         theme: el.dataset.theme ?? 'auto',
+        family: el.dataset.family === 'medical' ? 'medical' : 'default',
         power: el.dataset.powerAuto === 'true' ? 'auto' : (el.dataset.power ?? 'auto'),
         lang: el.lang || 'en',
-      };
-      localStorage.setItem(key, JSON.stringify(data));
-    } catch {
-      // Ignore storage quota or privacy-mode errors.
-    }
+      }));
+    } catch {}
   };
 
   if (persist) {
     try {
-      const raw = localStorage.getItem(key);
-      if (raw) {
-        const saved = JSON.parse(raw) as { theme?: string; power?: string; lang?: string };
-        if (saved.theme === 'araw' || saved.theme === 'gabi' || saved.theme === 'tirik') {
-          el.dataset.theme = saved.theme;
-        } else if (saved.theme === 'auto') {
-          delete el.dataset.theme;
-        }
-        if (saved.power === 'lite' || saved.power === 'standard') {
-          el.dataset.power = saved.power;
-          delete el.dataset.powerAuto;
-        }
-        if (typeof saved.lang === 'string' && saved.lang) el.lang = saved.lang;
+      const s = JSON.parse(localStorage.getItem(key) || 'null') as { theme?: string; family?: string; power?: string; lang?: string } | null;
+      if (s) {
+        if (!el.hasAttribute('data-family') && s.family === 'medical') el.dataset.family = 'medical';
+        const isMed = el.dataset.family === 'medical';
+        const mapped = s.theme === 'light' ? (isMed ? 'lunas' : 'araw') : s.theme === 'dark' ? (isMed ? 'bantay' : 'gabi') : s.theme;
+        if (mapped && (isMed ? MEDICAL_THEMES : DEFAULT_THEMES).has(mapped)) el.dataset.theme = mapped;
+        else if (s.theme === 'auto') delete el.dataset.theme;
+        if (s.power === 'lite' || s.power === 'standard') { el.dataset.power = s.power; delete el.dataset.powerAuto; }
+        if (typeof s.lang === 'string' && s.lang) el.lang = s.lang;
       }
-    } catch {
-      // Ignore malformed or blocked storage.
-    }
+    } catch {}
   }
 
   const applyAuto = () => {
@@ -214,6 +227,8 @@ export function initPintaEnvironment(root?: HTMLElement, options?: PintaEnvironm
   };
 }
 
+let announceTimer: ReturnType<typeof setTimeout> | undefined;
+
 /**
  * Announces a transient status message via a shared visually hidden live region.
  * SSR-safe: no-op when `document` is unavailable.
@@ -230,8 +245,9 @@ export function announce(message: string, politeness: 'polite' | 'assertive' = '
   }
   el.setAttribute('aria-live', politeness);
   el.textContent = '';
-  setTimeout(() => { if (el) el.textContent = message; }, 20);
+  if (announceTimer) clearTimeout(announceTimer);
+  announceTimer = setTimeout(() => { if (el) el.textContent = message; }, 20);
 }
 
-/** Compact inline `<head>` script string to apply saved theme before first paint (zero FOUC). */
-export const THEME_INIT_SNIPPET = `(function(){try{var p=localStorage.getItem('pinta-prefs'),t=p?JSON.parse(p).theme:localStorage.getItem('theme');if(t==='light')t='araw';if(t==='dark')t='gabi';if(t==='araw'||t==='gabi'||t==='tirik')document.documentElement.dataset.theme=t;}catch(e){}})();`;
+/** Compact inline `<head>` script string to apply saved theme and family before first paint (zero FOUC). */
+export const THEME_INIT_SNIPPET = `(function(){try{var d=document.documentElement,p=localStorage.getItem('pinta-prefs'),o=p?JSON.parse(p):null,t=o?o.theme:localStorage.getItem('theme');if(!d.hasAttribute('data-family')&&o&&o.family==='medical')d.dataset.family='medical';var m=d.dataset.family==='medical';if(t==='light')t=m?'lunas':'araw';if(t==='dark')t=m?'bantay':'gabi';if((m?/^(lunas|bantay|linaw)$/:/^(araw|gabi|tirik)$/).test(t||''))d.dataset.theme=t;}catch(e){}})();`;

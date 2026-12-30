@@ -197,9 +197,11 @@ export class PtToast extends PintaElement {
   }
 
   private _onEsc = (e: KeyboardEvent): void => {
-    if (e.key === 'Escape' && this.open && this.dismissible) {
-      this.dismiss('escape');
-    }
+    if (e.key !== 'Escape' || !this.open || !this.dismissible) return;
+    const all = Array.from(document.querySelectorAll<PtToast>('pt-toast[open]')).filter((t) => t.dismissible);
+    if (all.length && all[all.length - 1] !== this) return;
+    e.stopPropagation();
+    this.dismiss('escape');
   };
 
   private _bindEsc(): void {
@@ -236,7 +238,8 @@ export class PtToast extends PintaElement {
   private _startTimer(): void {
     this._clearTimer();
     if (this.paused) return;
-    const ms = Number.parseInt(this.getAttribute('duration') ?? '5000', 10);
+    const rawDur = this.getAttribute('duration');
+    const ms = Number.parseInt(rawDur ?? (this.getAttribute('tone') === 'danger' ? '0' : '5000'), 10);
     if (!Number.isFinite(ms) || ms <= 0) return;
     this._timer = setTimeout(() => this.dismiss('timeout'), ms);
   }

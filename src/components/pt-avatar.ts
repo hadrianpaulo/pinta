@@ -9,11 +9,14 @@ const CSS = /*css*/ `
 .av.tayum{--ag:var(--pt-info-bg);--af:var(--pt-info-fg);--ab:var(--pt-info-border)}
 .av.anahaw{--ag:var(--pt-success-bg);--af:var(--pt-success-fg);--ab:var(--pt-success-border)}
 .av.dulaw{--ag:var(--pt-warning-bg);--af:var(--pt-warning-fg);--ab:var(--pt-warning-border)}
+.av.sambong{--ag:var(--pt-surface-raised);--af:var(--pt-accent-sambong);--ab:var(--pt-accent-sambong)}
+.av.lagundi{--ag:var(--pt-info-bg);--af:var(--pt-info-fg);--ab:var(--pt-accent-lagundi)}
 img{width:100%;height:100%;object-fit:cover;display:block}
 @media (forced-colors:active){.av{border:2px solid CanvasText}}
 `;
 
 const TONES = ['loko', 'tayum', 'anahaw', 'dulaw'] as const;
+const HASH_TONES = ['tayum', 'anahaw', 'dulaw', 'sambong'] as const;
 
 function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -22,10 +25,10 @@ function getInitials(name: string): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
-function hashTone(name: string): (typeof TONES)[number] {
+function hashTone(name: string): (typeof HASH_TONES)[number] {
   let h = 0;
   for (let i = 0; i < name.length; i += 1) h = (h * 31 + name.charCodeAt(i)) | 0;
-  return TONES[Math.abs(h) % TONES.length];
+  return HASH_TONES[Math.abs(h) % HASH_TONES.length];
 }
 
 /**
@@ -73,7 +76,7 @@ export class PtAvatar extends PintaElement {
     const rawSize = this.getAttribute('size');
     const size = rawSize === 'sm' || rawSize === 'lg' ? rawSize : '';
     const rawTone = this.getAttribute('tone') ?? 'auto';
-    const tone = rawTone === 'sibukaw' || (TONES as readonly string[]).includes(rawTone) ? rawTone : hashTone(name || 'pinta');
+    const tone = rawTone === 'sibukaw' || rawTone === 'sambong' || rawTone === 'lagundi' || (TONES as readonly string[]).includes(rawTone) ? rawTone : hashTone(name || 'pinta');
 
     box.className = `av ${size} ${tone}`.trim();
     const src = this.getAttribute('src') ?? '';

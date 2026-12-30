@@ -1,4 +1,4 @@
-import { PintaElement, defineComponent } from '../core/base';
+import { PintaElement, defineComponent, isPintaAccent } from '../core/base';
 
 const CSS = /*css*/ `
 :host{display:block}
@@ -25,6 +25,8 @@ const CSS = /*css*/ `
 .lintel.tayum{background:var(--pt-secondary)}
 .lintel.anahaw{background:var(--pt-accent-anahaw)}
 .lintel.dulaw{background:var(--pt-accent-dulaw)}
+.lintel.sambong{background:var(--pt-accent-sambong)}
+.lintel.lagundi{background:var(--pt-accent-lagundi)}
 ::slotted([slot="media"]){display:block;--pt-media-radius:0;--pt-media-border:0;border-bottom:var(--pt-border-width,1px) solid var(--pt-border-subtle)}
 .card.machuca ::slotted([slot="media"]){padding:6px 6px 0;border-bottom:0}
 .body{display:flex;flex-direction:column;gap:var(--pt-space-3,12px);flex:1;min-width:0;padding:var(--pt-space-5,20px)}
@@ -37,6 +39,7 @@ const CSS = /*css*/ `
 ::slotted([slot="header"]){padding-bottom:var(--pt-space-2,8px);border-bottom:1px solid var(--pt-border-subtle)}
 ::slotted([slot="footer"]){margin-top:auto;padding-top:var(--pt-space-3,12px);border-top:1px solid var(--pt-border-subtle)}
 @media (forced-colors:active){.card{border:2px solid CanvasText;box-shadow:none}}
+@media print{.card{overflow:visible}}
 `;
 
 const INTERACTIVE_DESCENDANTS =
@@ -93,7 +96,7 @@ export class PtCard extends PintaElement {
     const padding = this.getAttribute('padding') ?? 'md';
     this._card.className = `card ${variant} pad-${padding}`;
 
-    const validAccent = accent === 'loko' || accent === 'sibukaw' || accent === 'tayum' || accent === 'anahaw' || accent === 'dulaw';
+    const validAccent = isPintaAccent(accent);
     this._lintel.hidden = !validAccent;
     this._lintel.className = validAccent ? `lintel ${accent}` : 'lintel';
 

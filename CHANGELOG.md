@@ -2,6 +2,19 @@
 
 All notable changes to Pinta (`pinta-ui`) live here.
 
+## 1.5.0 (2026-12-30)
+
+- Added the opt-in Medical and Pharmaceutical Theme Suite in `pinta-ui/medical.css` (also imported by `pinta.css`): `lunas` (neutral daylight porcelain), `bantay` (night-shift slate dark), and `linaw` (AAA high contrast), scoped with `data-family="medical"`.
+- Added DOH/PITAHC RA 8423 botanical pigment tokens `--pt-pigment-sambong` (`#0B5D66`) and `--pt-pigment-lagundi` (`#28467A`) plus `sambong` and `lagundi` accents/tones across `<pt-card>`, `<pt-dialog>`, `<pt-drawer>`, `<pt-weave-divider>`, `<pt-chip>`, and `<pt-avatar>`.
+- Added `setThemeFamily()` and `PintaThemeFamily` in `pinta-ui/environment`, updated `theme-init.js` and `THEME_INIT_SNIPPET`, and added `family="medical"` support to `<pt-theme-toggle>`.
+- Added clinical typography utilities `.pt-dosage` (slashed-zero tabular lining numerals) and `.pt-tallman` (FDA/ISMP Tall-Man Lettering highlight) inside `@layer pinta`.
+- Expanded `tokens.dtcg.json` to six full-parity modes and added the Theme Builder presets (`Lunas`, `Bantay`, `Linaw AAA`), the `examples/botika-klinika/` e-Reseta sample app, and `tests/medical-themes.test.ts`.
+- Enforced the "Reserve Red" clinical invariant (`G > R && B > R` on medical primary tokens) inside `tests/contrast.test.ts`.
+- Fixed cross-family theme leakage across `environment.ts`, `theme-init.ts`, and `<pt-theme-toggle>`, preserving `data-family="medical"` on load and keeping focus steady.
+- Fixed bundle externalization in `scripts/build.ts` (`dist/react.js` and `dist/vue.js` now stay under 1 KB), compiler-backed event types, and CI checks for generated `.d.ts` files.
+- Hardened FACE `_formDisabled`, `checkValidity()`, `reportValidity()`, modal focus traps, `Escape` isolation, and RTL styling. Added `net.*` localization (42 keys). `<pt-combobox>` clears unmatched text and value on blur.
+- Re-tuned `gabi` and `bantay` border and muted contrast tokens, added `gabi-hc` contrast tests, updated docs catalogs, and hardened the Botika & Klinika sample app.
+
 ## 1.4.2 (2026-12-29)
 
 - Added `language` attribute on `<pt-code-block>` as the WCAG-compliant alternative to global HTML `lang` (fixes `axe-core` `valid-lang` when displaying programming languages such as `sql`, `yaml`, or `text`). Retained `lang` fallback for `v1.x` compatibility.

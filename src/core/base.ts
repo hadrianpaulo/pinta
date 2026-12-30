@@ -83,10 +83,15 @@ export function deepActiveElement(root: Document | ShadowRoot = document): HTMLE
   return el as HTMLElement | null;
 }
 
+/** Validates whether an accent token name is a supported Pinta lintel/divider pigment. */
+export const isPintaAccent = (v: string | null): boolean =>
+  /^(loko|sibukaw|tayum|anahaw|dulaw|sambong|lagundi)$/.test(v ?? '');
+
 export interface SafeInternals {
   form: HTMLFormElement | null;
   setFormValue(value: File | string | FormData | null): void;
   setValidity(flags?: ValidityStateFlags, message?: string, anchor?: HTMLElement): void;
+  reportValidity?: () => boolean;
 }
 
 const BaseHTMLElement: typeof HTMLElement =
@@ -119,6 +124,8 @@ export class PintaElement extends BaseHTMLElement {
           setValidity: (flags, message, anchor) => {
             if (typeof internals.setValidity === 'function') internals.setValidity(flags, message, anchor);
           },
+          reportValidity: () =>
+            typeof internals.reportValidity === 'function' ? internals.reportValidity() : true,
         };
       } catch {
         this._internals = null;

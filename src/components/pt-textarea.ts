@@ -4,7 +4,7 @@ const CSS = /*css*/ `
 :host{display:block;font-family:var(--pt-font-sans)}
 .field{display:flex;flex-direction:column;gap:6px}
 .label{font-size:var(--pt-text-sm,.875rem);font-weight:600;color:var(--pt-ink)}
-.req{color:var(--pt-danger-fg);margin-left:2px}
+.req{color:var(--pt-req,var(--pt-danger-fg));margin-left:2px}
 .wrap{display:flex;background:var(--pt-surface-raised);border:var(--pt-border-width,1px) solid var(--pt-border);border-radius:var(--pt-radius-sm,4px);overflow:hidden}
 .wrap:focus-within{outline:var(--pt-focus-width,2px) solid var(--pt-focus);outline-offset:1px;border-color:var(--pt-focus)}
 .wrap.invalid{border-color:var(--pt-danger-border);box-shadow:inset 0 0 0 1px var(--pt-danger-border)}
@@ -22,7 +22,7 @@ textarea:focus{outline:none}
 @media (forced-colors:active){.wrap{border-color:FieldText}.wrap.invalid{border-color:Highlight}}
 `;
 
-const ATTRS = ['name', 'placeholder', 'rows', 'maxlength', 'required', 'readonly', 'disabled'] as const;
+const ATTRS = ['name', 'placeholder', 'rows', 'minlength', 'maxlength', 'required', 'readonly', 'disabled'] as const;
 
 /**
  * Form-associated multiline input (`<pt-textarea>`).
@@ -43,6 +43,23 @@ export class PtTextarea extends PintaElement {
     super({ delegatesFocus: true });
   }
 
+  get name(): string {
+    return this.getAttribute('name') ?? '';
+  }
+
+  set name(v: string) {
+    if (v) this.setAttribute('name', v);
+    else this.removeAttribute('name');
+  }
+
+  get disabled(): boolean {
+    return this.getBool('disabled') || this._formDisabled;
+  }
+
+  set disabled(v: boolean) {
+    this.setBool('disabled', v);
+  }
+
   get value(): string {
     return this._ta ? this._ta.value : this._value;
   }
@@ -51,7 +68,7 @@ export class PtTextarea extends PintaElement {
     this._value = String(v ?? '');
     this._dirty = true;
     if (this._ta && this._ta.value !== this._value) this._ta.value = this._value;
-    this._internals?.setFormValue(this._value);
+    this._internals?.setFormValue(this.disabled ? null : this._value);
     this._syncValidity();
     this._syncMeta();
   }
@@ -69,8 +86,18 @@ export class PtTextarea extends PintaElement {
     return this._ta?.validity ?? null;
   }
 
+  checkValidity(): boolean {
+    return this.disabled || ((this._ta ? this._ta.checkValidity() : true) && !this.error);
+  }
+
   reportValidity(): boolean {
+    if (this.disabled) return true;
     this._syncValidity();
+    if (this.error) {
+      this._internals?.reportValidity?.();
+      this._ta?.focus();
+      return false;
+    }
     return this._ta ? this._ta.reportValidity() : true;
   }
 
@@ -90,17 +117,17 @@ export class PtTextarea extends PintaElement {
         this._value = this._ta.value;
         this._dirty = true;
         this._grow();
-        this._internals?.setFormValue(this._value);
+        this._internals?.setFormValue(this.disabled ? null : this._value);
         this._syncValidity();
         this._syncMeta();
-        this.emit('pt-input', { value: this._value, name: this.getAttribute('name') ?? '' });
+        this.emit('pt-input', { value: this._value, name: this.name });
       });
       this._ta?.addEventListener('change', () => {
         if (!this._ta) return;
         this._value = this._ta.value;
-        this._internals?.setFormValue(this._value);
+        this._internals?.setFormValue(this.disabled ? null : this._value);
         this._syncValidity();
-        this.emit('pt-change', { value: this._value, name: this.getAttribute('name') ?? '' });
+        this.emit('pt-change', { value: this._value, name: this.name });
       });
     } else {
       this._ta = this._shadow.querySelector('textarea');
@@ -124,8 +151,9 @@ export class PtTextarea extends PintaElement {
   formResetCallback(): void {
     this._dirty = false;
     this._value = this._defaultValue;
+    this.removeAttribute('error');
     if (this._ta) this._ta.value = this._defaultValue;
-    this._internals?.setFormValue(this._defaultValue);
+    this._internals?.setFormValue(this.disabled ? null : this._defaultValue);
     this._syncValidity();
     this._syncMeta();
   }
@@ -146,6 +174,10 @@ export class PtTextarea extends PintaElement {
   }
 
   private _syncValidity(): void {
+    if (this.disabled) {
+      this._internals?.setValidity({});
+      return;
+    }
     if (!this._ta) return;
     const err = this.getAttribute('error') ?? '';
     if (err) {
@@ -193,12 +225,12 @@ export class PtTextarea extends PintaElement {
       if (v === null) ta.removeAttribute(a);
       else ta.setAttribute(a, v);
     }
-    const isDisabled = this.getBool('disabled') || this._formDisabled;
+    const isDisabled = this.disabled;
     ta.disabled = isDisabled;
     field.classList.toggle('disabled', isDisabled);
 
     if (ta.value !== this._value) ta.value = this._value;
-    this._internals?.setFormValue(this._value);
+    this._internals?.setFormValue(isDisabled ? null : this._value);
 
     const hText = this.getAttribute('hint') ?? '';
     const eText = this.getAttribute('error') ?? '';

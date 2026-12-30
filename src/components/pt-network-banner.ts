@@ -32,7 +32,7 @@ const CSS = /*css*/ `
 }
 .bar.online{background:var(--pt-success-bg);color:var(--pt-success-fg);border-color:var(--pt-success-border)}
 .bar.slow,.bar.saver{background:var(--pt-warning-bg);color:var(--pt-warning-fg);border-color:var(--pt-warning-border)}
-.bar.offline{background:var(--pt-danger-bg);color:var(--pt-danger-fg);border-color:var(--pt-danger-border)}
+.bar.offline{background:var(--pt-net-offline-bg,var(--pt-danger-bg));color:var(--pt-net-offline-fg,var(--pt-danger-fg));border-color:var(--pt-net-offline-border,var(--pt-danger-border))}
 .msg{display:inline-flex;align-items:center;gap:var(--pt-space-2,8px);font-weight:600}
 .mark{width:0;height:0;flex-shrink:0;border:4px solid currentColor;transform:rotate(45deg)}
 .actions{display:flex;flex-wrap:wrap;gap:var(--pt-space-2,8px)}
@@ -45,7 +45,7 @@ button:hover{background:rgba(128,128,128,.16)}
 .bar.offline .retry,.bar.slow .retry{border-width:2px;font-weight:700}
 .saver[aria-pressed="true"]{background:var(--pt-warning-fg);color:var(--pt-warning-bg);border-color:var(--pt-warning-fg)}
 .bar.online .saver[aria-pressed="true"]{background:var(--pt-success-fg);color:var(--pt-success-bg);border-color:var(--pt-success-fg)}
-.bar.offline .saver[aria-pressed="true"]{background:var(--pt-danger-fg);color:var(--pt-danger-bg);border-color:var(--pt-danger-fg)}
+.bar.offline .saver[aria-pressed="true"]{background:var(--pt-net-offline-fg,var(--pt-danger-fg));color:var(--pt-net-offline-bg,var(--pt-danger-bg));border-color:var(--pt-net-offline-fg,var(--pt-danger-fg))}
 @media (forced-colors:active){.bar{border:2px solid CanvasText}}
 `;
 
@@ -139,12 +139,13 @@ export class PtNetworkBanner extends PintaElement {
     this.hidden = status === 'online' && !this.hasAttribute('show-online') && this.getAttribute('status') !== 'online';
 
     this._bar.className = `bar ${status}`;
+    this._bar.setAttribute('role', status === 'offline' ? 'alert' : 'status');
     this._bar.setAttribute('aria-live', status === 'offline' ? 'assertive' : 'polite');
-    this._text.textContent = this.textContent?.trim() || copy.msg;
-    this._retryBtn.textContent = copy.retry;
+    this._text.textContent = this.textContent?.trim() || this.t(`net.${status}`, copy.msg, COPY.fil[status].msg);
+    this._retryBtn.textContent = this.t('net.retry', copy.retry, COPY.fil[status].retry);
     this._retryBtn.hidden = status === 'online';
     const isLite = this.isLiteMode();
-    this._saverBtn.textContent = isLite ? copy.saverOff : copy.saver;
+    this._saverBtn.textContent = isLite ? this.t('net.saverOff', copy.saverOff, COPY.fil[status].saverOff) : this.t('net.saverBtn', copy.saver, COPY.fil[status].saver);
     this._saverBtn.setAttribute('aria-pressed', String(isLite));
   }
 }

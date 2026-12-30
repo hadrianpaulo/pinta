@@ -4,7 +4,7 @@ const CSS = /*css*/ `
 :host{display:block;font-family:var(--pt-font-sans)}
 .field{display:flex;flex-direction:column;gap:4px}
 label{font:600 var(--pt-text-sm,.875rem)/1.3 var(--pt-font-sans);color:var(--pt-ink)}
-.req{color:var(--pt-danger-fg);margin-inline-start:2px}
+.req{color:var(--pt-req,var(--pt-danger-fg));margin-inline-start:2px}
 .wrap{display:flex;align-items:center;min-height:var(--pt-touch-min,44px);background:var(--pt-surface-raised);border:var(--pt-border-width,1px) solid var(--pt-border);border-radius:var(--pt-radius-md,8px)}
 .wrap:focus-within{outline:var(--pt-focus-width,2px) solid var(--pt-focus);outline-offset:1px;border-color:var(--pt-focus)}
 .wrap.inv{border-color:var(--pt-danger-border);background:var(--pt-danger-bg)}
@@ -59,15 +59,25 @@ export class PtDateInput extends PintaElement {
     else this.removeAttribute('error');
   }
 
+  get disabled(): boolean {
+    return this.getBool('disabled') || this._formDisabled;
+  }
+  set disabled(v: boolean) {
+    this.setBool('disabled', v);
+  }
+
   checkValidity(): boolean {
-    return (this._inp ? this._inp.checkValidity() : true) && !this.error;
+    return this.disabled || ((this._inp ? this._inp.checkValidity() : true) && !this.error);
   }
 
   reportValidity(): boolean {
-    const nativeOk = this._inp ? this._inp.reportValidity() : true;
-    const ok = nativeOk && !this.error;
-    if (!ok && nativeOk) this._inp?.focus();
-    return ok;
+    if (this.disabled) return true;
+    if (this.error) {
+      this._internals?.reportValidity?.();
+      this._inp?.focus();
+      return false;
+    }
+    return this._inp ? this._inp.reportValidity() : true;
   }
 
   connectedCallback(): void {
@@ -126,6 +136,10 @@ export class PtDateInput extends PintaElement {
     const inp = this._inp;
     const dis = this.getBool('disabled') || this._formDisabled;
     this._internals?.setFormValue(dis ? null : this._value);
+    if (dis) {
+      this._internals?.setValidity({});
+      return;
+    }
     const e = this.getAttribute('error') ?? '';
     if (e) {
       this._internals?.setValidity({ customError: true }, e, inp ?? undefined);

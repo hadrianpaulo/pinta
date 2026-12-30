@@ -12,11 +12,13 @@ import {
   setLanguage,
   setPowerMode,
   setTheme,
+  setThemeFamily,
   type EnvironmentState,
   type LowPowerSnapshot,
   type PintaEnvironmentOptions,
   type PintaPowerMode,
   type PintaTheme,
+  type PintaThemeFamily,
 } from './core/environment';
 
 import { PtButton } from './components/pt-button';
@@ -116,6 +118,7 @@ export {
   setLanguage,
   setPowerMode,
   setTheme,
+  setThemeFamily,
   PtButton,
   PtCard,
   PtInput,
@@ -158,4 +161,4 @@ export {
   PtCodeBlock,
 };
 
-export type { EnvironmentState, LowPowerSnapshot, PintaEnvironmentOptions, PintaPowerMode, PintaTheme };
+export type { EnvironmentState, LowPowerSnapshot, PintaEnvironmentOptions, PintaPowerMode, PintaTheme, PintaThemeFamily };

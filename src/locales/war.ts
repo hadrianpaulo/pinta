@@ -23,6 +23,13 @@ export const WARAY_LOCALE: Record<string, string> = {
   'input.required': 'Butangi anay ini.',
   'navbar.label': 'Main menu',
   'navbar.toggle': 'Abrihi o sadhi an menu',
+  'net.offline': 'Waray signal. An mga na-save la anay an makikita.',
+  'net.online': 'Online na. Andam na mag-sync.',
+  'net.retry': 'Sarihi utro',
+  'net.saver': 'Naka-on an Tipid Data. Gin-undang anay an dagko nga ladawan para makatipid hin data.',
+  'net.saverBtn': 'Tipid Data',
+  'net.saverOff': 'Parunga an Tipid Data',
+  'net.slow': 'Maluya an signal. Ginpagaan anay an view.',
   'otp.label': 'OTP code',
   'otp.required': 'Kumpletuha an code.',
   'pagination.next': 'Sunod',
@@ -35,7 +42,7 @@ export const WARAY_LOCALE: Record<string, string> = {
   'skeleton.loading': 'Naglo-load hin content…',
   'table.label': 'Table han data',
   'textarea.invalid': 'Diri sakto an iginsurat.',
-  'theme.toggle': 'Baliwa an tema',
+  'theme.toggle': 'Balyoa an tema',
   'toast.close': 'Sadhi an notification',
 };
 

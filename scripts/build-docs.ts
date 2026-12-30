@@ -21,9 +21,10 @@ async function run(): Promise<void> {
   mkdirSync(join(SITE, 'demo'), { recursive: true });
   mkdirSync(join(SITE, 'examples', 'barangay-portal'), { recursive: true });
   mkdirSync(join(SITE, 'examples', 'tindahan'), { recursive: true });
+  mkdirSync(join(SITE, 'examples', 'botika-klinika'), { recursive: true });
 
   // Copy built assets into site/assets/
-  for (const file of ['pinta.css', 'tokens.css', 'pinta.js', 'ph.js', 'theme-init.js']) {
+  for (const file of ['pinta.css', 'tokens.css', 'medical.css', 'pinta.js', 'environment.js', 'ph.js', 'theme-init.js']) {
     cpSync(join(DIST, file), join(SITE, 'assets', file));
   }
   if (existsSync(join(DIST, 'components'))) {
@@ -41,16 +42,21 @@ async function run(): Promise<void> {
   const demoHtml = readFileSync(join(ROOT, 'demo', 'index.html'), 'utf8').replaceAll('../dist/', '../assets/');
   writeFileSync(join(SITE, 'demo', 'index.html'), demoHtml);
 
-  // Copy Barangay Portal and Tindahan sample apps and rewrite ../../dist/ to ../../assets/
+  // Copy Barangay Portal, Tindahan, and Botika & Klinika sample apps and rewrite ../../dist/ to ../../assets/
   const brgyHtml = readFileSync(join(ROOT, 'examples', 'barangay-portal', 'index.html'), 'utf8').replaceAll('../../dist/', '../../assets/');
   writeFileSync(join(SITE, 'examples', 'barangay-portal', 'index.html'), brgyHtml);
   const tindahanHtml = readFileSync(join(ROOT, 'examples', 'tindahan', 'index.html'), 'utf8').replaceAll('../../dist/', '../../assets/');
   writeFileSync(join(SITE, 'examples', 'tindahan', 'index.html'), tindahanHtml);
+  const botikaPath = join(ROOT, 'examples', 'botika-klinika', 'index.html');
+  if (existsSync(botikaPath)) {
+    const botikaHtml = readFileSync(botikaPath, 'utf8').replaceAll('../../dist/', '../../assets/');
+    writeFileSync(join(SITE, 'examples', 'botika-klinika', 'index.html'), botikaHtml);
+  }
 
   // Emit llms.txt and llms-full.txt for AI coding agents and web-fetching tools
   const llmsTxt = `# Pinta (pinta-ui)
 
-> Zero-dependency Modern Filipino UI Kit and standards-based Web Components (32 modules, 38 tags) built for WCAG 2.2 AA/AAA accessibility, APCA-W3 contrast, low-power devices, and slow connections.
+> Zero-dependency Modern Filipino UI Kit and standards-based Web Components (34 modules, 40 tags) built for WCAG 2.2 AA/AAA accessibility, APCA-W3 contrast, low-power devices, and slow connections.
 
 ## Quick Links
 - [Documentation](${BASE_URL}/)
@@ -58,16 +64,18 @@ async function run(): Promise<void> {
 - [Live Demo](${BASE_URL}/demo/)
 - [Barangay Portal Sample](${BASE_URL}/examples/barangay-portal/)
 - [Tindahan Ledger Sample](${BASE_URL}/examples/tindahan/)
+- [Botika & Klinika Sample](${BASE_URL}/examples/botika-klinika/)
 - [Full Agent Reference (llms-full.txt)](${BASE_URL}/llms-full.txt)
 - [npm Package](https://www.npmjs.com/package/pinta-ui)
 - [GitHub Repository](https://github.com/hadrianpaulo/pinta)
 
 ## Core Entrypoints
 - \`pinta-ui\`: Full auto-registering bundle + helpers
-- \`pinta-ui/pinta.css\`: Tokens + \`@layer pinta\` layout and typography primitives (including \`.pt-bottom-nav\`, \`.pt-shell\`, \`.pt-split\`, \`.pt-bar\`, \`.pt-auth-shell\`, \`.pt-display-sans\`)
+- \`pinta-ui/pinta.css\`: Tokens + medical themes + \`@layer pinta\` layout and typography primitives (including \`.pt-dosage\`, \`.pt-tallman\`, \`.pt-bottom-nav\`, \`.pt-shell\`, \`.pt-split\`, \`.pt-bar\`, \`.pt-auth-shell\`, \`.pt-display-sans\`)
 - \`pinta-ui/tokens.css\`: Design tokens only (\`araw\`, \`gabi\`, \`tirik\`, Lite mode)
+- \`pinta-ui/medical.css\`: Medical and pharmaceutical themes (\`lunas\`, \`bantay\`, \`linaw\`)
 - \`pinta-ui/elements\`: Side-effect-free element classes for tree-shaking
-- \`pinta-ui/environment\`: SSR-safe \`initPintaEnvironment\`, \`setTheme\`, \`setPowerMode\`, \`setLanguage\`, \`registerLocale\`, \`announce\`, \`THEME_INIT_SNIPPET\`
+- \`pinta-ui/environment\`: SSR-safe \`initPintaEnvironment\`, \`setTheme\`, \`setThemeFamily\`, \`setPowerMode\`, \`setLanguage\`, \`registerLocale\`, \`announce\`, \`THEME_INIT_SNIPPET\`
 - \`pinta-ui/theme-init.js\`: Zero-FOUC synchronous \`<head>\` initializer for SSR/SSG sites
 - \`pinta-ui/ph\`: \`formatPHP\`, \`normalizePHMobile\`, \`isValidPHMobile\`, \`PH_REGIONS\`, \`getProvincesByRegion\`, \`getCitiesByProvince\`
 - \`pinta-ui/locales/{ceb,ilo,hil,war}\`: Ready-to-import Philippine regional locale packs
@@ -92,7 +100,7 @@ async function run(): Promise<void> {
   // Disable Jekyll processing on GitHub Pages
   writeFileSync(join(SITE, '.nojekyll'), '');
 
-  console.log('Built GitHub Pages site at site/ (index.html, llms.txt, llms-full.txt, demo/index.html, examples/barangay-portal/index.html, examples/tindahan/index.html, assets/*).');
+  console.log('Built GitHub Pages site at site/ (index.html, llms.txt, llms-full.txt, demo/index.html, examples/barangay-portal/index.html, examples/tindahan/index.html, examples/botika-klinika/index.html, assets/*).');
 }
 
 run();

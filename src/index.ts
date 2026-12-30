@@ -10,11 +10,13 @@ export {
   setLanguage,
   setPowerMode,
   setTheme,
+  setThemeFamily,
   type EnvironmentState,
   type LowPowerSnapshot,
   type PintaEnvironmentOptions,
   type PintaPowerMode,
   type PintaTheme,
+  type PintaThemeFamily,
 } from './core/environment';
 
 export { PtButton } from './components/pt-button';

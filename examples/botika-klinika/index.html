@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en" data-family="medical">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Botika at Klinika e-Reseta: Built with Pinta (pinta-ui)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B5D66'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23F4F7F8'/%3E%3C/svg%3E">
+  <meta name="description" content="Sample barangay clinic and pharmacy e-Reseta interface using Pinta medical themes (Lunas, Bantay, Linaw).">
+  <script src="../../dist/theme-init.js"></script>
+  <link rel="stylesheet" href="../../dist/pinta.css">
+  <style>
+    .nav-link { display: inline-flex; align-items: center; min-height: var(--pt-touch-min); padding: 0 var(--pt-space-2); color: var(--pt-ink-muted); text-decoration: none; font-weight: 600; font-size: var(--pt-text-sm); border-radius: var(--pt-radius-sm); white-space: nowrap; }
+    .nav-link:hover { color: var(--pt-ink); background: var(--pt-surface); }
+    .brand { display: inline-flex; align-items: center; gap: var(--pt-space-2); text-decoration: none; color: var(--pt-ink); font-weight: 700; font-size: var(--pt-text-lg); min-height: var(--pt-touch-min); }
+    .rx-cross { width: 22px; height: 22px; display: inline-grid; place-items: center; border-radius: var(--pt-radius-sm); background: var(--pt-primary); color: var(--pt-on-primary); font: 800 1rem/1 var(--pt-font-sans); flex-shrink: 0; }
+    .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--pt-space-3); }
+    .row-2 > * { min-width: 0; }
+    .staff-row { display: flex; align-items: center; gap: var(--pt-space-3); padding: var(--pt-space-2) 0; border-bottom: 1px solid var(--pt-border-subtle); }
+    .staff-row:last-child { border-bottom: 0; }
+    .staff-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .staff-name { font-weight: 700; font-size: var(--pt-text-sm); color: var(--pt-ink); }
+    .staff-role { font-size: var(--pt-text-xs); color: var(--pt-ink-muted); }
+    .lasa-sub { display: block; font-size: var(--pt-text-xs); color: var(--pt-ink); margin-top: 2px; }
+    .shift-bar { padding: var(--pt-space-3) var(--pt-space-4); border: var(--pt-border-width) solid var(--pt-border-subtle); border-radius: var(--pt-radius-md); background: var(--pt-surface); }
+    .allergy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pt-space-2); }
+    @media (max-width: 480px) { .allergy-grid { grid-template-columns: minmax(0, 1fr); } }
+    .clinic-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--pt-space-3); }
+    @media (max-width: 520px) { .clinic-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .metric-val { font-size: var(--pt-text-xl); font-weight: 700; color: var(--pt-ink); }
+    .metric-lbl { font-size: var(--pt-text-xs); color: var(--pt-ink-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .chip-rail { display: flex; gap: 6px; flex-wrap: wrap; }
+    .scroll-hint { display: none; font-size: var(--pt-text-xs); color: var(--pt-ink-muted); font-weight: 600; }
+    #rx-body th[scope="row"] { font-weight: 500; }
+    @media (max-width: 680px) {
+      .chip-rail { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; padding-inline-end: 24px; max-width: 100%; -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%); mask-image: linear-gradient(to right, #000 88%, transparent 100%); }
+      .chip-rail > * { flex-shrink: 0; }
+      .scroll-hint { display: block; }
+    }
+    .record-header { padding: var(--pt-space-4); border-bottom: var(--pt-border-width) solid var(--pt-border-subtle); display: flex; flex-direction: column; gap: var(--pt-space-3); background: var(--pt-surface); }
+    .form-actions { display: flex; flex-wrap: wrap; gap: var(--pt-space-2); }
+    @media (max-width: 480px) { .form-actions > pt-button { flex: 1 1 8rem; } }
+    .hold-card { --pt-border-strong: var(--pt-danger-border); }
+    .hold-card::part(lintel) { background: var(--pt-danger-border); }
+  </style>
+</head>
+<body class="pt-app">
+  <a class="pt-skip-link" href="#main">Skip to main content</a>
+
+  <pt-navbar id="clinic-nav" sticky label="Botika and Klinika navigation" menu-label="Toggle clinic menu">
+    <a slot="brand" class="brand" href="#queue">
+      <span class="rx-cross" aria-hidden="true">+</span>
+      <span>Botika &amp; Klinika</span>
+    </a>
+    <a class="nav-link" href="#queue">Queue</a>
+    <a class="nav-link" href="#intake">e-Reseta</a>
+    <a class="nav-link" href="#herbal">RA 8423 Notes</a>
+    <a class="nav-link" href="../../">Pinta Docs</a>
+    <div slot="actions" class="pt-cluster" style="gap:6px;" role="group" aria-label="Language and data mode">
+      <pt-button variant="outline" size="sm" id="btn-lang-en" pressed="true">EN</pt-button>
+      <pt-button variant="outline" size="sm" id="btn-lang-fil" pressed="false">FIL</pt-button>
+      <pt-button variant="outline" size="sm" id="btn-lang-ceb" pressed="false">CEB</pt-button>
+      <pt-button variant="ghost" size="sm" id="btn-lite" pressed="false">Tipid Data</pt-button>
+    </div>
+  </pt-navbar>
+
+  <main id="main" class="pt-container pt-stack pt-stack-lg" style="padding-block: var(--pt-space-5) var(--pt-space-8);">
+    <pt-network-banner id="clinic-net" status="slow"></pt-network-banner>
+
+    <div class="pt-stack" style="gap: var(--pt-space-3);">
+      <pt-breadcrumbs id="clinic-bc">
+        <a href="../../">Pinta</a>
+        <a href="#queue">Medical Themes</a>
+        <span>Botika &amp; Klinika e-Reseta</span>
+      </pt-breadcrumbs>
+      <div class="pt-bar">
+        <div class="pt-stack" style="gap: var(--pt-space-1);">
+          <p class="pt-eyebrow" id="clinic-eyebrow">Barangay Health Station and Community Pharmacy</p>
+          <h1 class="pt-display-sans" style="margin:0;font-size:var(--pt-text-2xl);" id="clinic-title">e-Reseta Verification and Dispensing</h1>
+        </div>
+        <div class="shift-bar pt-cluster" style="gap: var(--pt-space-2);">
+          <span class="pt-muted" style="font-size:var(--pt-text-xs);font-weight:700;" id="shift-lbl">Theme:</span>
+          <pt-theme-toggle id="med-toggle" family="medical" mode="segmented" include-auto></pt-theme-toggle>
+        </div>
+      </div>
+      <p class="pt-lead" id="clinic-lead">Neutral daylight porcelain (Lunas), calm night-shift slate (Bantay), and high-contrast AAA mode (Linaw). Red stays strictly reserved for drug allergies and safety stops.</p>
+    </div>
+
+    <section class="clinic-summary" aria-label="Dispensing overview">
+      <pt-card variant="capiz" accent="sambong" padding="sm">
+        <span class="metric-lbl">Pending Rx</span>
+        <span class="metric-val pt-dosage" id="kpi-pending">7</span>
+        <span class="pt-muted" id="kpi-lasa" style="font-size:var(--pt-text-xs);">2 LASA double-checks</span>
+      </pt-card>
+      <pt-card variant="capiz" accent="lagundi" padding="sm">
+        <span class="metric-lbl">Konsulta Pack</span>
+        <span class="metric-val pt-dosage">2</span>
+        <span class="pt-muted" style="font-size:var(--pt-text-xs);">Maintenance refills</span>
+      </pt-card>
+      <pt-card variant="capiz" accent="anahaw" padding="sm">
+        <span class="metric-lbl">RA 8423 Herbal</span>
+        <span class="metric-val pt-dosage">2</span>
+        <span class="pt-muted" style="font-size:var(--pt-text-xs);">Lagundi and Sambong</span>
+      </pt-card>
+      <pt-card variant="bato" accent="sibukaw" padding="sm" class="hold-card">
+        <span class="metric-lbl">Safety Holds</span>
+        <span class="metric-val pt-dosage">1</span>
+        <span class="pt-muted" style="font-size:var(--pt-text-xs);">Allergy stop active</span>
+      </pt-card>
+    </section>
+
+    <section id="queue" class="pt-stack">
+      <div class="pt-bar">
+        <h2 class="pt-display-sans" style="margin:0;font-size:var(--pt-text-xl);">Dispensing Queue (Active Record)</h2>
+        <div class="chip-rail" role="group" aria-label="Filter prescriptions" id="filter-chips">
+          <pt-chip selected value="all" tone="sambong">All Items</pt-chip>
+          <pt-chip value="lasa" tone="lagundi">LASA &amp; Low-Dose</pt-chip>
+          <pt-chip value="konsulta" tone="tayum">Konsulta</pt-chip>
+          <pt-chip value="herbal" tone="anahaw">Herbal</pt-chip>
+        </div>
+      </div>
+
+      <pt-card variant="bato" accent="sambong" padding="none">
+        <div class="record-header">
+          <div class="pt-bar">
+            <span style="font-size:var(--pt-text-sm);color:var(--pt-ink);">
+              <strong>Patient:</strong> M. Reyes (Demo) · <span class="pt-dosage">DEMO-0412</span> · 58 F · DOB <span class="pt-dosage">1968-04-12</span>
+            </span>
+            <pt-badge tone="info" compact>Active Record Only</pt-badge>
+          </div>
+          <pt-alert tone="danger" heading="Severe Allergy Stop (DEMO-0412): Penicillin / Amoxicillin">
+            Anaphylaxis reported to beta-lactam antibiotics. Do not dispense Amoxicillin, Ampicillin, or Co-amoxiclav. Routine dispensing buttons stay teal (Sambong) so red marks true safety stops.
+          </pt-alert>
+          <p class="scroll-hint" style="margin:0;">Scroll table sideways for strength, qty, status, and actions.</p>
+        </div>
+
+        <pt-table variant="capiz" striped flush label="Active prescription dispensing queue">
+          <table>
+            <caption class="pt-sr-only">Prescription items for synthetic demo patient M. Reyes (DEMO-0412)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Generic Name (Tall-Man)</th>
+                <th scope="col">Category</th>
+                <th scope="col" data-num>Strength</th>
+                <th scope="col" data-num>Qty</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="pt-no-print">Action</th>
+              </tr>
+            </thead>
+            <tbody id="rx-body">
+              <tr data-cat="lasa" data-lasa="true" data-drug="glipiZIDE" data-stem="glipi" data-tall="ZIDE" data-tail="" data-plain="glipizide" data-compare="glyburide (glibenclamide)" data-dose="5 mg" data-form="tablet" data-qty="30 tablets" data-sig="1 tablet before breakfast">
+                <th scope="row">
+                  <span class="pt-sr-only">glipizide</span><span aria-hidden="true">glipi<span class="pt-tallman">ZIDE</span></span> <span class="pt-dosage" style="font-size:var(--pt-text-xs);color:var(--pt-ink-muted);">5&nbsp;mg</span>
+                  <span class="lasa-sub">Verify vs <span class="pt-sr-only">glyburide (glibenclamide)</span><span aria-hidden="true">gly<span class="pt-tallman">BURIDE</span></span> (glibenclamide) before release</span>
+                </th>
+                <td><pt-badge tone="info" compact>LASA</pt-badge></td>
+                <td data-num class="pt-dosage">5&nbsp;mg</td>
+                <td data-num class="pt-dosage">30&nbsp;tablets</td>
+                <td><pt-badge tone="warning" dot compact class="rx-status">Needs Check</pt-badge></td>
+                <td class="pt-no-print"><pt-button variant="primary" size="sm" data-rx-idx="0">Verify</pt-button></td>
+              </tr>
+              <tr data-cat="lasa" data-lasa="true" data-drug="hydrALAZINE" data-stem="hydr" data-tall="ALAZINE" data-tail="" data-plain="hydralazine" data-compare="hydroxyzine" data-dose="25 mg" data-form="tablet" data-qty="30 tablets" data-sig="1 tablet twice daily">
+                <th scope="row">
+                  <span class="pt-sr-only">hydralazine</span><span aria-hidden="true">hydr<span class="pt-tallman">ALAZINE</span></span> <span class="pt-dosage" style="font-size:var(--pt-text-xs);color:var(--pt-ink-muted);">25&nbsp;mg</span>
+                  <span class="lasa-sub">Verify vs <span class="pt-sr-only">hydroxyzine</span><span aria-hidden="true">hydr<span class="pt-tallman">OXY</span>zine</span> before release</span>
+                </th>
+                <td><pt-badge tone="info" compact>LASA</pt-badge></td>
+                <td data-num class="pt-dosage">25&nbsp;mg</td>
+                <td data-num class="pt-dosage">30&nbsp;tablets</td>
+                <td><pt-badge tone="warning" dot compact class="rx-status">Needs Check</pt-badge></td>
+                <td class="pt-no-print"><pt-button variant="primary" size="sm" data-rx-idx="1">Verify</pt-button></td>
+              </tr>
+              <tr data-cat="lasa" data-lasa="false" data-drug="Colchicine" data-dose="0.5 mg" data-form="tablet" data-qty="10 tablets" data-sig="1 tablet once daily as directed; verify dose &lt; 1 mg">
+                <th scope="row">
+                  Colchicine <span class="pt-dosage" style="font-size:var(--pt-text-xs);color:var(--pt-ink-muted);">0.5&nbsp;mg</span>
+                  <span class="lasa-sub">Leading-zero fractional strength check · confirm with RPh</span>
+                </th>
+                <td><pt-badge tone="info" compact>Low-Dose</pt-badge></td>
+                <td data-num class="pt-dosage">0.5&nbsp;mg</td>
+                <td data-num class="pt-dosage">10&nbsp;tablets</td>
+                <td><pt-badge tone="warning" dot compact class="rx-status">Needs Check</pt-badge></td>
+                <td class="pt-no-print"><pt-button variant="primary" size="sm" data-rx-idx="2">Verify</pt-button></td>
+              </tr>
+              <tr data-cat="konsulta" data-lasa="false" data-drug="Losartan potassium" data-dose="50 mg" data-form="tablet" data-qty="30 tablets" data-sig="1 tablet once daily">
+                <th scope="row">
+                  Losartan potassium <span class="pt-dosage" style="font-size:var(--pt-text-xs);color:var(--pt-ink-muted);">50&nbsp;mg</span>
+                  <span class="lasa-sub">PhilHealth Konsulta maintenance · 1 tablet once daily</span>
+                </th>
+                <td><pt-badge tone="primary" compact>Konsulta</pt-badge></td>
+                <td data-num class="pt-dosage">50&nbsp;mg</td>
+                <td data-num class="pt-dosage">30&nbsp;tablets</td>
+                <td><pt-badge tone="neutral" dot compact class="rx-status">Queued</pt-badge></td>
+                <td class="pt-no-print"><pt-button variant="tonal" size="sm" data-rx-idx="3">Prepare</pt-button></td>
+              </tr>
+              <tr data-cat="konsulta" data-lasa="false" data-drug="Metformin HCl" data-dose="500 mg" data-form="tablet" data-qty="60 tablets" data-sig="1 tablet twice daily with meals">
+                <th scope="row">
+                  Metformin HCl <span class="pt-dosage" style="font-size:var(--pt-text-xs);color:var(--pt-ink-muted);">500&nbsp;mg</span>
+                  <span class="lasa-sub">PhilHealth Konsulta maintenance · 1 tablet twice daily with meals</span>
+                </th>
+                <td><pt-badge tone="primary" compact>Konsulta</pt-badge></td>
+                <td data-num class="pt-dosage">500&nbsp;mg</td>
+                <td data-num class="pt-dosage">60&nbsp;tablets</td>
+                <td><pt-badge tone="neutral" dot compact class="rx-status">Queued</pt-badge></td>
+                <td class="pt-no-print"><pt-button variant="tonal" size="sm" data-rx-idx="4">Prepare</pt-button></td>
+              </tr>
+              <tr data-cat="herbal" data-lasa="false" data-drug="Lagundi (Vitex negundo)" data-dose="600 mg" data-form="tablet" data-qty="15 tablets" data-sig="1 tablet three times daily as needed for cough">
+                <th scope="row">
+                  Lagundi (<em>Vitex negundo</em>) <span class="pt-dosage" style="font-size:var(--pt-text-xs);color:var(--pt-ink-muted);">600&nbsp;mg</span>
+                  <span class="lasa-sub">RA 8423 / PITAHC · relief of mild to moderate cough</span>
+                </th>
+                <td><pt-badge tone="success" compact>Herbal</pt-badge></td>
+                <td data-num class="pt-dosage">600&nbsp;mg</td>
+                <td data-num class="pt-dosage">15&nbsp;tablets</td>
+                <td><pt-badge tone="success" dot compact class="rx-status">Ready</pt-badge></td>
+                <td class="pt-no-print"><pt-button variant="outline" size="sm" data-rx-idx="5">Review</pt-button></td>
+              </tr>
+              <tr data-cat="herbal" data-lasa="false" data-drug="Sambong (Blumea balsamifera)" data-dose="500 mg" data-form="tablet" data-qty="30 tablets" data-sig="1 tablet three times daily (diuretic) or 2 tablets three times daily (urolithiasis adjunct) with normal kidney function">
+                <th scope="row">
+                  Sambong (<em>Blumea balsamifera</em>) <span class="pt-dosage" style="font-size:var(--pt-text-xs);color:var(--pt-ink-muted);">500&nbsp;mg</span>
+                  <span class="lasa-sub">RA 8423 / PITAHC · 1 tablet TID (diuretic) or 2 tablets TID (urolithiasis adjunct), normal kidney function</span>
+                </th>
+                <td><pt-badge tone="success" compact>Herbal</pt-badge></td>
+                <td data-num class="pt-dosage">500&nbsp;mg</td>
+                <td data-num class="pt-dosage">30&nbsp;tablets</td>
+                <td><pt-badge tone="success" dot compact class="rx-status">Ready</pt-badge></td>
+                <td class="pt-no-print"><pt-button variant="outline" size="sm" data-rx-idx="6">Review</pt-button></td>
+              </tr>
+            </tbody>
+          </table>
+        </pt-table>
+      </pt-card>
+    </section>
+
+    <div class="pt-split" id="intake">
+      <pt-card variant="capiz" accent="lagundi" padding="lg">
+        <div slot="header" class="pt-bar">
+          <h2 class="pt-display-sans" style="margin:0;font-size:var(--pt-text-xl);">New e-Reseta Intake (Blank Form)</h2>
+          <pt-badge tone="tonal" compact>Synthetic Demo</pt-badge>
+        </div>
+        <form id="rx-form" class="pt-stack" novalidate>
+          <p class="pt-muted" style="margin:0;font-size:var(--pt-text-xs);">Separate draft for a new patient. Complete RA 10918 / RA 6675 prescriptions also record patient address, age/sex, prescriber PTR, PRC license, generic name, form, strength, quantity, and Sig.</p>
+          <div class="row-2">
+            <pt-input id="pt-patient" name="patient" label="Patient Name (Demo)" placeholder="e.g. J. Santos (Demo)" required></pt-input>
+            <pt-date-input id="pt-dob" name="dob" label="Date of Birth" required></pt-date-input>
+          </div>
+          <div class="row-2">
+            <pt-input id="pt-phone" name="mobile" label="Caregiver Mobile" prefix="+63" inputmode="tel" placeholder="917 555 0142" maxlength="12" required></pt-input>
+            <pt-input id="pt-prescriber" name="prescriber" label="Prescriber / PRC No. (Demo)" placeholder="e.g. Dr. Cruz · PRC 0000000"></pt-input>
+          </div>
+          <div class="row-2">
+            <pt-date-input id="pt-rxdate" name="rxDate" label="Prescription Date" required></pt-date-input>
+            <pt-combobox id="pt-clinic" name="service" label="Clinic Service" placeholder="Search service..." required>
+              <option value="konsulta">PhilHealth Konsulta Refill</option>
+              <option value="tb-dots">TB-DOTS Follow-up</option>
+              <option value="maternal">Maternal and Prenatal Check</option>
+              <option value="botika">Botika ng Bayan / LGU Pharmacy Pick-up</option>
+              <option value="immunization">Routine Immunization Desk</option>
+            </pt-combobox>
+          </div>
+          <fieldset style="border:0;padding:0;margin:0;" class="pt-stack" id="allergy-group">
+            <legend style="font-weight:700;font-size:var(--pt-text-sm);color:var(--pt-ink);margin-bottom:4px;">Recorded Drug Allergies (new patient)</legend>
+            <div class="allergy-grid">
+              <pt-checkbox name="allergy" value="penicillin">Penicillin / Amoxicillin</pt-checkbox>
+              <pt-checkbox name="allergy" value="nsaids">NSAIDs / Ibuprofen</pt-checkbox>
+              <pt-checkbox name="allergy" value="sulfa">Sulfonamide antibiotics</pt-checkbox>
+              <pt-checkbox name="allergy" value="nkda">No Known Drug Allergies (NKDA)</pt-checkbox>
+              <pt-checkbox name="allergy" value="unknown" checked>Unknown / Not Yet Assessed</pt-checkbox>
+            </div>
+            <p id="allergy-err" role="alert" style="margin:0;font-size:var(--pt-text-xs);font-weight:600;color:var(--pt-danger-fg);" hidden></p>
+            <span class="pt-muted" style="font-size:var(--pt-text-xs);">Note: Sulfonamide antibiotic allergy does not automatically rule out non-antibiotic sulfonylureas (for example <span class="pt-sr-only">glipizide</span><span aria-hidden="true">glipi<span class="pt-tallman">ZIDE</span></span>); confirm with MD/RPh.</span>
+          </fieldset>
+          <pt-textarea id="pt-notes" name="notes" label="Pharmacist Counseling Note (Sig)" rows="3" placeholder="e.g. Take with meals. Monitor blood sugar and bring logbook next visit." auto-grow></pt-textarea>
+          <div class="form-actions">
+            <pt-button variant="primary" type="submit">Queue Verification</pt-button>
+            <pt-button variant="outline" type="reset">Clear Draft</pt-button>
+          </div>
+        </form>
+      </pt-card>
+
+      <div class="pt-stack" id="herbal">
+        <pt-card variant="capiz" accent="sambong" padding="md">
+          <div slot="header" class="pt-bar">
+            <h2 class="pt-display-sans" style="margin:0;font-size:var(--pt-text-lg);">Care Team on Duty</h2>
+            <pt-badge tone="success" dot compact>Night-Ready</pt-badge>
+          </div>
+          <div class="staff-row">
+            <pt-avatar name="Elena Navarro" alt="" tone="sambong"></pt-avatar>
+            <div class="staff-meta">
+              <span class="staff-name">Elena Navarro, RPh</span>
+              <span class="staff-role">Dispensing Pharmacist · Evening Shift</span>
+            </div>
+          </div>
+          <div class="staff-row">
+            <pt-avatar name="Marco Tolentino" alt="" tone="lagundi"></pt-avatar>
+            <div class="staff-meta">
+              <span class="staff-name">Dr. Marco Tolentino, MD</span>
+              <span class="staff-role">Municipal Health Officer · Teleconsult</span>
+            </div>
+          </div>
+          <div class="staff-row">
+            <pt-avatar name="Lourdes Garcia" alt="" tone="anahaw"></pt-avatar>
+            <div class="staff-meta">
+              <span class="staff-name">Lourdes Garcia, RN</span>
+              <span class="staff-role">Barangay Health Nurse · Triage</span>
+            </div>
+          </div>
+        </pt-card>
+
+        <pt-card variant="machuca" accent="anahaw" padding="md">
+          <h2 slot="header" class="pt-display-sans" style="margin:0;font-size:var(--pt-text-lg);">Why Sambong and Lagundi?</h2>
+          <div class="pt-prose" style="font-size:var(--pt-text-sm);">
+            <p style="margin:0;"><strong>NIRPROMP</strong> (founded 1974) validated and standardized <em>Lagundi</em> and <em>Sambong</em> prior to <strong>RA 8423</strong> (TAMA of 1997). DOH and PITAHC endorse ten studied plants, and UP Manila NIH&#8209;IHM (established 2007) continues that work.</p>
+            <p style="margin:0;">Pinta uses a calm clinical teal inspired by <strong>Sambong</strong> (<em>Blumea balsamifera</em>) and slate-blue inspired by <strong>Lagundi</strong> (<em>Vitex negundo</em>) on neutral surfaces so pill photos and labels keep true color.</p>
+            <p style="margin:0;">Theme names: <strong>Lunas</strong> (remedy in Tagalog; note bamboo/keel meanings in Cebuano and Waray), <strong>Bantay</strong> (caregiver/watch; means mountain in Ilocano), and <strong>Linaw</strong> (clarity/calm).</p>
+          </div>
+        </pt-card>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pt-footer">
+    <div class="pt-container">
+      <div class="pt-footer-grid">
+        <div class="pt-stack" style="gap: var(--pt-space-2);">
+          <div class="pt-cluster" style="gap:8px;">
+            <span class="pt-brand-mark" aria-hidden="true"></span>
+            <strong>Botika &amp; Klinika Sample</strong>
+          </div>
+          <p class="pt-muted" style="margin:0;">Educational UI sample only. Contains synthetic records and does not give medical advice. Verify every prescription with a PRC-licensed physician (RA 2382) and pharmacist (RA 10918). Screen herbal products for renal function, pregnancy, lactation, and plant allergies.</p>
+        </div>
+        <div class="pt-stack" style="gap: var(--pt-space-1);">
+          <strong>Medical Themes</strong>
+          <span class="pt-muted">Lunas (daylight neutral)</span>
+          <span class="pt-muted">Bantay (night-shift slate)</span>
+          <span class="pt-muted">Linaw (AAA high contrast)</span>
+        </div>
+        <div class="pt-stack" style="gap: var(--pt-space-1);">
+          <strong>References</strong>
+          <span class="pt-muted">NIRPROMP / RA 8423 / PITAHC</span>
+          <span class="pt-muted">PhilHealth Konsulta / RA 6675</span>
+          <span class="pt-muted">ISMP Tall-Man Lettering</span>
+        </div>
+      </div>
+      <div class="pt-footer-bottom">
+        <span>Built with Pinta (pinta-ui) zero-dependency Web Components.</span>
+        <span class="pt-mono">WCAG 2.2 AA/AAA · APCA-W3</span>
+      </div>
+    </div>
+  </footer>
+
+  <pt-dialog id="verify-dlg" heading="Independent Double-Check" accent="sambong" dismissible>
+    <form id="verify-form" class="pt-stack" novalidate>
+      <pt-alert id="verify-err" tone="danger" heading="Complete verification first" hidden></pt-alert>
+      <p style="margin:0;font-size:var(--pt-text-sm);"><strong>Patient:</strong> M. Reyes (Demo) · <span class="pt-dosage">DEMO-0412</span> · DOB <span class="pt-dosage">1968-04-12</span></p>
+      <pt-alert tone="danger" heading="Active Allergy Stop">Severe Penicillin / Amoxicillin allergy active.</pt-alert>
+      <p id="verify-desc" style="margin:0;font-size:var(--pt-text-sm);"></p>
+      <pt-input id="verifier-id" name="verifier" label="Second Verifier Initials / PRC ID" placeholder="e.g. E.N. · RPh Demo" required></pt-input>
+      <pt-checkbox id="verify-check" required>I independently confirmed patient ID, full generic name, strength, form, quantity, Sig, and allergy check.</pt-checkbox>
+    </form>
+    <div slot="footer">
+      <pt-button variant="outline" id="verify-cancel">Cancel</pt-button>
+      <pt-button variant="primary" type="submit" form="verify-form" id="verify-confirm">Mark Verified</pt-button>
+    </div>
+  </pt-dialog>
+
+  <script type="module">
+    import '../../dist/pinta.js';
+    import { registerCebuanoLocale } from '../../dist/locales/ceb.js';
+    import { initPintaEnvironment, setLanguage, setPowerMode, PtToast } from '../../dist/pinta.js';
+
+    registerCebuanoLocale();
+    initPintaEnvironment(document.documentElement, { persist: false });
+
+    const COPY = {
+      en: {
+        eyebrow: 'Barangay Health Station and Community Pharmacy',
+        title: 'e-Reseta Verification and Dispensing',
+        lead: 'Neutral daylight porcelain (Lunas), calm night-shift slate (Bantay), and high-contrast AAA mode (Linaw). Red stays strictly reserved for drug allergies and safety stops.',
+        shift: 'Theme:',
+      },
+      fil: {
+        eyebrow: 'Sentro ng Kalusugan at Botika ng Barangay',
+        title: 'Pagberipika at Pag-dispense ng Gamot (e-Reseta)',
+        lead: 'Neutral na liwanag sa araw (Lunas), kalmadong madilim na mode sa gabi (Bantay), at malinaw na AAA contrast (Linaw). Nakalaan lamang ang pula sa allergy at babala sa kaligtasan.',
+        shift: 'Tema:',
+      },
+      ceb: {
+        eyebrow: 'Sentro sa Kahimsog ug Botika sa Barangay',
+        title: 'Pagsusi ug Paghatag og Tambal (e-Reseta)',
+        lead: 'Neutral nga kahayag sa adlaw (Lunas), kalmadong ngitngit nga mode sa gabii (Bantay), ug taas nga AAA contrast (Linaw). Ang pula gigamit lang alang sa allergy ug pasidaan sa kaluwasan.',
+        shift: 'Tema:',
+      },
+    };
+
+    const langBtns = {
+      en: document.getElementById('btn-lang-en'),
+      fil: document.getElementById('btn-lang-fil'),
+      ceb: document.getElementById('btn-lang-ceb'),
+    };
+    const applyLang = (code) => {
+      setLanguage(code);
+      Object.entries(langBtns).forEach(([k, btn]) => btn.setAttribute('pressed', String(k === code)));
+      const c = COPY[code] || COPY.en;
+      document.getElementById('clinic-eyebrow').textContent = c.eyebrow;
+      document.getElementById('clinic-title').textContent = c.title;
+      document.getElementById('clinic-lead').textContent = c.lead;
+      document.getElementById('shift-lbl').textContent = c.shift;
+    };
+    langBtns.en.addEventListener('click', () => applyLang('en'));
+    langBtns.fil.addEventListener('click', () => applyLang('fil'));
+    langBtns.ceb.addEventListener('click', () => applyLang('ceb'));
+
+    let lite = false;
+    const liteBtn = document.getElementById('btn-lite');
+    liteBtn.addEventListener('click', () => {
+      lite = !lite;
+      setPowerMode(lite ? 'lite' : 'standard');
+      liteBtn.setAttribute('pressed', String(lite));
+    });
+
+    const chipBar = document.getElementById('filter-chips');
+    const rows = Array.from(document.querySelectorAll('#rx-body tr'));
+    chipBar.addEventListener('pt-toggle', (e) => {
+      const target = e.target;
+      const val = target.getAttribute('value');
+      chipBar.querySelectorAll('pt-chip').forEach((c) => { c.selected = c === target; });
+      rows.forEach((tr) => {
+        tr.hidden = val !== 'all' && tr.getAttribute('data-cat') !== val;
+      });
+    });
+
+    // Mutual exclusivity for NKDA / Unknown / specific drug allergies
+    const allergyBoxes = Array.from(document.querySelectorAll('#allergy-group pt-checkbox'));
+    allergyBoxes.forEach((box) => {
+      box.addEventListener('pt-change', () => {
+        if (!box.checked) return;
+        const val = box.getAttribute('value');
+        if (val === 'nkda' || val === 'unknown') {
+          allergyBoxes.forEach((other) => { if (other !== box) other.checked = false; });
+        } else {
+          allergyBoxes.forEach((other) => {
+            const ov = other.getAttribute('value');
+            if (ov === 'nkda' || ov === 'unknown') other.checked = false;
+          });
+        }
+      });
+    });
+
+    const dlg = document.getElementById('verify-dlg');
+    const verifyForm = document.getElementById('verify-form');
+    const verifyErr = document.getElementById('verify-err');
+    const verifyDesc = document.getElementById('verify-desc');
+    const verifyCheck = document.getElementById('verify-check');
+    const verifierId = document.getElementById('verifier-id');
+    const kpiPending = document.getElementById('kpi-pending');
+    const kpiLasa = document.getElementById('kpi-lasa');
+    const verifiedSet = new Set();
+    let activeIdx = -1;
+
+    const addDosage = (parent, text) => {
+      const sp = document.createElement('span');
+      sp.className = 'pt-dosage';
+      sp.textContent = text;
+      parent.append(sp);
+    };
+
+    const lasaCountLeft = () => rows.filter((tr, i) => tr.getAttribute('data-lasa') === 'true' && !verifiedSet.has(i)).length;
+
+    document.querySelectorAll('[data-rx-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeIdx = Number(btn.getAttribute('data-rx-idx'));
+        const row = rows[activeIdx];
+        const isLasa = row.getAttribute('data-lasa') === 'true';
+        dlg.setAttribute('heading', isLasa ? 'Independent LASA Double-Check' : 'Dispensing Verification Check');
+        const frag = document.createDocumentFragment();
+        const lead = document.createElement('strong');
+        lead.textContent = 'Item: ';
+        frag.append(lead);
+        if (isLasa) {
+          const sr = document.createElement('span');
+          sr.className = 'pt-sr-only';
+          sr.textContent = row.getAttribute('data-plain') ?? '';
+          const vis = document.createElement('span');
+          vis.setAttribute('aria-hidden', 'true');
+          vis.append(row.getAttribute('data-stem') ?? '');
+          const tm = document.createElement('span');
+          tm.className = 'pt-tallman';
+          tm.textContent = row.getAttribute('data-tall') ?? '';
+          vis.append(tm, row.getAttribute('data-tail') ?? '');
+          frag.append(sr, vis);
+        } else {
+          frag.append(row.getAttribute('data-drug') ?? '');
+        }
+        frag.append(' ');
+        addDosage(frag, row.getAttribute('data-dose') ?? '');
+        frag.append(` ${row.getAttribute('data-form') ?? ''} · Qty: `);
+        addDosage(frag, row.getAttribute('data-qty') ?? '');
+        frag.append(` · Sig: ${row.getAttribute('data-sig') ?? ''}`);
+        if (isLasa) {
+          const warn = document.createElement('span');
+          warn.className = 'lasa-sub';
+          warn.textContent = `Compare carefully against ${row.getAttribute('data-compare') ?? ''} before release.`;
+          frag.append(warn);
+        }
+        verifyDesc.replaceChildren(frag);
+        verifierId.value = '';
+        verifyCheck.checked = false;
+        verifyCheck.removeAttribute('error');
+        verifierId.removeAttribute('error');
+        verifyErr.hidden = true;
+        dlg.show();
+      });
+    });
+    document.getElementById('verify-cancel').addEventListener('click', () => dlg.close('cancel'));
+    const submitVerify = () => {
+      const missing = [];
+      if (!verifierId.value.trim()) {
+        verifierId.setAttribute('error', 'Enter second verifier initials or PRC ID.');
+        missing.push(verifierId);
+      } else {
+        verifierId.removeAttribute('error');
+      }
+      if (!verifyCheck.checked) {
+        verifyCheck.setAttribute('error', 'Confirm all independent double-check items first.');
+        missing.push(verifyCheck);
+      } else {
+        verifyCheck.removeAttribute('error');
+      }
+      if (missing.length) {
+        verifyErr.textContent = 'Enter verifier initials and tick the double-check confirmation.';
+        verifyErr.hidden = false;
+        missing[0].focus();
+        return;
+      }
+      verifyErr.hidden = true;
+      if (activeIdx >= 0 && rows[activeIdx]) {
+        const rawId = verifierId.value.trim();
+        const shortId = rawId.length > 16 ? `${rawId.slice(0, 15)}…` : rawId;
+        const badge = rows[activeIdx].querySelector('.rx-status');
+        badge.setAttribute('tone', 'success');
+        badge.textContent = `Verified (${shortId})`;
+        const btn = rows[activeIdx].querySelector('[data-rx-idx]');
+        btn.disabled = true;
+        btn.textContent = 'Done';
+        verifiedSet.add(activeIdx);
+        kpiPending.textContent = String(Math.max(0, rows.length - verifiedSet.size));
+        const left = lasaCountLeft();
+        kpiLasa.textContent = left === 1 ? '1 LASA double-check' : `${left} LASA double-checks`;
+      }
+      dlg.close('verified');
+      PtToast.notify('Prescription item verified (demo only).', { tone: 'success' });
+    };
+    verifyForm.addEventListener('submit', (e) => { e.preventDefault(); submitVerify(); });
+    document.getElementById('verify-confirm').addEventListener('click', (e) => { e.preventDefault(); submitVerify(); });
+
+    document.getElementById('rx-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const patient = document.getElementById('pt-patient');
+      const dob = document.getElementById('pt-dob');
+      const phone = document.getElementById('pt-phone');
+      const rxdate = document.getElementById('pt-rxdate');
+      const clinic = document.getElementById('pt-clinic');
+      const allergyErr = document.getElementById('allergy-err');
+      const invalid = [];
+      const checkField = (el, ok, msg) => {
+        if (!ok) { el.error = msg; invalid.push(el); }
+        else el.error = '';
+      };
+      checkField(patient, Boolean(patient.value.trim()), 'Enter patient name.');
+      checkField(dob, Boolean(dob.value), 'Choose date of birth.');
+      checkField(phone, phone.value.replace(/\D/g, '').length >= 10, 'Enter a 10-digit mobile number.');
+      checkField(rxdate, Boolean(rxdate.value), 'Choose prescription date.');
+      checkField(clinic, Boolean(clinic.value), 'Select a clinic service.');
+      const anyAllergy = allergyBoxes.some((b) => b.checked);
+      if (!anyAllergy) {
+        allergyErr.textContent = 'Select at least one allergy status (or NKDA / Unknown).';
+        allergyErr.hidden = false;
+        invalid.push(allergyBoxes[0]);
+      } else {
+        allergyErr.hidden = true;
+      }
+      if (invalid.length) {
+        invalid[0].focus();
+        PtToast.notify('Please complete the highlighted e-Reseta fields.', { tone: 'danger' });
+        return;
+      }
+      PtToast.notify('Demo e-Reseta queued locally (no data sent).', { tone: 'success' });
+    });
+  </script>
+</body>
+</html>

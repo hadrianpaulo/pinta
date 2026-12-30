@@ -6,11 +6,12 @@ Starting with `v1.0.0`, Pinta follows strict Semantic Versioning (SemVer).
 
 Breaking changes to these interfaces require a major version bump (`2.0.0`):
 
-- **Custom element tags:** All 38 `pt-*` tags listed in [custom-elements.json](../custom-elements.json).
-- **Attributes, properties, and methods:** Documented attributes, getters/setters, `checkValidity()`, `reportValidity()`, and Form-Associated Custom Element callbacks.
+- **Custom element tags:** All 40 `pt-*` tags listed in [custom-elements.json](../custom-elements.json) (38 from `v1.0`, plus `pt-code-block` and `pt-theme-toggle` added in `v1.4`).
+- **Attributes, properties, and methods:** Documented attributes, getters/setters, `checkValidity()`, `reportValidity()`, and Form-Associated Custom Element callbacks. On `<pt-code-block>`, use `language` instead of global `lang` for code syntax hints.
 - **Custom events:** All `pt-*` events and their `detail` payload shapes.
-- **CSS tokens, parts, and layout classes:** Public `--pt-*` custom properties in [tokens.css](../src/tokens/tokens.css) (including secular alias `--pt-pigment-sibukaw` and `accent="sibukaw"` added in `v1.2.0`), `part="..."` shadow parts, and `@layer pinta` layout primitives (`.pt-container`, `.pt-stack`, `.pt-cluster`, `.pt-capiz-grid`, `.pt-prose`, `.pt-shell`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, `.pt-display-sans`).
-- **Package exports:** `.`, `./elements`, `./environment`, `./theme-init.js`, `./ph`, `./locales`, `./locales/*`, `./react`, `./vue`, `./jsx`, `./svelte`, `./solid`, `./tokens.css`, `./pinta.css`, `./components/*`, `./custom-elements.json`, `./web-types.json`, `./vscode.html-custom-data.json`, `./tokens.dtcg.json`, `./AGENTS.md`, and `./package.json`.
+- **CSS tokens and parts:** Public `--pt-*` custom properties in [tokens.css](../src/tokens/tokens.css) and [medical.css](../src/tokens/medical.css) (including `sibukaw`, `sambong`, and `lagundi`), plus `part="..."` shadow parts.
+- **CSS layout and clinical classes:** `@layer pinta` classes (`.pt-container`, `.pt-stack`, `.pt-cluster`, `.pt-capiz-grid`, `.pt-prose`, `.pt-shell`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, `.pt-display-sans`, `.pt-dosage`, `.pt-tallman`).
+- **Package exports:** `.`, `./elements`, `./environment`, `./theme-init.js`, `./ph`, `./locales`, `./locales/*`, `./react`, `./vue`, `./jsx`, `./svelte`, `./solid`, `./tokens.css`, `./medical.css`, `./pinta.css`, `./components/*`, `./custom-elements.json`, `./web-types.json`, `./vscode.html-custom-data.json`, `./tokens.dtcg.json`, `./AGENTS.md`, and `./package.json`.
 
 ## 2. Deprecation Policy
 
@@ -19,7 +20,7 @@ Breaking changes to these interfaces require a major version bump (`2.0.0`):
 
 ## 3. Regional Localization (`registerLocale`)
 
-Pinta ships with English (`en`) and Filipino (`fil`) built in. You can register regional Philippine languages (such as Cebuano `ceb`, Ilocano `ilo`, or Hiligaynon `hil`) at runtime:
+Pinta ships with English (`en`) and Filipino (`fil`) built in. You can register regional Philippine languages (Cebuano `ceb`, Ilocano `ilo`, Hiligaynon `hil`, or Waray `war`) at runtime:
 
 ```js
 import { registerLocale, setLanguage } from 'pinta-ui/environment';
@@ -31,7 +32,7 @@ registerLocale('ceb', {
 setLanguage('ceb');
 ```
 
-Built-in override keys (35) include `alert.close`, `avatar.label`, `breadcrumbs.label`, `button.loading`, `checkbox.required`, `code.copied`, `code.copy`, `combobox.empty`, `combobox.required`, `date.invalid`, `date.required`, `dialog.close`, `dialog.label`, `drawer.close`, `drawer.label`, `file.cta`, `file.label`, `file.required`, `input.required`, `navbar.label`, `navbar.toggle`, `otp.label`, `otp.required`, `pagination.next`, `pagination.nextPage`, `pagination.prev`, `pagination.prevPage`, `progress.label`, `radio.required`, `select.required`, `skeleton.loading`, `table.label`, `textarea.invalid`, `theme.toggle`, and `toast.close`.
+Built-in override keys (42) include `alert.close`, `avatar.label`, `breadcrumbs.label`, `button.loading`, `checkbox.required`, `code.copied`, `code.copy`, `combobox.empty`, `combobox.required`, `date.invalid`, `date.required`, `dialog.close`, `dialog.label`, `drawer.close`, `drawer.label`, `file.cta`, `file.label`, `file.required`, `input.required`, `navbar.label`, `navbar.toggle`, `net.offline`, `net.online`, `net.retry`, `net.saver`, `net.saverBtn`, `net.saverOff`, `net.slow`, `otp.label`, `otp.required`, `pagination.next`, `pagination.nextPage`, `pagination.prev`, `pagination.prevPage`, `progress.label`, `radio.required`, `select.required`, `skeleton.loading`, `table.label`, `textarea.invalid`, `theme.toggle`, and `toast.close`.
 
 Ready-to-import locale packs are available at `pinta-ui/locales/ceb`, `pinta-ui/locales/ilo`, `pinta-ui/locales/hil`, and `pinta-ui/locales/war` (or all at once from `pinta-ui/locales`).
 

@@ -11,18 +11,18 @@ export type PintaEventHandler<T = unknown> = (event: CustomEvent<T>) => void;
  */
 export interface PintaEventMap {
   onPtInput?: PintaEventHandler<{ value: string; name?: string }>;
-  onPtChange?: PintaEventHandler<{ value?: string; checked?: boolean; name?: string }>;
+  onPtChange?: PintaEventHandler<{ value?: string; checked?: boolean; name?: string; label?: string; files?: File[]; totalBytes?: number }>;
   onPtToggle?: PintaEventHandler<{ selected?: boolean; value?: string; open?: boolean }>;
   onPtRemove?: PintaEventHandler<{ value: string }>;
   onPtOpen?: PintaEventHandler<Record<string, never>>;
   onPtClose?: PintaEventHandler<{ reason: string }>;
   onPtDismiss?: PintaEventHandler<{ reason?: string; heading?: string }>;
-  onPtTabChange?: PintaEventHandler<{ index: number }>;
+  onPtTabChange?: PintaEventHandler<{ index: number; tabId?: string }>;
   onPtPageChange?: PintaEventHandler<{ page: number; total: number }>;
   onPtNavToggle?: PintaEventHandler<{ open: boolean }>;
   onPtMenuSelect?: PintaEventHandler<{ value: string }>;
   onPtCardSelect?: PintaEventHandler<{ id: string | null }>;
-  onPtAccordionToggle?: PintaEventHandler<{ open: boolean }>;
+  onPtAccordionToggle?: PintaEventHandler<{ open: boolean; heading?: string }>;
   onPtRetry?: PintaEventHandler<{ status: string }>;
   onPtToggleSaver?: PintaEventHandler<{ lite: boolean }>;
   onPtLoad?: PintaEventHandler<{ src: string }>;
