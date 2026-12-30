@@ -3,7 +3,7 @@ import { PintaElement, defineComponent } from '../core/base';
 const CSS = /*css*/ `
 :host{display:block;position:fixed;inset-block-end:var(--pt-toast-bottom,calc(var(--pt-space-4,16px) + var(--pt-safe-bottom,0px)));inset-inline:var(--pt-space-4,16px);z-index:900;pointer-events:none}
 :host([placement="top"]){inset-block-start:var(--pt-space-4,16px);inset-block-end:auto}
-:host([stacked]){position:static;inset:auto;z-index:auto;width:100%}
+:host([stacked]){position:relative;inset:auto;z-index:auto;width:100%}
 .wrap{display:flex;justify-content:center}
 .toast{
   pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:var(--pt-space-3,12px);

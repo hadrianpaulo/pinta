@@ -3,7 +3,7 @@ import { PintaElement, defineComponent } from '../core/base';
 const CSS = /*css*/ `
 :host{display:block}
 .scroller{
-  overflow-x:auto;border-radius:var(--pt-radius-md,8px);
+  position:relative;overflow-x:auto;border-radius:var(--pt-radius-md,8px);
   border:var(--pt-border-width,1px) solid var(--pt-border-subtle);
   background:
     linear-gradient(to right,var(--pt-surface-raised) 30%,transparent) left/32px 100% no-repeat local,

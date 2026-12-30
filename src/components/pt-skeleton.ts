@@ -2,7 +2,7 @@ import { PintaElement, defineComponent } from '../core/base';
 
 const CSS = /*css*/ `
 :host{display:block}
-.wrap{display:flex;flex-direction:column;gap:var(--pt-space-2,8px)}
+.wrap{position:relative;display:flex;flex-direction:column;gap:var(--pt-space-2,8px)}
 .b{
   display:block;border-radius:var(--pt-radius-sm,4px);
   background:var(--pt-surface-alt);border:1px solid var(--pt-border-subtle);

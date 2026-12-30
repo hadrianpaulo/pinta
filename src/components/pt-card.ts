@@ -4,7 +4,7 @@ const CSS = /*css*/ `
 :host{display:block}
 :host([lazy]){content-visibility:auto;contain-intrinsic-size:220px;contain-intrinsic-size:auto 220px}
 .card{
-  display:flex;flex-direction:column;height:100%;overflow:hidden;overflow:clip;
+  position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;overflow:clip;
   border-radius:var(--pt-radius-md,8px);
   border:var(--pt-border-width,1px) solid var(--pt-border-subtle);
   background:var(--pt-surface);color:var(--pt-ink);

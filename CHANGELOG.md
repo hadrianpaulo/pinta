@@ -2,6 +2,12 @@
 
 All notable changes to Pinta (`pinta-ui`) live here.
 
+## 1.5.2 (2026-12-30)
+
+- Added `position: relative` on `<pt-button>`, `<pt-table>`, `<pt-card>`, `<pt-skeleton>`, and stacked `<pt-toast>`. This keeps `.sr` and `.pt-sr-only` boxes inside mobile viewports in Chromium and WebKit.
+- Added `clip-path: inset(50%)` to `.sr` and `.pt-sr-only`.
+- Added `min-width: 0` on `<pt-date-input>` and `<pt-textarea>` flex controls.
+
 ## 1.5.1 (2026-12-30)
 
 - Added `min-width: 0` child protection to `.pt-stack > *` and `.pt-capiz-grid > *` inside `@layer pinta` to prevent mobile flex overflow in Chromium and WebKit.

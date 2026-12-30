@@ -8,7 +8,7 @@ const CSS = /*css*/ `
 .wrap{display:flex;background:var(--pt-surface-raised);border:var(--pt-border-width,1px) solid var(--pt-border);border-radius:var(--pt-radius-sm,4px);overflow:hidden}
 .wrap:focus-within{outline:var(--pt-focus-width,2px) solid var(--pt-focus);outline-offset:1px;border-color:var(--pt-focus)}
 .wrap.invalid{border-color:var(--pt-danger-border);box-shadow:inset 0 0 0 1px var(--pt-danger-border)}
-textarea{flex:1;width:100%;min-height:var(--pt-touch-min,44px);border:0;background:transparent;color:var(--pt-ink);font:400 var(--pt-text-base,1rem)/1.45 var(--pt-font-sans);padding:10px 12px;resize:vertical}
+textarea{flex:1;min-width:0;width:100%;min-height:var(--pt-touch-min,44px);border:0;background:transparent;color:var(--pt-ink);font:400 var(--pt-text-base,1rem)/1.45 var(--pt-font-sans);padding:10px 12px;resize:vertical}
 textarea::placeholder{color:var(--pt-ink-muted)}
 textarea:focus{outline:none}
 .field.disabled .wrap{opacity:.56;cursor:not-allowed}

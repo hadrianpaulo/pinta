@@ -140,4 +140,19 @@ describe('Pinta v1.5.0 medical & pharmaceutical theme suite', () => {
       expect(Object.keys(dtcg.theme[mode]).sort()).toEqual(baseKeys);
     }
   });
+
+  test('components hosting .sr / .pt-sr-only establish containing blocks and clip-path', () => {
+    const checks: Array<[string, string]> = [
+      ['src/components/pt-button.ts', 'display:inline-flex;position:relative;'],
+      ['src/components/pt-table.ts', 'position:relative;overflow-x:auto;'],
+      ['src/components/pt-card.ts', 'position:relative;display:flex;'],
+      ['src/components/pt-skeleton.ts', '.wrap{position:relative;'],
+      ['src/components/pt-toast.ts', ':host([stacked]){position:relative;'],
+    ];
+    for (const [rel, snippet] of checks) {
+      expect(readFileSync(resolve(ROOT, rel), 'utf8')).toContain(snippet);
+    }
+    const pintaCss = readFileSync(resolve(ROOT, 'dist', 'pinta.css'), 'utf8');
+    expect(pintaCss).toContain('clip-path:inset(50%)');
+  });
 });

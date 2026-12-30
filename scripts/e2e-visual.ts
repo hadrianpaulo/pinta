@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { createServer } from 'node:http';
-import { chromium, firefox, webkit } from 'playwright-core';
+import { chromium, firefox, webkit, type Page } from 'playwright-core';
 
 const ROOT = resolve(import.meta.dir, '..');
 const SITE = join(ROOT, 'site');
@@ -48,6 +48,37 @@ function assert(cond: unknown, msg: string): void {
   if (!cond) throw new Error(`E2E ASSERTION FAILED: ${msg}`);
 }
 
+async function checkNoHorizontalOverflow(page: Page, label: string): Promise<void> {
+  const res = await page.evaluate(() => {
+    const vp = window.innerWidth;
+    const docScrollW = document.documentElement.scrollWidth;
+    if (docScrollW <= vp) return { docScrollW, vp, culprits: [] as Array<{ tag: string; left: number; right: number; scrollW: number; pos: string }> };
+    const culprits: Array<{ tag: string; left: number; right: number; scrollW: number; pos: string }> = [];
+    const walk = (root: Document | ShadowRoot, prefix = ''): void => {
+      if (culprits.length >= 8) return;
+      for (const el of Array.from(root.querySelectorAll('*'))) {
+        if (culprits.length >= 8) return;
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        const tag = `${prefix}${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}`;
+        if (r.right > vp + 0.5) {
+          culprits.push({
+            tag,
+            left: Math.round(r.left * 10) / 10,
+            right: Math.round(r.right * 10) / 10,
+            scrollW: el.scrollWidth,
+            pos: cs.position,
+          });
+        }
+        if (el.shadowRoot) walk(el.shadowRoot, `${tag}::shadow `);
+      }
+    };
+    walk(document);
+    return { docScrollW, vp, culprits };
+  });
+  assert(res.docScrollW <= res.vp, `${label} horizontal overflow (doc=${res.docScrollW} > vp=${res.vp}): ${JSON.stringify(res.culprits)}`);
+}
+
 async function run(): Promise<void> {
   mkdirSync(OUT_DIR, { recursive: true });
   const srv = await startServer();
@@ -68,10 +99,9 @@ async function run(): Promise<void> {
     // 1. Docs v0.4 desktop + single-row navbar + search + screenshots
     await page.goto(srv.url, { waitUntil: 'networkidle' });
     const docsLayout = await page.evaluate(() => ({
-      overflow: document.documentElement.scrollWidth > window.innerWidth,
       navHeight: document.getElementById('site-nav')!.getBoundingClientRect().height,
     }));
-    assert(!docsLayout.overflow, 'Docs desktop horizontal overflow');
+    await checkNoHorizontalOverflow(page, 'Docs desktop');
     assert(docsLayout.navHeight <= 76, `Docs desktop navbar wrapped onto multiple rows (${docsLayout.navHeight}px)`);
     await page.screenshot({ path: join(OUT_DIR, '01-docs-v04-desktop.png') });
 
@@ -108,15 +138,13 @@ async function run(): Promise<void> {
     // Mobile docs check
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(srv.url, { waitUntil: 'networkidle' });
-    const docsMobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    assert(!docsMobileOverflow, 'Docs mobile horizontal overflow');
+    await checkNoHorizontalOverflow(page, 'Docs mobile');
     await page.screenshot({ path: join(OUT_DIR, '03-docs-v04-mobile.png') });
 
     // 2. Barangay Portal sample app E2E (desktop Araw, Gabi, Tirik + FormData + Tipid Data + FIL + mobile)
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(`${srv.url}examples/barangay-portal/`, { waitUntil: 'networkidle' });
-    const brgyOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    assert(!brgyOverflow, 'Barangay portal desktop horizontal overflow');
+    await checkNoHorizontalOverflow(page, 'Barangay portal desktop');
     await page.screenshot({ path: join(OUT_DIR, '04-barangay-desktop-araw.png') });
 
     // Verify Tipid Data switches <pt-avatar> from <img> to zero-fetch initials
@@ -190,15 +218,13 @@ async function run(): Promise<void> {
     // Mobile Barangay Portal
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(`${srv.url}examples/barangay-portal/`, { waitUntil: 'networkidle' });
-    const brgyMobOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    assert(!brgyMobOverflow, 'Barangay portal mobile horizontal overflow');
+    await checkNoHorizontalOverflow(page, 'Barangay portal mobile');
     await page.screenshot({ path: join(OUT_DIR, '07-barangay-mobile.png') });
 
     // 3. Interactive Demo check + real-browser Popover API, ARIA, RTL, & axe-core WCAG 2.2 AA audit
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(`${srv.url}demo/`, { waitUntil: 'networkidle' });
-    const demoOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    assert(!demoOverflow, 'Demo desktop horizontal overflow');
+    await checkNoHorizontalOverflow(page, 'Demo desktop');
     const popoverOk = await page.evaluate(() => {
       const tip = document.querySelector('pt-tooltip');
       const trig = tip?.querySelector('button, pt-button, a');
@@ -230,16 +256,12 @@ async function run(): Promise<void> {
 
     // RTL directionality smoke check (zero overflow under dir="rtl")
     await page.goto(`${srv.url}demo/`, { waitUntil: 'networkidle' });
-    const rtlOverflow = await page.evaluate(() => {
-      document.documentElement.dir = 'rtl';
-      return document.documentElement.scrollWidth > window.innerWidth;
-    });
-    assert(!rtlOverflow, 'Demo desktop horizontal overflow in dir="rtl"');
+    await page.evaluate(() => { document.documentElement.dir = 'rtl'; });
+    await checkNoHorizontalOverflow(page, 'Demo desktop in dir="rtl"');
 
     // 4. Theme & APCA Builder check (desktop + Gabi preset + 16px max radius + mobile)
     await page.goto(`${srv.url}theme-builder.html`, { waitUntil: 'networkidle' });
-    const tbOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    assert(!tbOverflow, 'Theme builder desktop horizontal overflow');
+    await checkNoHorizontalOverflow(page, 'Theme builder desktop');
     await page.click('[data-preset="gabi"]');
     await page.evaluate(() => {
       const r = document.getElementById('r-radius') as HTMLInputElement;
@@ -260,8 +282,7 @@ async function run(): Promise<void> {
 
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(`${srv.url}theme-builder.html`, { waitUntil: 'networkidle' });
-    const tbMobOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    assert(!tbMobOverflow, 'Theme builder mobile horizontal overflow');
+    await checkNoHorizontalOverflow(page, 'Theme builder mobile');
     await page.screenshot({ path: join(OUT_DIR, '10-theme-builder-mobile.png') });
 
     // 5. Botika & Klinika sample app (Lunas, Bantay, Linaw, and 375px mobile)
@@ -277,8 +298,7 @@ async function run(): Promise<void> {
       medFamilyCheck.family === 'medical' && (!medFamilyCheck.theme || medFamilyCheck.theme === 'lunas') && medFamilyCheck.primary === '#0B5D66' && medFamilyCheck.bg === '#F4F7F8',
       `Cross-family theme leak on Botika & Klinika: ${JSON.stringify(medFamilyCheck)}`,
     );
-    const medOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    assert(!medOverflow, 'Botika & Klinika desktop horizontal overflow');
+    await checkNoHorizontalOverflow(page, 'Botika & Klinika desktop');
     await page.screenshot({ path: join(OUT_DIR, '11-botika-lunas-desktop.png'), fullPage: true });
     await page.evaluate(() => {
       document.documentElement.dataset.theme = 'bantay';
@@ -299,20 +319,17 @@ async function run(): Promise<void> {
       bg: getComputedStyle(document.documentElement).getPropertyValue('--pt-bg').trim().toUpperCase(),
     }));
     assert(medMobCheck.primary === '#0B5D66' && medMobCheck.bg === '#F4F7F8', `Cross-family theme leak on mobile Botika & Klinika: ${JSON.stringify(medMobCheck)}`);
-    const medMobOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    assert(!medMobOverflow, 'Botika & Klinika mobile horizontal overflow');
+    await checkNoHorizontalOverflow(page, 'Botika & Klinika mobile');
     await page.screenshot({ path: join(OUT_DIR, '14-botika-lunas-mobile.png'), fullPage: true });
 
     // 6. Tindahan Ledger sample app (desktop and 375px mobile)
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(`${srv.url}examples/tindahan/`, { waitUntil: 'networkidle' });
-    const tinOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    assert(!tinOverflow, 'Tindahan desktop horizontal overflow');
+    await checkNoHorizontalOverflow(page, 'Tindahan desktop');
     await page.screenshot({ path: join(OUT_DIR, '15-tindahan-desktop.png'), fullPage: true });
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(`${srv.url}examples/tindahan/`, { waitUntil: 'networkidle' });
-    const tinMobOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    assert(!tinMobOverflow, 'Tindahan mobile horizontal overflow');
+    await checkNoHorizontalOverflow(page, 'Tindahan mobile');
     await page.screenshot({ path: join(OUT_DIR, '16-tindahan-mobile.png'), fullPage: true });
 
     assert(errors.length === 0, `Console/page errors: ${errors.join('; ')}`);

@@ -4,7 +4,7 @@ const CSS = /*css*/ `
 :host{display:inline-block;vertical-align:middle}
 :host([full-width]){display:block;width:100%}
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:var(--pt-space-2,8px);
+  display:inline-flex;position:relative;align-items:center;justify-content:center;gap:var(--pt-space-2,8px);
   width:100%;min-height:var(--pt-touch-min,44px);min-width:var(--pt-touch-min,44px);
   padding:var(--pt-space-2,8px) var(--pt-space-4,16px);
   font:600 var(--pt-text-base,1rem)/1.2 var(--pt-font-sans);letter-spacing:.01em;
