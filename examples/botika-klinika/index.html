@@ -21,8 +21,9 @@
     .staff-name { font-weight: 700; font-size: var(--pt-text-sm); color: var(--pt-ink); }
     .staff-role { font-size: var(--pt-text-xs); color: var(--pt-ink-muted); }
     .lasa-sub { display: block; font-size: var(--pt-text-xs); color: var(--pt-ink); margin-top: 2px; }
-    .shift-bar { padding: var(--pt-space-3) var(--pt-space-4); border: var(--pt-border-width) solid var(--pt-border-subtle); border-radius: var(--pt-radius-md); background: var(--pt-surface); }
+    .shift-bar { max-width: 100%; padding: var(--pt-space-3) var(--pt-space-4); border: var(--pt-border-width) solid var(--pt-border-subtle); border-radius: var(--pt-radius-md); background: var(--pt-surface); }
     .allergy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pt-space-2); }
+    .allergy-grid > *, .clinic-summary > *, .pt-bar > * { min-width: 0; }
     @media (max-width: 480px) { .allergy-grid { grid-template-columns: minmax(0, 1fr); } }
     .clinic-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--pt-space-3); }
     @media (max-width: 520px) { .clinic-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -32,7 +33,7 @@
     .scroll-hint { display: none; font-size: var(--pt-text-xs); color: var(--pt-ink-muted); font-weight: 600; }
     #rx-body th[scope="row"] { font-weight: 500; }
     @media (max-width: 680px) {
-      .chip-rail { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; padding-inline-end: 24px; max-width: 100%; -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%); mask-image: linear-gradient(to right, #000 88%, transparent 100%); }
+      .chip-rail { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; padding-inline-end: 24px; width: 100%; min-width: 0; max-width: 100%; -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%); mask-image: linear-gradient(to right, #000 88%, transparent 100%); }
       .chip-rail > * { flex-shrink: 0; }
       .scroll-hint { display: block; }
     }

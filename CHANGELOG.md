@@ -2,6 +2,11 @@
 
 All notable changes to Pinta (`pinta-ui`) live here.
 
+## 1.5.1 (2026-12-30)
+
+- Added `min-width: 0` child protection to `.pt-stack > *` and `.pt-capiz-grid > *` inside `@layer pinta` to prevent mobile flex overflow in Chromium and WebKit.
+- Added `max-width: 100%` and `min-width: 0` on `<pt-theme-toggle>` and mobile rail containers in `examples/botika-klinika/`.
+
 ## 1.5.0 (2026-12-30)
 
 - Added the opt-in Medical and Pharmaceutical Theme Suite in `pinta-ui/medical.css` (also imported by `pinta.css`): `lunas` (neutral daylight porcelain), `bantay` (night-shift slate dark), and `linaw` (AAA high contrast), scoped with `data-family="medical"`.

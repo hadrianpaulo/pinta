@@ -3,7 +3,7 @@ import { announce, setTheme, type PintaTheme } from '../core/environment';
 type ThemeChoice = PintaTheme | 'auto';
 
 const CSS = /*css*/ `
-:host{display:inline-flex;vertical-align:middle}
+:host{display:inline-flex;vertical-align:middle;max-width:100%;min-width:0}
 .g{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:100%}
 button{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;

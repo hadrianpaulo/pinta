@@ -413,6 +413,8 @@ html:has(pt-navbar[sticky]) {
   align-items: start;
 }
 
+.pt-stack > *,
+.pt-capiz-grid > *,
 .pt-shell > *,
 .pt-split > * {
   min-width: 0;
