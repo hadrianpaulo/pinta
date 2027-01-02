@@ -33,7 +33,7 @@ export { PtTooltip } from './components/pt-tooltip';
 export { PtMenu, PtMenuItem } from './components/pt-menu';
 export { PtChip } from './components/pt-chip';
 export { PtOtpInput } from './components/pt-otp-input';
-export { PtCombobox } from './components/pt-combobox';
+export { PtCombobox, type PtComboboxOption } from './components/pt-combobox';
 export { PtDateInput } from './components/pt-date-input';
 export { PtFileInput } from './components/pt-file-input';
 export { PtTab, PtTabPanel, PtTabs } from './components/pt-tabs';

@@ -89,7 +89,7 @@ async function run(): Promise<void> {
   const failures: string[] = [];
 
   const rows: Row[] = [
-    measure('dist/pinta.js', join(DIST, 'pinta.js'), 31.5 * 1024),
+    measure('dist/pinta.js', join(DIST, 'pinta.js'), 33.2 * 1024),
     measure('dist/pinta.css', join(DIST, 'pinta.css'), 5.3 * 1024),
     measure('dist/tokens.css', join(DIST, 'tokens.css'), 1.9 * 1024),
     measure('dist/medical.css', join(DIST, 'medical.css'), 1.25 * 1024),
@@ -97,9 +97,14 @@ async function run(): Promise<void> {
 
   const compDir = join(DIST, 'components');
   const compFiles = readdirSync(compDir).filter((f) => f.endsWith('.js')).sort();
-  const COMPLEX_WIDGETS = new Set(['pt-combobox.js', 'pt-file-input.js']);
   for (const file of compFiles) {
-    const budget = file.startsWith('shared-') ? 2.0 * 1024 : COMPLEX_WIDGETS.has(file) ? 2.95 * 1024 : 2.35 * 1024;
+    const budget = file.startsWith('shared-')
+      ? 2.0 * 1024
+      : file === 'pt-combobox.js'
+        ? 5.2 * 1024
+        : file === 'pt-file-input.js'
+          ? 2.95 * 1024
+          : 2.35 * 1024;
     rows.push(measure(`dist/components/${file}`, join(compDir, file), budget));
   }
 

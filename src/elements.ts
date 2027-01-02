@@ -35,7 +35,7 @@ import { PtTooltip } from './components/pt-tooltip';
 import { PtMenu, PtMenuItem } from './components/pt-menu';
 import { PtChip } from './components/pt-chip';
 import { PtOtpInput } from './components/pt-otp-input';
-import { PtCombobox } from './components/pt-combobox';
+import { PtCombobox, type PtComboboxOption } from './components/pt-combobox';
 import { PtDateInput } from './components/pt-date-input';
 import { PtFileInput } from './components/pt-file-input';
 import { PtTab, PtTabPanel, PtTabs } from './components/pt-tabs';
@@ -161,4 +161,4 @@ export {
   PtCodeBlock,
 };
 
-export type { EnvironmentState, LowPowerSnapshot, PintaEnvironmentOptions, PintaPowerMode, PintaTheme, PintaThemeFamily };
+export type { EnvironmentState, LowPowerSnapshot, PintaEnvironmentOptions, PintaPowerMode, PintaTheme, PintaThemeFamily, PtComboboxOption };

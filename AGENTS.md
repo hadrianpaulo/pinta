@@ -97,7 +97,7 @@ Hard invariants (do not break):
 - **Reserve red in medical apps:** In `data-family="medical"` apps, keep primary buttons in *Sambong* teal (`--pt-primary`) and reserve red (`tone="danger"`, `--pt-danger-*`) for drug allergies, contraindications, and safety stops.
 - **Tokens CSS comment trap:** Never put literal `[data-theme="..."]` strings inside CSS comments in `src/tokens/tokens.css` or `src/tokens/medical.css` (build and test parsers match the first occurrence).
 - **Accessibility and contrast:** Pass `tests/contrast.test.ts` (WCAG 2.2 AA/AAA plus APCA-W3 `|Lc| >= 75` body, `>= 60` UI) and `axe-core` WCAG 2.2 AA scans.
-- **Performance budgets (Brotli-11):** `dist/pinta.js <= 31.5 KB`, `dist/pinta.css <= 5.3 KB`, `dist/tokens.css <= 1.9 KB`, `dist/medical.css <= 1.25 KB`, shared chunk `<= 2.0 KB`, standard components `<= 2.35 KB`, complex widgets (`pt-combobox`, `pt-file-input`) `<= 2.95 KB`.
+- **Performance budgets (Brotli-11):** `dist/pinta.js <= 33.2 KB`, `dist/pinta.css <= 5.3 KB`, `dist/tokens.css <= 1.9 KB`, `dist/medical.css <= 1.25 KB`, shared chunk `<= 2.0 KB`, standard components `<= 2.35 KB`, `pt-file-input <= 2.95 KB`, `pt-combobox <= 5.2 KB`.
 - **Writing style:** Zero em-dashes (`U+2014` or HTML entity) across code and docs. Pass STE100 strict checks on all Markdown files.
 - **SemVer freeze:** Do not remove or break `1.x` tags, attributes, events, tokens, or exports documented in [docs/API_STABILITY.md](./docs/API_STABILITY.md).
 

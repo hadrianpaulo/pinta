@@ -445,7 +445,7 @@
     },
     {
       "name": "pt-combobox",
-      "description": "Form-associated searchable combobox (`<pt-combobox>`). Uses Popover API top-layer listbox, result capping (`max-results`), blur sync, and full FACE validity.",
+      "description": "High-performance form-associated searchable combobox (`<pt-combobox>`). Supports programmatic `.options` datasets (50k+ rows), diacritic-folded prefix-first indexing, DOM node pooling, match highlighting, groups, clearable/loading/debounced async search, and Popover top-layer.",
       "attributes": [
         {
           "name": "label"
@@ -470,6 +470,18 @@
         },
         {
           "name": "max-results"
+        },
+        {
+          "name": "clearable"
+        },
+        {
+          "name": "loading"
+        },
+        {
+          "name": "debounce"
+        },
+        {
+          "name": "open"
         },
         {
           "name": "lang"

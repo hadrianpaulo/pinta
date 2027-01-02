@@ -32,7 +32,7 @@ registerLocale('ceb', {
 setLanguage('ceb');
 ```
 
-Built-in override keys (42) include `alert.close`, `avatar.label`, `breadcrumbs.label`, `button.loading`, `checkbox.required`, `code.copied`, `code.copy`, `combobox.empty`, `combobox.required`, `date.invalid`, `date.required`, `dialog.close`, `dialog.label`, `drawer.close`, `drawer.label`, `file.cta`, `file.label`, `file.required`, `input.required`, `navbar.label`, `navbar.toggle`, `net.offline`, `net.online`, `net.retry`, `net.saver`, `net.saverBtn`, `net.saverOff`, `net.slow`, `otp.label`, `otp.required`, `pagination.next`, `pagination.nextPage`, `pagination.prev`, `pagination.prevPage`, `progress.label`, `radio.required`, `select.required`, `skeleton.loading`, `table.label`, `textarea.invalid`, `theme.toggle`, and `toast.close`.
+Built-in override keys (44) include `alert.close`, `avatar.label`, `breadcrumbs.label`, `button.loading`, `checkbox.required`, `code.copied`, `code.copy`, `combobox.clear`, `combobox.empty`, `combobox.loading`, `combobox.required`, `date.invalid`, `date.required`, `dialog.close`, `dialog.label`, `drawer.close`, `drawer.label`, `file.cta`, `file.label`, `file.required`, `input.required`, `navbar.label`, `navbar.toggle`, `net.offline`, `net.online`, `net.retry`, `net.saver`, `net.saverBtn`, `net.saverOff`, `net.slow`, `otp.label`, `otp.required`, `pagination.next`, `pagination.nextPage`, `pagination.prev`, `pagination.prevPage`, `progress.label`, `radio.required`, `select.required`, `skeleton.loading`, `table.label`, `textarea.invalid`, `theme.toggle`, and `toast.close`.
 
 Ready-to-import locale packs are available at `pinta-ui/locales/ceb`, `pinta-ui/locales/ilo`, `pinta-ui/locales/hil`, and `pinta-ui/locales/war` (or all at once from `pinta-ui/locales`).
 
