@@ -2,6 +2,18 @@
 
 All notable changes to Pinta (`pinta-ui`) live here.
 
+## 1.7.0 (2027-01-02)
+
+- Fixed `<pt-combobox>` blur-clear bug so `pt-change` fires whenever the selected value changes to empty.
+- Added `accent="danger"` across `<pt-card>`, `<pt-dialog>`, and `<pt-drawer>` for clinical safety-hold emphasis.
+- Added controlled `value` selection and header-only hidden `.panels` support to `<pt-tabs>`.
+- Added `busy` guards, cancelable `pt-before-close` events, and shared modal stacking to `<pt-dialog>` and `<pt-drawer>`.
+- Added `<pt-table stacked>` mobile card-row styling, zero-JS `.pt-btn-*` variants, form controls, `.pt-bento`, `.pt-kpi`, and `.pt-chart` utilities in `@layer pinta`.
+- Added 6 new modules (8 tags): `<pt-segmented>`, `<pt-stat>`, `<pt-tile-group>` / `<pt-tile>`, `<pt-timeline>` / `<pt-timeline-item>`, `<pt-tallman>`, and `<pt-bar-chart>`.
+- Added standalone `pinta-ui/contrast` (WCAG 2.2 and APCA-W3 helpers) and opt-in `pinta-ui/ph/psgc` (full PSA 2026-Q3 dataset with 1,642 cities).
+- Added circadian `resolveAutoTheme()`, `shiftAuto`, `previewTheme()`, and `clearThemePreview()` in `pinta-ui/environment` and updated `theme-init.js`.
+- Added `syncPintaProps()` and zero-dependency `createReactWrappers()` in `pinta-ui/react`.
+
 ## 1.6.0 (2027-01-02)
 
 - Upgraded `<pt-combobox>` with zero-DOM `.options` support (50,000+ rows), diacritic-folded prefix-first search, DOM pooling, and `<mark>` match highlights.

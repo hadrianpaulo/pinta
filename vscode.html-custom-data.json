@@ -165,6 +165,30 @@
       ]
     },
     {
+      "name": "pt-bar-chart",
+      "description": "Zero-dependency inline SVG horizontal bar chart with an accessible table mirror.",
+      "attributes": [
+        {
+          "name": "label"
+        },
+        {
+          "name": "unit"
+        },
+        {
+          "name": "max"
+        },
+        {
+          "name": "compact"
+        },
+        {
+          "name": "show-values"
+        },
+        {
+          "name": "data"
+        }
+      ]
+    },
+    {
       "name": "pt-breadcrumbs",
       "description": "Accessible breadcrumb trail (`<pt-breadcrumbs>`). Marks the last slotted item with `aria-current=\"page\"` and preserves 44px touch targets.",
       "attributes": [
@@ -319,6 +343,9 @@
             },
             {
               "name": "lagundi"
+            },
+            {
+              "name": "danger"
             }
           ]
         },
@@ -549,6 +576,9 @@
           ]
         },
         {
+          "name": "busy"
+        },
+        {
           "name": "size",
           "values": [
             {
@@ -588,6 +618,9 @@
             },
             {
               "name": "lagundi"
+            },
+            {
+              "name": "danger"
             }
           ]
         },
@@ -649,6 +682,9 @@
             },
             {
               "name": "lagundi"
+            },
+            {
+              "name": "danger"
             }
           ]
         },
@@ -662,6 +698,9 @@
               "name": "false"
             }
           ]
+        },
+        {
+          "name": "busy"
         },
         {
           "name": "close-label"
@@ -1035,6 +1074,38 @@
       ]
     },
     {
+      "name": "pt-segmented",
+      "description": "Pinta PtSegmented custom element (<pt-segmented>).",
+      "attributes": [
+        {
+          "name": "value"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "label"
+        },
+        {
+          "name": "size",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            }
+          ]
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
       "name": "pt-select",
       "description": "Pinta PtSelect custom element (<pt-select>).",
       "attributes": [
@@ -1103,6 +1174,73 @@
       ]
     },
     {
+      "name": "pt-stat",
+      "description": "Pinta PtStat custom element (<pt-stat>).",
+      "attributes": [
+        {
+          "name": "label"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "meta"
+        },
+        {
+          "name": "delta"
+        },
+        {
+          "name": "trend",
+          "values": [
+            {
+              "name": "up"
+            },
+            {
+              "name": "down"
+            },
+            {
+              "name": "neutral"
+            }
+          ]
+        },
+        {
+          "name": "accent",
+          "values": [
+            {
+              "name": "loko"
+            },
+            {
+              "name": "sibukaw"
+            },
+            {
+              "name": "tayum"
+            },
+            {
+              "name": "anahaw"
+            },
+            {
+              "name": "dulaw"
+            },
+            {
+              "name": "sambong"
+            },
+            {
+              "name": "lagundi"
+            },
+            {
+              "name": "danger"
+            }
+          ]
+        },
+        {
+          "name": "loading"
+        },
+        {
+          "name": "compact"
+        }
+      ]
+    },
+    {
       "name": "pt-switch",
       "description": "Pinta PtSwitch custom element (<pt-switch>).",
       "attributes": [
@@ -1154,6 +1292,9 @@
           "name": "flush"
         },
         {
+          "name": "stacked"
+        },
+        {
           "name": "lang"
         }
       ]
@@ -1167,6 +1308,9 @@
         },
         {
           "name": "disabled"
+        },
+        {
+          "name": "value"
         }
       ]
     },
@@ -1192,6 +1336,18 @@
               "name": "capiz"
             }
           ]
+        },
+        {
+          "name": "value"
+        }
+      ]
+    },
+    {
+      "name": "pt-tallman",
+      "description": "Renders drug names with ISMP/PH Tall Man lettering visually while keeping the screen-reader announcement natural and un-spelled.",
+      "attributes": [
+        {
+          "name": "text"
         }
       ]
     },
@@ -1271,6 +1427,123 @@
         },
         {
           "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-tile",
+      "description": "Selectable card option used inside `<pt-tile-group>`.",
+      "attributes": [
+        {
+          "name": "value"
+        },
+        {
+          "name": "heading"
+        },
+        {
+          "name": "description"
+        },
+        {
+          "name": "checked"
+        },
+        {
+          "name": "disabled"
+        }
+      ]
+    },
+    {
+      "name": "pt-tile-group",
+      "description": "Form-associated grid of selectable `<pt-tile>` options in radio or checkbox mode.",
+      "attributes": [
+        {
+          "name": "type",
+          "values": [
+            {
+              "name": "radio"
+            },
+            {
+              "name": "checkbox"
+            }
+          ]
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "label"
+        },
+        {
+          "name": "columns"
+        },
+        {
+          "name": "required"
+        },
+        {
+          "name": "disabled"
+        },
+        {
+          "name": "error"
+        },
+        {
+          "name": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pt-timeline-item",
+      "description": "Ordered vertical or horizontal step timeline item.",
+      "attributes": [
+        {
+          "name": "status",
+          "values": [
+            {
+              "name": "done"
+            },
+            {
+              "name": "current"
+            },
+            {
+              "name": "pending"
+            },
+            {
+              "name": "danger"
+            }
+          ]
+        },
+        {
+          "name": "heading"
+        },
+        {
+          "name": "meta"
+        },
+        {
+          "name": "value"
+        },
+        {
+          "name": "interactive"
+        }
+      ]
+    },
+    {
+      "name": "pt-timeline",
+      "description": "Accessible vertical or horizontal scrollable step timeline container.",
+      "attributes": [
+        {
+          "name": "orientation",
+          "values": [
+            {
+              "name": "vertical"
+            },
+            {
+              "name": "horizontal"
+            }
+          ]
+        },
+        {
+          "name": "label"
         }
       ]
     },
@@ -1427,6 +1700,9 @@
             },
             {
               "name": "lagundi"
+            },
+            {
+              "name": "danger"
             }
           ]
         }

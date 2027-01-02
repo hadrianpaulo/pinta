@@ -85,7 +85,7 @@ export function deepActiveElement(root: Document | ShadowRoot = document): HTMLE
 
 /** Validates whether an accent token name is a supported Pinta lintel/divider pigment. */
 export const isPintaAccent = (v: string | null): boolean =>
-  /^(loko|sibukaw|tayum|anahaw|dulaw|sambong|lagundi)$/.test(v ?? '');
+  /^(loko|sibukaw|tayum|anahaw|dulaw|sambong|lagundi|danger)$/.test(v ?? '');
 
 export interface SafeInternals {
   form: HTMLFormElement | null;

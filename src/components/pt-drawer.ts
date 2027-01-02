@@ -1,7 +1,9 @@
 import { PintaElement, deepActiveElement, defineComponent, isPintaAccent, nextUid } from '../core/base';
 
+const modalStack = ((globalThis as unknown as Record<symbol, HTMLElement[]>)[Symbol.for('pinta.modalStack')] ??= []);
+
 const FOCUSABLE_SEL =
-  'button,a[href],input,select,textarea,pt-button,pt-input,pt-select,pt-checkbox,pt-radio,pt-textarea,pt-switch,pt-tab,pt-combobox,pt-date-input,pt-file-input,pt-otp-input,pt-chip,pt-theme-toggle,pt-code-block,summary,[contenteditable],[tabindex]:not([tabindex="-1"])';
+  'button,a[href],input,select,textarea,pt-button,pt-input,pt-select,pt-checkbox,pt-radio,pt-textarea,pt-switch,pt-tab,pt-combobox,pt-date-input,pt-file-input,pt-otp-input,pt-chip,pt-theme-toggle,pt-code-block,pt-segmented,pt-tile,summary,[contenteditable],[tabindex]:not([tabindex="-1"])';
 
 const CSS = /*css*/ `
 :host{display:contents}
@@ -25,6 +27,7 @@ dialog:not([open]){display:none}
 .lintel.dulaw{background:var(--pt-accent-dulaw)}
 .lintel.sambong{background:var(--pt-accent-sambong)}
 .lintel.lagundi{background:var(--pt-accent-lagundi)}
+.lintel.danger{background:var(--pt-danger-border)}
 .head{
   display:flex;align-items:center;justify-content:space-between;gap:var(--pt-space-3,12px);
   padding:var(--pt-space-4,16px) var(--pt-space-5,20px);
@@ -50,7 +53,7 @@ h2{margin:0;font:700 var(--pt-text-lg,1.125rem)/1.25 var(--pt-font-display)}
 `;
 
 export class PtDrawer extends PintaElement {
-  static observedAttributes = ['open', 'heading', 'placement', 'accent', 'dismissible', 'close-label', 'aria-label', 'lang'];
+  static observedAttributes = ['open', 'heading', 'placement', 'accent', 'dismissible', 'busy', 'close-label', 'aria-label', 'lang'];
   private _onLang = () => this._sync();
   private _dialog: HTMLDialogElement;
   private _lintel: HTMLDivElement;
@@ -105,6 +108,8 @@ export class PtDrawer extends PintaElement {
 
   disconnectedCallback(): void {
     document.removeEventListener('pt-lang-change', this._onLang);
+    const idx = modalStack.indexOf(this);
+    if (idx >= 0) modalStack.splice(idx, 1);
     if (typeof this._dialog.close === 'function' && this._dialog.open) this._dialog.close();
     this._prevFocus = null;
   }
@@ -128,6 +133,13 @@ export class PtDrawer extends PintaElement {
     return this.getAttribute('dismissible') !== 'false';
   }
 
+  get busy(): boolean {
+    return this.getBool('busy');
+  }
+  set busy(v: boolean) {
+    this.setBool('busy', v);
+  }
+
   show(): void {
     if (!this.open) this.open = true;
     else this._show();
@@ -135,6 +147,16 @@ export class PtDrawer extends PintaElement {
 
   close(reason = 'programmatic'): void {
     if (!this.open && !this._dialog.open) return;
+    if (reason === 'close-button' || reason === 'escape' || reason === 'backdrop') {
+      if (this.busy) return;
+      const ev = new CustomEvent('pt-before-close', {
+        detail: { reason },
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      });
+      if (!this.dispatchEvent(ev)) return;
+    }
     this._hide(reason);
     this.removeAttribute('open');
   }
@@ -155,6 +177,7 @@ export class PtDrawer extends PintaElement {
       this._dialog.setAttribute('open', '');
     }
     this._dialog.setAttribute('aria-modal', 'true');
+    if (!modalStack.includes(this)) modalStack.push(this);
     const all = this._focusables();
     const target = this.querySelector<HTMLElement>('[autofocus]') ?? all.find((el) => el !== this._closeBtn) ?? all[0];
     if (target) target.focus();
@@ -167,6 +190,8 @@ export class PtDrawer extends PintaElement {
     if (typeof this._dialog.close === 'function' && this._dialog.open) this._dialog.close();
     else this._dialog.removeAttribute('open');
     this._dialog.removeAttribute('aria-modal');
+    const idx = modalStack.indexOf(this);
+    if (idx >= 0) modalStack.splice(idx, 1);
     if (wasOpen) {
       this._prevFocus?.focus?.();
       this._prevFocus = null;
@@ -175,6 +200,7 @@ export class PtDrawer extends PintaElement {
   }
 
   private _onKeydown = (e: KeyboardEvent): void => {
+    if ((e.key === 'Escape' || e.key === 'Tab') && modalStack[modalStack.length - 1] !== this) return;
     if (e.key === 'Escape' && this.dismissible) {
       e.preventDefault();
       this.close('escape');
@@ -214,7 +240,11 @@ export class PtDrawer extends PintaElement {
       this._dialog.removeAttribute('aria-labelledby');
       this._dialog.setAttribute('aria-label', this.getAttribute('aria-label') ?? this.t('drawer.label', 'Drawer', 'Panel'));
     }
+    const busy = this.busy;
     this._closeBtn.hidden = !this.dismissible;
+    this._closeBtn.disabled = busy;
+    if (busy) this._dialog.setAttribute('aria-busy', 'true');
+    else this._dialog.removeAttribute('aria-busy');
     this._closeBtn.setAttribute('aria-label', this.getAttribute('close-label') ?? this.t('drawer.close', 'Close drawer', 'Isara ang panel'));
   }
 }

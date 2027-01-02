@@ -24,7 +24,7 @@ async function run(): Promise<void> {
   mkdirSync(join(SITE, 'examples', 'botika-klinika'), { recursive: true });
 
   // Copy built assets into site/assets/
-  for (const file of ['pinta.css', 'tokens.css', 'medical.css', 'pinta.js', 'environment.js', 'ph.js', 'theme-init.js']) {
+  for (const file of ['pinta.css', 'tokens.css', 'medical.css', 'pinta.js', 'environment.js', 'contrast.js', 'ph.js', 'psgc.js', 'theme-init.js']) {
     cpSync(join(DIST, file), join(SITE, 'assets', file));
   }
   if (existsSync(join(DIST, 'components'))) {
@@ -56,7 +56,7 @@ async function run(): Promise<void> {
   // Emit llms.txt and llms-full.txt for AI coding agents and web-fetching tools
   const llmsTxt = `# Pinta (pinta-ui)
 
-> Zero-dependency Modern Filipino UI Kit and standards-based Web Components (34 modules, 40 tags) built for WCAG 2.2 AA/AAA accessibility, APCA-W3 contrast, low-power devices, and slow connections.
+> Zero-dependency Modern Filipino UI Kit and standards-based Web Components (40 modules, 48 tags) built for WCAG 2.2 AA/AAA accessibility, APCA-W3 contrast, low-power devices, and slow connections.
 
 ## Quick Links
 - [Documentation](${BASE_URL}/)
@@ -71,19 +71,21 @@ async function run(): Promise<void> {
 
 ## Core Entrypoints
 - \`pinta-ui\`: Full auto-registering bundle + helpers
-- \`pinta-ui/pinta.css\`: Tokens + medical themes + \`@layer pinta\` layout and typography primitives (including \`.pt-dosage\`, \`.pt-tallman\`, \`.pt-bottom-nav\`, \`.pt-shell\`, \`.pt-split\`, \`.pt-bar\`, \`.pt-auth-shell\`, \`.pt-display-sans\`)
+- \`pinta-ui/pinta.css\`: Tokens + medical themes + \`@layer pinta\` layout, zero-JS button/form/bento/KPI/chart, and \`pt-table[stacked]\` primitives
 - \`pinta-ui/tokens.css\`: Design tokens only (\`araw\`, \`gabi\`, \`tirik\`, Lite mode)
 - \`pinta-ui/medical.css\`: Medical and pharmaceutical themes (\`lunas\`, \`bantay\`, \`linaw\`)
 - \`pinta-ui/elements\`: Side-effect-free element classes for tree-shaking
-- \`pinta-ui/environment\`: SSR-safe \`initPintaEnvironment\`, \`setTheme\`, \`setThemeFamily\`, \`setPowerMode\`, \`setLanguage\`, \`registerLocale\`, \`announce\`, \`THEME_INIT_SNIPPET\`
-- \`pinta-ui/theme-init.js\`: Zero-FOUC synchronous \`<head>\` initializer for SSR/SSG sites
+- \`pinta-ui/environment\`: SSR-safe \`initPintaEnvironment\` (with \`shiftAuto\`), \`resolveAutoTheme\`, \`previewTheme\`, \`clearThemePreview\`, \`setTheme\`, \`setThemeFamily\`, \`setPowerMode\`, \`setLanguage\`, \`registerLocale\`, \`announce\`, \`THEME_INIT_SNIPPET\`
+- \`pinta-ui/contrast\`: Standalone WCAG 2.2 and APCA-W3 contrast auditing helpers
+- \`pinta-ui/theme-init.js\`: Zero-FOUC synchronous \`<head>\` initializer for SSR/SSG sites (restores \`family\`, \`theme\`, \`power\`, \`lang\`, and \`data-shift-auto\`)
 - \`pinta-ui/ph\`: \`formatPHP\`, \`normalizePHMobile\`, \`isValidPHMobile\`, \`PH_REGIONS\`, \`getProvincesByRegion\`, \`getCitiesByProvince\`
-- \`pinta-ui/locales/{ceb,ilo,hil,war}\`: Ready-to-import Philippine regional locale packs
-- \`pinta-ui/react\`, \`pinta-ui/vue\`, \`pinta-ui/jsx\`, \`pinta-ui/svelte\`, \`pinta-ui/solid\`: Framework adapters and types
+- \`pinta-ui/ph/psgc\`: Opt-in full PSA 2026-Q3 PSGC dataset (18 regions, 82 provinces, 1,642 cities/municipalities)
+- \`pinta-ui/locales/{ceb,ilo,hil,war}\`: Ready-to-import Philippine regional locale packs (44 keys)
+- \`pinta-ui/react\`, \`pinta-ui/vue\`, \`pinta-ui/jsx\`, \`pinta-ui/svelte\`, \`pinta-ui/solid\`: Framework adapters (\`createReactWrappers\`, \`syncPintaProps\`) and types
 
 ## Highlights
-- 34 component modules (40 custom elements), including \`<pt-theme-toggle>\` and \`<pt-code-block>\`.
-- Zero-JS SSR classes: \`.pt-btn\`, \`.pt-pill\`, rich \`.pt-prose\`, \`.pt-brand-mark\`, \`.pt-footer\`, and \`@media print\`.
+- 40 component modules (48 custom elements), including \`<pt-combobox>\`, \`<pt-segmented>\`, \`<pt-stat>\`, \`<pt-tile-group>\`, \`<pt-timeline>\`, \`<pt-tallman>\`, \`<pt-bar-chart>\`, \`<pt-theme-toggle>\`, and \`<pt-code-block>\`.
+- Zero-JS SSR classes: \`.pt-btn\` (\`sm\`/\`lg\`/\`danger\`/\`ghost\`/\`active\`), \`.pt-field\`/\`.pt-input\`/\`.pt-select\`/\`.pt-textarea\`/\`.pt-range\`/\`.pt-check\`, \`.pt-bento\`, \`.pt-kpi\`, \`.pt-chart\`, \`pt-table[stacked]\`, rich \`.pt-prose\`, \`.pt-footer\`, and \`@media print\`.
 
 ## Key Rules
 - Use \`accent="sibukaw"\` (secular sappanwood red) in new code; \`loko\` is retained for v1.x compatibility only.

@@ -89,10 +89,12 @@ async function run(): Promise<void> {
   const failures: string[] = [];
 
   const rows: Row[] = [
-    measure('dist/pinta.js', join(DIST, 'pinta.js'), 33.2 * 1024),
-    measure('dist/pinta.css', join(DIST, 'pinta.css'), 5.3 * 1024),
+    measure('dist/pinta.js', join(DIST, 'pinta.js'), 41.0 * 1024),
+    measure('dist/pinta.css', join(DIST, 'pinta.css'), 6.2 * 1024),
     measure('dist/tokens.css', join(DIST, 'tokens.css'), 1.9 * 1024),
     measure('dist/medical.css', join(DIST, 'medical.css'), 1.25 * 1024),
+    measure('dist/contrast.js', join(DIST, 'contrast.js'), 1.2 * 1024),
+    measure('dist/psgc.js', join(DIST, 'psgc.js'), 14.0 * 1024),
   ];
 
   const compDir = join(DIST, 'components');
@@ -102,9 +104,11 @@ async function run(): Promise<void> {
       ? 2.0 * 1024
       : file === 'pt-combobox.js'
         ? 5.2 * 1024
-        : file === 'pt-file-input.js'
-          ? 2.95 * 1024
-          : 2.35 * 1024;
+        : file === 'pt-tile-group.js'
+          ? 3.7 * 1024
+          : file === 'pt-file-input.js'
+            ? 2.95 * 1024
+            : 2.55 * 1024;
     rows.push(measure(`dist/components/${file}`, join(compDir, file), budget));
   }
 
@@ -142,7 +146,7 @@ async function run(): Promise<void> {
   for (const file of externalCheckFiles) {
     const content = readFileSync(file, 'utf8');
     const urls = content.match(/https?:\/\/[^\s"'`)>]+/g) ?? [];
-    const bad = urls.filter((u) => !u.startsWith('http://www.w3.org/'));
+    const bad = urls.filter((u) => !u.startsWith('http://www.w3.org/') && !u.startsWith('https://psa.gov.ph/'));
     if (bad.length) {
       failures.push(`External URL found in ${file}: ${bad.join(', ')}`);
     }

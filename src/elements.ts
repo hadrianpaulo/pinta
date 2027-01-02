@@ -4,21 +4,27 @@ import { PintaElement, adoptStyles, deepActiveElement, defineComponent, getCache
 import {
   THEME_INIT_SNIPPET,
   announce,
+  clearThemePreview,
   detectLowPowerEnvironment,
   getEnvironmentState,
   getLocaleString,
   initPintaEnvironment,
+  previewTheme,
   registerLocale,
+  resolveAutoTheme,
   setLanguage,
   setPowerMode,
   setTheme,
   setThemeFamily,
+  type AutoThemeReason,
+  type AutoThemeResolution,
   type EnvironmentState,
   type LowPowerSnapshot,
   type PintaEnvironmentOptions,
   type PintaPowerMode,
   type PintaTheme,
   type PintaThemeFamily,
+  type ResolveAutoThemeOptions,
 } from './core/environment';
 
 import { PtButton } from './components/pt-button';
@@ -55,6 +61,12 @@ import { PtPagination } from './components/pt-pagination';
 import { PtTable } from './components/pt-table';
 import { PtThemeToggle } from './components/pt-theme-toggle';
 import { PtCodeBlock } from './components/pt-code-block';
+import { PtSegmented, type PtSegmentedOption } from './components/pt-segmented';
+import { PtStat } from './components/pt-stat';
+import { PtTile, PtTileGroup } from './components/pt-tile-group';
+import { PtTimeline, PtTimelineItem } from './components/pt-timeline';
+import { PtTallman, formatTallManParts, type TallManPart } from './components/pt-tallman';
+import { PtBarChart, type PtBarChartDatum } from './components/pt-bar-chart';
 
 /** Pure map of all Pinta element classes (no automatic registration). */
 export const PINTA_ELEMENTS = {
@@ -98,6 +110,14 @@ export const PINTA_ELEMENTS = {
   PtTable,
   PtThemeToggle,
   PtCodeBlock,
+  PtSegmented,
+  PtStat,
+  PtTile,
+  PtTileGroup,
+  PtTimeline,
+  PtTimelineItem,
+  PtTallman,
+  PtBarChart,
 } as const;
 
 export {
@@ -110,11 +130,14 @@ export {
   nextUid,
   THEME_INIT_SNIPPET,
   announce,
+  clearThemePreview,
   detectLowPowerEnvironment,
   getEnvironmentState,
   getLocaleString,
   initPintaEnvironment,
+  previewTheme,
   registerLocale,
+  resolveAutoTheme,
   setLanguage,
   setPowerMode,
   setTheme,
@@ -159,6 +182,15 @@ export {
   PtTable,
   PtThemeToggle,
   PtCodeBlock,
+  PtSegmented,
+  PtStat,
+  PtTile,
+  PtTileGroup,
+  PtTimeline,
+  PtTimelineItem,
+  PtTallman,
+  formatTallManParts,
+  PtBarChart,
 };
 
-export type { EnvironmentState, LowPowerSnapshot, PintaEnvironmentOptions, PintaPowerMode, PintaTheme, PintaThemeFamily, PtComboboxOption };
+export type { AutoThemeReason, AutoThemeResolution, EnvironmentState, LowPowerSnapshot, PintaEnvironmentOptions, PintaPowerMode, PintaTheme, PintaThemeFamily, PtBarChartDatum, PtComboboxOption, PtSegmentedOption, ResolveAutoThemeOptions, TallManPart };

@@ -135,13 +135,13 @@ const BOOL_ATTRS = new Set([
   'disabled', 'loading', 'open', 'checked', 'indeterminate', 'required', 'readonly', 'compact', 'dot',
   'striped', 'sticky', 'multiple', 'compress', 'selected', 'removable', 'include-auto', 'auto-grow',
   'single', 'show-value', 'show-online',
-  'lazy', 'full-width', 'icon-only', 'stacked', 'interactive', 'active', 'eager', 'clearable', 'invalid', 'flush',
+  'lazy', 'full-width', 'icon-only', 'stacked', 'interactive', 'active', 'eager', 'clearable', 'invalid', 'flush', 'busy', 'show-values',
 ]);
 
 const TRI_STATE_BOOL_ATTRS = new Set(['dismissible', 'pressed']);
 
 const ATTR_UNIONS: Record<string, string[]> = {
-  accent: ['loko', 'sibukaw', 'tayum', 'anahaw', 'dulaw', 'sambong', 'lagundi'],
+  accent: ['loko', 'sibukaw', 'tayum', 'anahaw', 'dulaw', 'sambong', 'lagundi', 'danger'],
   family: ['default', 'medical'],
   mode: ['cycle', 'segmented'],
 };
@@ -161,6 +161,11 @@ const TAG_ATTR_UNIONS: Record<string, Record<string, string[]>> = {
   'pt-button': { size: ['sm', 'md', 'lg'] },
   'pt-drawer': { placement: ['start', 'end', 'bottom'] },
   'pt-weave-divider': { pattern: ['calado', 'banig', 'capiz', 'inabel'] },
+  'pt-segmented': { size: ['sm', 'md'] },
+  'pt-stat': { trend: ['up', 'down', 'neutral'] },
+  'pt-tile-group': { type: ['radio', 'checkbox'] },
+  'pt-timeline': { orientation: ['vertical', 'horizontal'] },
+  'pt-timeline-item': { status: ['done', 'current', 'pending', 'danger'] },
 };
 
 const TAG_VARIANT_UNIONS: Record<string, string[]> = {
@@ -438,6 +443,30 @@ async function run(): Promise<void> {
   });
   if (!phResult.success) {
     console.error('Bundle failed (ph.js):', phResult.logs);
+    process.exit(1);
+  }
+  const contrastResult = await Bun.build({
+    entrypoints: [join(SRC, 'core', 'contrast.ts')],
+    outdir: DIST,
+    naming: 'contrast.js',
+    target: 'browser',
+    format: 'esm',
+    minify: true,
+  });
+  if (!contrastResult.success) {
+    console.error('Bundle failed (contrast.js):', contrastResult.logs);
+    process.exit(1);
+  }
+  const psgcResult = await Bun.build({
+    entrypoints: [join(SRC, 'core', 'psgc.ts')],
+    outdir: DIST,
+    naming: 'psgc.js',
+    target: 'browser',
+    format: 'esm',
+    minify: true,
+  });
+  if (!psgcResult.success) {
+    console.error('Bundle failed (psgc.js):', psgcResult.logs);
     process.exit(1);
   }
   const initResult = await Bun.build({

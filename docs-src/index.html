@@ -241,7 +241,7 @@
         </p>
         <div class="pt-cluster">
           <pt-badge tone="info" dot>34 Modules</pt-badge>
-          <pt-badge tone="success" dot>32.67 KB Brotli</pt-badge>
+          <pt-badge tone="success" dot>40.14 KB Brotli</pt-badge>
           <pt-badge tone="neutral" dot>0 Runtime Deps</pt-badge>
           <pt-badge tone="neutral" dot>WCAG AA/AAA</pt-badge>
         </div>
@@ -371,7 +371,7 @@
           <pt-tab>Feedback &amp; Lite (7)</pt-tab>
         </pt-tabs>
       </div>
-      <p id="comp-count" class="comp-meta" role="status" aria-live="polite" style="margin:0 0 var(--pt-space-3)">Showing 33 component cards (34 modules).</p>
+      <p id="comp-count" class="comp-meta" role="status" aria-live="polite" style="margin:0 0 var(--pt-space-3)">Showing 39 component cards (40 modules).</p>
       <pt-alert id="comp-empty" tone="info" heading="No matching components" hidden>Try another keyword or clear the search box with Escape.</pt-alert>
 
       <div class="ref-grid" id="ref-grid">
@@ -783,6 +783,83 @@ toast.show('Saved to your offline list.');</pre></div>
           <div class="code-box"><pre>&lt;pt-tooltip text="Copy code"&gt;&lt;pt-button icon-only aria-label="Copy"&gt;⧉&lt;/pt-button&gt;&lt;/pt-tooltip&gt;</pre></div>
           <div slot="footer" class="space-between"><span class="comp-meta">Placements: top, bottom, start, end</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-tooltip text=&quot;Copy code&quot;&gt;&lt;pt-button variant=&quot;outline&quot;&gt;Hover me&lt;/pt-button&gt;&lt;/pt-tooltip&gt;">Copy</pt-button></div>
         </pt-card>
+
+        <!-- 20. pt-segmented -->
+        <pt-card variant="capiz" accent="sambong" data-cat="nav" data-tags="segmented pill toggle radio window theme language">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-segmented&gt;</h3><pt-badge compact tone="info">1.76 KB br</pt-badge></div>
+          <p class="comp-meta">Accessible <code>role="radiogroup"</code> pill bar for date windows, filters, and languages.</p>
+          <div class="preview">
+            <pt-segmented label="Reporting window" value="30d">
+              <option value="7d">7d</option>
+              <option value="30d">30d</option>
+              <option value="90d">90d</option>
+            </pt-segmented>
+          </div>
+          <div class="code-box"><pre>&lt;pt-segmented label="Window" value="30d"&gt;&lt;option value="7d"&gt;7d&lt;/option&gt;&lt;/pt-segmented&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">Event: pt-change</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-segmented label=&quot;Window&quot; value=&quot;7d&quot;&gt;&lt;option value=&quot;7d&quot;&gt;7d&lt;/option&gt;&lt;option value=&quot;30d&quot;&gt;30d&lt;/option&gt;&lt;/pt-segmented&gt;">Copy</pt-button></div>
+        </pt-card>
+
+        <!-- 21. pt-stat -->
+        <pt-card variant="capiz" accent="lagundi" data-cat="feedback" data-tags="stat kpi metric trend dashboard loading">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-stat&gt;</h3><pt-badge compact tone="info">1.48 KB br</pt-badge></div>
+          <p class="comp-meta">Capiz KPI metric card with tabular numerals, trend delta badge, and loading pulse.</p>
+          <div class="preview">
+            <pt-stat label="Verified Orders" value="142" delta="+12%" trend="up" meta="Last 30 days" accent="sambong" compact></pt-stat>
+          </div>
+          <div class="code-box"><pre>&lt;pt-stat label="Orders" value="142" delta="+12%" trend="up"&gt;&lt;/pt-stat&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">Tabular lining numerals</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-stat label=&quot;Orders&quot; value=&quot;142&quot; delta=&quot;+12%&quot; trend=&quot;up&quot;&gt;&lt;/pt-stat&gt;">Copy</pt-button></div>
+        </pt-card>
+
+        <!-- 22. pt-tile-group -->
+        <pt-card variant="capiz" accent="tayum" data-cat="forms" data-tags="tile group radio checkbox payment gcash maya triage form">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-tile-group&gt;</h3><pt-badge compact tone="info">3.38 KB br</pt-badge></div>
+          <p class="comp-meta">Form-associated tactile card selector for payment rails, dosage forms, and triage.</p>
+          <div class="preview">
+            <pt-tile-group label="Payment rail" value="gcash" columns="2">
+              <pt-tile value="gcash" heading="GCash" description="Instant wallet"></pt-tile>
+              <pt-tile value="bank" heading="Bank Transfer" description="PESONet / InstaPay"></pt-tile>
+            </pt-tile-group>
+          </div>
+          <div class="code-box"><pre>&lt;pt-tile-group label="Rail" value="gcash"&gt;&lt;pt-tile value="gcash" heading="GCash"&gt;&lt;/pt-tile&gt;&lt;/pt-tile-group&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">Radio &amp; checkbox · Event: pt-change</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-tile-group label=&quot;Rail&quot; value=&quot;gcash&quot;&gt;&lt;pt-tile value=&quot;gcash&quot; heading=&quot;GCash&quot;&gt;&lt;/pt-tile&gt;&lt;/pt-tile-group&gt;">Copy</pt-button></div>
+        </pt-card>
+
+        <!-- 23. pt-timeline -->
+        <pt-card variant="capiz" accent="anahaw" data-cat="nav" data-tags="timeline stepper progress order tracking horizontal vertical">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-timeline&gt;</h3><pt-badge compact tone="info">1.91 KB br</pt-badge></div>
+          <p class="comp-meta">Vertical timeline or horizontal scrollable step rail with interactive step selection.</p>
+          <div class="preview">
+            <pt-timeline orientation="horizontal" label="Prescription stages">
+              <pt-timeline-item status="done" heading="Intake"></pt-timeline-item>
+              <pt-timeline-item status="current" heading="Verify"></pt-timeline-item>
+              <pt-timeline-item status="pending" heading="Dispatch"></pt-timeline-item>
+            </pt-timeline>
+          </div>
+          <div class="code-box"><pre>&lt;pt-timeline orientation="horizontal"&gt;&lt;pt-timeline-item status="current" heading="Verify"&gt;&lt;/pt-timeline-item&gt;&lt;/pt-timeline&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">Event: pt-step-select</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-timeline orientation=&quot;horizontal&quot;&gt;&lt;pt-timeline-item status=&quot;done&quot; heading=&quot;Intake&quot;&gt;&lt;/pt-timeline-item&gt;&lt;/pt-timeline&gt;">Copy</pt-button></div>
+        </pt-card>
+
+        <!-- 24. pt-tallman -->
+        <pt-card variant="capiz" accent="sambong" data-cat="feedback" data-tags="tallman drug clinical ismp lasa pharmacy medical safety">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-tallman&gt;</h3><pt-badge compact tone="info">1.30 KB br</pt-badge></div>
+          <p class="comp-meta">Accessible ISMP Tall-Man drug names with plain text preserved for screen readers.</p>
+          <div class="preview" style="font-size:var(--pt-text-sm)">
+            <span>Compare <pt-tallman text="hydralazine"></pt-tallman> vs <pt-tallman text="hydroxyzine"></pt-tallman></span>
+          </div>
+          <div class="code-box"><pre>&lt;pt-tallman text="glipizide 5 mg"&gt;&lt;/pt-tallman&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">20 ISMP &amp; compounding drugs</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-tallman text=&quot;glipizide 5 mg&quot;&gt;&lt;/pt-tallman&gt;">Copy</pt-button></div>
+        </pt-card>
+
+        <!-- 25. pt-bar-chart -->
+        <pt-card variant="capiz" accent="dulaw" data-cat="feedback" data-tags="chart bar svg analytics dashboard print accessible">
+          <div slot="header" class="space-between"><h3 class="comp-title">&lt;pt-bar-chart&gt;</h3><pt-badge compact tone="info">1.64 KB br</pt-badge></div>
+          <p class="comp-meta">Zero-dependency inline SVG bar chart bound to theme tokens with an SR table mirror.</p>
+          <div class="preview">
+            <pt-bar-chart label="Channel breakdown" data='[{"label":"Partner MD","value":18,"tone":"primary"},{"label":"D2C Intake","value":12,"tone":"sambong"}]' show-values compact></pt-bar-chart>
+          </div>
+          <div class="code-box"><pre>&lt;pt-bar-chart label="Mix" show-values&gt;&lt;/pt-bar-chart&gt;</pre></div>
+          <div slot="footer" class="space-between"><span class="comp-meta">SVG + SR table · Print-safe</span><pt-button variant="tonal" size="sm" data-copy="&lt;pt-bar-chart label=&quot;Mix&quot; show-values&gt;&lt;/pt-bar-chart&gt;">Copy</pt-button></div>
+        </pt-card>
       </div>
     </section>
 
@@ -953,7 +1030,7 @@ export function App() {
       <div class="section-head">
         <p class="pt-eyebrow">Tested in CI and Headless Chromium</p>
         <h2 id="bench-title" class="pt-display">A11y &amp; Low-Connectivity Budgets</h2>
-        <p class="pt-lead">CI runs 95 tests (including DOM-less SSR), checks contrast straight from <code>tokens.css</code>, runs <code>axe-core</code> WCAG 2.2 AA scans, and enforces Brotli budgets.</p>
+        <p class="pt-lead">CI runs 109 tests (including DOM-less SSR), checks contrast straight from <code>tokens.css</code>, runs <code>axe-core</code> WCAG 2.2 AA scans, and enforces Brotli budgets.</p>
       </div>
 
       <div class="two-col">
@@ -963,11 +1040,13 @@ export function App() {
             <table style="min-width:0">
               <thead><tr><th scope="col">Artifact</th><th scope="col" data-num>Brotli</th><th scope="col" data-num>Budget</th></tr></thead>
               <tbody>
-                <tr><th scope="row">dist/pinta.js (34 modules)</th><td data-num>32.67 KB</td><td data-num>33.20 KB</td></tr>
-                <tr><th scope="row">dist/pinta.css (@layer pinta)</th><td data-num>5.06 KB</td><td data-num>5.30 KB</td></tr>
+                <tr><th scope="row">dist/pinta.js (40 modules)</th><td data-num>40.14 KB</td><td data-num>41.00 KB</td></tr>
+                <tr><th scope="row">dist/pinta.css (@layer pinta)</th><td data-num>5.77 KB</td><td data-num>6.20 KB</td></tr>
                 <tr><th scope="row">dist/tokens.css</th><td data-num>1.79 KB</td><td data-num>1.90 KB</td></tr>
                 <tr><th scope="row">dist/medical.css</th><td data-num>1.08 KB</td><td data-num>1.25 KB</td></tr>
-                <tr><th scope="row">shared core chunk</th><td data-num>1.85 KB</td><td data-num>2.00 KB</td></tr>
+                <tr><th scope="row">dist/contrast.js (opt-in)</th><td data-num>0.62 KB</td><td data-num>1.20 KB</td></tr>
+                <tr><th scope="row">dist/psgc.js (opt-in, 1,642 cities)</th><td data-num>12.21 KB</td><td data-num>14.00 KB</td></tr>
+                <tr><th scope="row">shared core chunk</th><td data-num>1.89 KB</td><td data-num>2.00 KB</td></tr>
                 <tr><th scope="row">Single component</th><td data-num>0.64–4.83 KB</td><td data-num>5.20 KB</td></tr>
               </tbody>
             </table>
@@ -977,11 +1056,11 @@ export function App() {
         <pt-card variant="machuca" accent="anahaw">
           <h3 slot="header" style="margin:0;font-family:var(--pt-font-display)">CLI Scripts &amp; Local Build</h3>
           <div class="code-box"><pre>bun run build       # Bundle JS/CSS + .d.ts
-bun test            # 91 pass, 0 fail
+bun test            # 109 pass, 0 fail
 bun run perf        # Brotli budgets + bench
 bun run build:docs  # Build GitHub Pages site
 bun run e2e         # Chromium + axe-core + RTL</pre></div>
-          <p class="comp-meta">Total full-kit payload (JS and CSS, Brotli-11): <strong>37.73 KB</strong>. Zero web fonts, zero <code>backdrop-filter</code>, and zero <code>:host-context()</code>.</p>
+          <p class="comp-meta">Total full-kit payload (JS and CSS, Brotli-11): <strong>45.91 KB</strong>. Zero web fonts, zero <code>backdrop-filter</code>, and zero <code>:host-context()</code>.</p>
           <p class="comp-meta">Deep docs: <a href="./llms.txt">llms.txt ↗</a> · <a href="./llms-full.txt">llms-full.txt ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/API_STABILITY.md" target="_blank" rel="noopener">v1.x API &amp; CDN ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/tokens.dtcg.json" target="_blank" rel="noopener">Figma DTCG Tokens ↗</a> · <a href="https://github.com/hadrianpaulo/pinta/blob/main/docs/RESEARCH_AND_DESIGN.md" target="_blank" rel="noopener">Research &amp; Design ↗</a></p>
           <div slot="footer" class="space-between">
             <pt-badge tone="success" dot>CI Checked</pt-badge>
@@ -1111,7 +1190,7 @@ bun run e2e         # Chromium + axe-core + RTL</pre></div>
         c.hidden = !show;
         if (show) visible += 1;
       });
-      countEl.textContent = `Showing ${visible} of ${cards.length} component cards (34 modules).`;
+      countEl.textContent = `Showing ${visible} of ${cards.length} component cards (40 modules).`;
       emptyEl.hidden = visible > 0;
     };
     document.getElementById('comp-cat').addEventListener('pt-tab-change', (e) => {

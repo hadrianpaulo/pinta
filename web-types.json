@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
   "name": "pinta-ui",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "js-types-syntax": "typescript",
   "contributions": {
     "html": {
@@ -191,6 +191,52 @@
           ]
         },
         {
+          "name": "pt-bar-chart",
+          "description": "Zero-dependency inline SVG horizontal bar chart with an accessible table mirror.",
+          "attributes": [
+            {
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "unit",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "max",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "compact",
+              "value": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "show-values",
+              "value": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "data",
+              "value": {
+                "type": "string"
+              }
+            }
+          ],
+          "js": {
+            "events": []
+          },
+          "slots": []
+        },
+        {
           "name": "pt-breadcrumbs",
           "description": "Accessible breadcrumb trail (`<pt-breadcrumbs>`). Marks the last slotted item with `aria-current=\"page\"` and preserves 44px touch targets.",
           "attributes": [
@@ -347,7 +393,7 @@
             {
               "name": "accent",
               "value": {
-                "type": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi'"
+                "type": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi' | 'danger'"
               }
             },
             {
@@ -785,6 +831,12 @@
               }
             },
             {
+              "name": "busy",
+              "value": {
+                "type": "boolean"
+              }
+            },
+            {
               "name": "size",
               "value": {
                 "type": "'sm' | 'md' | 'lg' | 'full'"
@@ -793,7 +845,7 @@
             {
               "name": "accent",
               "value": {
-                "type": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi'"
+                "type": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi' | 'danger'"
               }
             },
             {
@@ -861,13 +913,19 @@
             {
               "name": "accent",
               "value": {
-                "type": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi'"
+                "type": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi' | 'danger'"
               }
             },
             {
               "name": "dismissible",
               "value": {
                 "type": "boolean | 'true' | 'false'"
+              }
+            },
+            {
+              "name": "busy",
+              "value": {
+                "type": "boolean"
               }
             },
             {
@@ -1627,6 +1685,61 @@
           ]
         },
         {
+          "name": "pt-segmented",
+          "description": "Pinta PtSegmented custom element (<pt-segmented>).",
+          "attributes": [
+            {
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "name",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "size",
+              "value": {
+                "type": "'sm' | 'md'"
+              }
+            },
+            {
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "lang",
+              "value": {
+                "type": "string"
+              }
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "pt-change",
+                "type": "CustomEvent<{ value: string; label: string; name: string }>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "pt-select",
           "description": "Pinta PtSelect custom element (<pt-select>).",
           "attributes": [
@@ -1740,6 +1853,68 @@
           "slots": []
         },
         {
+          "name": "pt-stat",
+          "description": "Pinta PtStat custom element (<pt-stat>).",
+          "attributes": [
+            {
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "meta",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "delta",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "trend",
+              "value": {
+                "type": "'up' | 'down' | 'neutral'"
+              }
+            },
+            {
+              "name": "accent",
+              "value": {
+                "type": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi' | 'danger'"
+              }
+            },
+            {
+              "name": "loading",
+              "value": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "compact",
+              "value": {
+                "type": "boolean"
+              }
+            }
+          ],
+          "js": {
+            "events": []
+          },
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
           "name": "pt-switch",
           "description": "Pinta PtSwitch custom element (<pt-switch>).",
           "attributes": [
@@ -1829,6 +2004,12 @@
               }
             },
             {
+              "name": "stacked",
+              "value": {
+                "type": "boolean"
+              }
+            },
+            {
               "name": "lang",
               "value": {
                 "type": "string"
@@ -1858,6 +2039,12 @@
               "name": "disabled",
               "value": {
                 "type": "boolean"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "string"
               }
             }
           ],
@@ -1898,13 +2085,19 @@
               "value": {
                 "type": "'line' | 'capiz'"
               }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
             }
           ],
           "js": {
             "events": [
               {
                 "name": "pt-tab-change",
-                "type": "CustomEvent<{ index: number; tabId: string }>"
+                "type": "CustomEvent<{ index: number; tabId: string; value: string }>"
               }
             ]
           },
@@ -1914,6 +2107,26 @@
             },
             {
               "name": "panel"
+            }
+          ]
+        },
+        {
+          "name": "pt-tallman",
+          "description": "Renders drug names with ISMP/PH Tall Man lettering visually while keeping the screen-reader announcement natural and un-spelled.",
+          "attributes": [
+            {
+              "name": "text",
+              "value": {
+                "type": "string"
+              }
+            }
+          ],
+          "js": {
+            "events": []
+          },
+          "slots": [
+            {
+              "name": "default"
             }
           ]
         },
@@ -2047,6 +2260,204 @@
             "events": []
           },
           "slots": []
+        },
+        {
+          "name": "pt-tile",
+          "description": "Selectable card option used inside `<pt-tile-group>`.",
+          "attributes": [
+            {
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "heading",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "description",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "checked",
+              "value": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
+            }
+          ],
+          "js": {
+            "events": []
+          },
+          "slots": [
+            {
+              "name": "icon"
+            },
+            {
+              "name": "badge"
+            },
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
+          "name": "pt-tile-group",
+          "description": "Form-associated grid of selectable `<pt-tile>` options in radio or checkbox mode.",
+          "attributes": [
+            {
+              "name": "type",
+              "value": {
+                "type": "'radio' | 'checkbox'"
+              }
+            },
+            {
+              "name": "name",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "columns",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "required",
+              "value": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "disabled",
+              "value": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "error",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "lang",
+              "value": {
+                "type": "string"
+              }
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "pt-change",
+                "type": "CustomEvent<{ value: string; values: string; name: string }>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
+          "name": "pt-timeline-item",
+          "description": "Ordered vertical or horizontal step timeline item.",
+          "attributes": [
+            {
+              "name": "status",
+              "value": {
+                "type": "'done' | 'current' | 'pending' | 'danger'"
+              }
+            },
+            {
+              "name": "heading",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "meta",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "interactive",
+              "value": {
+                "type": "boolean"
+              }
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "pt-step-select",
+                "type": "CustomEvent<{ index: number; value: string; heading: string }>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
+        },
+        {
+          "name": "pt-timeline",
+          "description": "Accessible vertical or horizontal scrollable step timeline container.",
+          "attributes": [
+            {
+              "name": "orientation",
+              "value": {
+                "type": "'vertical' | 'horizontal'"
+              }
+            },
+            {
+              "name": "label",
+              "value": {
+                "type": "string"
+              }
+            }
+          ],
+          "js": {
+            "events": []
+          },
+          "slots": [
+            {
+              "name": "default"
+            }
+          ]
         },
         {
           "name": "pt-toast-group",
@@ -2189,7 +2600,7 @@
             {
               "name": "accent",
               "value": {
-                "type": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi'"
+                "type": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi' | 'danger'"
               }
             }
           ],
@@ -2407,6 +2818,9 @@
           "name": "--pt-surface-raised"
         },
         {
+          "name": "--pt-text-2xl"
+        },
+        {
           "name": "--pt-text-base"
         },
         {
@@ -2416,7 +2830,13 @@
           "name": "--pt-text-sm"
         },
         {
+          "name": "--pt-text-xl"
+        },
+        {
           "name": "--pt-text-xs"
+        },
+        {
+          "name": "--pt-tile-cols"
         },
         {
           "name": "--pt-toast-bottom"

@@ -2,21 +2,27 @@ export { PintaElement, adoptStyles, deepActiveElement, defineComponent, getCache
 export {
   THEME_INIT_SNIPPET,
   announce,
+  clearThemePreview,
   detectLowPowerEnvironment,
   getEnvironmentState,
   getLocaleString,
   initPintaEnvironment,
+  previewTheme,
   registerLocale,
+  resolveAutoTheme,
   setLanguage,
   setPowerMode,
   setTheme,
   setThemeFamily,
+  type AutoThemeReason,
+  type AutoThemeResolution,
   type EnvironmentState,
   type LowPowerSnapshot,
   type PintaEnvironmentOptions,
   type PintaPowerMode,
   type PintaTheme,
   type PintaThemeFamily,
+  type ResolveAutoThemeOptions,
 } from './core/environment';
 
 export { PtButton } from './components/pt-button';
@@ -53,6 +59,12 @@ export { PtPagination } from './components/pt-pagination';
 export { PtTable } from './components/pt-table';
 export { PtThemeToggle } from './components/pt-theme-toggle';
 export { PtCodeBlock } from './components/pt-code-block';
+export { PtSegmented, type PtSegmentedOption } from './components/pt-segmented';
+export { PtStat } from './components/pt-stat';
+export { PtTile, PtTileGroup } from './components/pt-tile-group';
+export { PtTimeline, PtTimelineItem } from './components/pt-timeline';
+export { PtTallman, formatTallManParts, type TallManPart } from './components/pt-tallman';
+export { PtBarChart, type PtBarChartDatum } from './components/pt-bar-chart';
 
 import { defineComponent } from './core/base';
 import { PtButton } from './components/pt-button';
@@ -89,6 +101,12 @@ import { PtPagination } from './components/pt-pagination';
 import { PtTable } from './components/pt-table';
 import { PtThemeToggle } from './components/pt-theme-toggle';
 import { PtCodeBlock } from './components/pt-code-block';
+import { PtSegmented } from './components/pt-segmented';
+import { PtStat } from './components/pt-stat';
+import { PtTile, PtTileGroup } from './components/pt-tile-group';
+import { PtTimeline, PtTimelineItem } from './components/pt-timeline';
+import { PtTallman } from './components/pt-tallman';
+import { PtBarChart } from './components/pt-bar-chart';
 
 const REGISTRY: Array<[string, CustomElementConstructor]> = [
   ['pt-button', PtButton],
@@ -131,6 +149,14 @@ const REGISTRY: Array<[string, CustomElementConstructor]> = [
   ['pt-table', PtTable],
   ['pt-theme-toggle', PtThemeToggle],
   ['pt-code-block', PtCodeBlock],
+  ['pt-segmented', PtSegmented],
+  ['pt-stat', PtStat],
+  ['pt-tile', PtTile],
+  ['pt-tile-group', PtTileGroup],
+  ['pt-timeline-item', PtTimelineItem],
+  ['pt-timeline', PtTimeline],
+  ['pt-tallman', PtTallman],
+  ['pt-bar-chart', PtBarChart],
 ];
 
 /** Idempotently registers all Pinta custom elements. */
@@ -180,5 +206,13 @@ declare global {
     'pt-table': PtTable;
     'pt-theme-toggle': PtThemeToggle;
     'pt-code-block': PtCodeBlock;
+    'pt-segmented': PtSegmented;
+    'pt-stat': PtStat;
+    'pt-tile': PtTile;
+    'pt-tile-group': PtTileGroup;
+    'pt-timeline-item': PtTimelineItem;
+    'pt-timeline': PtTimeline;
+    'pt-tallman': PtTallman;
+    'pt-bar-chart': PtBarChart;
   }
 }

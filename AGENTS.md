@@ -10,7 +10,7 @@ Use this guide when you generate apps with `pinta-ui` or change this repository.
 
 | Import Path | Purpose |
 | :--- | :--- |
-| `pinta-ui` | Full bundle. Registers all 40 custom elements and exports helpers. |
+| `pinta-ui` | Full bundle. Registers all 48 custom elements and exports helpers. |
 | `pinta-ui/pinta.css` | Tokens, medical themes, plus `@layer pinta` utilities, layouts, and table styles. |
 | `pinta-ui/tokens.css` | Design tokens only (`araw`, `gabi`, `tirik`, Lite mode). |
 | `pinta-ui/medical.css` | Medical and pharmaceutical theme tokens (`lunas`, `bantay`, `linaw`). |
@@ -47,17 +47,17 @@ Load `pinta-ui/pinta.css`, add `class="pt-app"` to `<body>`, and call `initPinta
 
 ## 3. Components and CSS Layout Primitives
 
-Pinta ships **34 modules (40 custom elements)**:
+Pinta ships **40 modules (48 custom elements)**:
 
-- **Layout and navigation:** `<pt-breadcrumbs>`, `<pt-card>` (`variant="capiz|machuca|bato|outlined"`, `accent="sibukaw|tayum|anahaw|dulaw|sambong|lagundi"`, opt-in `lazy`), `<pt-menu>` + `<pt-menu-item>`, `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>` + `<pt-tab>` + `<pt-tab-panel>`, `<pt-weave-divider>` (`pattern="inabel|banig|capiz|calado"`).
-- **Forms (Form-Associated Custom Elements):** `<pt-button>` (`variant="primary|secondary|tonal|outline|ghost|danger"`), `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-file-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` + `<pt-radio>`, `<pt-select>`, `<pt-switch>`, `<pt-textarea>`.
-- **Feedback and overlays:** `<pt-alert>`, `<pt-dialog>` (with `size="full"`), `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>` + `<pt-toast-group>` (`PtToast.notify()`), `<pt-tooltip>`.
-- **Data, editorial, and media:** `<pt-accordion>` + `<pt-accordion-item>`, `<pt-avatar>`, `<pt-badge>` (supports `primary` and `tonal`), `<pt-code-block>`, `<pt-media>`, `<pt-table>`, `<pt-theme-toggle>`.
+- **Layout and navigation:** `<pt-breadcrumbs>`, `<pt-card>` (`accent="sibukaw|tayum|anahaw|dulaw|sambong|lagundi|danger"`), `<pt-menu>` + `<pt-menu-item>`, `<pt-navbar>`, `<pt-pagination>`, `<pt-segmented>`, `<pt-tabs>` (with controlled `value`), `<pt-timeline>` + `<pt-timeline-item>`, `<pt-weave-divider>`.
+- **Forms (Form-Associated Custom Elements):** `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-file-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` + `<pt-radio>`, `<pt-select>`, `<pt-switch>`, `<pt-textarea>`, `<pt-tile-group>` + `<pt-tile>`.
+- **Feedback and overlays:** `<pt-alert>`, `<pt-dialog>` (`size="full"`, `busy`, `pt-before-close`), `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>` + `<pt-toast-group>`, `<pt-tooltip>`.
+- **Data, clinical, editorial, and media:** `<pt-accordion>` + `<pt-accordion-item>`, `<pt-avatar>`, `<pt-badge>`, `<pt-bar-chart>`, `<pt-code-block>`, `<pt-media>`, `<pt-stat>`, `<pt-table>` (`stacked`), `<pt-tallman>`, `<pt-theme-toggle>`.
 
 Use these `@layer pinta` classes from `pinta-ui/pinta.css`:
 
-- **App, controls, and text:** `.pt-app`, `.pt-btn` (`.pt-btn-primary|secondary|tonal|outline`), `.pt-pill`, `.pt-brand-mark`, `.pt-display`, `.pt-display-sans`, `.pt-dosage`, `.pt-tallman`, `.pt-eyebrow`, `.pt-lead`, rich `.pt-prose`, `.pt-muted`, `.pt-mono`, `.pt-skip-link`, `.pt-sr-only`, `.pt-no-print`.
-- **Layout:** `.pt-container`, `.pt-stack`, `.pt-stack-lg`, `.pt-cluster`, `.pt-capiz-grid`, `.pt-shell` + `.pt-shell-aside`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, `.pt-bottom-nav` (+ `.pt-has-bottom-nav`), `.pt-footer` (+ `.pt-footer-grid`, `.pt-footer-bottom`).
+- **App, controls, and text:** `.pt-app`, `.pt-btn` (`sm|lg|primary|secondary|tonal|outline|danger|ghost|active`), `.pt-field`, `.pt-label`, `.pt-hint`, `.pt-error`, `.pt-input`, `.pt-select`, `.pt-textarea`, `.pt-range`, `.pt-check`, `.pt-pill`, `.pt-brand-mark`, `.pt-display`, `.pt-display-sans`, `.pt-dosage`, `.pt-tallman`, `.pt-prose`, `.pt-skip-link`, `.pt-sr-only`, `.pt-no-print`.
+- **Layout and dashboards:** `.pt-container`, `.pt-stack`, `.pt-stack-sm`, `.pt-stack-lg`, `.pt-form-grid`, `.pt-bento`, `.pt-sticky-col`, `.pt-utility-bar`, `.pt-kpi`, `.pt-chart`, `.pt-cluster`, `.pt-capiz-grid`, `.pt-shell`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, `.pt-bottom-nav`, `.pt-footer`, and `pt-table[stacked]`.
 
 ## 4. Framework Integration Patterns
 
@@ -84,7 +84,7 @@ Key directories:
 
 - `src/core/`: Base element, `deepActiveElement()`, SSR-safe environment helpers.
 - `src/tokens/`: Source `tokens.css` and `@layer pinta` `pinta.css`.
-- `src/components/`: 34 Web Component modules.
+- `src/components/`: 40 Web Component modules.
 - `src/frameworks/`: React and Vue runtime adapters.
 - `scripts/`: Build, docs site builder, perf budgets, and Playwright E2E checks.
 - `tests/`: Unit, contrast, accessibility, SSR, and performance tests.
@@ -97,7 +97,7 @@ Hard invariants (do not break):
 - **Reserve red in medical apps:** In `data-family="medical"` apps, keep primary buttons in *Sambong* teal (`--pt-primary`) and reserve red (`tone="danger"`, `--pt-danger-*`) for drug allergies, contraindications, and safety stops.
 - **Tokens CSS comment trap:** Never put literal `[data-theme="..."]` strings inside CSS comments in `src/tokens/tokens.css` or `src/tokens/medical.css` (build and test parsers match the first occurrence).
 - **Accessibility and contrast:** Pass `tests/contrast.test.ts` (WCAG 2.2 AA/AAA plus APCA-W3 `|Lc| >= 75` body, `>= 60` UI) and `axe-core` WCAG 2.2 AA scans.
-- **Performance budgets (Brotli-11):** `dist/pinta.js <= 33.2 KB`, `dist/pinta.css <= 5.3 KB`, `dist/tokens.css <= 1.9 KB`, `dist/medical.css <= 1.25 KB`, shared chunk `<= 2.0 KB`, standard components `<= 2.35 KB`, `pt-file-input <= 2.95 KB`, `pt-combobox <= 5.2 KB`.
+- **Performance budgets (Brotli-11):** `dist/pinta.js <= 41.0 KB`, `dist/pinta.css <= 6.2 KB`, `dist/tokens.css <= 1.9 KB`, `dist/medical.css <= 1.25 KB`, `dist/contrast.js <= 1.2 KB`, `dist/psgc.js <= 14.0 KB`, shared chunk `<= 2.0 KB`, standard components `<= 2.55 KB`, `pt-file-input <= 2.95 KB`, `pt-tile-group <= 3.7 KB`, `pt-combobox <= 5.2 KB`.
 - **Writing style:** Zero em-dashes (`U+2014` or HTML entity) across code and docs. Pass STE100 strict checks on all Markdown files.
 - **SemVer freeze:** Do not remove or break `1.x` tags, attributes, events, tokens, or exports documented in [docs/API_STABILITY.md](./docs/API_STABILITY.md).
 

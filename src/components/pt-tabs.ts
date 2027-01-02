@@ -60,7 +60,7 @@ const PANEL_CSS = /*css*/ `
 `;
 
 export class PtTab extends PintaElement {
-  static observedAttributes = ['selected', 'disabled'];
+  static observedAttributes = ['selected', 'disabled', 'value'];
 
   constructor() {
     super();
@@ -86,6 +86,14 @@ export class PtTab extends PintaElement {
     return this.getBool('disabled');
   }
 
+  get value(): string {
+    return this.getAttribute('value') ?? '';
+  }
+  set value(v: string) {
+    if (v) this.setAttribute('value', v);
+    else this.removeAttribute('value');
+  }
+
   private _syncDisabled(): void {
     if (this.disabled) this.setAttribute('aria-disabled', 'true');
     else this.removeAttribute('aria-disabled');
@@ -108,8 +116,9 @@ export class PtTabPanel extends PintaElement {
 }
 
 export class PtTabs extends PintaElement {
-  static observedAttributes = ['label', 'variant'];
+  static observedAttributes = ['label', 'variant', 'value'];
   private _bar: HTMLDivElement;
+  private _panelsWrap: HTMLDivElement;
   private _wiring = false;
 
   constructor() {
@@ -121,6 +130,7 @@ export class PtTabs extends PintaElement {
       '.bar',
     );
     this._bar = this._shadow.querySelector('.bar')!;
+    this._panelsWrap = this._shadow.querySelector('.panels')!;
     this._shadow.querySelectorAll('slot').forEach((s) => {
       s.addEventListener('slotchange', () => this._wire());
     });
@@ -138,9 +148,28 @@ export class PtTabs extends PintaElement {
     this.removeEventListener('keydown', this._onKeydown);
   }
 
-  attributeChangedCallback(name: string): void {
+  attributeChangedCallback(name: string, _oldVal: string | null, newVal: string | null): void {
     if (name === 'label') this._syncLabel();
     if (name === 'variant') this._syncVariant();
+    if (name === 'value' && !this._wiring && newVal !== null) this._selectByValue(newVal);
+  }
+
+  get value(): string {
+    const sel = this._tabs().find((t) => t.getAttribute('aria-selected') === 'true' || t.hasAttribute('selected'));
+    return sel?.getAttribute('value') ?? '';
+  }
+  set value(v: string) {
+    const next = String(v ?? '');
+    const prevAttr = this.getAttribute('value');
+    if (next) this.setAttribute('value', next);
+    else this.removeAttribute('value');
+    if (next && prevAttr === next) this._selectByValue(next);
+  }
+
+  private _selectByValue(val: string): void {
+    if (!val) return;
+    const idx = this._tabs().findIndex((t) => t.getAttribute('value') === val && !t.disabled);
+    if (idx >= 0) this.select(idx, false, false);
   }
 
   /** @internal */
@@ -181,11 +210,18 @@ export class PtTabs extends PintaElement {
     if (this._wiring) return;
     const tabs = this._tabs();
     const panels = this._panels();
+    this._panelsWrap.hidden = panels.length === 0;
     if (!tabs.length) return;
     this._wiring = true;
 
-    let activeIndex = tabs.findIndex((t) => t.hasAttribute('selected') && !t.disabled);
+    const wantVal = this.getAttribute('value');
+    let activeIndex = -1;
+    if (wantVal && tabs.every((t) => t.getAttribute('aria-selected') !== 'true')) {
+      activeIndex = tabs.findIndex((t) => t.getAttribute('value') === wantVal && !t.disabled);
+    }
+    if (activeIndex < 0) activeIndex = tabs.findIndex((t) => t.hasAttribute('selected') && !t.disabled);
     if (activeIndex < 0) activeIndex = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true' && !t.disabled);
+    if (activeIndex < 0 && wantVal) activeIndex = tabs.findIndex((t) => t.getAttribute('value') === wantVal && !t.disabled);
     if (activeIndex < 0) activeIndex = tabs.findIndex((t) => !t.disabled);
     if (activeIndex < 0) activeIndex = 0;
 
@@ -228,7 +264,7 @@ export class PtTabs extends PintaElement {
 
     this._wiring = prev;
     if (focus) target.focus();
-    if (emitEvent) this.emit('pt-tab-change', { index, tabId: target.id });
+    if (emitEvent) this.emit('pt-tab-change', { index, tabId: target.id, value: target.getAttribute('value') ?? '' });
   }
 
   private _onClick = (e: Event): void => {

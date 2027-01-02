@@ -618,7 +618,13 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     };
     const decls = cem.modules.flatMap((m) => m.declarations);
     const tags = decls.map((d) => d.tagName);
-    expect(tags.length).toBe(40);
+    expect(tags.length).toBe(48);
+    expect(tags).toContain('pt-segmented');
+    expect(tags).toContain('pt-stat');
+    expect(tags).toContain('pt-tile-group');
+    expect(tags).toContain('pt-timeline');
+    expect(tags).toContain('pt-tallman');
+    expect(tags).toContain('pt-bar-chart');
     expect(tags).toContain('pt-file-input');
     expect(tags).toContain('pt-toast-group');
     expect(tags).toContain('pt-otp-input');
@@ -731,8 +737,8 @@ describe('Pinta Web Components: Core Behavior & Regression Tests', () => {
     expect(jsxDts).toContain('CustomEvent<{');
     expect(svelteDts).toContain('svelteHTML');
     expect(solidDts).toContain("declare module 'solid-js'");
-    expect(vscode.tags.length).toBe(40);
-    expect(webTypes.contributions.html.elements.length).toBe(40);
+    expect(vscode.tags.length).toBe(48);
+    expect(webTypes.contributions.html.elements.length).toBe(48);
 
     const dtcg = JSON.parse(readFileSync(join(root, 'tokens.dtcg.json'), 'utf8')) as {
       pigment: Record<string, { $value: string }>;

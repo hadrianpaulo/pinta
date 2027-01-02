@@ -10,7 +10,17 @@ describe('Pinta v1.0 SSR, Tree-Shaking & Localization Readiness', () => {
     const compFiles = readdirSync(join(ROOT, 'dist', 'components'))
       .filter((f) => f.startsWith('pt-') && f.endsWith('.js'))
       .map((f) => `./dist/components/${f}`);
-    const targets = ['./dist/pinta.js', './dist/elements.js', './dist/environment.js', './dist/react.js', './dist/vue.js', ...compFiles];
+    const targets = [
+      './dist/pinta.js',
+      './dist/elements.js',
+      './dist/environment.js',
+      './dist/contrast.js',
+      './dist/ph.js',
+      './dist/psgc.js',
+      './dist/react.js',
+      './dist/vue.js',
+      ...compFiles,
+    ];
     const code = `
       if (typeof window !== 'undefined' || typeof document !== 'undefined') {
         throw new Error('Expected DOM-less SSR runtime');

@@ -650,6 +650,117 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/components/pt-bar-chart.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtBarChart",
+          "tagName": "pt-bar-chart",
+          "customElement": true,
+          "description": "Zero-dependency inline SVG horizontal bar chart with an accessible table mirror.",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "unit",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "compact",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "show-values",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "data",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "data",
+              "type": {
+                "text": "PtBarChartDatum[]"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "cssParts": [
+            {
+              "name": "chart"
+            },
+            {
+              "name": "svg"
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--pt-accent-anahaw"
+            },
+            {
+              "name": "--pt-accent-dulaw"
+            },
+            {
+              "name": "--pt-accent-lagundi"
+            },
+            {
+              "name": "--pt-accent-sambong"
+            },
+            {
+              "name": "--pt-font-sans"
+            },
+            {
+              "name": "--pt-ink"
+            },
+            {
+              "name": "--pt-ink-muted"
+            },
+            {
+              "name": "--pt-primary"
+            },
+            {
+              "name": "--pt-secondary"
+            },
+            {
+              "name": "--pt-surface-alt"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-bar-chart",
+          "declaration": {
+            "name": "PtBarChart"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/components/pt-breadcrumbs.js",
       "declarations": [
         {
@@ -1029,7 +1140,7 @@
             {
               "name": "accent",
               "type": {
-                "text": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi'"
+                "text": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi' | 'danger'"
               }
             },
             {
@@ -1106,6 +1217,9 @@
             },
             {
               "name": "--pt-capiz-sheen"
+            },
+            {
+              "name": "--pt-danger-border"
             },
             {
               "name": "--pt-dur-fast"
@@ -2300,6 +2414,12 @@
               }
             },
             {
+              "name": "busy",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
               "name": "size",
               "type": {
                 "text": "'sm' | 'md' | 'lg' | 'full'"
@@ -2308,7 +2428,7 @@
             {
               "name": "accent",
               "type": {
-                "text": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi'"
+                "text": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi' | 'danger'"
               }
             },
             {
@@ -2341,6 +2461,13 @@
             {
               "kind": "field",
               "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "busy",
               "type": {
                 "text": "boolean"
               }
@@ -2437,6 +2564,9 @@
               "name": "--pt-capiz-sheen"
             },
             {
+              "name": "--pt-danger-border"
+            },
+            {
               "name": "--pt-font-display"
             },
             {
@@ -2526,13 +2656,19 @@
             {
               "name": "accent",
               "type": {
-                "text": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi'"
+                "text": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi' | 'danger'"
               }
             },
             {
               "name": "dismissible",
               "type": {
                 "text": "boolean | 'true' | 'false'"
+              }
+            },
+            {
+              "name": "busy",
+              "type": {
+                "text": "boolean"
               }
             },
             {
@@ -2565,6 +2701,13 @@
             {
               "kind": "field",
               "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "busy",
               "type": {
                 "text": "boolean"
               }
@@ -2656,6 +2799,9 @@
             },
             {
               "name": "--pt-border-width"
+            },
+            {
+              "name": "--pt-danger-border"
             },
             {
               "name": "--pt-font-display"
@@ -4816,6 +4962,180 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/components/pt-segmented.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtSegmented",
+          "tagName": "pt-segmented",
+          "customElement": true,
+          "description": "Pinta PtSegmented custom element (<pt-segmented>).",
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md'"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "options",
+              "type": {
+                "text": "PtSegmentedOption[] | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "type": {
+                "text": "void"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-change",
+              "type": {
+                "text": "CustomEvent<{ value: string; label: string; name: string }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "option"
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--pt-border"
+            },
+            {
+              "name": "--pt-border-width"
+            },
+            {
+              "name": "--pt-dur-fast"
+            },
+            {
+              "name": "--pt-ease"
+            },
+            {
+              "name": "--pt-focus"
+            },
+            {
+              "name": "--pt-focus-offset"
+            },
+            {
+              "name": "--pt-focus-width"
+            },
+            {
+              "name": "--pt-font-sans"
+            },
+            {
+              "name": "--pt-ink"
+            },
+            {
+              "name": "--pt-on-primary"
+            },
+            {
+              "name": "--pt-press-shadow"
+            },
+            {
+              "name": "--pt-primary"
+            },
+            {
+              "name": "--pt-radius-pill"
+            },
+            {
+              "name": "--pt-surface"
+            },
+            {
+              "name": "--pt-surface-alt"
+            },
+            {
+              "name": "--pt-text-sm"
+            },
+            {
+              "name": "--pt-text-xs"
+            },
+            {
+              "name": "--pt-touch-min"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-segmented",
+          "declaration": {
+            "name": "PtSegmented"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/components/pt-select.js",
       "declarations": [
         {
@@ -5147,6 +5467,212 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/components/pt-stat.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtStat",
+          "tagName": "pt-stat",
+          "customElement": true,
+          "description": "Pinta PtStat custom element (<pt-stat>).",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "meta",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "delta",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "trend",
+              "type": {
+                "text": "'up' | 'down' | 'neutral'"
+              }
+            },
+            {
+              "name": "accent",
+              "type": {
+                "text": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi' | 'danger'"
+              }
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "compact",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "members": [],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "card"
+            },
+            {
+              "name": "lintel"
+            },
+            {
+              "name": "body"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "delta"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "meta"
+            },
+            {
+              "name": "footer"
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--pt-accent-anahaw"
+            },
+            {
+              "name": "--pt-accent-dulaw"
+            },
+            {
+              "name": "--pt-accent-lagundi"
+            },
+            {
+              "name": "--pt-accent-sambong"
+            },
+            {
+              "name": "--pt-anim-override"
+            },
+            {
+              "name": "--pt-border"
+            },
+            {
+              "name": "--pt-border-subtle"
+            },
+            {
+              "name": "--pt-border-width"
+            },
+            {
+              "name": "--pt-capiz-sheen"
+            },
+            {
+              "name": "--pt-danger-bg"
+            },
+            {
+              "name": "--pt-danger-border"
+            },
+            {
+              "name": "--pt-danger-fg"
+            },
+            {
+              "name": "--pt-font-sans"
+            },
+            {
+              "name": "--pt-ink"
+            },
+            {
+              "name": "--pt-ink-muted"
+            },
+            {
+              "name": "--pt-primary"
+            },
+            {
+              "name": "--pt-radius-md"
+            },
+            {
+              "name": "--pt-radius-pill"
+            },
+            {
+              "name": "--pt-radius-sm"
+            },
+            {
+              "name": "--pt-secondary"
+            },
+            {
+              "name": "--pt-shadow-sm"
+            },
+            {
+              "name": "--pt-space-1"
+            },
+            {
+              "name": "--pt-space-2"
+            },
+            {
+              "name": "--pt-space-3"
+            },
+            {
+              "name": "--pt-space-5"
+            },
+            {
+              "name": "--pt-success-bg"
+            },
+            {
+              "name": "--pt-success-border"
+            },
+            {
+              "name": "--pt-success-fg"
+            },
+            {
+              "name": "--pt-surface"
+            },
+            {
+              "name": "--pt-surface-alt"
+            },
+            {
+              "name": "--pt-text-2xl"
+            },
+            {
+              "name": "--pt-text-xl"
+            },
+            {
+              "name": "--pt-text-xs"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-stat",
+          "declaration": {
+            "name": "PtStat"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/components/pt-switch.js",
       "declarations": [
         {
@@ -5369,6 +5895,12 @@
               }
             },
             {
+              "name": "stacked",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
               "name": "lang",
               "type": {
                 "text": "string"
@@ -5459,6 +5991,12 @@
               "type": {
                 "text": "boolean"
               }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
             }
           ],
           "members": [
@@ -5467,6 +6005,13 @@
               "name": "disabled",
               "type": {
                 "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
               }
             }
           ],
@@ -5670,9 +6215,22 @@
               "type": {
                 "text": "'line' | 'capiz'"
               }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
             {
               "kind": "method",
               "name": "select",
@@ -5685,7 +6243,7 @@
             {
               "name": "pt-tab-change",
               "type": {
-                "text": "CustomEvent<{ index: number; tabId: string }>"
+                "text": "CustomEvent<{ index: number; tabId: string; value: string }>"
               }
             }
           ],
@@ -5804,6 +6362,67 @@
           "name": "pt-tabs",
           "declaration": {
             "name": "PtTabs"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-tallman.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtTallman",
+          "tagName": "pt-tallman",
+          "customElement": true,
+          "description": "Renders drug names with ISMP/PH Tall Man lettering visually while keeping the screen-reader announcement natural and un-spelled.",
+          "attributes": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "text"
+            },
+            {
+              "name": "upper"
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--pt-accent-sambong"
+            },
+            {
+              "name": "--pt-primary"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-tallman",
+          "declaration": {
+            "name": "PtTallman"
           }
         }
       ]
@@ -6136,6 +6755,802 @@
           "name": "pt-theme-toggle",
           "declaration": {
             "name": "PtThemeToggle"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-tile-group.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtTile",
+          "tagName": "pt-tile",
+          "customElement": true,
+          "description": "Selectable card option used inside `<pt-tile-group>`.",
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "icon"
+            },
+            {
+              "name": "badge"
+            },
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "tile"
+            },
+            {
+              "name": "icon"
+            },
+            {
+              "name": "body"
+            },
+            {
+              "name": "heading"
+            },
+            {
+              "name": "badge"
+            },
+            {
+              "name": "description"
+            },
+            {
+              "name": "content"
+            },
+            {
+              "name": "indicator"
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--pt-border"
+            },
+            {
+              "name": "--pt-border-strong"
+            },
+            {
+              "name": "--pt-danger-fg"
+            },
+            {
+              "name": "--pt-dur-fast"
+            },
+            {
+              "name": "--pt-ease"
+            },
+            {
+              "name": "--pt-focus"
+            },
+            {
+              "name": "--pt-focus-offset"
+            },
+            {
+              "name": "--pt-focus-width"
+            },
+            {
+              "name": "--pt-font-sans"
+            },
+            {
+              "name": "--pt-ink"
+            },
+            {
+              "name": "--pt-ink-muted"
+            },
+            {
+              "name": "--pt-on-primary"
+            },
+            {
+              "name": "--pt-primary"
+            },
+            {
+              "name": "--pt-radius-md"
+            },
+            {
+              "name": "--pt-radius-sm"
+            },
+            {
+              "name": "--pt-req"
+            },
+            {
+              "name": "--pt-space-2"
+            },
+            {
+              "name": "--pt-space-3"
+            },
+            {
+              "name": "--pt-space-4"
+            },
+            {
+              "name": "--pt-surface"
+            },
+            {
+              "name": "--pt-surface-raised"
+            },
+            {
+              "name": "--pt-text-sm"
+            },
+            {
+              "name": "--pt-text-xs"
+            },
+            {
+              "name": "--pt-tile-cols"
+            },
+            {
+              "name": "--pt-tonal-bg"
+            },
+            {
+              "name": "--pt-tonal-fg"
+            },
+            {
+              "name": "--pt-touch-min"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "PtTileGroup",
+          "tagName": "pt-tile-group",
+          "customElement": true,
+          "description": "Form-associated grid of selectable `<pt-tile>` options in radio or checkbox mode.",
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "'radio' | 'checkbox'"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "columns",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "lang",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "'radio' | 'checkbox'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "values",
+              "type": {
+                "text": "string[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-change",
+              "type": {
+                "text": "CustomEvent<{ value: string; values: string; name: string }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "grid"
+            },
+            {
+              "name": "error"
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--pt-border"
+            },
+            {
+              "name": "--pt-border-strong"
+            },
+            {
+              "name": "--pt-danger-fg"
+            },
+            {
+              "name": "--pt-dur-fast"
+            },
+            {
+              "name": "--pt-ease"
+            },
+            {
+              "name": "--pt-focus"
+            },
+            {
+              "name": "--pt-focus-offset"
+            },
+            {
+              "name": "--pt-focus-width"
+            },
+            {
+              "name": "--pt-font-sans"
+            },
+            {
+              "name": "--pt-ink"
+            },
+            {
+              "name": "--pt-ink-muted"
+            },
+            {
+              "name": "--pt-on-primary"
+            },
+            {
+              "name": "--pt-primary"
+            },
+            {
+              "name": "--pt-radius-md"
+            },
+            {
+              "name": "--pt-radius-sm"
+            },
+            {
+              "name": "--pt-req"
+            },
+            {
+              "name": "--pt-space-2"
+            },
+            {
+              "name": "--pt-space-3"
+            },
+            {
+              "name": "--pt-space-4"
+            },
+            {
+              "name": "--pt-surface"
+            },
+            {
+              "name": "--pt-surface-raised"
+            },
+            {
+              "name": "--pt-text-sm"
+            },
+            {
+              "name": "--pt-text-xs"
+            },
+            {
+              "name": "--pt-tile-cols"
+            },
+            {
+              "name": "--pt-tonal-bg"
+            },
+            {
+              "name": "--pt-tonal-fg"
+            },
+            {
+              "name": "--pt-touch-min"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-tile",
+          "declaration": {
+            "name": "PtTile"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-tile-group",
+          "declaration": {
+            "name": "PtTileGroup"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/pt-timeline.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PtTimelineItem",
+          "tagName": "pt-timeline-item",
+          "customElement": true,
+          "description": "Ordered vertical or horizontal step timeline item.",
+          "attributes": [
+            {
+              "name": "status",
+              "type": {
+                "text": "'done' | 'current' | 'pending' | 'danger'"
+              }
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "meta",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "interactive",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "PtTimelineStatus"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "meta",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "interactive",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "pt-step-select",
+              "type": {
+                "text": "CustomEvent<{ index: number; value: string; heading: string }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "item"
+            },
+            {
+              "name": "dot"
+            },
+            {
+              "name": "line"
+            },
+            {
+              "name": "body"
+            },
+            {
+              "name": "heading"
+            },
+            {
+              "name": "meta"
+            },
+            {
+              "name": "content"
+            },
+            {
+              "name": "trigger"
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--pt-border"
+            },
+            {
+              "name": "--pt-border-strong"
+            },
+            {
+              "name": "--pt-danger-bg"
+            },
+            {
+              "name": "--pt-danger-fg"
+            },
+            {
+              "name": "--pt-dur-fast"
+            },
+            {
+              "name": "--pt-ease"
+            },
+            {
+              "name": "--pt-focus"
+            },
+            {
+              "name": "--pt-focus-offset"
+            },
+            {
+              "name": "--pt-focus-width"
+            },
+            {
+              "name": "--pt-font-sans"
+            },
+            {
+              "name": "--pt-ink"
+            },
+            {
+              "name": "--pt-ink-muted"
+            },
+            {
+              "name": "--pt-on-primary"
+            },
+            {
+              "name": "--pt-primary"
+            },
+            {
+              "name": "--pt-radius-md"
+            },
+            {
+              "name": "--pt-space-2"
+            },
+            {
+              "name": "--pt-space-3"
+            },
+            {
+              "name": "--pt-success-bg"
+            },
+            {
+              "name": "--pt-success-fg"
+            },
+            {
+              "name": "--pt-surface"
+            },
+            {
+              "name": "--pt-surface-alt"
+            },
+            {
+              "name": "--pt-text-sm"
+            },
+            {
+              "name": "--pt-text-xs"
+            },
+            {
+              "name": "--pt-tonal-bg"
+            },
+            {
+              "name": "--pt-touch-min"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "PtTimeline",
+          "tagName": "pt-timeline",
+          "customElement": true,
+          "description": "Accessible vertical or horizontal scrollable step timeline container.",
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "'vertical' | 'horizontal'"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "'vertical' | 'horizontal'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "rail"
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--pt-border"
+            },
+            {
+              "name": "--pt-border-strong"
+            },
+            {
+              "name": "--pt-danger-bg"
+            },
+            {
+              "name": "--pt-danger-fg"
+            },
+            {
+              "name": "--pt-dur-fast"
+            },
+            {
+              "name": "--pt-ease"
+            },
+            {
+              "name": "--pt-focus"
+            },
+            {
+              "name": "--pt-focus-offset"
+            },
+            {
+              "name": "--pt-focus-width"
+            },
+            {
+              "name": "--pt-font-sans"
+            },
+            {
+              "name": "--pt-ink"
+            },
+            {
+              "name": "--pt-ink-muted"
+            },
+            {
+              "name": "--pt-on-primary"
+            },
+            {
+              "name": "--pt-primary"
+            },
+            {
+              "name": "--pt-radius-md"
+            },
+            {
+              "name": "--pt-space-2"
+            },
+            {
+              "name": "--pt-space-3"
+            },
+            {
+              "name": "--pt-success-bg"
+            },
+            {
+              "name": "--pt-success-fg"
+            },
+            {
+              "name": "--pt-surface"
+            },
+            {
+              "name": "--pt-surface-alt"
+            },
+            {
+              "name": "--pt-text-sm"
+            },
+            {
+              "name": "--pt-text-xs"
+            },
+            {
+              "name": "--pt-tonal-bg"
+            },
+            {
+              "name": "--pt-touch-min"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-timeline-item",
+          "declaration": {
+            "name": "PtTimelineItem"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pt-timeline",
+          "declaration": {
+            "name": "PtTimeline"
           }
         }
       ]
@@ -6586,7 +8001,7 @@
             {
               "name": "accent",
               "type": {
-                "text": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi'"
+                "text": "'loko' | 'sibukaw' | 'tayum' | 'anahaw' | 'dulaw' | 'sambong' | 'lagundi' | 'danger'"
               }
             }
           ],

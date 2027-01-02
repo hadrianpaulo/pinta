@@ -17,12 +17,13 @@ const CSS = /*css*/ `
 :host([variant="bato"]) .scroller{border-color:var(--pt-border-strong);box-shadow:0 2px 0 var(--pt-border-strong)}
 .scroller:focus-visible{outline:var(--pt-focus-width,2px) solid var(--pt-focus);outline-offset:2px}
 ::slotted(table){width:100%;border-collapse:collapse;font:400 var(--pt-text-sm,.875rem)/1.45 var(--pt-font-sans);color:var(--pt-ink)}
+@media (max-width:720px){:host([stacked]) .scroller{overflow-x:visible;background:var(--pt-surface-raised)}}
 @media (forced-colors:active){:host(:not([flush])) .scroller{border:2px solid CanvasText}}
 @media print{.scroller{overflow:visible;border-color:#444;box-shadow:none;background:none}}
 `;
 
 export class PtTable extends PintaElement {
-  static observedAttributes = ['label', 'variant', 'striped', 'compact', 'flush', 'lang'];
+  static observedAttributes = ['label', 'variant', 'striped', 'compact', 'flush', 'stacked', 'lang'];
   private _onLang = () => this._sync();
   private _scroller: HTMLDivElement;
 

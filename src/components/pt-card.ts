@@ -27,6 +27,8 @@ const CSS = /*css*/ `
 .lintel.dulaw{background:var(--pt-accent-dulaw)}
 .lintel.sambong{background:var(--pt-accent-sambong)}
 .lintel.lagundi{background:var(--pt-accent-lagundi)}
+.lintel.danger{background:var(--pt-danger-border)}
+:host([accent="danger"]) .card{border-color:var(--pt-danger-border)}
 ::slotted([slot="media"]){display:block;--pt-media-radius:0;--pt-media-border:0;border-bottom:var(--pt-border-width,1px) solid var(--pt-border-subtle)}
 .card.machuca ::slotted([slot="media"]){padding:6px 6px 0;border-bottom:0}
 .body{display:flex;flex-direction:column;gap:var(--pt-space-3,12px);flex:1;min-width:0;padding:var(--pt-space-5,20px)}

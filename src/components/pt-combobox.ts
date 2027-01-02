@@ -390,7 +390,7 @@ export class PtCombobox extends PintaElement {
     this._in.value = ok ? ok.l : '';
     this._sc();
     this._sv();
-    if (ok && ok.v !== prev) this.emit('pt-change', { value: ok.v, label: ok.l, name: this.name });
+    if (this._v !== prev) this.emit('pt-change', { value: this._v, label: ok ? ok.l : '', name: this.name });
   }
 
   private _so(v: boolean): void {

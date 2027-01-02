@@ -66,20 +66,20 @@ Pinta runs natively in any framework and ships typed entrypoints plus `custom-el
 
 ## Components
 
-Pinta ships 34 custom-element modules (40 tags, zero runtime dependencies, `pinta-ui/elements` tree-shakeable exports, `custom-elements.json`, and `tokens.dtcg.json` for Figma):
+Pinta ships 40 custom-element modules (48 tags, zero runtime dependencies, `pinta-ui/elements` tree-shakeable exports, `custom-elements.json`, and `tokens.dtcg.json` for Figma):
 
-- **Layout and navigation:** `<pt-breadcrumbs>`, `<pt-card>`, `<pt-menu>` with `<pt-menu-item>`, `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>`, and `<pt-weave-divider>`.
-- **Forms:** `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-file-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` with `<pt-radio>`, `<pt-select>`, `<pt-switch>`, and `<pt-textarea>`.
-- **Feedback and overlays:** `<pt-alert>`, `<pt-dialog>` (with `size="full"`), `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>` with `<pt-toast-group>`, and `<pt-tooltip>`.
-- **Data, editorial, and media:** `<pt-accordion>`, `<pt-avatar>`, `<pt-badge>` (with `primary` and `tonal` tones), `<pt-code-block>`, `<pt-media>`, `<pt-table>`, and `<pt-theme-toggle>`.
-- **CSS layout, SSR controls, clinical text, and print primitives (`@layer pinta`):** `.pt-btn`, `.pt-pill`, `.pt-brand-mark`, `.pt-footer`, `.pt-container`, `.pt-stack`, `.pt-cluster`, `.pt-capiz-grid`, rich `.pt-prose`, `.pt-display-sans`, `.pt-dosage`, `.pt-tallman`, `.pt-shell`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, `.pt-bottom-nav`, and `@media print`.
-- **Zero-FOUC theme init and live announcer:** `pinta-ui/theme-init.js` (plus `THEME_INIT_SNIPPET` and `announce()` in `pinta-ui/environment`).
-- **Philippine helpers and regional locale packs:** `pinta-ui/ph` (`formatPHP`, `normalizePHMobile`, `isValidPHMobile`, 18 `PH_REGIONS` including NIR and BARMM) and `pinta-ui/locales/{ceb,ilo,hil,war}` covering all 42 built-in UI keys.
+- **Layout and navigation:** `<pt-breadcrumbs>`, `<pt-card>` (with `accent="danger"`), `<pt-menu>` with `<pt-menu-item>`, `<pt-navbar>`, `<pt-pagination>`, `<pt-segmented>`, `<pt-tabs>` (with controlled `value`), `<pt-timeline>` with `<pt-timeline-item>`, and `<pt-weave-divider>`.
+- **Forms:** `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-file-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` with `<pt-radio>`, `<pt-select>`, `<pt-switch>`, `<pt-textarea>`, and `<pt-tile-group>` with `<pt-tile>`.
+- **Feedback and overlays:** `<pt-alert>`, `<pt-dialog>` (with `size="full"`, `busy`, `pt-before-close`), `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>` with `<pt-toast-group>`, and `<pt-tooltip>`.
+- **Data, clinical, editorial, and media:** `<pt-accordion>`, `<pt-avatar>`, `<pt-badge>`, `<pt-bar-chart>`, `<pt-code-block>`, `<pt-media>`, `<pt-stat>`, `<pt-table>` (with `stacked` mobile cards), `<pt-tallman>`, and `<pt-theme-toggle>`.
+- **CSS layout, SSR controls, clinical text, and print primitives (`@layer pinta`):** `.pt-btn` (`sm`, `lg`, `danger`, `ghost`, `active`), `.pt-field`, `.pt-input`, `.pt-select`, `.pt-textarea`, `.pt-range`, `.pt-check`, `.pt-pill`, `.pt-bento`, `.pt-kpi`, `.pt-chart`, `pt-table[stacked]`, rich `.pt-prose`, `.pt-dosage`, `.pt-tallman`, `.pt-shell`, `.pt-split`, `.pt-bar`, `.pt-bottom-nav`, and `@media print`.
+- **Contrast, circadian theme init, and live announcer:** `pinta-ui/contrast`, `pinta-ui/theme-init.js`, `resolveAutoTheme()`, `shiftAuto`, `previewTheme()`, and `announce()` in `pinta-ui/environment`.
+- **Philippine helpers and regional locale packs:** `pinta-ui/ph`, opt-in `pinta-ui/ph/psgc` (full PSA 2026-Q3 dataset with 1,642 cities), and `pinta-ui/locales/{ceb,ilo,hil,war}` (44 built-in UI keys).
 
 ## Accessibility and Performance
 
 - **Touch targets:** Interactive controls are at least `44px` tall, so they're easy to tap on phones.
-- **Small payload:** Full kit ships at `32.67 KB` JS and `5.06 KB` CSS (`@layer pinta`) with Brotli-11. Single components run `0.64–4.83 KB`.
+- **Small payload:** Full kit ships at `40.14 KB` JS and `5.77 KB` CSS (`@layer pinta`) with Brotli-11. Single components run `0.64–4.83 KB`. Opt-in `pinta-ui/ph/psgc` is `12.21 KB` and `pinta-ui/contrast` is `0.62 KB`.
 - **Zero external assets:** Pinta doesn't load web fonts, CDNs, or `backdrop-filter` rules.
 - **Slow-network friendly:** `<pt-media>` holds images behind a tap-to-load placeholder. Lite mode stops animations and flattens dividers.
 - **Cross-browser CSS:** Lite mode uses inherited CSS custom properties instead of `:host-context()`, so it works across Chrome, Safari, and Firefox.
