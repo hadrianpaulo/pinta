@@ -2,6 +2,14 @@
 
 All notable changes to Pinta (`pinta-ui`) live here.
 
+## 1.7.1 (2027-01-02)
+
+- Synced documentation version label in `docs-src/index.html` to `v1.7`, added `createReactWrappers()` and `syncPintaProps()` examples, and wired the live PSGC demo to `pinta-ui/ph/psgc` (18 regions, 82 provinces, 1,642 cities).
+- Updated `AGENTS.md` entrypoints, locale override key count (`44`), and React wrapper guidance.
+- Updated `docs/API_STABILITY.md`, `docs/RESEARCH_AND_DESIGN.md`, and `docs/AUDIT_AND_BENCHMARKS.md` to reflect 40 modules, 48 tags, new CSS classes, and opt-in `contrast` and `ph/psgc` modules.
+- Updated `demo/index.html` to enable `<pt-table stacked>` with mobile `data-label` attributes and added an interactive showcase for `<pt-segmented>`, `<pt-stat>`, `<pt-tile-group>`, `<pt-timeline>`, `<pt-tallman>`, and `<pt-bar-chart>`.
+- Fixed `<pt-timeline orientation="horizontal">` keyboard scrollability (WCAG `scrollable-region-focusable`) by placing `role="list"`, `aria-label`, and conditional `tabindex="0"` on the scrollable `.rail` container.
+
 ## 1.7.0 (2027-01-02)
 
 - Fixed `<pt-combobox>` blur-clear bug so `pt-change` fires whenever the selected value changes to empty.

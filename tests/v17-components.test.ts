@@ -218,6 +218,12 @@ describe('Pinta v1.7.0 new components', () => {
 
     const items = Array.from(tl.querySelectorAll<PtTimelineItem>('pt-timeline-item'));
     expect(items[1].getAttribute('aria-current')).toBe('step');
+    const rail = tl.shadowRoot!.querySelector('.rail')!;
+    expect(rail.getAttribute('role')).toBe('list');
+    expect(rail.getAttribute('aria-label')).toBe('Order stages');
+    expect(rail.getAttribute('tabindex')).toBe('0');
+    tl.setAttribute('orientation', 'vertical');
+    expect(rail.getAttribute('tabindex')).toBeNull();
     let selected = '';
     tl.addEventListener('pt-step-select', (e) => { selected = (e as CustomEvent).detail.value; });
     items[0].shadowRoot!.querySelector<HTMLButtonElement>('button')!.click();

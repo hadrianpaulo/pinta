@@ -1,6 +1,6 @@
 {
   "name": "pinta-ui",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Zero-dependency Modern Filipino UI Kit and standards-based Web Components engineered for WCAG AA/AAA accessibility, low-power devices, and intermittent connectivity.",
   "type": "module",
   "sideEffects": [

@@ -15,12 +15,14 @@ Use this guide when you generate apps with `pinta-ui` or change this repository.
 | `pinta-ui/tokens.css` | Design tokens only (`araw`, `gabi`, `tirik`, Lite mode). |
 | `pinta-ui/medical.css` | Medical and pharmaceutical theme tokens (`lunas`, `bantay`, `linaw`). |
 | `pinta-ui/elements` | Pure element classes with no top-level registration side effects. |
-| `pinta-ui/environment` | SSR-safe helpers: `initPintaEnvironment`, `setTheme`, `setThemeFamily`, `setPowerMode`, `setLanguage`, `registerLocale`, `getLocaleString`, `announce`, `THEME_INIT_SNIPPET`. |
+| `pinta-ui/environment` | SSR-safe helpers: `initPintaEnvironment`, `setTheme`, `setThemeFamily`, `setPowerMode`, `setLanguage`, `resolveAutoTheme`, `previewTheme`, `clearThemePreview`, `registerLocale`, `getLocaleString`, `announce`, `THEME_INIT_SNIPPET`. |
 | `pinta-ui/theme-init.js` | Synchronous `<head>` script to apply saved theme before first paint (zero FOUC). |
+| `pinta-ui/contrast` | Standalone WCAG 2.2 and APCA-W3 helpers: `calcWcagRatio`, `calcAPCA`, `wcagGrade`, `apcaGrade`, `auditTokenPair`. |
 | `pinta-ui/ph` | Philippine helpers: `formatPHP`, `normalizePHMobile`, `isValidPHMobile`, `PH_REGIONS` (18 regions), `getProvincesByRegion`, `getCitiesByProvince`. |
+| `pinta-ui/ph/psgc` | Opt-in full PSA `2026-Q3` PSGC dataset (18 regions, 82 provinces, 1,642 cities/municipalities). |
 | `pinta-ui/locales/*` | Regional locale packs for Cebuano (`ceb`), Ilocano (`ilo`), Hiligaynon (`hil`), and Waray (`war`). |
 | `pinta-ui/components/<tag>` | Single-component import that registers one module (for example `pinta-ui/components/pt-button`). |
-| `pinta-ui/react` | React helpers: `registerPintaForReact()`, `bindPintaEvents()`. |
+| `pinta-ui/react` | React helpers: `registerPintaForReact()`, `bindPintaEvents()`, `syncPintaProps()`, `createReactWrappers()`. |
 | `pinta-ui/vue` | Vue 3 helpers: `pintaVueCompilerOptions`, `isPintaCustomElement`, `pintaVuePlugin`. |
 | `pinta-ui/jsx` | JSX intrinsic element types for React 19 and Preact. |
 | `pinta-ui/svelte` | Svelte intrinsic element and `on:pt-*` event types. |
@@ -43,7 +45,7 @@ Load `pinta-ui/pinta.css`, add `class="pt-app"` to `<body>`, and call `initPinta
 
 - **Themes:** `araw` (warm daylight default), `gabi` (*Kamagong* dark mode), `tirik` (outdoor sunlight `19.38:1` AAA), `lunas` (medical daylight neutral), `bantay` (medical night-shift slate), `linaw` (medical AAA clarity), and `auto` (OS preference). Use `setThemeFamily('medical')` or `data-family="medical"` on `<html>` to scope OS dark and high-contrast media queries to `bantay` and `linaw`.
 - **Power mode:** `lite` (*Tipid Data*) sets motion to `0ms`, removes decorative shadows/masks, and defers `<pt-media>` and `<pt-avatar>` image fetches.
-- **Regional locales:** Register languages like Cebuano (`ceb`) with `registerLocale(tag, map)` or `pinta-ui/locales/{ceb,ilo,hil,war}` before calling `setLanguage(tag)`. All 42 override keys live in [docs/API_STABILITY.md](./docs/API_STABILITY.md).
+- **Regional locales:** Register languages like Cebuano (`ceb`) with `registerLocale(tag, map)` or `pinta-ui/locales/{ceb,ilo,hil,war}` before calling `setLanguage(tag)`. All 44 override keys live in [docs/API_STABILITY.md](./docs/API_STABILITY.md).
 
 ## 3. Components and CSS Layout Primitives
 
@@ -63,6 +65,7 @@ Use these `@layer pinta` classes from `pinta-ui/pinta.css`:
 
 - **React 19:** Import `pinta-ui/jsx` and `pinta-ui`. Bind custom events with lowercase `onpt-*` props (for example `onpt-change`).
 - **React 18:** Call `registerPintaForReact()` once. Attach listeners with `bindPintaEvents(ref.current, { onPtChange })`.
+- **Typed React 18/19 wrappers:** Call `createReactWrappers(React)` or `syncPintaProps()` from `pinta-ui/react` for automatic custom-event and boolean/object prop syncing.
 - **Vue 3 and Vite:** Pass `pintaVueCompilerOptions` (or `isPintaCustomElement`) from `pinta-ui/vue` to `@vitejs/plugin-vue`. Install `pintaVuePlugin`.
 - **Svelte and Solid:** Import `pinta-ui/svelte` or `pinta-ui/solid` for types and listen with `on:pt-*`.
 - **Angular and Astro:** Add `CUSTOM_ELEMENTS_SCHEMA` in Angular. Import `pinta-ui` inside an Astro client `<script>` tag.

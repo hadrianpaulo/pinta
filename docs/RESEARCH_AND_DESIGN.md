@@ -72,11 +72,11 @@ Divider patterns (`inabel`, `banig`, `capiz`, `calado`) use abstract geometric r
 - **System fonts only:** Pinta uses `--pt-font-display`, `--pt-font-sans`, and `--pt-font-mono` with zero font downloads.
 - **Cross-browser Lite mode (*Tipid Data*):** Inherited CSS custom properties on `[data-power="lite"]` and `[data-power="standard"]` avoid `:host-context()` for Chrome, Safari, and Firefox support.
 - **Separate motion and data controls:** `prefers-reduced-motion: reduce` stops animation without blocking images on fast connections.
-- **Component inventory (34 modules, 40 tags):**
-  - Layout and navigation: `<pt-breadcrumbs>`, `<pt-card>` (opt-in `lazy`), `<pt-menu>` (`<pt-menu-item>`), `<pt-navbar>`, `<pt-pagination>`, `<pt-tabs>` (`<pt-tab>`, `<pt-tab-panel>`), and `<pt-weave-divider>`.
-  - Forms: `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-file-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` (`<pt-radio>`), `<pt-select>`, `<pt-switch>`, and `<pt-textarea>`.
+- **Component inventory (40 modules, 48 tags):**
+  - Layout and navigation: `<pt-breadcrumbs>`, `<pt-card>` (opt-in `lazy`), `<pt-menu>` (`<pt-menu-item>`), `<pt-navbar>`, `<pt-pagination>`, `<pt-segmented>`, `<pt-tabs>` (`<pt-tab>`, `<pt-tab-panel>`), `<pt-timeline>` (`<pt-timeline-item>`), and `<pt-weave-divider>`.
+  - Forms: `<pt-button>`, `<pt-checkbox>`, `<pt-chip>`, `<pt-combobox>`, `<pt-date-input>`, `<pt-file-input>`, `<pt-input>`, `<pt-otp-input>`, `<pt-radio-group>` (`<pt-radio>`), `<pt-select>`, `<pt-switch>`, `<pt-textarea>`, and `<pt-tile-group>` (`<pt-tile>`).
   - Feedback and overlays: `<pt-alert>`, `<pt-dialog>`, `<pt-drawer>`, `<pt-network-banner>`, `<pt-progress>`, `<pt-skeleton>`, `<pt-toast>` (`<pt-toast-group>`), and `<pt-tooltip>`.
-  - Data and media: `<pt-accordion>` (`<pt-accordion-item>`), `<pt-avatar>`, `<pt-badge>`, `<pt-code-block>`, `<pt-media>`, `<pt-table>`, and `<pt-theme-toggle>`.
+  - Data and media: `<pt-accordion>` (`<pt-accordion-item>`), `<pt-avatar>`, `<pt-badge>`, `<pt-bar-chart>`, `<pt-code-block>`, `<pt-media>`, `<pt-stat>`, `<pt-table>`, `<pt-tallman>`, and `<pt-theme-toggle>`.
 
 ---
 

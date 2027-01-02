@@ -233,14 +233,14 @@
   <main id="main" class="pt-container pt-stack pt-stack-lg">
     <section id="start" class="hero" aria-labelledby="hero-title">
       <div class="pt-stack">
-        <p class="pt-eyebrow">Official Documentation · pinta-ui v1.5</p>
+        <p class="pt-eyebrow">Official Documentation · pinta-ui v1.7</p>
         <h1 id="hero-title" class="pt-display">Modern Filipino UI Kit &amp; Web Components.</h1>
         <p class="pt-lead">
           Pinta gives you zero-dependency Web Components shaped by Philippine pigments and calm architectural spacing.
           It's built for strong WCAG 2.2 AA/AAA contrast and fast loads on spotty connections.
         </p>
         <div class="pt-cluster">
-          <pt-badge tone="info" dot>34 Modules</pt-badge>
+          <pt-badge tone="info" dot>40 Modules</pt-badge>
           <pt-badge tone="success" dot>40.14 KB Brotli</pt-badge>
           <pt-badge tone="neutral" dot>0 Runtime Deps</pt-badge>
           <pt-badge tone="neutral" dot>WCAG AA/AAA</pt-badge>
@@ -882,11 +882,21 @@ toast.show('Saved to your offline list.');</pre></div>
         <pt-tab-panel>
           <div class="code-box"><pre>// tsconfig.json or env.d.ts: import 'pinta-ui/jsx';
 import 'pinta-ui/pinta.css';
-import { registerPintaForReact, bindPintaEvents } from 'pinta-ui/react';
+import React from 'react';
+import {
+  registerPintaForReact,
+  bindPintaEvents,
+  syncPintaProps,
+  createReactWrappers,
+} from 'pinta-ui/react';
 registerPintaForReact();
 
-// React 19: use &lt;pt-input onpt-input={(e) =&gt; setVal(e.detail.value)} /&gt; directly.
-// React 18: attach events in useEffect(() =&gt; bindPintaEvents(ref.current, { onPtChange }), []);</pre></div>
+// Typed wrappers (React 18/19): automatic custom-event and prop syncing
+const { PtInput, PtCombobox, PtTabs } = createReactWrappers(React);
+
+// React 19 raw element: &lt;pt-input onpt-input={(e) =&gt; setVal(e.detail.value)} /&gt;
+// React 18 ref helper: useEffect(() =&gt; bindPintaEvents(ref.current, { onPtChange }), []);
+// Manual prop sync: syncPintaProps(ref.current, { options, value, loading });</pre></div>
         </pt-tab-panel>
 
         <pt-tab-panel>
@@ -1002,9 +1012,9 @@ export function App() {
       <pt-card variant="bato" accent="sibukaw" padding="md">
         <div slot="header" class="pt-bar">
           <h3 class="comp-title">Philippine Helpers &amp; PSGC Cascading Address (<code>pinta-ui/ph</code>)</h3>
-          <pt-badge compact tone="info">18 Regions incl. NIR</pt-badge>
+          <pt-badge compact tone="info">18 Regions · 1,642 Cities</pt-badge>
         </div>
-        <p class="comp-meta">Try cascading PSGC Region, Province, and City selectors plus deterministic <code>formatPHP()</code> and <code>normalizePHMobile()</code> helpers.</p>
+        <p class="comp-meta">Try cascading PSGC Region, Province, and City selectors via <code>pinta-ui/ph/psgc</code> plus <code>formatPHP()</code> and <code>normalizePHMobile()</code> from <code>pinta-ui/ph</code>.</p>
         <div class="two-col" style="margin-block: var(--pt-space-2);">
           <div class="pt-stack" style="gap: var(--pt-space-2);">
             <pt-combobox id="ph-region" label="Region (PSGC)" placeholder="Search region…" clearable></pt-combobox>
@@ -1018,7 +1028,7 @@ export function App() {
           </div>
         </div>
         <div slot="footer" class="pt-bar">
-          <span class="comp-meta">Locale packs: <code>pinta-ui/locales/{ceb,ilo,hil,war}</code></span>
+          <span class="comp-meta">Subpaths: <code>pinta-ui/ph/psgc</code> · <code>pinta-ui/locales/{ceb,ilo,hil,war}</code></span>
           <a class="nav-link" href="./llms.txt">llms.txt ↗</a>
         </div>
       </pt-card>
@@ -1238,37 +1248,39 @@ bun run e2e         # Chromium + axe-core + RTL</pre></div>
       });
     }
 
-    // Live Philippine helpers & PSGC cascading address demo
-    import('./assets/ph.js').then(({ PH_REGIONS, formatPHP, normalizePHMobile, getProvincesByRegion, getCitiesByProvince }) => {
-      const regEl = document.getElementById('ph-region');
-      const provEl = document.getElementById('ph-province');
-      const cityEl = document.getElementById('ph-city');
-      const mobEl = document.getElementById('ph-mobile');
-      const amtEl = document.getElementById('ph-amount');
-      const outEl = document.getElementById('ph-output');
-      const fillOpts = (el, items) => {
-        el.options = items.map((x) => ({ value: x.code, label: x.name, description: x.shortName }));
-      };
-      fillOpts(regEl, PH_REGIONS);
-      regEl.addEventListener('pt-change', (e) => {
-        const provs = getProvincesByRegion(e.detail.value);
-        fillOpts(provEl, provs);
-        provEl.value = '';
-        fillOpts(cityEl, []);
-        cityEl.value = '';
-      });
-      provEl.addEventListener('pt-change', (e) => {
-        fillOpts(cityEl, getCitiesByProvince(e.detail.value));
-        cityEl.value = '';
-      });
-      const updateOut = () => {
-        const m = normalizePHMobile(mobEl.value || '');
-        const amt = formatPHP(Number(amtEl.value) || 0);
-        outEl.textContent = `Formatted: ${amt} · Mobile: ${m.valid ? m.national : 'enter 10–11 digits'}`;
-      };
-      mobEl.addEventListener('pt-input', updateOut);
-      amtEl.addEventListener('pt-input', updateOut);
-    }).catch(() => {});
+    // Live Philippine helpers & full PSGC (PSA 2026-Q3) cascading address demo
+    Promise.all([import('./assets/ph.js'), import('./assets/psgc.js')]).then(
+      ([{ formatPHP, normalizePHMobile }, { PSGC_REGIONS, getPsgcProvincesByRegion, getPsgcCitiesByProvince }]) => {
+        const regEl = document.getElementById('ph-region');
+        const provEl = document.getElementById('ph-province');
+        const cityEl = document.getElementById('ph-city');
+        const mobEl = document.getElementById('ph-mobile');
+        const amtEl = document.getElementById('ph-amount');
+        const outEl = document.getElementById('ph-output');
+        const fillOpts = (el, items) => {
+          el.options = items.map((x) => ({ value: x.code, label: x.name }));
+        };
+        fillOpts(regEl, PSGC_REGIONS);
+        regEl.addEventListener('pt-change', (e) => {
+          const provs = getPsgcProvincesByRegion(e.detail.value);
+          fillOpts(provEl, provs);
+          provEl.value = '';
+          fillOpts(cityEl, []);
+          cityEl.value = '';
+        });
+        provEl.addEventListener('pt-change', (e) => {
+          fillOpts(cityEl, getPsgcCitiesByProvince(e.detail.value, regEl.value));
+          cityEl.value = '';
+        });
+        const updateOut = () => {
+          const m = normalizePHMobile(mobEl.value || '');
+          const amt = formatPHP(Number(amtEl.value) || 0);
+          outEl.textContent = `Formatted: ${amt} · Mobile: ${m.valid ? m.national : 'enter 10–11 digits'}`;
+        };
+        mobEl.addEventListener('pt-input', updateOut);
+        amtEl.addEventListener('pt-input', updateOut);
+      },
+    ).catch(() => {});
   </script>
 </body>
 </html>

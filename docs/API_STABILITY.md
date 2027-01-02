@@ -6,12 +6,13 @@ Starting with `v1.0.0`, Pinta follows strict Semantic Versioning (SemVer).
 
 Breaking changes to these interfaces require a major version bump (`2.0.0`):
 
-- **Custom element tags:** All 40 `pt-*` tags listed in [custom-elements.json](../custom-elements.json) (38 from `v1.0`, plus `pt-code-block` and `pt-theme-toggle` added in `v1.4`).
-- **Attributes, properties, and methods:** Documented attributes, getters/setters, `checkValidity()`, `reportValidity()`, and Form-Associated Custom Element callbacks. On `<pt-code-block>`, use `language` instead of global `lang` for code syntax hints.
-- **Custom events:** All `pt-*` events and their `detail` payload shapes.
+- **Custom element tags:** All 48 `pt-*` tags listed in [custom-elements.json](../custom-elements.json) (38 from `v1.0`, `pt-code-block` and `pt-theme-toggle` added in `v1.4`, plus `pt-segmented`, `pt-stat`, `pt-tile-group`, `pt-tile`, `pt-timeline`, `pt-timeline-item`, `pt-tallman`, and `pt-bar-chart` added in `v1.7`).
+- **Attributes, properties, and methods:** Documented attributes, getters/setters, `checkValidity()`, `reportValidity()`, and Form-Associated Custom Element callbacks. On `<pt-code-block>`, use `language` instead of global `lang` for code syntax hints. Also includes controlled `value` selection on `<pt-tabs>` and `busy` guards on `<pt-dialog>` and `<pt-drawer>`.
+- **Custom events:** All `pt-*` events (including cancelable `pt-before-close`) and their `detail` payload shapes.
 - **CSS tokens and parts:** Public `--pt-*` custom properties in [tokens.css](../src/tokens/tokens.css) and [medical.css](../src/tokens/medical.css) (including `sibukaw`, `sambong`, and `lagundi`), plus `part="..."` shadow parts.
-- **CSS layout and clinical classes:** `@layer pinta` classes (`.pt-container`, `.pt-stack`, `.pt-cluster`, `.pt-capiz-grid`, `.pt-prose`, `.pt-shell`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, `.pt-display-sans`, `.pt-dosage`, `.pt-tallman`).
-- **Package exports:** `.`, `./elements`, `./environment`, `./theme-init.js`, `./ph`, `./locales`, `./locales/*`, `./react`, `./vue`, `./jsx`, `./svelte`, `./solid`, `./tokens.css`, `./medical.css`, `./pinta.css`, `./components/*`, `./custom-elements.json`, `./web-types.json`, `./vscode.html-custom-data.json`, `./tokens.dtcg.json`, `./AGENTS.md`, and `./package.json`.
+- **CSS layout and clinical classes:** `@layer pinta` classes (`.pt-btn` variants, `.pt-field`, `.pt-input`, `.pt-select`, `.pt-textarea`, `.pt-range`, `.pt-check`, `.pt-container`, `.pt-stack`, `.pt-stack-sm`, `.pt-stack-lg`, `.pt-form-grid`, `.pt-bento`, `.pt-sticky-col`, `.pt-utility-bar`, `.pt-kpi`, `.pt-chart`, `.pt-cluster`, `.pt-capiz-grid`, `.pt-prose`, `.pt-shell`, `.pt-split`, `.pt-bar`, `.pt-auth-shell`, `.pt-display-sans`, `.pt-dosage`, `.pt-tallman`, and `pt-table[stacked]`).
+- **JS helpers:** Circadian and preview helpers in `pinta-ui/environment` (`resolveAutoTheme`, `previewTheme`, `clearThemePreview`), WCAG/APCA helpers in `pinta-ui/contrast`, and React helpers in `pinta-ui/react` (`createReactWrappers()`, `syncPintaProps()`).
+- **Package exports:** `.`, `./elements`, `./environment`, `./theme-init.js`, `./contrast`, `./ph`, `./ph/psgc`, `./locales`, `./locales/*`, `./react`, `./vue`, `./jsx`, `./svelte`, `./solid`, `./tokens.css`, `./medical.css`, `./pinta.css`, `./components/*`, `./custom-elements.json`, `./web-types.json`, `./vscode.html-custom-data.json`, `./tokens.dtcg.json`, `./AGENTS.md`, and `./package.json`.
 
 ## 2. Deprecation Policy
 

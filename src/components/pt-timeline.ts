@@ -4,6 +4,8 @@ const TIMELINE_CSS = /*css*/ `
 :host{display:block}
 .rail{display:flex;flex-direction:column;gap:0;margin:0;padding:0}
 :host([orientation="horizontal"]) .rail{flex-direction:row;overflow-x:auto;padding-bottom:var(--pt-space-2,8px);-webkit-overflow-scrolling:touch}
+.rail:focus-visible{outline:var(--pt-focus-width,2px) solid var(--pt-focus);outline-offset:2px;border-radius:var(--pt-radius-md,8px)}
+@media (forced-colors:active){.rail:focus-visible{outline:2px solid Highlight}}
 `;
 
 const ITEM_CSS = /*css*/ `
@@ -207,15 +209,17 @@ export class PtTimelineItem extends PintaElement {
 export class PtTimeline extends PintaElement {
   static observedAttributes = ['orientation', 'label'];
 
+  private _rail: HTMLDivElement;
+
   constructor() {
     super();
     this.applyStyles('pt-timeline', TIMELINE_CSS);
-    this.initTemplate(`<div class="rail" part="rail"><slot></slot></div>`, '.rail');
+    this.initTemplate(`<div class="rail" part="rail" role="list"><slot></slot></div>`, '.rail');
+    this._rail = this._shadow.querySelector('.rail')!;
     this._shadow.querySelector('slot')?.addEventListener('slotchange', () => this._syncItems());
   }
 
   connectedCallback(): void {
-    this.setAttribute('role', 'list');
     this._sync();
   }
 
@@ -250,8 +254,10 @@ export class PtTimeline extends PintaElement {
 
   private _sync(): void {
     const label = this.label;
-    if (label) this.setAttribute('aria-label', label);
-    else this.removeAttribute('aria-label');
+    if (label) this._rail.setAttribute('aria-label', label);
+    else this._rail.removeAttribute('aria-label');
+    if (this.orientation === 'horizontal') this._rail.setAttribute('tabindex', '0');
+    else this._rail.removeAttribute('tabindex');
     this._syncItems();
   }
 }

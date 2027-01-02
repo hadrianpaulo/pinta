@@ -412,7 +412,7 @@
       </div>
 
       <div class="pt-stack">
-        <pt-table variant="capiz" striped label="Recent padala transfers">
+        <pt-table variant="capiz" striped stacked label="Recent padala transfers">
           <table>
             <caption id="ledger-caption">Bayanihan Co-op · Page 1 Transfers</caption>
             <thead>
@@ -529,6 +529,62 @@
           </pt-card>
         </pt-tab-panel>
       </pt-tabs>
+    </section>
+
+    <pt-weave-divider pattern="capiz" label="Operations &amp; Clinical Primitives"></pt-weave-divider>
+
+    <section id="v17-showcase" class="section pt-stack" aria-labelledby="v17-title">
+      <div class="section-head">
+        <p class="pt-eyebrow">Added in v1.7 · 6 New Modules</p>
+        <h2 id="v17-title" class="pt-display">Dashboard, Workflow &amp; Clinical Safety</h2>
+        <p class="pt-lead">Zero-dependency controls for reporting windows, KPI cards, payout tiles, progress timelines, bar charts, and Tall-Man medication safety.</p>
+      </div>
+
+      <div class="pt-capiz-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));">
+        <pt-card variant="capiz" accent="sambong" padding="md">
+          <div slot="header" class="space-between">
+            <h3 class="card-title">Disbursement Pulse</h3>
+            <pt-segmented id="v17-window" label="Reporting window" value="30d">
+              <option value="7d">7d</option>
+              <option value="30d">30d</option>
+              <option value="90d">90d</option>
+            </pt-segmented>
+          </div>
+          <div class="pt-stack">
+            <pt-stat id="v17-stat" label="Cleared transfers" value="142" delta="+12%" trend="up" meta="Last 30 days" accent="sambong" compact></pt-stat>
+            <pt-bar-chart id="v17-chart" label="Payout channel breakdown" data='[{"label":"GCash","value":68,"tone":"primary"},{"label":"PESONet","value":44,"tone":"sambong"},{"label":"Partner Outlet","value":30,"tone":"tayum"}]' show-values compact></pt-bar-chart>
+          </div>
+        </pt-card>
+
+        <pt-card variant="capiz" accent="tayum" padding="md">
+          <h3 slot="header" class="card-title">Payout Rail &amp; Stages</h3>
+          <div class="pt-stack">
+            <pt-tile-group id="v17-rail" label="Preferred payout rail" value="gcash" columns="2">
+              <pt-tile value="gcash" heading="GCash" description="Instant wallet"></pt-tile>
+              <pt-tile value="bank" heading="Bank Transfer" description="PESONet / InstaPay"></pt-tile>
+            </pt-tile-group>
+            <p id="v17-rail-note" class="card-meta" aria-live="polite">Selected rail: GCash (instant wallet).</p>
+            <pt-timeline orientation="horizontal" label="Verification stages">
+              <pt-timeline-item status="done" heading="Intake"></pt-timeline-item>
+              <pt-timeline-item status="current" heading="Verify"></pt-timeline-item>
+              <pt-timeline-item status="pending" heading="Dispatch"></pt-timeline-item>
+            </pt-timeline>
+          </div>
+        </pt-card>
+
+        <pt-card variant="bato" accent="lagundi" padding="md">
+          <h3 slot="header" class="card-title">Clinical Safety Labels</h3>
+          <div class="pt-stack">
+            <p class="card-meta">ISMP Tall-Man lettering reduces look-alike, sound-alike (LASA) dispensing errors alongside slashed-zero dosage readouts.</p>
+            <div class="pt-cluster">
+              <pt-badge tone="info" compact><pt-tallman text="hydralazine"></pt-tallman></pt-badge>
+              <span class="card-meta">vs</span>
+              <pt-badge tone="warning" compact><pt-tallman text="hydroxyzine"></pt-tallman></pt-badge>
+            </div>
+            <p class="card-meta" style="margin:0;">Example dose: <span class="pt-dosage">0.5 mL</span> q12h PRN</p>
+          </div>
+        </pt-card>
+      </div>
     </section>
 
     <pt-weave-divider pattern="banig" label="Questions &amp; Guidance"></pt-weave-divider>
@@ -772,10 +828,13 @@
           cRef.className = 'pt-mono';
           cRef.textContent = ref;
           const cName = document.createElement('td');
+          cName.setAttribute('data-label', 'Recipient');
           cName.textContent = name;
           const cReg = document.createElement('td');
+          cReg.setAttribute('data-label', 'Region');
           cReg.textContent = region;
           const cStat = document.createElement('td');
+          cStat.setAttribute('data-label', 'Status');
           const badge = document.createElement('pt-badge');
           badge.setAttribute('tone', tone);
           badge.setAttribute('compact', '');
@@ -783,6 +842,7 @@
           badge.textContent = status;
           cStat.append(badge);
           const cAmt = document.createElement('td');
+          cAmt.setAttribute('data-label', 'Amount');
           cAmt.setAttribute('data-num', '');
           cAmt.textContent = amt;
           tr.append(cRef, cName, cReg, cStat, cAmt);
@@ -872,6 +932,61 @@
       toast.setAttribute('tone', 'success');
       toast.show(`Ready to send ₱${amt.toFixed(2)} to ${name.value.trim()} (${regionLabel} · ${claim}).`);
     });
+
+    // v1.7 interactive showcase controls
+    const V17_WINDOWS = {
+      '7d': {
+        value: '38',
+        delta: '+6%',
+        meta: 'Last 7 days',
+        chart: [
+          { label: 'GCash', value: 19, tone: 'primary' },
+          { label: 'PESONet', value: 11, tone: 'sambong' },
+          { label: 'Partner Outlet', value: 8, tone: 'tayum' },
+        ],
+      },
+      '30d': {
+        value: '142',
+        delta: '+12%',
+        meta: 'Last 30 days',
+        chart: [
+          { label: 'GCash', value: 68, tone: 'primary' },
+          { label: 'PESONet', value: 44, tone: 'sambong' },
+          { label: 'Partner Outlet', value: 30, tone: 'tayum' },
+        ],
+      },
+      '90d': {
+        value: '416',
+        delta: '+24%',
+        meta: 'Last 90 days',
+        chart: [
+          { label: 'GCash', value: 204, tone: 'primary' },
+          { label: 'PESONet', value: 128, tone: 'sambong' },
+          { label: 'Partner Outlet', value: 84, tone: 'tayum' },
+        ],
+      },
+    };
+    const v17Seg = document.getElementById('v17-window');
+    const v17Stat = document.getElementById('v17-stat');
+    const v17Chart = document.getElementById('v17-chart');
+    if (v17Seg && v17Stat && v17Chart) {
+      v17Seg.addEventListener('pt-change', (e) => {
+        const snap = V17_WINDOWS[e.detail.value];
+        if (!snap) return;
+        v17Stat.setAttribute('value', snap.value);
+        v17Stat.setAttribute('delta', snap.delta);
+        v17Stat.setAttribute('meta', snap.meta);
+        v17Chart.data = snap.chart;
+      });
+    }
+    const v17Rail = document.getElementById('v17-rail');
+    const v17RailNote = document.getElementById('v17-rail-note');
+    if (v17Rail && v17RailNote) {
+      v17Rail.addEventListener('pt-change', (e) => {
+        const label = e.detail.value === 'bank' ? 'Bank Transfer (PESONet / InstaPay)' : 'GCash (instant wallet)';
+        v17RailNote.textContent = `Selected rail: ${label}.`;
+      });
+    }
   </script>
 </body>
 </html>
