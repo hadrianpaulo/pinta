@@ -2,6 +2,12 @@
 
 All notable changes to Pinta (`pinta-ui`) live here.
 
+## 1.6.0 (2027-01-02)
+
+- Upgraded `<pt-combobox>` with zero-DOM `.options` support (50,000+ rows), diacritic-folded prefix-first search, DOM pooling, and `<mark>` match highlights.
+- Added `<optgroup>` headers, option descriptions and keywords, disabled-option skipping, `clearable`, `loading`, `debounce`, `pt-search`, custom `filter`, and `PageDown`/`PageUp` navigation.
+- Exported `PtComboboxOption` from `pinta-ui` and `pinta-ui/elements`, and added `combobox.clear` and `combobox.loading` to all four regional locale packs (44 keys).
+
 ## 1.5.2 (2026-12-30)
 
 - Added `position: relative` on `<pt-button>`, `<pt-table>`, `<pt-card>`, `<pt-skeleton>`, and stacked `<pt-toast>`. This keeps `.sr` and `.pt-sr-only` boxes inside mobile viewports in Chromium and WebKit.
